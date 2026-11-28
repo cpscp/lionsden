@@ -1,23 +1,11 @@
 {
-  "_updated_at": "2026-11-28T20:22:01.292998+00:00",
+  "_updated_at": "2026-11-28T21:39:43.124803+00:00",
   "season": "2026/27",
   "sports": [
     {
       "key": "futsal",
       "label": "Futsal",
       "fixtures": [
-        {
-          "sport": "futsal",
-          "sport_label": "Futsal",
-          "date": "2026-11-28T21:15:00Z",
-          "competition": "Liga Placard · Jornada 9",
-          "opponent": "Torreense",
-          "home_away": "casa",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "Flashscore"
-        },
         {
           "sport": "futsal",
           "sport_label": "Futsal",
@@ -284,6 +272,19 @@
         "competition": "Liga Placard",
         "rows": [
           {
+            "team": "Benfica",
+            "played": 8,
+            "won": 5,
+            "drawn": 3,
+            "lost": 0,
+            "gf": 29,
+            "ga": 12,
+            "points": 18,
+            "pos": 1,
+            "sporting": false,
+            "gd": 17
+          },
+          {
             "team": "Sporting CP",
             "played": 7,
             "won": 5,
@@ -292,7 +293,7 @@
             "gf": 33,
             "ga": 8,
             "points": 17,
-            "pos": 1,
+            "pos": 2,
             "sporting": true,
             "gd": 25
           },
@@ -305,7 +306,7 @@
             "gf": 38,
             "ga": 27,
             "points": 17,
-            "pos": 2,
+            "pos": 3,
             "sporting": false,
             "gd": 11
           },
@@ -318,22 +319,9 @@
             "gf": 32,
             "ga": 29,
             "points": 17,
-            "pos": 3,
-            "sporting": false,
-            "gd": 3
-          },
-          {
-            "team": "Benfica",
-            "played": 7,
-            "won": 4,
-            "drawn": 3,
-            "lost": 0,
-            "gf": 24,
-            "ga": 11,
-            "points": 15,
             "pos": 4,
             "sporting": false,
-            "gd": 13
+            "gd": 3
           },
           {
             "team": "Fundão",
@@ -350,16 +338,16 @@
           },
           {
             "team": "Eléctrico FC",
-            "played": 8,
+            "played": 9,
             "won": 4,
             "drawn": 2,
-            "lost": 2,
-            "gf": 25,
-            "ga": 20,
+            "lost": 3,
+            "gf": 26,
+            "ga": 25,
             "points": 14,
             "pos": 6,
             "sporting": false,
-            "gd": 5
+            "gd": 1
           },
           {
             "team": "Ferreira do Zêzere",
@@ -1079,7 +1067,7 @@
         ],
         "computed": true
       },
-      "news_count": 20
+      "news_count": 21
     },
     {
       "key": "hoquei-em-patins",
@@ -3443,6 +3431,16 @@
       "summary": "Triunfo da equipa de andebol do Sporting CP por 26-39, em jogo realizado em Caminha",
       "url": "https://sporting.pt/noticias/vitoria-leonina-em-casa-do-abc",
       "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795893231475-myh7jLqA.webp",
+      "published": "2026-11-28T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Ricardo Costa: \"Contentes com o resultado final e com os três pontos\"",
+      "summary": "Rescaldo ao triunfo da equipa de andebol do Sporting CP no reduto do ABC",
+      "url": "https://sporting.pt/noticias/ricardo-costa-contentes-com-o-resultado-final-e-com-os-tres-pontos",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795899640078-20260913_jpm-226_3_.webp",
       "published": "2026-11-28T12:00:00Z",
       "sport": "andebol",
       "sport_label": "Andebol",
