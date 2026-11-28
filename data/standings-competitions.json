@@ -67,14 +67,14 @@
           "tla": null,
           "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/1567.png"
         },
-        "playedGames": 11,
-        "won": 6,
+        "playedGames": 12,
+        "won": 7,
         "draw": 3,
         "lost": 2,
-        "points": 21,
-        "goalsFor": 16,
+        "points": 24,
+        "goalsFor": 18,
         "goalsAgainst": 8,
-        "goalDifference": 8
+        "goalDifference": 10
       },
       {
         "position": 5,
@@ -85,11 +85,11 @@
           "tla": null,
           "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/158085.png"
         },
-        "playedGames": 11,
+        "playedGames": 12,
         "won": 6,
-        "draw": 2,
+        "draw": 3,
         "lost": 3,
-        "points": 20,
+        "points": 21,
         "goalsFor": 13,
         "goalsAgainst": 8,
         "goalDifference": 5
@@ -103,14 +103,14 @@
           "tla": null,
           "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/1786.png"
         },
-        "playedGames": 11,
+        "playedGames": 12,
         "won": 6,
         "draw": 2,
-        "lost": 3,
+        "lost": 4,
         "points": 20,
-        "goalsFor": 15,
-        "goalsAgainst": 13,
-        "goalDifference": 2
+        "goalsFor": 16,
+        "goalsAgainst": 15,
+        "goalDifference": 1
       },
       {
         "position": 7,
@@ -151,23 +151,41 @@
       {
         "position": 9,
         "team": {
+          "id": 9780,
+          "name": "Alverca",
+          "shortName": "Alverca",
+          "tla": null,
+          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9780.png"
+        },
+        "playedGames": 12,
+        "won": 4,
+        "draw": 3,
+        "lost": 5,
+        "points": 15,
+        "goalsFor": 16,
+        "goalsAgainst": 16,
+        "goalDifference": 0
+      },
+      {
+        "position": 10,
+        "team": {
           "id": 8348,
           "name": "Moreirense",
           "shortName": "Moreirense",
           "tla": null,
           "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8348.png"
         },
-        "playedGames": 11,
+        "playedGames": 12,
         "won": 4,
         "draw": 2,
-        "lost": 5,
+        "lost": 6,
         "points": 14,
         "goalsFor": 13,
-        "goalsAgainst": 18,
-        "goalDifference": -5
+        "goalsAgainst": 20,
+        "goalDifference": -7
       },
       {
-        "position": 10,
+        "position": 11,
         "team": {
           "id": 1634,
           "name": "Famalicão",
@@ -185,7 +203,7 @@
         "goalDifference": 1
       },
       {
-        "position": 11,
+        "position": 12,
         "team": {
           "id": 10214,
           "name": "Nacional",
@@ -201,24 +219,6 @@
         "goalsFor": 13,
         "goalsAgainst": 20,
         "goalDifference": -7
-      },
-      {
-        "position": 12,
-        "team": {
-          "id": 9780,
-          "name": "Alverca",
-          "shortName": "Alverca",
-          "tla": null,
-          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9780.png"
-        },
-        "playedGames": 11,
-        "won": 3,
-        "draw": 3,
-        "lost": 5,
-        "points": 12,
-        "goalsFor": 14,
-        "goalsAgainst": 15,
-        "goalDifference": -1
       },
       {
         "position": 13,
@@ -301,11 +301,11 @@
           "tla": null,
           "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/7841.png"
         },
-        "playedGames": 11,
+        "playedGames": 12,
         "won": 2,
-        "draw": 1,
+        "draw": 2,
         "lost": 8,
-        "points": 7,
+        "points": 8,
         "goalsFor": 9,
         "goalsAgainst": 24,
         "goalDifference": -15
