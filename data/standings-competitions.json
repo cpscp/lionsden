@@ -13,11 +13,11 @@
           "tla": null,
           "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9773.png"
         },
-        "playedGames": 11,
+        "playedGames": 12,
         "won": 11,
-        "draw": 0,
+        "draw": 1,
         "lost": 0,
-        "points": 33,
+        "points": 34,
         "goalsFor": 27,
         "goalsAgainst": 5,
         "goalDifference": 22
@@ -49,11 +49,11 @@
           "tla": null,
           "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9768.png"
         },
-        "playedGames": 11,
+        "playedGames": 12,
         "won": 7,
-        "draw": 3,
+        "draw": 4,
         "lost": 1,
-        "points": 24,
+        "points": 25,
         "goalsFor": 24,
         "goalsAgainst": 11,
         "goalDifference": 13
@@ -79,6 +79,24 @@
       {
         "position": 5,
         "team": {
+          "id": 9764,
+          "name": "Gil Vicente",
+          "shortName": "Gil Vicente",
+          "tla": null,
+          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9764.png"
+        },
+        "playedGames": 12,
+        "won": 6,
+        "draw": 3,
+        "lost": 3,
+        "points": 21,
+        "goalsFor": 14,
+        "goalsAgainst": 9,
+        "goalDifference": 5
+      },
+      {
+        "position": 6,
+        "team": {
           "id": 158085,
           "name": "Arouca",
           "shortName": "Arouca",
@@ -95,7 +113,7 @@
         "goalDifference": 5
       },
       {
-        "position": 6,
+        "position": 7,
         "team": {
           "id": 1786,
           "name": "Académico Viseu",
@@ -111,24 +129,6 @@
         "goalsFor": 16,
         "goalsAgainst": 15,
         "goalDifference": 1
-      },
-      {
-        "position": 7,
-        "team": {
-          "id": 9764,
-          "name": "Gil Vicente",
-          "shortName": "Gil Vicente",
-          "tla": null,
-          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9764.png"
-        },
-        "playedGames": 11,
-        "won": 5,
-        "draw": 3,
-        "lost": 3,
-        "points": 18,
-        "goalsFor": 10,
-        "goalsAgainst": 8,
-        "goalDifference": 2
       },
       {
         "position": 8,
@@ -319,14 +319,14 @@
           "tla": null,
           "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/7842.png"
         },
-        "playedGames": 10,
+        "playedGames": 11,
         "won": 0,
         "draw": 2,
-        "lost": 8,
+        "lost": 9,
         "points": 2,
-        "goalsFor": 5,
-        "goalsAgainst": 19,
-        "goalDifference": -14
+        "goalsFor": 6,
+        "goalsAgainst": 23,
+        "goalDifference": -17
       }
     ],
     "source": "FotMob",

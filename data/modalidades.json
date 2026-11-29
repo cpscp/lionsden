@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-11-29T19:06:49.421496+00:00",
+  "_updated_at": "2026-11-29T20:44:36.975945+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -1474,6 +1474,32 @@
         "rows": [
           {
             "pos": 1,
+            "team": "OC Barcelos SAD",
+            "sporting": false,
+            "points": 10,
+            "played": 4,
+            "won": 3,
+            "drawn": 1,
+            "lost": 0,
+            "gf": 24,
+            "ga": 11,
+            "gd": 13
+          },
+          {
+            "pos": 2,
+            "team": "FC Porto",
+            "sporting": false,
+            "points": 10,
+            "played": 4,
+            "won": 3,
+            "drawn": 1,
+            "lost": 0,
+            "gf": 17,
+            "ga": 7,
+            "gd": 10
+          },
+          {
+            "pos": 3,
             "team": "UD Oliveirense / Simoldes",
             "sporting": false,
             "points": 10,
@@ -1484,32 +1510,6 @@
             "gf": 19,
             "ga": 11,
             "gd": 8
-          },
-          {
-            "pos": 2,
-            "team": "OC Barcelos SAD",
-            "sporting": false,
-            "points": 9,
-            "played": 3,
-            "won": 3,
-            "drawn": 0,
-            "lost": 0,
-            "gf": 22,
-            "ga": 9,
-            "gd": 13
-          },
-          {
-            "pos": 3,
-            "team": "FC Porto",
-            "sporting": false,
-            "points": 9,
-            "played": 3,
-            "won": 3,
-            "drawn": 0,
-            "lost": 0,
-            "gf": 15,
-            "ga": 5,
-            "gd": 10
           },
           {
             "pos": 4,
@@ -1555,13 +1555,13 @@
             "team": "HC Braga SAD/SPORMEX",
             "sporting": false,
             "points": 6,
-            "played": 3,
+            "played": 4,
             "won": 2,
             "drawn": 0,
-            "lost": 1,
-            "gf": 12,
-            "ga": 10,
-            "gd": 2
+            "lost": 2,
+            "gf": 16,
+            "ga": 16,
+            "gd": 0
           },
           {
             "pos": 8,
@@ -1591,6 +1591,19 @@
           },
           {
             "pos": 10,
+            "team": "AD Sanjoanense",
+            "sporting": false,
+            "points": 4,
+            "played": 4,
+            "won": 1,
+            "drawn": 1,
+            "lost": 2,
+            "gf": 17,
+            "ga": 21,
+            "gd": -4
+          },
+          {
+            "pos": 11,
             "team": "Candelária SC",
             "sporting": false,
             "points": 3,
@@ -1603,7 +1616,7 @@
             "gd": -7
           },
           {
-            "pos": 11,
+            "pos": 12,
             "team": "AJ Viana",
             "sporting": false,
             "points": 3,
@@ -1613,19 +1626,6 @@
             "lost": 3,
             "gf": 13,
             "ga": 19,
-            "gd": -6
-          },
-          {
-            "pos": 12,
-            "team": "AD Sanjoanense",
-            "sporting": false,
-            "points": 1,
-            "played": 3,
-            "won": 0,
-            "drawn": 1,
-            "lost": 2,
-            "gf": 11,
-            "ga": 17,
             "gd": -6
           },
           {
@@ -1690,10 +1690,10 @@
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
           "date": "2026-12-12T16:00:00.000Z",
-          "competition": "Campeonato Portugal · Fase regular, Jornada 11",
-          "opponent": "AD Sanjoanense",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 10",
+          "opponent": "UD Oliveirense",
           "home_away": "fora",
-          "venue": "Pavilhão Municipal Paulo Pinto",
+          "venue": "Simoldes Arena",
           "labels": [],
           "tickets": null,
           "source": "Sporting.pt"
@@ -2776,6 +2776,16 @@
         "rows": [
           {
             "pos": 1,
+            "team": "Sporting CP",
+            "sporting": true,
+            "played": 7,
+            "won": 7,
+            "drawn": 0,
+            "lost": 0,
+            "points": 21.0
+          },
+          {
+            "pos": 2,
             "team": "SL Benfica",
             "sporting": false,
             "played": 7,
@@ -2783,16 +2793,6 @@
             "drawn": 0,
             "lost": 0,
             "points": 20.0
-          },
-          {
-            "pos": 2,
-            "team": "Sporting CP",
-            "sporting": true,
-            "played": 7,
-            "won": 6,
-            "drawn": 0,
-            "lost": 1,
-            "points": 18.0
           },
           {
             "pos": 3,
@@ -2836,16 +2836,6 @@
           },
           {
             "pos": 7,
-            "team": "AA Espinho",
-            "sporting": false,
-            "played": 7,
-            "won": 3,
-            "drawn": 0,
-            "lost": 4,
-            "points": 9.0
-          },
-          {
-            "pos": 8,
             "team": "Clube Kairós",
             "sporting": false,
             "played": 7,
@@ -2855,7 +2845,7 @@
             "points": 7.0
           },
           {
-            "pos": 9,
+            "pos": 8,
             "team": "AA São Mamede",
             "sporting": false,
             "played": 7,
@@ -2863,6 +2853,16 @@
             "drawn": 0,
             "lost": 5,
             "points": 7.0
+          },
+          {
+            "pos": 9,
+            "team": "AA Espinho",
+            "sporting": false,
+            "played": 7,
+            "won": 2,
+            "drawn": 0,
+            "lost": 5,
+            "points": 6.0
           },
           {
             "pos": 10,
@@ -2902,18 +2902,6 @@
       "key": "voleibol-feminino",
       "label": "Voleibol Feminino",
       "fixtures": [
-        {
-          "sport": "voleibol-feminino",
-          "sport_label": "Voleibol Feminino",
-          "date": "2026-11-29T18:00:00+00:00",
-          "competition": "Liga Solverde.Pt",
-          "opponent": "Vitoria SC",
-          "home_away": "fora",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "365scores"
-        },
         {
           "sport": "voleibol-feminino",
           "sport_label": "Voleibol Feminino",
@@ -3258,6 +3246,16 @@
           },
           {
             "pos": 3,
+            "team": "Sporting CP",
+            "sporting": true,
+            "played": 9,
+            "won": 7,
+            "drawn": 0,
+            "lost": 2,
+            "points": 21.0
+          },
+          {
+            "pos": 4,
             "team": "Leixões S.C.",
             "sporting": false,
             "played": 9,
@@ -3265,16 +3263,6 @@
             "drawn": 0,
             "lost": 2,
             "points": 19.0
-          },
-          {
-            "pos": 4,
-            "team": "Sporting CP",
-            "sporting": true,
-            "played": 9,
-            "won": 6,
-            "drawn": 0,
-            "lost": 2,
-            "points": 18.0
           },
           {
             "pos": 5,
@@ -3313,7 +3301,7 @@
             "played": 9,
             "won": 3,
             "drawn": 0,
-            "lost": 5,
+            "lost": 6,
             "points": 10.0
           },
           {
