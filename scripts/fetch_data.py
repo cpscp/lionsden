@@ -3933,6 +3933,12 @@ def fetch_youtube():
     })
     print(f"YouTube: {len(items[:200])} videos written.")
 
+def _not_first_team_video(title):
+    """Vídeos de formação, equipa B ou feminino nunca são o resumo da equipa principal."""
+    t = zz_norm(title or "")
+    return bool(re.search(r"youth league|uyl|sub[- ]?(1[5-9]|2[0-3])|u(1[5-9]|2[0-3])\b|juniores|juvenis|iniciados|equipa b|sporting b\b|feminino|women|futebol de formacao|formacao|liga revelacao", t))
+
+
 def fetch_match_summary_videos():
     """Find official YouTube match summaries; prefer Sporting CP for home games."""
     fixtures = (safe_existing("fixtures.json") or {}).get("fixtures", [])
@@ -4071,7 +4077,7 @@ def fetch_match_summary_videos():
             summary = int("resumo" in title_n or "highlights" in title_n)
             # Never accept gaming/simulation content even if the title contains the
             # exact teams and score.
-            forbidden = any(x in title_n for x in ("simulacao", "simulação", "efootball", "pes 21", "pes2021", "gaming"))
+            forbidden = any(x in title_n for x in ("simulacao", "simulação", "efootball", "pes 21", "pes2021", "gaming")) or _not_first_team_video(v.get("title"))
             if forbidden:
                 return (-1, -1, -1, -1, -1, -1)
             match_dt=None
@@ -4113,7 +4119,7 @@ def fetch_match_summary_videos():
                 "preferred_for_home": bool(is_sporting_home and "sporting" in norm(best.get("owner"))),
                 "published_text": best.get("published_text","")
             })
-        elif str(f.get("id")) in previous_by_match:
+        elif str(f.get("id")) in previous_by_match and not _not_first_team_video(previous_by_match[str(f.get("id"))].get("title")):
             # Never erase a previously valid official summary just because YouTube search
             # temporarily returned no candidates or changed its published-time label.
             kept = dict(previous_by_match[str(f.get("id"))])
