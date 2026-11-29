@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-11-28T21:39:43.124803+00:00",
+  "_updated_at": "2026-11-29T02:38:56.281341+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -9,7 +9,7 @@
         {
           "sport": "futsal",
           "sport_label": "Futsal",
-          "date": "2026-12-12T17:00:00.000Z",
+          "date": "2026-12-12T18:00:00.000Z",
           "competition": "Liga Portugal · Fase regular, Jornada 10",
           "opponent": "UP Venda Nova",
           "home_away": "casa",
@@ -33,7 +33,7 @@
         {
           "sport": "futsal",
           "sport_label": "Futsal",
-          "date": "2026-12-19T17:00:00.000Z",
+          "date": "2026-12-20T20:00:00.000Z",
           "competition": "Liga Portugal · Fase regular, Jornada 11",
           "opponent": "Rio Ave FC",
           "home_away": "fora",
@@ -179,6 +179,19 @@
         {
           "sport": "futsal",
           "sport_label": "Futsal",
+          "date": "2026-11-28T21:15:00Z",
+          "competition": "Liga Placard · Jornada 9",
+          "home": "Sporting CP",
+          "away": "Torreense",
+          "home_score": 6,
+          "away_score": 2,
+          "sporting_home": true,
+          "outcome": "V",
+          "source": "Flashscore"
+        },
+        {
+          "sport": "futsal",
+          "sport_label": "Futsal",
           "date": "2026-10-24T19:30:00Z",
           "competition": "Liga Placard · Jornada 6",
           "home": "Braga",
@@ -272,6 +285,19 @@
         "competition": "Liga Placard",
         "rows": [
           {
+            "team": "Sporting CP",
+            "played": 8,
+            "won": 6,
+            "drawn": 2,
+            "lost": 0,
+            "gf": 39,
+            "ga": 10,
+            "points": 20,
+            "pos": 1,
+            "sporting": true,
+            "gd": 29
+          },
+          {
             "team": "Benfica",
             "played": 8,
             "won": 5,
@@ -280,22 +306,9 @@
             "gf": 29,
             "ga": 12,
             "points": 18,
-            "pos": 1,
+            "pos": 2,
             "sporting": false,
             "gd": 17
-          },
-          {
-            "team": "Sporting CP",
-            "played": 7,
-            "won": 5,
-            "drawn": 2,
-            "lost": 0,
-            "gf": 33,
-            "ga": 8,
-            "points": 17,
-            "pos": 2,
-            "sporting": true,
-            "gd": 25
           },
           {
             "team": "Braga",
@@ -416,21 +429,21 @@
           },
           {
             "team": "Torreense",
-            "played": 7,
+            "played": 8,
             "won": 1,
             "drawn": 0,
-            "lost": 6,
-            "gf": 9,
-            "ga": 20,
+            "lost": 7,
+            "gf": 11,
+            "ga": 26,
             "points": 3,
             "pos": 12,
             "sporting": false,
-            "gd": -11
+            "gd": -15
           }
         ],
         "computed": true
       },
-      "news_count": 20
+      "news_count": 22
     },
     {
       "key": "andebol",
@@ -451,7 +464,7 @@
         {
           "sport": "andebol",
           "sport_label": "Andebol",
-          "date": "2026-12-09T17:45:00.000Z",
+          "date": "2026-12-10T19:45:00.000Z",
           "competition": "Liga dos Campeões EHF - Grupo II - Fase Principal · Jornada 4",
           "opponent": "Kielce",
           "home_away": "fora",
@@ -571,7 +584,7 @@
         {
           "sport": "andebol",
           "sport_label": "Andebol",
-          "date": "2027-03-03T19:45:00.000Z",
+          "date": "2027-03-03T17:45:00.000Z",
           "competition": "Liga dos Campeões EHF - Grupo II - Fase Principal · Jornada 8",
           "opponent": "SC Magdeburg",
           "home_away": "casa",
@@ -1577,19 +1590,32 @@
           },
           {
             "pos": 10,
-            "team": "AJ Viana",
+            "team": "Candelária SC",
             "sporting": false,
             "points": 3,
-            "played": 3,
+            "played": 4,
             "won": 1,
             "drawn": 0,
-            "lost": 2,
-            "gf": 9,
-            "ga": 13,
-            "gd": -4
+            "lost": 3,
+            "gf": 8,
+            "ga": 15,
+            "gd": -7
           },
           {
             "pos": 11,
+            "team": "AJ Viana",
+            "sporting": false,
+            "points": 3,
+            "played": 4,
+            "won": 1,
+            "drawn": 0,
+            "lost": 3,
+            "gf": 13,
+            "ga": 19,
+            "gd": -6
+          },
+          {
+            "pos": 12,
             "team": "AD Sanjoanense",
             "sporting": false,
             "points": 1,
@@ -1600,19 +1626,6 @@
             "gf": 11,
             "ga": 17,
             "gd": -6
-          },
-          {
-            "pos": 12,
-            "team": "Candelária SC",
-            "sporting": false,
-            "points": 0,
-            "played": 3,
-            "won": 0,
-            "drawn": 0,
-            "lost": 3,
-            "gf": 2,
-            "ga": 11,
-            "gd": -9
           },
           {
             "pos": 13,
@@ -1688,10 +1701,10 @@
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
           "date": "2026-12-12T16:00:00.000Z",
-          "competition": "Campeonato Portugal · Fase regular, Jornada 11",
-          "opponent": "AD Sanjoanense",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 10",
+          "opponent": "UD Oliveirense",
           "home_away": "fora",
-          "venue": "Pavilhão Municipal Paulo Pinto",
+          "venue": "Simoldes Arena",
           "labels": [],
           "tickets": null,
           "source": "Sporting.pt"
@@ -3447,6 +3460,26 @@
       "source": "Sporting.pt"
     },
     {
+      "title": "Campeões do Mundo retomam Liga sob o signo da vitória",
+      "summary": "Triunfo do Sporting CP frente ao SCU Torreense por 6-2, na 9.ª jornada",
+      "url": "https://sporting.pt/noticias/campeoes-do-mundo-retomam-liga-sob-o-signo-da-vitoria",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795906208305-_pXO-iJA.webp",
+      "published": "2026-11-28T12:00:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Nuno Dias: \"Acabámos por fazer um bom jogo, uma boa exibição e por sair vitoriosos\"",
+      "summary": "Análise final ao triunfo da equipa de futsal do Sporting Clube de Portugal por parte do técnico Leonino.",
+      "url": "https://sporting.pt/noticias/nuno-dias-acabamos-por-fazer-um-bom-jogo-uma-boa-exibicao-e-por-sair-vitoriosos",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795908918940-20261128_jpm-123.webp",
+      "published": "2026-11-28T12:00:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "Sporting.pt"
+    },
+    {
       "title": "Taça Intercontinental já está no Museu Sporting",
       "summary": "Campeões do Mundo entregaram o troféu conquistado no Brasil na presença de Frederico Varandas",
       "url": "https://sporting.pt/noticias/taca-intercontinental-ja-esta-no-museu-sporting",
@@ -4554,26 +4587,6 @@
       "published": "2026-11-03T12:00:00Z",
       "sport": "voleibol-feminino",
       "sport_label": "Voleibol Feminino",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Bernardo Pires: \"Tivemos a capacidade de sofrer\"",
-      "summary": "Treinador dos Leões reagiu ao triunfo frente ao Kolossos Rodou BC",
-      "url": "https://sporting.pt/noticias/bernardo-pires-tivemos-a-capacidade-de-sofrer",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1793314591379-ISAA0498.webp",
-      "published": "2026-10-21T12:00:00Z",
-      "sport": "basquetebol",
-      "sport_label": "Basquetebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Na loja do Mestre André Cruz vendem-se buzzer beaters",
-      "summary": "Basquetebol | Leões vencem Kolossos Rodou BC por 71-69 (após prolongamento)",
-      "url": "https://sporting.pt/noticias/na-loja-do-mestre-andre-cruz-vendem-se-buzzer-beaters",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1793314588046-IISA3560.webp",
-      "published": "2026-10-21T12:00:00Z",
-      "sport": "basquetebol",
-      "sport_label": "Basquetebol",
       "source": "Sporting.pt"
     }
   ],
