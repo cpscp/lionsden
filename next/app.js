@@ -1229,8 +1229,10 @@ function wallUI(){
      <label class="wl">Ou escolhe um jogador<select class="inp" onchange="if(this.value){const [n,k]=this.value.split('|');wallSet('name',n);wallSet('num',k);render()}"><option value="">—</option>${players.map(p=>`<option value="${esc(kitName(p.name))}|${p.shirtNumber}">${p.shirtNumber} · ${esc(p.name)}</option>`).join('')}</select></label>
     </div>
     <div class="panel pad" style="margin-top:10px">
+     <div class="kick" style="margin-bottom:10px">Equipamento</div>
+     <div class="chips" style="margin-bottom:14px">${[['principal','Principal'],['alternativo','Alternativo']].map(([k,l])=>`<button class="chip ${(st.kit||'principal')===k?'on':''}" onclick="wallSet('kit','${k}');${k==='alternativo'?"wallSet('style','tecido');":''}render()">${l}</button>`).join('')}</div>
      <div class="kick" style="margin-bottom:10px">Estilo</div>
-     <div class="chips" style="margin-bottom:14px">${[['tecido','Tecido da camisola'],['camisola','Camisola inteira']].map(([k,l])=>`<button class="chip ${st.style===k?'on':''}" onclick="wallSet('style','${k}');render()">${l}</button>`).join('')}</div>
+     <div class="chips" style="margin-bottom:14px">${[['tecido','Tecido da camisola'],...(st.kit==='alternativo'?[]:[['camisola','Camisola inteira']])].map(([k,l])=>`<button class="chip ${st.style===k?'on':''}" onclick="wallSet('style','${k}');render()">${l}</button>`).join('')}</div>
      ${st.style==='camisola'?`<div class="kick" style="margin-bottom:10px">Fundo</div>
      <div class="chips">${[['estadio','Alvalade'],['verde','Verde'],['riscas','Listras'],['preto','Preto']].map(([k,l])=>`<button class="chip ${st.bg===k?'on':''}" onclick="wallSet('bg','${k}');render()">${l}</button>`).join('')}</div>`:''}
      <div class="kick" style="margin:14px 0 10px">Ecrã</div>
@@ -1254,7 +1256,7 @@ let WALL_BG=null;
 function wallBgImg(){if(WALL_BG)return Promise.resolve(WALL_BG);return new Promise(r=>{const i=new Image();i.onload=()=>{WALL_BG=i;r(i)};i.onerror=()=>r(null);i.src='../assets/estadio3.png'})}
 async function wallRender(cv,W,H){
   const st=wallState(),fonts=await wallFont(),font=fonts.letters,ctx=cv.getContext('2d');cv.width=W;cv.height=H;
-  if(st.style!=='camisola')return wallFabric(ctx,W,H,st,fonts);
+  if(st.style!=='camisola'||st.kit==='alternativo')return wallFabric(ctx,W,H,st,fonts);
   const G='#0f5a37',GD='#0a4127',WH='#f3f4f1';
   // fundo
   if(st.bg==='preto'){ctx.fillStyle='#050807';ctx.fillRect(0,0,W,H)}
@@ -1286,7 +1288,7 @@ async function wallRender(cv,W,H){
 }
 async function wallDraw(){const cv=document.getElementById('wallCv');if(!cv)return;const [w,h]=wallState().res.split('x').map(Number);const k=585/w;await wallRender(cv,Math.round(w*k),Math.round(h*k))}
 async function wallSave(){const st=wallState(),[w,h]=st.res.split('x').map(Number);const cv=document.createElement('canvas');await wallRender(cv,w,h);
-  cv.toBlob(async b=>{const fn=`sporting-${(st.name||'leao').toLowerCase().replace(/[^a-z0-9]+/g,'-')}-${st.num||''}.png`;
+  cv.toBlob(async b=>{const fn=`sporting-${st.kit==='alternativo'?'alt-':''}${(st.name||'leao').toLowerCase().replace(/[^a-z0-9]+/g,'-')}-${st.num||''}.png`;
     try{const file=new File([b],fn,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Wallpaper Sporting'});return}}catch(e){if(e&&e.name==='AbortError')return}
     const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('<b>Wallpaper guardado</b>')},'image/png')}
 
@@ -1295,27 +1297,44 @@ function wallNoise(seed){let s=seed>>>0;const rnd=()=>(s=(s*1664525+1013904223)>
   const f=t=>t*t*(3-2*t);return (x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=f(x-xi),yf=f(y-yi),i0=((xi%N)+N)%N,j0=((yi%N)+N)%N,i1=(i0+1)%N,j1=(j0+1)%N;
     const a=g[j0*N+i0],b=g[j0*N+i1],c=g[j1*N+i0],d=g[j1*N+i1];return a+(b-a)*xf+(c-a)*yf+(a-b-c+d)*xf*yf}}
 function wallFabric(ctx,W,H,st,fonts){
-  const G='#12321f',WH='#e6e8e3',GOLD='#94711f';
-  ctx.fillStyle=G;ctx.fillRect(0,0,W,H);
-  const y1=H*.79,y2=H*.855,y3=H*.925;
-  ctx.fillStyle=WH;ctx.fillRect(0,y1,W,y2-y1);ctx.fillStyle=G;ctx.fillRect(0,y2,W,y3-y2);ctx.fillStyle=WH;ctx.fillRect(0,y3,W,H-y3);
-  // costuras
-  ctx.save();ctx.strokeStyle='rgba(0,0,0,.25)';ctx.lineWidth=Math.max(1,W/650);ctx.setLineDash([W/170,W/260]);
-  for(const y of [y1,y3]){ctx.beginPath();ctx.moveTo(0,y-W*.005);ctx.lineTo(W,y-W*.005);ctx.stroke()}ctx.restore();
-  // nome e número: dourado liso (sem gradiente), como na camisola
-  const put=(s,fam,cx,base,capH,spacing,maxW)=>{ctx.textBaseline='alphabetic';ctx.textAlign='left';let size=100;ctx.font=`${size}px ${fam}`;
+  const alt=st.kit==='alternativo';
+  const put=(s,fam,cx,base,capH,spacing,maxW,col)=>{ctx.textBaseline='alphabetic';ctx.textAlign='left';let size=100;ctx.font=`${size}px ${fam}`;
     const m=ctx.measureText(s.replace(/[^A-Z0-9]/g,'')||'0');size=size*capH/(m.actualBoundingBoxAscent||70);ctx.font=`${size}px ${fam}`;
     let ws=[...s].map(c=>ctx.measureText(c).width),sp=size*spacing,tw=ws.reduce((a,b)=>a+b,0)+sp*(s.length-1);
     if(tw>maxW){const k=maxW/tw;size*=k;ctx.font=`${size}px ${fam}`;ws=[...s].map(c=>ctx.measureText(c).width);sp=size*spacing;tw=ws.reduce((a,b)=>a+b,0)+sp*(s.length-1)}
-    let x=cx-tw/2;ctx.fillStyle=GOLD;[...s].forEach((c,i)=>{ctx.fillText(c,x,base);x+=ws[i]+sp})};
-  // "120" no topo, como sob a gola
-  if(st.ano!==false)put('120',fonts.digits,W/2,H*.045+W*.035,W*.035,.04,W);
-  // bloco nome + número centrado entre o relógio e as faixas
+    let x=cx-tw/2;ctx.fillStyle=col;[...s].forEach((c,i)=>{ctx.fillText(c,x,base);x+=ws[i]+sp})};
   const name=(st.name||'').trim().toUpperCase().slice(0,13),num=String(st.num||'').slice(0,2);
   const nameH=W*.08,gap=W*.085,numH=W*.58,blockH=(name?nameH+gap:0)+(num?numH:0);
-  const zTop=st.clock?H*.27:H*.12,zBot=y1-H*.045,start=zTop+Math.max(0,(zBot-zTop-blockH)/2);
-  if(name)put(name,fonts.letters,W/2,start+nameH,nameH,.07,W*.86);
-  if(num)put(num,fonts.digits,W/2,start+(name?nameH+gap:0)+numH,numH,.04,W*.88);
+  const zTop=st.clock?H*.27:H*.12;
+  if(!alt){
+    const G='#12321f',WH='#e6e8e3',GOLD='#94711f';
+    ctx.fillStyle=G;ctx.fillRect(0,0,W,H);
+    const y1=H*.79,y2=H*.855,y3=H*.925;
+    ctx.fillStyle=WH;ctx.fillRect(0,y1,W,y2-y1);ctx.fillStyle=G;ctx.fillRect(0,y2,W,y3-y2);ctx.fillStyle=WH;ctx.fillRect(0,y3,W,H-y3);
+    ctx.save();ctx.strokeStyle='rgba(0,0,0,.25)';ctx.lineWidth=Math.max(1,W/650);ctx.setLineDash([W/170,W/260]);
+    for(const y of [y1,y3]){ctx.beginPath();ctx.moveTo(0,y-W*.005);ctx.lineTo(W,y-W*.005);ctx.stroke()}ctx.restore();
+    if(st.ano!==false)put('120',fonts.digits,W/2,H*.045+W*.035,W*.035,.04,W,GOLD);
+    const zBot=y1-H*.045,start=zTop+Math.max(0,(zBot-zTop-blockH)/2);
+    if(name)put(name,fonts.letters,W/2,start+nameH,nameH,.07,W*.86,GOLD);
+    if(num)put(num,fonts.digits,W/2,start+(name?nameH+gap:0)+numH,numH,.04,W*.88,GOLD);
+  }else{
+    // alternativo: dourado-areia, gola e vivos pretos; número e nome (por baixo) a preto
+    const SAND='#c8a263',BLK='#1c1a18',DARK='#6b5430';
+    ctx.fillStyle=SAND;ctx.fillRect(0,0,W,H);
+    // painel das costas: vivos pretos laterais que terminam em V
+    const lw=Math.max(2,W/230),xl=W*.07,xr=W*.93,yv=H*.74,yc=H*.83;
+    ctx.save();ctx.strokeStyle=BLK;ctx.lineWidth=lw;ctx.lineJoin='round';ctx.lineCap='round';ctx.beginPath();
+    ctx.moveTo(xl-W*.03,-10);ctx.quadraticCurveTo(xl,H*.35,xl+W*.01,yv);ctx.quadraticCurveTo(W*.3,yc-H*.03,W/2,yc);ctx.quadraticCurveTo(W*.7,yc-H*.03,xr-W*.01,yv);ctx.quadraticCurveTo(xr,H*.35,xr+W*.03,-10);ctx.stroke();ctx.restore();
+    // costura subtil do painel superior (mesma cor, só relevo)
+    ctx.save();ctx.strokeStyle='rgba(90,66,30,.22)';ctx.lineWidth=lw*.8;ctx.beginPath();ctx.moveTo(xl+W*.02,H*.30);ctx.quadraticCurveTo(W/2,H*.21,xr-W*.02,H*.30);ctx.stroke();ctx.restore();
+    // gola preta no topo
+    ctx.fillStyle=BLK;ctx.beginPath();ctx.moveTo(W*.24,0);ctx.quadraticCurveTo(W*.5,H*.05,W*.76,0);ctx.lineTo(W*.68,0);ctx.quadraticCurveTo(W*.5,H*.03,W*.32,0);ctx.closePath();ctx.fill();
+    if(st.ano!==false)put('120',fonts.digits,W/2,H*.06+W*.035,W*.035,.04,W,DARK);
+    // número em cima, nome por baixo (como no equipamento alternativo)
+    const zBot=yv-H*.01,start=zTop+Math.max(0,(zBot-zTop-blockH)/2);
+    if(num)put(num,fonts.digits,W/2,start+numH,numH,.04,W*.84,BLK);
+    if(name)put(name,fonts.letters,W/2,start+(num?numH+gap:0)+nameH,nameH,.05,W*.8,BLK);
+  }
   // ---- relevo do tecido: pregas suaves (campo de alturas) iluminadas de cima à esquerda ----
   const sc=6,w=Math.ceil(W/sc),h=Math.ceil(H/sc),n1=wallNoise(7),n2=wallNoise(19);
   const folds=[[.92,.08,-.6,.22,.55],[.08,.62,-.55,.26,-.45]];
