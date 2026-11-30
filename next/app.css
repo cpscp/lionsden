@@ -401,3 +401,6 @@ kbd{font-family:var(--f-m);font-size:10px;color:var(--mut);border:1px solid var(
 .motm img{width:56px;height:56px;border-radius:16px;object-fit:cover;object-position:50% 12%;box-shadow:0 0 0 2px var(--mc);background:#0b2a1e}
 .motm-ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:rgba(255,255,255,.05)}
 .row-sc{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:10.5px;color:var(--mut);margin-top:2px}.row-sc .us{color:var(--neon)}
+
+.face{object-position:50% 30%}
+.face.lf{width:24px;height:24px;box-shadow:0 0 0 1.5px rgba(29,242,160,.5)}
