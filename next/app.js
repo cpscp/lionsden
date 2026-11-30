@@ -1329,7 +1329,7 @@ async function wallFabric(ctx,W,H,st,fonts){
     }
     if(k==='gr'){
       // padrão real das costas do equipamento de guarda-redes
-      {const im=await wallImg('../assets/kit/gr-padrao.webp?v=5');if(im){const sc=Math.max(W/im.width,H/im.height),iw=im.width*sc,ih=im.height*sc;ctx.drawImage(im,(W-iw)/2,(H-ih)/2,iw,ih)}}
+      {const im=await wallImg('../assets/kit/gr-padrao.webp?v=6');if(im){const sc=Math.max(W/im.width,H/im.height),iw=im.width*sc,ih=im.height*sc;ctx.drawImage(im,(W-iw)/2,(H-ih)/2,iw,ih)}}
       // painéis laterais pretos lisos
     }
     if(k==='stromp'){
@@ -1360,6 +1360,7 @@ async function wallFabric(ctx,W,H,st,fonts){
     if(num)put(num,fonts.digits,W/2,numBase,numH,.04,W*.78,BLK);
     if(name)put(name,fonts.letters,W/2,yc+H*.035+nameH,nameH,.05,W*.8,BLK);
   }
+  if(st.kit==='gr')return; // o padrão do guarda-redes já é a foto do tecido: sem malha/pregas extra por cima
   // ---- relevo do tecido: pregas suaves (campo de alturas) iluminadas de cima à esquerda ----
   const sc=6,w=Math.ceil(W/sc),h=Math.ceil(H/sc),n1=wallNoise(7),n2=wallNoise(19);
   const folds=[[.92,.08,-.6,.22,.55],[.08,.62,-.55,.26,-.45]];
