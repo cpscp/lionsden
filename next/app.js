@@ -133,9 +133,23 @@ async function poll(){
 }
 function updateLivePill(){const f=liveMatch(),p=$('#livePill');if(!f){p.classList.add('hidden');return}const [h,a]=scoreOf(f),li=liveInfo(f);p.classList.remove('hidden');p.href='#/jogo/'+f.id;$('#livePillTxt').textContent=`${initials(f.home?.name)} ${h??0}-${a??0} ${initials(f.away?.name)}${li.min?' · '+li.min:''}`}
 
+/* número da camisola só com o contorno exterior (sem as linhas internas dos glifos sobrepostos) */
+function bigNo(n){if(n==null||n==='')return '';const t=esc(String(n)),w=Math.round(String(n).length*118+24),id='bn'+Math.random().toString(36).slice(2,8);
+  return `<svg class="big-no" viewBox="0 0 ${w} 200" width="${w}" height="200" aria-hidden="true"><defs><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="200"><rect width="${w}" height="200" fill="#fff"/><text x="${w-6}" y="172" text-anchor="end" fill="#000">${t}</text></mask></defs><text x="${w-6}" y="172" text-anchor="end" fill="none" stroke="rgba(29,242,160,.28)" stroke-width="3.2" stroke-linejoin="round" mask="url(#${id})">${t}</text></svg>`}
 /* ---- folha (sheet) ---- */
-function openSheet(html){const w=$('#sheetWrap');$('#sheet').innerHTML='<div class="grab"></div>'+html;w.classList.add('open');w.setAttribute('aria-hidden','false')}
-function closeSheet(){const w=$('#sheetWrap');w.classList.remove('open');w.setAttribute('aria-hidden','true')}
+function openSheet(html){const w=$('#sheetWrap');$('#sheet').innerHTML='<div class="grab"></div>'+html;$('#sheet').scrollTop=0;w.classList.add('open');w.setAttribute('aria-hidden','false')}
+function closeSheet(){const w=$('#sheetWrap');w.classList.remove('open');w.setAttribute('aria-hidden','true');const sh=$('#sheet');if(sh){sh.style.transform='';sh.style.transition='';sh.style.animation=''};const bg=w.querySelector('.sheet-bg');if(bg)bg.style.opacity=''}
+/* arrastar para baixo para fechar a folha (telemóvel) */
+(function(){const sh=$('#sheet');if(!sh)return;let y0=null,t0=0,dy=0,drag=false;
+  const bg=()=>$('#sheetWrap .sheet-bg');
+  sh.addEventListener('touchstart',e=>{if(innerWidth>=760)return;const onGrab=!!e.target.closest('.grab');if(sh.scrollTop>0&&!onGrab){y0=null;return}y0=e.touches[0].clientY;t0=Date.now();dy=0;drag=false},{passive:true});
+  sh.addEventListener('touchmove',e=>{if(y0==null)return;const d=e.touches[0].clientY-y0;if(!drag){if(d<=4||sh.scrollTop>0){if(d<0)y0=null;return}drag=true;sh.style.transition='none';sh.style.animation='none'}
+    dy=Math.max(0,d);e.preventDefault();sh.style.transform=`translateY(${dy}px)`;const b=bg();if(b)b.style.opacity=String(Math.max(.15,1-dy/450))},{passive:false});
+  const end=()=>{if(y0==null)return;y0=null;if(!drag)return;drag=false;const v=dy/Math.max(1,Date.now()-t0);
+    sh.style.transition='transform .28s cubic-bezier(.2,.8,.2,1)';
+    if(dy>120||v>.55){sh.style.transform='translateY(110%)';const b=bg();if(b){b.style.transition='opacity .28s';b.style.opacity='0'}setTimeout(()=>{closeSheet();const b2=bg();if(b2)b2.style.transition=''},260)}
+    else{sh.style.transform='';const b=bg();if(b)b.style.opacity=''}};
+  sh.addEventListener('touchend',end);sh.addEventListener('touchcancel',end)})();
 document.addEventListener('click',e=>{if(e.target.matches('[data-close]')){closeSheet();closePalette()}if(e.target.closest('#sheet a[href^="#"]'))setTimeout(closeSheet,10)});
 const MENU_IC={
  mod:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
@@ -521,7 +535,7 @@ route('jogador',fid=>{
     body=`<div class="panel">${rows.length?`<table class="tbl"><tr><th style="text-align:left;padding-left:16px">Época</th><th style="text-align:left">Clube</th><th>J</th><th>G</th><th>A</th></tr>${rows.map(r=>`<tr><td style="text-align:left;padding-left:16px" class="mono">${esc(r.season)}</td><td style="text-align:left">${esc(r.club)}</td><td>${r.matches??'—'}</td><td>${r.goals??0}</td><td>${r.assists??0}</td></tr>`).join('')}</table>`:'<div class="empty">Percurso indisponível.</div>'}</div>`;
   }
   return `<a href="#/clube" class="link">← Plantel</a>
-  <section class="panel ph" style="margin-top:10px"><div class="art"></div><span class="big-no">${esc(p.shirtNumber??'')}</span><img class="photo cut" src="${esc(photoLo(p))}" alt="" onerror="this.remove()">
+  <section class="panel ph" style="margin-top:10px"><div class="art"></div>${bigNo(p.shirtNumber)}<img class="photo cut" src="${esc(photoLo(p))}" alt="" onerror="this.remove()">
    <div class="info"><span class="badge b-neon">${POS_L[g]}</span><div class="h1" style="margin-top:10px">${esc(p.name)}</div>
     <div class="facts"><div><span>Nacionalidade</span>${esc(natPT(p.nationality))}</div><div><span>Idade</span>${age?age+' anos':'—'}</div>${p.height||p.weight?`<div><span>${p.height&&p.weight?'Altura · Peso':p.height?'Altura':'Peso'}</span>${[p.height?(p.height/100).toFixed(2).replace('.',',')+' m':'',p.weight?p.weight+' kg':''].filter(Boolean).join(' · ')}</div>`:''}${mk?.marketValue?`<div><span>Valor</span><b style="color:var(--neon)">${money(mk.marketValue)}</b></div>`:''}</div></div></section>
   <div class="tabs">${[['perfil','Perfil'],['analise','Análise'],['comparar','Comparar'],['percurso','Percurso']].map(([k,l])=>`<button class="${k===t?'on':''}" onclick="PL_TAB['${fid}']='${k}';render()">${l}</button>`).join('')}</div>${body}`;
