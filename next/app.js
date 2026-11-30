@@ -729,6 +729,7 @@ route('fan',()=>{
      <div class="grid2" style="margin-top:12px"><button class="btn ghost" onclick="LS.set('xi',{f:LS.get('xi',{f:'4-3-3'}).f,p:[]});render()">Limpar</button><button class="btn" onclick="exportXI()">Partilhar imagem</button></div>
      <div class="mut" style="font-size:11px;margin-top:10px;text-align:center">Toca numa posição para escolher o jogador. Fica guardado neste dispositivo.</div>`;
   }
+  if(FAN_TAB==='wall'){body=wallUI()}
   if(FAN_TAB==='voto'){
     const lm=lastMatch(),det=lm&&IDX.det[String(lm.id)];const us=det?.lineups&&(isHome(lm)?det.lineups.home:det.lineups.away);
     const played=(us?.players||[]).filter(p=>!p.substitute||(det.incidents?.incidents||[]).some(i=>i.incidentType==='substitution'&&(i.swap||[]).some(s=>String(s.id)===String(p.player?.id))&&String(i.swap[0]?.id)===String(p.player?.id)));
@@ -741,7 +742,7 @@ route('fan',()=>{
   }
   return `<div><div class="kick">Comunidade</div><div class="h1">Fan Zone</div></div>
   <div class="panel pad sec" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(120deg,rgba(29,242,160,.16),rgba(97,201,255,.06))"><div><span class="badge ${lvl[1]}">${lvl[0]}</span><div class="num" style="font-size:32px;font-weight:700;margin-top:6px">${total} <span class="mut" style="font-size:14px">pontos</span></div><div class="sub">${hist.length} palpites · ${exact} exatos</div></div><div style="font-size:46px;filter:drop-shadow(0 0 20px rgba(29,242,160,.5))">🦁</div></div>
-  <div class="tabs">${[['palpite','Palpite'],['onze','Onze ideal'],['voto','Homem do jogo']].map(([k,l])=>`<button class="${FAN_TAB===k?'on':''}" onclick="FAN_TAB='${k}';render()">${l}</button>`).join('')}</div>${body}
+  <div class="tabs">${[['palpite','Palpite'],['onze','Onze ideal'],['voto','Homem do jogo'],['wall','Wallpaper']].map(([k,l])=>`<button class="${FAN_TAB===k?'on':''}" onclick="FAN_TAB='${k}';render()">${l}</button>`).join('')}</div>${body}
 `;
 });
 function pickXI(i){
@@ -1209,6 +1210,96 @@ function honoursBlock(tro){
       <div class="hon-l">${esc(art?(n>1?art[1]:art[2]):(TROPH[x.name]||x.name))}</div>
       <div class="hon-s">${x.seasons.map(s=>s.replace(/^(\d{4})\/\d{2}(\d{2})$/,'$1/$2')).join(' · ')}</div></div>`}).join('')}</div></div>`;
 }
+
+/* ---- Fan Zone: gerador de wallpaper da camisola ---- */
+const WALL_DEF={name:'LEÃO',num:'10',bg:'estadio',res:'1170x2532',clock:true,ano:true};
+function wallState(){return {...WALL_DEF,...LS.get('wall',{})}}
+function wallSet(k,v){const st=wallState();st[k]=v;LS.set('wall',st);wallDraw()}
+function wallUI(){
+  const st=wallState();
+  const players=IDX.squad.filter(p=>p.shirtNumber!=null).sort((a,b)=>a.shirtNumber-b.shirtNumber);
+  after(()=>wallDraw());
+  return `<div class="wall">
+   <div class="wall-prev panel"><canvas id="wallCv" width="585" height="1266"></canvas></div>
+   <div class="wall-form">
+    <div class="panel pad">
+     <div class="kick" style="margin-bottom:10px">A tua camisola</div>
+     <label class="wl">Nome<input class="inp" maxlength="13" value="${esc(st.name)}" oninput="wallSet('name',this.value.toUpperCase())" placeholder="O TEU NOME"></label>
+     <label class="wl">Número<input class="inp" inputmode="numeric" maxlength="2" value="${esc(st.num)}" oninput="this.value=this.value.replace(/\D/g,'').slice(0,2);wallSet('num',this.value)"></label>
+     <label class="wl">Ou escolhe um jogador<select class="inp" onchange="if(this.value){const [n,k]=this.value.split('|');wallSet('name',n);wallSet('num',k);render()}"><option value="">—</option>${players.map(p=>`<option value="${esc(kitName(p.name))}|${p.shirtNumber}">${p.shirtNumber} · ${esc(p.name)}</option>`).join('')}</select></label>
+    </div>
+    <div class="panel pad" style="margin-top:10px">
+     <div class="kick" style="margin-bottom:10px">Fundo</div>
+     <div class="chips">${[['estadio','Alvalade'],['verde','Verde'],['riscas','Listras'],['preto','Preto']].map(([k,l])=>`<button class="chip ${st.bg===k?'on':''}" onclick="wallSet('bg','${k}');render()">${l}</button>`).join('')}</div>
+     <div class="kick" style="margin:14px 0 10px">Ecrã</div>
+     <div class="chips">${[['1170x2532','iPhone'],['1080x2400','Android'],['1440x3200','Android QHD']].map(([k,l])=>`<button class="chip ${st.res===k?'on':''}" onclick="wallSet('res','${k}');render()">${l}</button>`).join('')}</div>
+     <label class="wtog"><input type="checkbox" ${st.clock?'checked':''} onchange="wallSet('clock',this.checked)"> Espaço para o relógio do ecrã de bloqueio</label>
+     <label class="wtog"><input type="checkbox" ${st.ano?'checked':''} onchange="wallSet('ano',this.checked)"> “120” dourado na gola</label>
+    </div>
+    <button class="btn" style="width:100%;margin-top:12px" onclick="wallSave()">⬇ Guardar wallpaper</button>
+    <div class="mut" style="font-size:11px;margin-top:8px;line-height:1.5">Imagem em alta resolução para o ecrã do telemóvel. Camisola desenhada pela Lion's Den, inspirada no equipamento principal dos 120 anos.</div>
+   </div></div>`;
+}
+function kitName(n){const w=(n||'').trim().split(/\s+/);return (w.length>1?w[w.length-1]:w[0]||'').toUpperCase()}
+let WALL_FONT=null;
+async function wallFont(){if(WALL_FONT)return WALL_FONT;try{const f=new FontFace('LDKit','url(fonts/Federant-Regular.ttf)');await f.load();document.fonts.add(f);WALL_FONT='LDKit'}catch{WALL_FONT='Georgia'}return WALL_FONT}
+let WALL_BG=null;
+function wallBgImg(){if(WALL_BG)return Promise.resolve(WALL_BG);return new Promise(r=>{const i=new Image();i.onload=()=>{WALL_BG=i;r(i)};i.onerror=()=>r(null);i.src='../assets/estadio3.png'})}
+async function wallRender(cv,W,H){
+  const st=wallState(),font=await wallFont(),ctx=cv.getContext('2d');cv.width=W;cv.height=H;
+  const G='#0f5a37',GD='#0a4127',WH='#f3f4f1';
+  // fundo
+  if(st.bg==='preto'){ctx.fillStyle='#050807';ctx.fillRect(0,0,W,H)}
+  else if(st.bg==='riscas'){ctx.fillStyle='#0b3f27';ctx.fillRect(0,0,W,H);const h=H/14;for(let i=0;i<14;i+=2){ctx.fillStyle='rgba(255,255,255,.07)';ctx.fillRect(0,i*h,W,h)}}
+  else{const g=ctx.createRadialGradient(W/2,H*.38,0,W/2,H*.45,H*.75);g.addColorStop(0,'#1a7a4c');g.addColorStop(.55,'#0b3d26');g.addColorStop(1,'#03140c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+  if(st.bg==='estadio'){const im=await wallBgImg();if(im){ctx.save();ctx.globalAlpha=.55;const sc=Math.max(W/im.width,H*.62/im.height);const iw=im.width*sc,ih=im.height*sc;ctx.filter='blur(1px)';ctx.drawImage(im,(W-iw)/2,0,iw,ih);ctx.restore();
+     const f=ctx.createLinearGradient(0,0,0,H);f.addColorStop(0,'rgba(3,20,12,.15)');f.addColorStop(.42,'rgba(3,20,12,.55)');f.addColorStop(1,'rgba(3,12,8,1)');ctx.fillStyle=f;ctx.fillRect(0,0,W,H)}}
+  // luz por trás da camisola
+  const top=st.clock?H*.30:H*.17,S=W*.86,x0=(W-S)/2,sy=S/1000;
+  const glow=ctx.createRadialGradient(W/2,top+S*.45,0,W/2,top+S*.5,S*.75);glow.addColorStop(0,'rgba(29,242,160,.22)');glow.addColorStop(1,'rgba(29,242,160,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+  const P=(x,y)=>[x0+x*sy,top+y*sy];
+  const path=pts=>{ctx.beginPath();pts.forEach((p,i)=>{if(p.length===2){const [X,Y]=P(...p);i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}else{const [a,b]=P(p[0],p[1]),[c,d]=P(p[2],p[3]);ctx.quadraticCurveTo(a,b,c,d)}});ctx.closePath()};
+  const body=[[385,28],[500,60,615,28],[760,62],[808,78,818,120],[806,330],[780,560,792,820],[800,1092],[500,1114,200,1092],[208,820],[220,560,194,330],[182,120],[192,78,240,62]];
+  const sleeveL=[[240,62],[170,78,128,118],[34,318],[92,372,162,404],[200,355],[194,330],[182,120]];
+  const sleeveR=sleeveL.map(p=>p.length===2?[1000-p[0],p[1]]:[1000-p[0],p[1],1000-p[2],p[3]]);
+  // sombra
+  ctx.save();ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=S*.06;ctx.shadowOffsetY=S*.03;path(body);ctx.fillStyle=G;ctx.fill();ctx.restore();
+  // mangas: branco + faixa verde
+  for(const sl of [sleeveL,sleeveR]){ctx.save();path(sl);ctx.fillStyle=WH;ctx.fill();ctx.clip();const L=sl===sleeveL;
+    ctx.beginPath();const a0=[[86,208],[192,226],[196,285],[62,258]];const a=L?a0:a0.map(p=>[1000-p[0],p[1]]);a.forEach((p,i)=>{const [X,Y]=P(...p);i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.closePath();ctx.fillStyle=G;ctx.fill();
+    const sh=ctx.createLinearGradient(...P(L?40:960,330),...P(L?200:800,200));sh.addColorStop(0,'rgba(0,0,0,.18)');sh.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=sh;ctx.fillRect(0,0,W,H);ctx.restore()}
+  // corpo
+  ctx.save();path(body);ctx.clip();ctx.fillStyle=G;ctx.fillRect(0,0,W,H);
+  const band=(y1,y2,c)=>{const [,a]=P(0,y1),[,b]=P(0,y2);ctx.fillStyle=c;ctx.fillRect(0,a,W,b-a)};
+  band(800,872,WH);band(872,958,G);band(958,1120,WH);
+  // malha
+  const step=Math.max(3,S/260);ctx.fillStyle='rgba(0,0,0,.10)';const [bx,by]=P(180,30),[ex,ey]=P(820,800);
+  for(let y=by;y<ey;y+=step)for(let x=bx+((y/step)%2?step/2:0);x<ex;x+=step){ctx.fillRect(x,y,step*.42,step*.42)}
+  // volume e pregas
+  const v=ctx.createLinearGradient(x0+S*.19,0,x0+S*.81,0);v.addColorStop(0,'rgba(0,0,0,.35)');v.addColorStop(.18,'rgba(0,0,0,.05)');v.addColorStop(.5,'rgba(255,255,255,.05)');v.addColorStop(.82,'rgba(0,0,0,.05)');v.addColorStop(1,'rgba(0,0,0,.35)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+  const t=ctx.createLinearGradient(0,top,0,top+S*1.1);t.addColorStop(0,'rgba(255,255,255,.06)');t.addColorStop(.6,'rgba(0,0,0,0)');t.addColorStop(1,'rgba(0,0,0,.18)');ctx.fillStyle=t;ctx.fillRect(0,0,W,H);
+  ctx.restore();
+  // gola branca
+  ctx.save();ctx.beginPath();ctx.moveTo(...P(372,22));ctx.quadraticCurveTo(...P(500,48),...P(628,22));ctx.lineTo(...P(608,34));ctx.quadraticCurveTo(...P(500,64),...P(392,34));ctx.closePath();ctx.fillStyle=WH;ctx.fill();ctx.restore();
+  // dourado
+  const gold=(y,h)=>{const g=ctx.createLinearGradient(0,y-h,0,y);g.addColorStop(0,'#f1d690');g.addColorStop(.45,'#d2a645');g.addColorStop(1,'#a87a22');return g};
+  const txt=(s,cx,cy,size,spacing)=>{ctx.font=`${size}px ${font}`;ctx.textBaseline='alphabetic';ctx.textAlign='left';
+    const ws=[...s].map(c=>ctx.measureText(c).width),tw=ws.reduce((a,b)=>a+b,0)+spacing*(s.length-1);let x=cx-tw/2;
+    ctx.fillStyle=gold(cy,size*.72);ctx.strokeStyle=gold(cy,size*.72);ctx.lineWidth=size*.055;ctx.lineJoin='round';
+    [...s].forEach((c,i)=>{ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=size*.03;ctx.shadowOffsetY=size*.015;ctx.fillText(c,x,cy);ctx.shadowColor='transparent';ctx.strokeText(c,x,cy);x+=ws[i]+spacing})};
+  if(st.ano)txt('120',W/2,P(0,118)[1],S*.045,S*.002);
+  const name=(st.name||'').trim().toUpperCase().slice(0,13);
+  if(name){let size=S*.085;ctx.font=`${size}px ${font}`;const maxW=S*.5;let w=ctx.measureText(name).width+size*.06*(name.length-1);if(w>maxW)size*=maxW/w;txt(name,W/2,P(0,262)[1],size,size*.06)}
+  const num=String(st.num||'').slice(0,2);
+  if(num){const size=S*.5;txt(num,W/2,P(0,690)[1],size,-size*.02)}
+  // assinatura discreta
+  ctx.font=`${W*.022}px ${font}`;ctx.textAlign='center';ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillText('LION’S DEN · 1906',W/2,H*.965);
+}
+async function wallDraw(){const cv=document.getElementById('wallCv');if(!cv)return;const [w,h]=wallState().res.split('x').map(Number);const k=585/w;await wallRender(cv,Math.round(w*k),Math.round(h*k))}
+async function wallSave(){const st=wallState(),[w,h]=st.res.split('x').map(Number);const cv=document.createElement('canvas');await wallRender(cv,w,h);
+  cv.toBlob(async b=>{const fn=`sporting-${(st.name||'leao').toLowerCase().replace(/[^a-z0-9]+/g,'-')}-${st.num||''}.png`;
+    try{const file=new File([b],fn,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Wallpaper Sporting'});return}}catch(e){if(e&&e.name==='AbortError')return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('<b>Wallpaper guardado</b>')},'image/png')}
 /* ---- arranque ---- */
 (async function boot(){
   if(LS.get('calm',false))document.body.classList.add('calm');
