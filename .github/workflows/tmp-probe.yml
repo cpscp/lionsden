@@ -6,12 +6,14 @@ jobs:
     steps:
       - run: |
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          curl -s -A "$UA" -H "Referer: https://www.fotmob.com/" "https://www.fotmob.com/api/data/matchDetails?matchId=6106279" | python3 -c "
+          import json,sys;d=json.load(sys.stdin);ps=d['content'].get('playerStats') or {}
+          print(len(ps)); k=list(ps)[0]; print(json.dumps(ps[k])[:3500])"
+          sleep 3; curl -s -A "$UA" https://transfermarkt-api.fly.dev/players/290391/injuries | head -c 1500; echo
+          sleep 3; curl -s -A "$UA" https://transfermarkt-api.fly.dev/players/964590/market_value | head -c 800; echo
           B=https://tmapi-alpha.transfermarkt.technology
-          F=https://transfermarkt-api.fly.dev
-          for u in "$B/club/336/squad?seasonId=2025" "$B/transfer/history/player/964590" "$B/player/964590/achievements" "$B/player/964590/successes" "$B/player/964590/titles" "$B/rumor/club/336/rumors" "$B/club/336/rumors" "$B/rumours?clubId=336" \
-            "$F/clubs/336/players?season_id=2025" "$F/players/964590/achievements" "$F/players/964590/transfers" "$F/players/964590/profile" "$F/players/964590/market_value" "$F/openapi.json" \
-            "https://www.fotmob.com/api/data/playerData?id=1096353" ; do
-            code=$(curl -s -o /tmp/o -w "%{http_code}" -A "$UA" "$u")
-            echo "=== $code $(wc -c </tmp/o) $u"; head -c 2500 /tmp/o; echo
-          done
-          curl -s -A "$UA" "https://www.fotmob.com/api/data/playerData?id=1096353" | python3 -c "import json,sys;d=json.load(sys.stdin);print(list(d.keys()));print(json.dumps(d.get('trophies'))[:1500]);print(json.dumps(d.get('playerInformation'))[:1500]);print(json.dumps(d.get('mainLeague'))[:600])"
+          curl -s -A "$UA" "$B/club/1023" | head -c 400; echo
+          curl -s -A "$UA" "$B/player/964590" | python3 -c "import json,sys;d=json.load(sys.stdin)['data'];print(list(d.keys()));print(json.dumps({k:d[k] for k in d if k not in ('birthPlaceDetails',)})[:2500])"
+          curl -s -A "$UA" "$B/clubs?ids[]=1023&ids[]=982" | head -c 600; echo
+          curl -s -A "$UA" "$B/player/964590/injury-history" | head -c 300; echo
+          curl -s -A "$UA" "$B/injuries/player/964590" | head -c 300; echo
