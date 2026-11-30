@@ -1,21 +1,10 @@
 {
-  "_updated_at": "2026-11-30T19:49:27.568786+00:00",
+  "_updated_at": "2026-11-30T20:00:02.374642+00:00",
   "source": "Imprensa (Record, O Jogo, A Bola, Sporting.pt) e canais oficiais no YouTube (Sporting CP, clubes adversários, Liga Portugal/VSPORTS)",
   "matches": {
     "5887666": {
       "quotes": [],
       "videos": [
-        {
-          "id": "9xeDBw6zqKE",
-          "title": "Primeira Liga (#10) | Casa Pia 0-2 Sporting: Flash Interview Rui Borges",
-          "url": "https://www.youtube.com/watch?v=9xeDBw6zqKE",
-          "thumbnail": "https://i.ytimg.com/vi/9xeDBw6zqKE/hqdefault.jpg",
-          "kind": "Flash interview",
-          "published": 1793648604,
-          "channel": "Liga Portugal",
-          "verified": true,
-          "duration": "3:32"
-        },
         {
           "id": "Qz68kUPHjcE",
           "title": "Liga Portugal (#10) | Casa Pia 0-2 Sporting: Flash Interview with Pedro Lima",
@@ -25,29 +14,8 @@
           "published": 1793648604,
           "channel": "Liga Portugal",
           "verified": true,
-          "duration": "1:55"
-        },
-        {
-          "id": "abjRlGuqf28",
-          "title": "I Liga (#10) | Casa Pia 0-2 Sporting: Geraldes Flash Interview",
-          "url": "https://www.youtube.com/watch?v=abjRlGuqf28",
-          "thumbnail": "https://i.ytimg.com/vi/abjRlGuqf28/hqdefault.jpg",
-          "kind": "Flash interview",
-          "published": 1793648604,
-          "channel": "Sport TV",
-          "verified": false,
-          "duration": "1:41"
-        },
-        {
-          "id": "PGW2Wei61SA",
-          "title": "I Liga (#10) | Casa Pia 0-2 Sporting: Flash Interview Alexandre Santana",
-          "url": "https://www.youtube.com/watch?v=PGW2Wei61SA",
-          "thumbnail": "https://i.ytimg.com/vi/PGW2Wei61SA/hqdefault.jpg",
-          "kind": "Flash interview",
-          "published": 1793648604,
-          "channel": "Sport TV",
-          "verified": false,
-          "duration": "2:33"
+          "duration": "1:55",
+          "embed": false
         },
         {
           "id": "kLZOcIWn5J4",
@@ -58,7 +26,8 @@
           "published": 1793648604,
           "channel": "Sporting CP",
           "verified": true,
-          "duration": "14:56"
+          "duration": "14:56",
+          "embed": true
         },
         {
           "id": "wtkcUPI5sik",
@@ -67,18 +36,8 @@
           "thumbnail": "https://i.ytimg.com/vi/wtkcUPI5sik/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLDbBKeTBf3DQrIgh6j-fFO5-OenRg&usqp=CBQ",
           "kind": "Resumo",
           "published": 1793648604,
-          "channel": "Sporting CP"
-        },
-        {
-          "id": "8bFVmvAZj4o",
-          "title": "Resumo: Casa Pia 0-2 Sporting (Liga 26/27 #10)",
-          "url": "https://www.youtube.com/watch?v=8bFVmvAZj4o",
-          "thumbnail": "https://i.ytimg.com/vi/8bFVmvAZj4o/hqdefault.jpg",
-          "kind": "Resumo",
-          "published": 1793648604,
-          "channel": "Liga Portugal",
-          "verified": true,
-          "duration": "5:06"
+          "channel": "Sporting CP",
+          "embed": false
         }
       ],
       "yt_searched": 1796067804
@@ -95,18 +54,8 @@
           "published": 1794253404,
           "channel": "Liga Portugal",
           "verified": true,
-          "duration": "4:49"
-        },
-        {
-          "id": "RGac3aZ7ZIQ",
-          "title": "I Liga (Matchday 11) | Sporting 1-0 Moreirense: Flash Interview Dinis Pinto",
-          "url": "https://www.youtube.com/watch?v=RGac3aZ7ZIQ",
-          "thumbnail": "https://i.ytimg.com/vi/RGac3aZ7ZIQ/hqdefault.jpg",
-          "kind": "Flash interview",
-          "published": 1794253404,
-          "channel": "Liga Portugal",
-          "verified": true,
-          "duration": "1:06"
+          "duration": "4:49",
+          "embed": false
         },
         {
           "id": "QYo5mDIG_K0",
@@ -117,29 +66,8 @@
           "published": 1794253404,
           "channel": "Liga Portugal",
           "verified": true,
-          "duration": "2:13"
-        },
-        {
-          "id": "ILW7vwu3wAw",
-          "title": "I Liga (#11) | Sporting 1-0 Moreirense: Flash Interview Vasco Botelho da Costa",
-          "url": "https://www.youtube.com/watch?v=ILW7vwu3wAw",
-          "thumbnail": "https://i.ytimg.com/vi/ILW7vwu3wAw/hqdefault.jpg",
-          "kind": "Flash interview",
-          "published": 1794253404,
-          "channel": "Liga Portugal",
-          "verified": true,
-          "duration": "4:56"
-        },
-        {
-          "id": "GQovDi4O-PQ",
-          "title": "CONFERÊNCIA PÓS-JOGO: SPORTING CP - MOREIRENSE FC (JORNADA 11) 25.26",
-          "url": "https://www.youtube.com/watch?v=GQovDi4O-PQ",
-          "thumbnail": "https://i.ytimg.com/vi/GQovDi4O-PQ/hqdefault.jpg",
-          "kind": "Conferência",
-          "published": 1794253404,
-          "channel": "MOREIRENSE FUTEBOL CLUBE",
-          "verified": false,
-          "duration": "12:44"
+          "duration": "2:13",
+          "embed": false
         },
         {
           "id": "rzRqVtR88Yo",
@@ -150,7 +78,8 @@
           "published": 1794253404,
           "channel": "Sporting CP",
           "verified": true,
-          "duration": "18:12"
+          "duration": "18:12",
+          "embed": true
         },
         {
           "id": "ZdbOv-Xd9u0",
@@ -161,7 +90,8 @@
           "published": 1794253404,
           "channel": "Liga Portugal",
           "verified": true,
-          "duration": "5:15"
+          "duration": "5:15",
+          "embed": false
         }
       ],
       "yt_searched": 1796067804
@@ -169,17 +99,6 @@
     "6506259": {
       "quotes": [],
       "videos": [
-        {
-          "id": "4sX2kvPzHt0",
-          "title": "Taça de Portugal (4ª Eliminatória) | Sporting 4-0 UD da Serra: Flash Interview Pedro Emanuel",
-          "url": "https://www.youtube.com/watch?v=4sX2kvPzHt0",
-          "thumbnail": "https://i.ytimg.com/vi/4sX2kvPzHt0/hqdefault.jpg",
-          "kind": "Flash interview",
-          "published": 1795376604,
-          "channel": "Taça de Portugal",
-          "verified": true,
-          "duration": "3:48"
-        },
         {
           "id": "VSMZxsNp9RU",
           "title": "Taça de Portugal (4ª Eliminatória) | Sporting 4-0 UD da Serra: Flash Interview N. Irankunda",
@@ -189,18 +108,8 @@
           "published": 1795376604,
           "channel": "Taça de Portugal",
           "verified": true,
-          "duration": "1:22"
-        },
-        {
-          "id": "3h9vyyOakys",
-          "title": "Taça de Portugal (4ª Eliminatória) | Sporting 4-0 UD da Serra: Flash Interview Rui Rodrigues",
-          "url": "https://www.youtube.com/watch?v=3h9vyyOakys",
-          "thumbnail": "https://i.ytimg.com/vi/3h9vyyOakys/hqdefault.jpg",
-          "kind": "Flash interview",
-          "published": 1795376604,
-          "channel": "Sport TV",
-          "verified": false,
-          "duration": "2:03"
+          "duration": "1:22",
+          "embed": false
         },
         {
           "id": "P05lwIw0Cec",
@@ -211,7 +120,8 @@
           "published": 1795376604,
           "channel": "Sport TV",
           "verified": false,
-          "duration": "3:36"
+          "duration": "3:36",
+          "embed": false
         },
         {
           "id": "d6xEGMLcp3c",
@@ -220,7 +130,8 @@
           "thumbnail": "https://i.ytimg.com/vi/d6xEGMLcp3c/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLBhcsAUTKSEqd9leMKTinnHgSCXxg",
           "kind": "Pós-jogo",
           "published": 1795374052,
-          "channel": "Sporting CP"
+          "channel": "Sporting CP",
+          "embed": true
         },
         {
           "id": "4kBk7pataZg",
@@ -231,7 +142,8 @@
           "published": 1795376604,
           "channel": "Sporting CP",
           "verified": true,
-          "duration": "5:07"
+          "duration": "5:07",
+          "embed": false
         },
         {
           "id": "xlq7WNBHa4Q",
@@ -240,7 +152,8 @@
           "thumbnail": "https://i.ytimg.com/vi/xlq7WNBHa4Q/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLBuXMMorXjJK6Hhn6n3PaInQ7Yxpg",
           "kind": "Bastidores",
           "published": 1795374052,
-          "channel": "Sporting CP"
+          "channel": "Sporting CP",
+          "embed": true
         }
       ],
       "yt_searched": 1796067804
@@ -255,7 +168,8 @@
           "thumbnail": "https://i.ytimg.com/vi/_UMKERuMKOg/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCKdnMLmcJ8n3lJFfWgfDsARsoVQw",
           "kind": "Pós-jogo",
           "published": 1795719652,
-          "channel": "Sporting CP"
+          "channel": "Sporting CP",
+          "embed": true
         },
         {
           "id": "xRsUXbNtFQg",
@@ -264,7 +178,8 @@
           "thumbnail": "https://i.ytimg.com/vi/xRsUXbNtFQg/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLARImVETC_OY4nIj_h1_S795yMETw",
           "kind": "Resumo",
           "published": 1795806052,
-          "channel": "Sporting CP"
+          "channel": "Sporting CP",
+          "embed": true
         },
         {
           "id": "r7p2kYnJDw0",
@@ -273,7 +188,8 @@
           "thumbnail": "https://i.ytimg.com/vi/r7p2kYnJDw0/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLBtOVgQxouE2lzrYCPHeMdrOcaevA",
           "kind": "Bastidores",
           "published": 1795719652,
-          "channel": "Sporting CP"
+          "channel": "Sporting CP",
+          "embed": true
         }
       ],
       "yt_searched": 1796067804
@@ -383,252 +299,6 @@
           "published": 1795991040,
           "phase": "Reação",
           "context": "Gabriel Santos considera Rennes o clube ideal para Rui Borges:"
-        },
-        {
-          "speaker": "Francesco Farioli",
-          "team": "adversario",
-          "role": "Treinador",
-          "fid": null,
-          "text": "Concordo totalmente. Ele é contagiante para o bom e para o mau, quando está no 'mood' certo, e recentemente tem melhorado muito na consistência. Ele ajuda muito a equipa que está à volta dele porque tem qualidades incríveis tecnicamente, mas também percebe muito bem o jogo. Jogando a médio, há muitos duelos e o seu perfil é único, não é a primeira vez que vemos esta capacidade de ganhar duelos e depois criar oportunidades. Já o fez contra o Nápoles, novamente hoje e estamos muito felizes com o seu crescimento. Agora depende dele e de nós para continuar, mas estou muito grato por trabalhar com ele",
-          "title": "Farioli e o arranque perfeito do FC Porto: \"Na época passada, na primeira vez que perdemos foco...\"",
-          "url": "https://www-ojogo-pt.translate.goog/futebol/artigo/farioli-e-o-arranque-perfeito-do-fc-porto-na-epoca-passada-na-primeira-vez-que-perdemos-foco/18153706?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
-          "source": "O Jogo",
-          "published": 1795996140,
-          "phase": "Reação",
-          "context": "Gabri Veiga desbloqueou o jogo com a sua raça e inteligência no último terço. Sente estes jogos como ninguém?"
-        },
-        {
-          "speaker": "Francesco Farioli",
-          "team": "adversario",
-          "role": "Treinador",
-          "fid": null,
-          "text": "Tentamos sempre e hoje, a ação do 2-0, tivemos mais dois ou três momentos, o mais claro com William [Gomes], que foi uma fotocópia da ação da Taça... Ele teve uma muito boa oportunidade que não finalizou, mas se falarmos de energia, hoje tivemos-la e defendemos muito bem em momentos de pressão alta, mas também em bloco mais baixo. Se compararmos os últimos dois jogos, são completamente diferentes, não permitimos praticamente nada ao Sporting. Tivemos 33 toques na área adversária e eles apenas 17, mas contra grandes equipas temos de conseguir fazer muitas coisas boas e essa é uma delas",
-          "title": "Farioli elogia Samu e aponta: \"Não permitimos praticamente nada ao Sporting\"",
-          "url": "https://www-ojogo-pt.translate.goog/futebol/artigo/farioli-elogia-samu-e-aponta-nao-permitimos-praticamente-nada-ao-sporting/18153705?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
-          "source": "O Jogo",
-          "published": 1795996560,
-          "phase": "Reação",
-          "context": "Depois do 2-0, o FC Porto recuou linhas. E pediu mais energia depois do jogo com o Feyenoord. A equipa respondeu à altura?"
-        },
-        {
-          "speaker": "Francesco Farioli",
-          "team": "adversario",
-          "role": "Treinador",
-          "fid": null,
-          "text": "Temos três jogadores com características diferentes, são três tipos de avançados. De acordo com cada jogo e do que estamos à espera, tentamos tomar a melhor decisão. O impacto do Samu com e sem bola foi muito bom, com a capacidade de ganhar duelos. Teve alguma falta de sorte no início do jogo, com faltas não assinaladas, mas manteve-se positivo e teve uma contribuição tremenda na equipa, o que levou a um golo muito importante para ele e para a equipa. Foi o golo 50 dele com o FC Porto",
-          "title": "Farioli elogia Samu e aponta: \"Não permitimos praticamente nada ao Sporting\"",
-          "url": "https://www-ojogo-pt.translate.goog/futebol/artigo/farioli-elogia-samu-e-aponta-nao-permitimos-praticamente-nada-ao-sporting/18153705?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
-          "source": "O Jogo",
-          "published": 1795996560,
-          "phase": "Reação",
-          "context": "Porquê Samu a titular?"
-        },
-        {
-          "speaker": "Francesco Farioli",
-          "team": "adversario",
-          "role": "Treinador",
-          "fid": null,
-          "text": "Em alguns momentos, eles [Sporting] eram cinco a atacar e o nosso objetivo era ter uma referência, mas também cobrir bem o espaço de cada um. É preciso muita atenção nestes jogos e a equipa fez um trabalho fantástico em bloco médio, criámos muitas transições que podiam ter levado a mais golos. Acho que temos de melhorar a eficácia, porque num jogo com esta atitude e sacrifício, temos de converter mais. Em termos de atitude, só tenho um grande aplauso para a equipa",
-          "title": "Farioli elogia Samu e aponta: \"Não permitimos praticamente nada ao Sporting\"",
-          "url": "https://www-ojogo-pt.translate.goog/futebol/artigo/farioli-elogia-samu-e-aponta-nao-permitimos-praticamente-nada-ao-sporting/18153705?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
-          "source": "O Jogo",
-          "published": 1795996560,
-          "phase": "Reação",
-          "context": "O FC Porto tirou partido da igualdade numérica na linha ofensiva. Importância de Gabri Veiga e Alberto Costa:"
-        },
-        {
-          "speaker": "Francesco Farioli",
-          "team": "adversario",
-          "role": "Treinador",
-          "fid": null,
-          "text": "Penso que não havia outra forma de abordar o jogo do que com este espírito e desejo. Ontem falámos sobre a ambição de vencer e os nossos primeiros 20 minutos foram nessa direção. Depois do 1-0, o jogo mudou, soubemos gerir e tivemos o controlo do jogo sem bola, sempre muito equilibrados, atentos aos pequenos detalhes. Tivemos o dobro dos toques na área do que o adversário, diz muito do jogo. Podíamos ter marcado mais pelas oportunidades que criámos.",
-          "title": "Farioli e os 12 pontos à frente do Sporting: \"Luta a dois? A Liga, se não estou em erro, terá 18 equipas até ao fim\"",
-          "url": "https://www-ojogo-pt.translate.goog/futebol/artigo/farioli-e-os-12-pontos-sobre-o-sporting-luta-a-dois-a-liga-se-nao-estou-em-erro-tera-18-equipas-ate-ao-fim/18153704?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
-          "source": "O Jogo",
-          "published": 1795995600,
-          "phase": "Reação",
-          "context": ""
-        },
-        {
-          "speaker": "Francesco Farioli",
-          "team": "adversario",
-          "role": "Treinador",
-          "fid": null,
-          "text": "Se começarmos a olhar para o lado... temos de estar ligados ao que temos de fazer, de três em três dias temos de pensar em provas diferentes e não há tempo para esse tipo de análises. Numa Liga com margens tão finas, e tudo muito próximo, não imaginam o esforço que temos de fazer para obter imensa informação e depois transformá-la no que os jogadores fazem em campo. Não há tempo para pensar muito à frente, pensamos no Santa Clara",
-          "title": "Farioli e os 12 pontos à frente do Sporting: \"Luta a dois? A Liga, se não estou em erro, terá 18 equipas até ao fim\"",
-          "url": "https://www-ojogo-pt.translate.goog/futebol/artigo/farioli-e-os-12-pontos-sobre-o-sporting-luta-a-dois-a-liga-se-nao-estou-em-erro-tera-18-equipas-ate-ao-fim/18153704?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
-          "source": "O Jogo",
-          "published": 1795995600,
-          "phase": "Reação",
-          "context": "Paulo Fonseca disse que o título é praticamente impossível para o Sporting. Não é uma luta a dois?"
-        },
-        {
-          "speaker": "Jan Bednarek",
-          "team": "adversario",
-          "role": "Jogador",
-          "fid": null,
-          "text": "Sem dúvida que tivemos um arranque fantástico, não há muito mais a dizer sobre isso, mas parece-me que um jogo tem vários momentos diferentes e o Sporting também tem muita qualidade. E depois desses 25 minutos, parece-me que foi muito normal que durante algum tempo assumissem a iniciativa, mas acho que, apesar de termos estado sem bola em muitos momentos, controlámos sempre o jogo. É uma arte controlar o jogo sem bola, estar bem posicionado, e mesmo tendo sido empurrados um pouco mais para trás, esse controlo do encontro esteve lá e, na verdade, tirando talvez uma situação que o Diogo defendeu — mas foi um contra-ataque —, não tiveram propriamente muitas oportunidades. Na segunda parte também tiveram talvez duas, mas parece-me que isso é normal. A este nível é normal que ambas as equipas criem oportunidades, que haja momentos em que uma e outra equipa têm vantagem, portanto há que aceitar isso; só que, a meu ver, a chave para as vitórias é a forma como, nesses momentos mais difíceis, nesses momentos em que o adversário tem vantagem, geres o jogo, como defendes e o que o deixas fazer",
-          "title": "Bednarek e o triunfo no clássico: «É uma arte controlar o jogo sem bola»",
-          "url": "https://www.record.pt/futebol/futebol-nacional/liga-betclic/fc-porto/detalhe/bednarek-e-o-triunfo-no-classico-e-uma-arte-controlar-o-jogo-sem-bola?ref=HP_2BucketDestaquesPrincipais",
-          "source": "Record",
-          "published": 1796061120,
-          "phase": "Reação",
-          "context": ""
-        },
-        {
-          "speaker": "Jan Bednarek",
-          "team": "adversario",
-          "role": "Jogador",
-          "fid": null,
-          "text": "Ficamos muito felizes, porque sabemos que é uma figura muito importante para a nossa equipa, o quanto nos dá como futebolista, mas também como pessoa. Ficamos felizes pelo sucesso dele, por ter feito um jogo mesmo muito bom. Isso também mostra a concorrência que temos na frente, porque há o André Silva, que já marcou muitos golos nesta época, e o Santi está a bater com força à porta, porque é um excelente jogador, que está cada vez melhor e nos dá cada vez mais. Portanto, parece-me que só podemos ficar contentes por ter esta concorrência na frente. Cada um dos rapazes sabe que tem de aproveitar cada minuto em campo da melhor forma possível, por isso, fico mesmo muito contente, porque tenho uma ótima relação com o Samu, sentamo-nos lado a lado no balneário e foi certamente uma grande noite para ele. E parece-me que a história fechou o ciclo, porque o Samu, se não me engano, no último jogo em casa contra o Sporting, rompeu os ligamentos cruzados. Marcou um golo e vencemos, portanto estamos muito felizes",
-          "title": "Bednarek e o capítulo fechado por Samu: \"Rompeu os ligamentos num jogo contra o Sporting...\"",
-          "url": "https://www-ojogo-pt.translate.goog/futebol/artigo/bednarek-e-o-capitulo-fechado-por-samu-rompeu-os-ligamentos-num-jogo-contra-o-sporting/18153986?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
-          "source": "O Jogo",
-          "published": 1796063040,
-          "phase": "Reação",
-          "context": ""
-        },
-        {
-          "speaker": "Jan Bednarek",
-          "team": "adversario",
-          "role": "Jogador",
-          "fid": null,
-          "text": "Isto são dérbis. Aqui toda a gente já vivia este jogo uma semana antes e parece-me que nós próprios também nos entusiasmamos uns aos outros, e até temos de nos travar um pouco, é emocionante. Esta atmosfera do jogo, todo este ambiente, dá muita alegria e satisfação por podermos jogar por um grande clube e alcançar grandes resultados. Há que desfrutar, sem dúvida. Hoje pode-se festejar, mas a partir de amanhã já é preciso cabeça fria e humildade, porque ainda são apenas 12 jogos que vencemos de forma excelente, mas o campeonato não se ganha ao fim de 12 jogos, só quando já é matematicamente nosso. Portanto, com calma: excelente, excelente resultado, estamos muito felizes, mas cabeça fria e, a partir de amanhã, recuperação e foco já no próximo jogo",
-          "title": "Bednarek e o triunfo no clássico: «É uma arte controlar o jogo sem bola»",
-          "url": "https://www.record.pt/futebol/futebol-nacional/liga-betclic/fc-porto/detalhe/bednarek-e-o-triunfo-no-classico-e-uma-arte-controlar-o-jogo-sem-bola?ref=HP_2BucketDestaquesPrincipais",
-          "source": "Record",
-          "published": 1796058480,
-          "phase": "Reação",
-          "context": ""
-        },
-        {
-          "speaker": "Jan Bednarek",
-          "team": "adversario",
-          "role": "Jogador",
-          "fid": null,
-          "text": "Parece-me que hoje fizemos um pouco de história, porque somos a primeira equipa a vencer os primeiros doze jogos... Temos muita fome e já estamos focados no próximo jogo. Essa é a chave de tudo isto: não tentamos olhar para o quadro geral, para o futuro distante, mas sim focar-nos no presente e no jogo seguinte. Parece-me que essa é a chave de tudo e penso que este jogo mostrou que estamos com muita fome, porque foi uma grande batalha e uma vitória para nós. Acho que hoje o Porto pode celebrar, porque fizemos mesmo um grande espetáculo, um grande espetáculo para os adeptos, para as pessoas no estádio. Toda a gente no Porto vai dormir satisfeita",
-          "title": "Bednarek e o triunfo no clássico: «É uma arte controlar o jogo sem bola»",
-          "url": "https://www.record.pt/futebol/futebol-nacional/liga-betclic/fc-porto/detalhe/bednarek-e-o-triunfo-no-classico-e-uma-arte-controlar-o-jogo-sem-bola?ref=HP_2BucketDestaquesPrincipais",
-          "source": "Record",
-          "published": 1796058480,
-          "phase": "Reação",
-          "context": ""
-        },
-        {
-          "speaker": "Samuel Aghehowa",
-          "team": "adversario",
-          "role": "Jogador",
-          "fid": null,
-          "text": "O carinho que os nossos adeptos nos dão é incondicional. Estou muito agradecido, sou feliz aqui. É como se fosse a minha casa e agora é tempo de celebrar com os adeptos e foi uma noite espetacular. Já vinha a procurar este golo desde o Paredes, já tinha falado com o Tiago Madureira sobre isso. Estava escrito por Deus que o golo 50 seria contra o Sporting. A verdade é que foi perfeito e estou muito feliz",
-          "title": "Samu festejou golo ao Sporting com adepto e FC Porto mostra o vídeo",
-          "url": "https://www-ojogo-pt.translate.goog/futebol/artigo/samu-festejou-golo-ao-sporting-com-adepto-e-fc-porto-mostra-o-video/18153834?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
-          "source": "O Jogo",
-          "published": 1796039940,
-          "phase": "Reação",
-          "context": "Adeptos agarram-no tanto como a defesa do Sporting nos festejos?"
-        },
-        {
-          "speaker": "Jan Bednarek",
-          "team": "adversario",
-          "role": "Jogador",
-          "fid": null,
-          "text": "É excelente que o Oskar esteja a somar minutos. Fez um grande jogo frente ao Feyenoord, e temos de nos lembrar de que enfrenta uma forte concorrência, já que dispomos de atletas de muita qualidade nos corredores. Fico feliz por ver que, sempre que entra, traz uma energia positiva que nos ajuda a criar muito perigo. O fundamental agora é que o Oskar cuide da sua saúde",
-          "title": "Bednarek comenta queixas de Pietuszewski: \"Vai doer um pouco, mas ainda temos uma semana\"",
-          "url": "https://www-ojogo-pt.translate.goog/futebol/artigo/bednarek-comenta-pancada-sofrida-por-pietuszewski-vai-doer-um-pouco-mas-ainda-temos-uma-semana/18153930?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
-          "source": "O Jogo",
-          "published": 1796055720,
-          "phase": "Reação",
-          "context": ""
-        },
-        {
-          "speaker": "Samuel Aghehowa",
-          "team": "adversario",
-          "role": "Jogador",
-          "fid": null,
-          "text": "É uma vitória muito importante contra um rival, mas temos que chegar ao final do campeonato a pensar em ganhar todos os jogos, sempre, sempre. Só assim iremos onde queremos. Desde que veio o míster, era clara a mensagem, ser uma equipa para colocar o clube onde merecia. Estamos todos muito unidos e vê-se isso em campo",
-          "title": "Samu ambiciona por mais: «Temos que chegar ao final do campeonato a ganhar todos os jogos»",
-          "url": "https://www.record.pt/futebol/futebol-nacional/liga-betclic/fc-porto/detalhe/samu-ambiciona-por-mais-temos-que-chegar-ao-final-do-campeonato-a-ganhar-todos-os-jogos?ref=HP_DestaqueEspecial",
-          "source": "Record",
-          "published": 1795994040,
-          "phase": "Reação",
-          "context": "Há fome para mais?"
-        },
-        {
-          "speaker": "Samuel Aghehowa",
-          "team": "adversario",
-          "role": "Jogador",
-          "fid": null,
-          "text": "Quando metemos a nossa intensidade não há nenhuma equipa que se aguente. Defendemos às vezes num bloco baixo, mas estivemos sempre todos juntos e a nossa intensidade foi perfeito. Na Champions, em Roterdão, não fizemos o nosso melhor jogo e neste fizemos um grande jogo como ficou provado dentro de campo.",
-          "title": "Samu: \"Estava escrito por Deus que o golo 50 seria contra o Sporting. Foi perfeito\"",
-          "url": "https://www-ojogo-pt.translate.goog/futebol/artigo/samu-estava-escrito-por-deus-que-o-golo-50-seria-contra-o-sporting-foi-perfeito/18153735?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
-          "source": "O Jogo",
-          "published": 1795996020,
-          "phase": "Reação",
-          "context": ""
-        },
-        {
-          "speaker": "Samuel Aghehowa",
-          "team": "adversario",
-          "role": "Jogador",
-          "fid": null,
-          "text": "Estava escrito por Deus que seria contra o Sporting. A verdade é que estou muito contente pela vitória da equipa. Estamos a trabalhar muito dia a dia para melhorar e sermos melhores. Hoje fomos muito fortes nos duelos, muito superiores e agradeço também ao Alberto pelo passe e depois eu aproveitei",
-          "title": "Samu festejou golo ao Sporting com adepto e FC Porto mostra o vídeo",
-          "url": "https://www-ojogo-pt.translate.goog/futebol/artigo/samu-festejou-golo-ao-sporting-com-adepto-e-fc-porto-mostra-o-video/18153834?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
-          "source": "O Jogo",
-          "published": 1796039940,
-          "phase": "Reação",
-          "context": ""
-        },
-        {
-          "speaker": "Samuel Aghehowa",
-          "team": "adversario",
-          "role": "Jogador",
-          "fid": null,
-          "text": "É uma vitória muito importante contra um rival direto. Vamos manter esta mentalidade até ao final do campeonato para tentar ganhar todos os jogos. Foi mais uma vitória importante, mas agora é continuar a pensar à frente e a ganhar, que é o que nos vai levar onde queremos.",
-          "title": "Samu: \"Estava escrito por Deus que o golo 50 seria contra o Sporting. Foi perfeito\"",
-          "url": "https://www-ojogo-pt.translate.goog/futebol/artigo/samu-estava-escrito-por-deus-que-o-golo-50-seria-contra-o-sporting-foi-perfeito/18153735?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
-          "source": "O Jogo",
-          "published": 1795996020,
-          "phase": "Reação",
-          "context": "É para continuar com esta dinâmica de vitória?"
-        },
-        {
-          "speaker": "Samuel Aghehowa",
-          "team": "adversario",
-          "role": "Jogador",
-          "fid": null,
-          "text": "Estou muito contente pela vitória da equipa, é algo em que trabalho muito no dia a dia para ser melhor futebolista. Creio que hoje se viu que melhorei muito, fui superior nos duelos e agradeço ao Alberto pelo passe. Eles eram débeis nestas bolas e graças a Deus entrou.",
-          "title": "Samu ambiciona por mais: «Temos que chegar ao final do campeonato a ganhar todos os jogos»",
-          "url": "https://www.record.pt/futebol/futebol-nacional/liga-betclic/fc-porto/detalhe/samu-ambiciona-por-mais-temos-que-chegar-ao-final-do-campeonato-a-ganhar-todos-os-jogos?ref=HP_DestaqueEspecial",
-          "source": "Record",
-          "published": 1795994040,
-          "phase": "Reação",
-          "context": "Golo foi incrível?"
-        },
-        {
-          "speaker": "Jan Bednarek",
-          "team": "adversario",
-          "role": "Jogador",
-          "fid": null,
-          "text": "Levou uma pancada, tem dores na barriga da perna, mas vai ficar tudo bem. Vai doer-lhe um pouco, contudo ainda temos uma semana até ao próximo jogo], pelo que vai conseguir recuperar",
-          "title": "Bednarek comenta queixas de Pietuszewski: \"Vai doer um pouco, mas ainda temos uma semana\"",
-          "url": "https://www-ojogo-pt.translate.goog/futebol/artigo/bednarek-comenta-pancada-sofrida-por-pietuszewski-vai-doer-um-pouco-mas-ainda-temos-uma-semana/18153930?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
-          "source": "O Jogo",
-          "published": 1796055720,
-          "phase": "Reação",
-          "context": ""
-        },
-        {
-          "speaker": "Oskar Pietuszewski",
-          "team": "adversario",
-          "role": "Jogador",
-          "fid": null,
-          "text": "Tem de ganhar consistência para jogar de início e dar-nos excelentes números",
-          "title": "FC Porto acusa Luis Suárez de cuspir adeptos e Irankunda de gesto obsceno",
-          "url": "https://www.record.pt/futebol/futebol-nacional/liga-betclic/fc-porto/detalhe/gestos-polemicos-de-luis-suarez-e-irankunda-no-classico-constam-do-relatorio-do-delegado-da-liga?ref=Sporting_DestaquesPrincipais",
-          "source": "Record",
-          "published": 1796061120,
-          "phase": "Reação"
         }
       ],
       "videos": [
@@ -641,29 +311,8 @@
           "published": 1795995804,
           "channel": "Liga Portugal",
           "verified": true,
-          "duration": "4:28"
-        },
-        {
-          "id": "qs7HwftO_Cw",
-          "title": "Liga Portugal (#12) | FC Porto 2-0 Sporting: Flash Interview Francesco Farioli",
-          "url": "https://www.youtube.com/watch?v=qs7HwftO_Cw",
-          "thumbnail": "https://i.ytimg.com/vi/qs7HwftO_Cw/hqdefault.jpg",
-          "kind": "Flash interview",
-          "published": 1795995804,
-          "channel": "Liga Portugal",
-          "verified": true,
-          "duration": "6:02"
-        },
-        {
-          "id": "j_YYOUEu1qc",
-          "title": "I Liga (#12) | FC Porto 2-0 Sporting: Flash Interview Gabri Veiga",
-          "url": "https://www.youtube.com/watch?v=j_YYOUEu1qc",
-          "thumbnail": "https://i.ytimg.com/vi/j_YYOUEu1qc/hqdefault.jpg",
-          "kind": "Flash interview",
-          "published": 1795995804,
-          "channel": "Liga Portugal",
-          "verified": true,
-          "duration": "2:15"
+          "duration": "4:28",
+          "embed": false
         },
         {
           "id": "exXQ1wHEHuM",
@@ -674,47 +323,28 @@
           "published": 1795995804,
           "channel": "Liga Portugal",
           "verified": true,
-          "duration": "1:34"
-        },
-        {
-          "id": "KlDjyBgMhts",
-          "title": "Conferência Imprensa Francesco Farioli | Pós-Jogo | FC Porto 2-0 Sporting",
-          "url": "https://www.youtube.com/watch?v=KlDjyBgMhts",
-          "thumbnail": "https://i.ytimg.com/vi/KlDjyBgMhts/hqdefault.jpg",
-          "kind": "Conferência",
-          "published": 1795999404,
-          "channel": "FC Porto TV",
-          "verified": false,
-          "duration": "11:03"
+          "duration": "1:34",
+          "embed": false
         },
         {
           "id": "hicqV7Jk7jM",
           "title": "Pós-jogo | Liga Portugal Betclic: FC Porto 2-0 Sporting CP",
           "url": "https://www.youtube.com/watch?v=hicqV7Jk7jM",
-          "thumbnail": "https://i.ytimg.com/vi/hicqV7Jk7jM/hq720.jpg?sqp=-oaymwEbCNAFEJQDSFryq4qpAw0IARUAAIhCGAG4AvMY&rs=AOn4CLD6Pa_xrpQ8-KNvNdLFVCPznivx6w",
+          "thumbnail": "https://i.ytimg.com/vi/hicqV7Jk7jM/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCfiZCYZFgfTQ93Rn5d0Umd2ogVuw",
           "kind": "Pós-jogo",
           "published": 1796000452,
-          "channel": "Sporting CP"
+          "channel": "Sporting CP",
+          "embed": true
         },
         {
           "id": "fj0EuZeQYCY",
           "title": "Highlights | Liga Portugal Betclic: FC Porto 2-0 Sporting CP",
           "url": "https://www.youtube.com/watch?v=fj0EuZeQYCY",
-          "thumbnail": "https://i.ytimg.com/vi/fj0EuZeQYCY/hq720.jpg?sqp=-oaymwEbCNAFEJQDSFryq4qpAw0IARUAAIhCGAG4AvMY&rs=AOn4CLDgD8eVndrWoVFBnzdtGEsLzLFZDQ",
+          "thumbnail": "https://i.ytimg.com/vi/fj0EuZeQYCY/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLA8j5ovSaOoNayCWhnS_vgMBICuwA",
           "kind": "Resumo",
           "published": 1796000452,
-          "channel": "Sporting CP"
-        },
-        {
-          "id": "p41l9RfN8fM",
-          "title": "Resumo: FC Porto 2-0 Sporting (Liga 26/27 #12)",
-          "url": "https://www.youtube.com/watch?v=p41l9RfN8fM",
-          "thumbnail": "https://i.ytimg.com/vi/p41l9RfN8fM/hqdefault.jpg",
-          "kind": "Resumo",
-          "published": 1795995804,
-          "channel": "Liga Portugal",
-          "verified": true,
-          "duration": "5:51"
+          "channel": "Sporting CP",
+          "embed": false
         }
       ],
       "yt_searched": 1796067804
@@ -731,40 +361,8 @@
           "published": 1788291804,
           "channel": "Liga Portugal",
           "verified": true,
-          "duration": "1:20"
-        },
-        {
-          "id": "VOTzXEpzg6Q",
-          "title": "I Liga (#4) | Rio Ave 0-4 Sporting: Flash Interview Sylaidopoulos",
-          "url": "https://www.youtube.com/watch?v=VOTzXEpzg6Q",
-          "thumbnail": "https://i.ytimg.com/vi/VOTzXEpzg6Q/hqdefault.jpg",
-          "kind": "Flash interview",
-          "published": 1788291804,
-          "channel": "Liga Portugal",
-          "verified": true,
-          "duration": "2:31"
-        },
-        {
-          "id": "BpD9QU-5Vwc",
-          "title": "Liga Portugal (#4) | Rio Ave 0-4 Sporting: Flash Interview Vrousai",
-          "url": "https://www.youtube.com/watch?v=BpD9QU-5Vwc",
-          "thumbnail": "https://i.ytimg.com/vi/BpD9QU-5Vwc/hqdefault.jpg",
-          "kind": "Flash interview",
-          "published": 1788291804,
-          "channel": "Liga Portugal",
-          "verified": true,
-          "duration": "1:21"
-        },
-        {
-          "id": "EhIj0L8EK9c",
-          "title": "I Liga (#4) | Rio Ave 0-4 Sporting: Flash Interview Rui Borges",
-          "url": "https://www.youtube.com/watch?v=EhIj0L8EK9c",
-          "thumbnail": "https://i.ytimg.com/vi/EhIj0L8EK9c/hqdefault.jpg",
-          "kind": "Flash interview",
-          "published": 1788291804,
-          "channel": "Liga Portugal",
-          "verified": true,
-          "duration": "2:59"
+          "duration": "1:20",
+          "embed": false
         },
         {
           "id": "4zKBW85qZ6M",
@@ -775,18 +373,8 @@
           "published": 1788291804,
           "channel": "Sporting CP",
           "verified": true,
-          "duration": "1:51"
-        },
-        {
-          "id": "5wEepYS-hTY",
-          "title": "Liga Portugal Betclic: Pós-Jogo Rio Ave FC x Sporting CP",
-          "url": "https://www.youtube.com/watch?v=5wEepYS-hTY",
-          "thumbnail": "https://i.ytimg.com/vi/5wEepYS-hTY/hqdefault.jpg",
-          "kind": "Pós-jogo",
-          "published": 1788291804,
-          "channel": "Rio Ave Futebol Clube",
-          "verified": false,
-          "duration": "1:19"
+          "duration": "1:51",
+          "embed": true
         },
         {
           "id": "WCGez8Kemwg",
@@ -797,7 +385,8 @@
           "published": 1788291804,
           "channel": "Liga Portugal",
           "verified": true,
-          "duration": "4:39"
+          "duration": "4:39",
+          "embed": false
         }
       ],
       "yt_searched": 1796067804
@@ -805,17 +394,6 @@
     "5887661": {
       "quotes": [],
       "videos": [
-        {
-          "id": "pAz8peKNbX0",
-          "title": "I Liga (#9) | Sporting 1-2 Académico: Flash Interview Rui Borges",
-          "url": "https://www.youtube.com/watch?v=pAz8peKNbX0",
-          "thumbnail": "https://i.ytimg.com/vi/pAz8peKNbX0/hqdefault.jpg",
-          "kind": "Flash interview",
-          "published": 1793475804,
-          "channel": "Liga Portugal",
-          "verified": true,
-          "duration": "2:55"
-        },
         {
           "id": "VaJxA55L3Zg",
           "title": "I Liga (#9) | Sporting 1-2 Académico: Flash Interview Gonçalo Inácio",
@@ -825,40 +403,8 @@
           "published": 1793475804,
           "channel": "Liga Portugal",
           "verified": true,
-          "duration": "1:00"
-        },
-        {
-          "id": "ekrKUbfJCVc",
-          "title": "I Liga (#9) | Sporting 1-2 Académico: Flash Interview Bruno Pinheiro",
-          "url": "https://www.youtube.com/watch?v=ekrKUbfJCVc",
-          "thumbnail": "https://i.ytimg.com/vi/ekrKUbfJCVc/hqdefault.jpg",
-          "kind": "Flash interview",
-          "published": 1793475804,
-          "channel": "Liga Portugal",
-          "verified": true,
-          "duration": "3:09"
-        },
-        {
-          "id": "k31msVA8sAs",
-          "title": "I Liga (#9) | Sporting 1-2 Académico: Flash Interview Ewerton",
-          "url": "https://www.youtube.com/watch?v=k31msVA8sAs",
-          "thumbnail": "https://i.ytimg.com/vi/k31msVA8sAs/hqdefault.jpg",
-          "kind": "Flash interview",
-          "published": 1793475804,
-          "channel": "Liga Portugal",
-          "verified": true,
-          "duration": "1:28"
-        },
-        {
-          "id": "iKZPFS8aO7M",
-          "title": "I Liga (#9) | Sporting 1-2 Académico: Flash Interview João Guilherme",
-          "url": "https://www.youtube.com/watch?v=iKZPFS8aO7M",
-          "thumbnail": "https://i.ytimg.com/vi/iKZPFS8aO7M/hqdefault.jpg",
-          "kind": "Flash interview",
-          "published": 1793475804,
-          "channel": "Liga Portugal",
-          "verified": true,
-          "duration": "0:53"
+          "duration": "1:00",
+          "embed": false
         },
         {
           "id": "--4rQsG1WMU",
@@ -869,7 +415,8 @@
           "published": 1793475804,
           "channel": "Sporting CP",
           "verified": true,
-          "duration": "7:52"
+          "duration": "7:52",
+          "embed": true
         },
         {
           "id": "NcuL1PtUnH8",
@@ -880,7 +427,8 @@
           "published": 1793475804,
           "channel": "Liga Portugal",
           "verified": true,
-          "duration": "5:01"
+          "duration": "5:01",
+          "embed": false
         }
       ],
       "yt_searched": 1796067804
@@ -888,17 +436,6 @@
     "5985964": {
       "quotes": [],
       "videos": [
-        {
-          "id": "553IpLUEzSw",
-          "title": "Taça da Liga (Quartos-de-final) | Sporting 2-1 Marítimo: Flash Interview van der Gaag",
-          "url": "https://www.youtube.com/watch?v=553IpLUEzSw",
-          "thumbnail": "https://i.ytimg.com/vi/553IpLUEzSw/hqdefault.jpg",
-          "kind": "Flash interview",
-          "published": 1793475804,
-          "channel": "Taça da Liga",
-          "verified": true,
-          "duration": "3:34"
-        },
         {
           "id": "9Nwfox-B7Og",
           "title": "Taça da Liga (Quartos-de-final) | Sporting 2-1 Marítimo: Flash Interview Pedro Lima",
@@ -908,29 +445,8 @@
           "published": 1793475804,
           "channel": "Taça da Liga",
           "verified": true,
-          "duration": "1:26"
-        },
-        {
-          "id": "NJIMaxhFzKs",
-          "title": "Taça da Liga (Quartos de final) | Sporting 2-1 Marítimo: Flash Interview Adrián Butzke",
-          "url": "https://www.youtube.com/watch?v=NJIMaxhFzKs",
-          "thumbnail": "https://i.ytimg.com/vi/NJIMaxhFzKs/hqdefault.jpg",
-          "kind": "Flash interview",
-          "published": 1793475804,
-          "channel": "Sport TV",
-          "verified": false,
-          "duration": "1:46"
-        },
-        {
-          "id": "jaiGFnxCZWQ",
-          "title": "Taça da Liga (Quartos-de-final) | Sporting 2-1 Marítimo: Flash Interview Rui Borges",
-          "url": "https://www.youtube.com/watch?v=jaiGFnxCZWQ",
-          "thumbnail": "https://i.ytimg.com/vi/jaiGFnxCZWQ/hqdefault.jpg",
-          "kind": "Flash interview",
-          "published": 1793475804,
-          "channel": "Sport TV",
-          "verified": false,
-          "duration": "3:37"
+          "duration": "1:26",
+          "embed": false
         },
         {
           "id": "NgninqtXnGw",
@@ -941,7 +457,8 @@
           "published": 1793475804,
           "channel": "Sporting CP",
           "verified": true,
-          "duration": "8:11"
+          "duration": "8:11",
+          "embed": true
         },
         {
           "id": "N3YqBpvmDbo",
@@ -952,29 +469,8 @@
           "published": 1793475804,
           "channel": "Taça da Liga",
           "verified": true,
-          "duration": "5:20"
-        },
-        {
-          "id": "Qafl9mqhUyY",
-          "title": "Sporting, Golo, Pedro Lima, 44m, 1-0 | Sporting - Marítimo (Taça da Liga - Quartos de Final 26/27)",
-          "url": "https://www.youtube.com/watch?v=Qafl9mqhUyY",
-          "thumbnail": "https://i.ytimg.com/vi/Qafl9mqhUyY/hqdefault.jpg",
-          "kind": "Golo",
-          "published": 1793475804,
-          "channel": "Taça da Liga",
-          "verified": true,
-          "duration": "0:34"
-        },
-        {
-          "id": "ynxCvmHNUeE",
-          "title": "Sporting, Golo, Pedro Lima, 71m, 2-0 | Sporting - Marítimo (Taça da Liga - Quartos de Final 26/27)",
-          "url": "https://www.youtube.com/watch?v=ynxCvmHNUeE",
-          "thumbnail": "https://i.ytimg.com/vi/ynxCvmHNUeE/hqdefault.jpg",
-          "kind": "Golo",
-          "published": 1793475804,
-          "channel": "Taça da Liga",
-          "verified": true,
-          "duration": "0:37"
+          "duration": "5:20",
+          "embed": false
         }
       ],
       "yt_searched": 1796067804
