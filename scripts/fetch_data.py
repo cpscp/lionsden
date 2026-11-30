@@ -8752,9 +8752,8 @@ def fetch_match_media():
                 tail = re.sub(r"\s+", " ", tail)
                 return any(re.search(rf"\b{re.escape(t)}\b", tail) for t in sp_names)
             return False
-        kept = [v for v in seen_k.values() if is_scp(v)]
-        if not any(v.get("kind") == "Resumo" for v in kept):
-            kept += [v for v in seen_k.values() if v.get("kind") == "Resumo"][:1]
+        # o resumo já está no separador Resumo do jogo
+        kept = [v for v in seen_k.values() if is_scp(v) and v.get("kind") != "Resumo"]
         for v in kept:
             if "embed" not in v:
                 try:
