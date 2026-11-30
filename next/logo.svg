@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Lion's Den Next">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5fffc4"/>
+      <stop offset=".55" stop-color="#14e08f"/>
+      <stop offset="1" stop-color="#007a4c"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d2a1f"/>
+      <stop offset="1" stop-color="#020806"/>
+    </linearGradient>
+  </defs>
+  <!-- escudo hexagonal -->
+  <path d="M64 4 116 32v64L64 124 12 96V32Z" fill="url(#g2)" stroke="url(#g1)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M64 14 106 37v54L64 114 22 91V37Z" fill="none" stroke="#1df2a0" stroke-opacity=".18" stroke-width="1.5"/>
+  <!-- cabeça de leão em facetas (perfil, olhar para a direita) -->
+  <g fill="url(#g1)">
+    <path d="M40 40 58 30 52 46Z" opacity=".55"/>
+    <path d="M58 30 76 32 64 44 52 46Z" opacity=".8"/>
+    <path d="M76 32 90 44 80 50 64 44Z"/>
+    <path d="M90 44 96 58 84 60 80 50Z" opacity=".9"/>
+    <path d="M96 58 92 70 82 68 84 60Z" opacity=".75"/>
+    <path d="M82 68 92 70 84 80 74 76Z" opacity=".85"/>
+    <path d="M74 76 84 80 72 92 64 84Z" opacity=".65"/>
+    <path d="M52 46 64 44 80 50 84 60 82 68 74 76 64 84 54 72 50 58Z" opacity=".35"/>
+    <path d="M40 40 52 46 50 58 36 56Z" opacity=".7"/>
+    <path d="M36 56 50 58 54 72 38 74Z" opacity=".55"/>
+    <path d="M38 74 54 72 64 84 50 92Z" opacity=".75"/>
+    <path d="M50 92 64 84 72 92 60 102Z" opacity=".45"/>
+  </g>
+  <!-- olho -->
+  <path d="M74 52 84 54 76 57Z" fill="#020806"/>
+  <circle cx="64" cy="64" r="58" fill="none" stroke="#1df2a0" stroke-opacity=".0"/>
+</svg>
