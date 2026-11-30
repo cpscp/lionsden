@@ -1,0 +1,1980 @@
+{
+  "_updated_at": "2026-11-30T15:19:00.818843+00:00",
+  "season": "2026/27",
+  "summary": {
+    "spent": 123276316,
+    "received": 202928000,
+    "balance": 79651684
+  },
+  "ins": [
+    {
+      "tm_id": "964590",
+      "name": "Kaique Pereira",
+      "photo": "https://img.a.transfermarkt.technology/portrait/big/964590-1789031699.jpg",
+      "position": "Goalkeeper",
+      "dateOfBirth": "2003-04-16",
+      "nationality": [
+        "Brazil"
+      ],
+      "club": {
+        "id": "1023",
+        "name": "Palmeiras",
+        "crest": "https://tmssl.akamaized.net/images/wappen/head/1023.png"
+      },
+      "date": "2026-08-29",
+      "fee": 4000000,
+      "feeNote": null,
+      "marketValueAtTransfer": 2000000,
+      "percent": null,
+      "percentNote": null,
+      "rightsSource": null,
+      "type": "Transferência",
+      "contractUntil": "2031-06-30",
+      "pending": false,
+      "url": "https://www.transfermarkt.pt/kaique-pereira/transfers/spieler/964590/transfer_id/6544960"
+    },
+    {
+      "tm_id": "1263687",
+      "name": "Moncef Zekri",
+      "photo": "https://img.a.transfermarkt.technology/portrait/big/1263687-1761651646.jpg",
+      "position": "Left-Back",
+      "dateOfBirth": "2008-09-20",
+      "nationality": [
+        "Morocco",
+        "Belgium"
+      ],
+      "club": {
+        "id": "354",
+        "name": "KV Mechelen",
+        "crest": "https://tmssl.akamaized.net/images/wappen/head/354.png"
+      },
+      "date": "2026-08-25",
+      "fee": 3000000,
+      "feeNote": null,
+      "marketValueAtTransfer": 4000000,
+      "percent": null,
+      "percentNote": null,
+      "rightsSource": null,
+      "type": "Transferência",
+      "contractUntil": "2031-06-30",
+      "pending": false,
+      "url": "https://www.transfermarkt.pt/moncef-zekri/transfers/spieler/1263687/transfer_id/6534006"
+    },
+    {
+      "tm_id": "956920",
+      "name": "Nestory Irankunda",
+      "photo": "https://img.a.transfermarkt.technology/portrait/big/956920-1739808530.jpg",
+      "position": "Left Winger",
+      "dateOfBirth": "2006-02-09",
+      "nationality": [
+        "Australia",
+        "Tanzania"
+      ],
+      "club": {
+        "id": "1010",
+        "name": "Watford",
+        "crest": "https://tmssl.akamaized.net/images/wappen/head/1010.png"
+      },
+      "date": "2026-08-15",
+      "fee": 15000000,
+      "feeNote": null,
+      "marketValueAtTransfer": 10000000,
+      "percent": null,
+      "percentNote": null,
+      "rightsSource": null,
+      "type": "Transferência",
+      "contractUntil": "2031-06-30",
+      "pending": false,
+      "url": "https://www.transfermarkt.pt/nestory-irankunda/transfers/spieler/956920/transfer_id/6506976"
+    },
+    {
+      "tm_id": "1191154",
+      "name": "Ibrahima Ba",
+      "photo": "https://img.a.transfermarkt.technology/portrait/big/1191154-1758311322.jpg",
+      "position": "Centre-Back",
+      "dateOfBirth": "2005-05-26",
+      "nationality": [
+        "Senegal"
+      ],
+      "club": {
+        "id": "3329",
+        "name": "Famalicão",
+        "crest": "https://tmssl.akamaized.net/images/wappen/head/3329.png"
+      },
+      "date": "2026-07-22",
+      "fee": 21250000,
+      "feeNote": null,
+      "marketValueAtTransfer": 12000000,
+      "percent": null,
+      "percentNote": null,
+      "rightsSource": null,
+      "type": "Transferência",
+      "contractUntil": "2031-06-30",
+      "pending": false,
+      "url": "https://www.transfermarkt.pt/ibrahima-ba/transfers/spieler/1191154/transfer_id/6448661"
+    },
+    {
+      "tm_id": "1135611",
+      "name": "Jesse Derry",
+      "photo": "https://img.a.transfermarkt.technology/portrait/big/1135611-1750021366.jpg",
+      "position": "Left Winger",
+      "dateOfBirth": "2007-06-30",
+      "nationality": [
+        "England"
+      ],
+      "club": {
+        "id": "9250",
+        "name": "Chelsea U21",
+        "crest": "https://tmssl.akamaized.net/images/wappen/head/9250.png"
+      },
+      "date": "2026-07-11",
+      "fee": null,
+      "feeNote": null,
+      "marketValueAtTransfer": 2000000,
+      "percent": null,
+      "percentNote": null,
+      "rightsSource": null,
+      "type": "Empréstimo",
+      "contractUntil": "2027-06-30",
+      "pending": false,
+      "url": "https://www.transfermarkt.pt/jesse-derry/transfers/spieler/1135611/transfer_id/6420409"
+    },
+    {
+      "tm_id": "848875",
+      "name": "Diego Callai",
+      "photo": "https://img.a.transfermarkt.technology/portrait/big/848875-1693591996.jpg",
+      "position": "Goalkeeper",
+      "dateOfBirth": "2004-07-18",
+      "nationality": [
+        "Brazil",
+        "Portugal"
+      ],
+      "club": {
+        "id": "10949",
+        "name": "Sporting B",
+        "crest": "https://tmssl.akamaized.net/images/wappen/head/10949.png"
+      },
+      "date": "2026-07-01",
+      "fee": null,
+      "feeNote": null,
+      "marketValueAtTransfer": 1500000,
+      "percent": null,
+      "percentNote": null,
+      "rightsSource": null,
+      "type": "Promovido",
+      "contractUntil": "2030-06-30",
+      "pending": false,
+      "url": "https://www.transfermarkt.pt/diego-callai/transfers/spieler/848875/transfer_id/6501701"
+    },
+    {
+      "tm_id": "1086722",
+      "name": "Rodrigo Dias",
+      "photo": "https://img.a.transfermarkt.technology/portrait/big/1086722-1778681325.jpeg",
+      "position": "Left-Back",
+      "dateOfBirth": "2005-07-12",
+      "nationality": [
+        "Portugal"
+      ],
+      "club": {
+        "id": "10949",
+        "name": "Sporting B",
+        "crest": "https://tmssl.akamaized.net/images/wappen/head/10949.png"
+      },
+      "date": "2026-07-01",
+      "fee": null,
+      "feeNote": null,
+      "marketValueAtTransfer": 1300000,
+      "percent": null,
+      "percentNote": null,
+      "rightsSource": null,
+      "type": "Promovido",
+      "contractUntil": "2028-06-30",
+      "pending": false,
+      "url": "https://www.transfermarkt.pt/rodrigo-dias/transfers/spieler/1086722/transfer_id/6501884"
+    },
+    {
+      "tm_id": "466801",
+      "name": "Sergi Altimira",
+      "photo": "https://img.a.transfermarkt.technology/portrait/big/466801-1744375696.jpg",
+      "position": "Defensive Midfield",
+      "dateOfBirth": "2001-08-25",
+      "nationality": [
+        "Spain"
+      ],
+      "club": {
+        "id": "150",
+        "name": "Betis",
+        "crest": "https://tmssl.akamaized.net/images/wappen/head/150.png"
+      },
+      "date": "2026-07-01",
+      "fee": 18250000,
+      "feeNote": null,
+      "marketValueAtTransfer": 20000000,
+      "percent": null,
+      "percentNote": null,
+      "rightsSource": null,
+      "type": "Transferência",
+      "contractUntil": "2031-06-30",
+      "pending": false,
+      "url": "https://www.transfermarkt.pt/sergi-altimira/transfers/spieler/466801/transfer_id/6391118"
+    },
+    {
+      "tm_id": "685657",
+      "name": "Silas Andersen",
+      "photo": "https://img.a.transfermarkt.technology/portrait/big/685657-1723460472.jpg",
+      "position": "Defensive Midfield",
+      "dateOfBirth": "2004-06-13",
+      "nationality": [
+        "Denmark"
+      ],
+      "club": {
+        "id": "1109",
+        "name": "Häcken",
+        "crest": "https://tmssl.akamaized.net/images/wappen/head/1109.png"
+      },
+      "date": "2026-07-01",
+      "fee": 7250000,
+      "feeNote": null,
+      "marketValueAtTransfer": 7000000,
+      "percent": null,
+      "percentNote": null,
+      "rightsSource": null,
+      "type": "Transferência",
+      "contractUntil": "2031-06-30",
+      "pending": false,
+      "url": "https://www.transfermarkt.pt/silas-andersen/transfers/spieler/685657/transfer_id/6346062"
+    },
+    {
+      "tm_id": "924349",
+      "name": "Issa Doumbia",
+      "photo": "https://img.a.transfermarkt.technology/portrait/big/924349-1730186334.jpg",
+      "position": "Central Midfield",
+      "dateOfBirth": "2003-10-16",
+      "nationality": [
+        "Italy",
+        "Cote d'Ivoire"
+      ],
+      "club": {
+        "id": "607",
+        "name": "Venezia",
+        "crest": "https://tmssl.akamaized.net/images/wappen/head/607.png"
+      },
+      "date": "2026-07-01",
+      "fee": 20526316,
+      "feeNote": null,
+      "marketValueAtTransfer": 20000000,
+      "percent": null,
+      "percentNote": null,
+      "rightsSource": null,
+      "type": "Transferência",
+      "contractUntil": "2031-06-30",
+      "pending": false,
+      "url": "https://www.transfermarkt.pt/issa-doumbia/transfers/spieler/924349/transfer_id/6334000"
+    },
+    {
+      "tm_id": "816135",
+      "name": "Pedro Lima",
+      "photo": "https://img.a.transfermarkt.technology/portrait/big/816135-1670964723.jpg",
+      "position": "Central Midfield",
+      "dateOfBirth": "2003-03-27",
+      "nationality": [
+        "Brazil"
+      ],
+      "club": {
+        "id": "110302",
+        "name": "AFS ",
+        "crest": "https://tmssl.akamaized.net/images/wappen/head/110302.png"
+      },
+      "date": "2026-07-01",
+      "fee": 4000000,
+      "feeNote": null,
+      "marketValueAtTransfer": 3000000,
+      "percent": null,
+      "percentNote": null,
+      "rightsSource": null,
+      "type": "Transferência",
+      "contractUntil": "2031-06-30",
+      "pending": false,
+      "url": "https://www.transfermarkt.pt/pedro-lima/transfers/spieler/816135/transfer_id/6328914"
+    },
+    {
+      "tm_id": "606752",
+      "name": "Rodrigo Zalazar",
+      "photo": "https://img.a.transfermarkt.technology/portrait/big/606752-1789030887.jpg",
+      "position": "Attacking Midfield",
+      "dateOfBirth": "1999-08-12",
+      "nationality": [
+        "Uruguay",
+        "Spain"
+      ],
+      "club": {
+        "id": "1075",
+        "name": "Braga",
+        "crest": "https://tmssl.akamaized.net/images/wappen/head/1075.png"
+      },
+      "date": "2026-07-01",
+      "fee": 30000000,
+      "feeNote": null,
+      "marketValueAtTransfer": 30000000,
+      "percent": null,
+      "percentNote": null,
+      "rightsSource": null,
+      "type": "Transferência",
+      "contractUntil": "2031-06-30",
+      "pending": false,
+      "url": "https://www.transfermarkt.pt/rodrigo-zalazar/transfers/spieler/606752/transfer_id/6312429"
+    },
+    {
+      "tm_id": "1294120",
+      "name": "Flávio Gonçalves",
+      "photo": "https://img.a.transfermarkt.technology/portrait/big/1294120-1789031477.jpg",
+      "position": "Left Winger",
+      "dateOfBirth": "2007-05-30",
+      "nationality": [
+        "Portugal",
+        "France"
+      ],
+      "club": {
+        "id": "10949",
+        "name": "Sporting B",
+        "crest": "https://tmssl.akamaized.net/images/wappen/head/10949.png"
+      },
+      "date": "2026-07-01",
+      "fee": null,
+      "feeNote": null,
+      "marketValueAtTransfer": 2200000,
+      "percent": null,
+      "percentNote": null,
+      "rightsSource": null,
+      "type": "Promovido",
+      "contractUntil": "2030-06-30",
+      "pending": false,
+      "url": "https://www.transfermarkt.pt/flavio-goncalves/transfers/spieler/1294120/transfer_id/6502126"
+    }
+  ],
+  "outs": [
+    {
+      "tm_id": "461943",
+      "name": "Daniel Bragança",
+      "photo": "https://img.a.transfermarkt.technology/portrait/big/461943-1765306925.jpg",
+      "position": "Central Midfield",
+      "dateOfBirth": "1999-05-27",
+      "nationality": [
+        "Portugal"
+      ],
+      "club": {
+        "id": "416",
+        "name": "Torino",
+        "crest": "https://tmssl.akamaized.net/images/wappen/head/416.png"
+      },
+      "date": "2026-09-01",
+      "fee": 1000000,
+      "feeNote": null,
+      "marketValueAtTransfer": 12000000,
+      "percent": null,
+      "percentNote": null,
+      "rightsSource": null,
+      "type": "Empréstimo",
+      "contractUntil": "2027-06-30",
+      "pending": false,
+      "url": "https://www.transfermarkt.pt/daniel-braganca/transfers/spieler/461943/transfer_id/6557314"
+    },
+    {
+      "tm_id": "426620",
+      "name": "Pedro Gonçalves",
+      "photo": "https://img.a.transfermarkt.technology/portrait/big/426620-1759778826.jpg",
+      "position": "Left Winger",
+      "dateOfBirth": "1998-06-28",
+      "nationality": [
+        "Portugal"
+      ],
+      "club": {
+        "id": "430",
+        "name": "Fiorentina",
+        "crest": "https://tmssl.akamaized.net/images/wappen/head/430.png"
+      },
+      "date": "2026-09-01",
+      "fee": 2500000,
+      "feeNote": null,
+      "marketValueAtTransfer": 25000000,
+      "percent": null,
+      "percentNote": null,
+      "rightsSource": null,
+      "type": "Empréstimo",
+      "contractUntil": "2027-06-30",
+      "pending": false,
+      "url": "https://www.transfermarkt.pt/pedro-goncalves/transfers/spieler/426620/transfer_id/6557406"
+    },
+    {
+      "tm_id": "329813",
+      "name": "João Virgínia",
+      "photo": "https://img.a.transfermarkt.technology/portrait/big/329813-1773786854.jpg",
+      "position": "Goalkeeper",
+      "dateOfBirth": "1999-10-10",
+      "nationality": [
+        "Portugal"
+      ],
+      "club": {
+        "id": "543",
+        "name": "Wolves",
+        "crest": "https://tmssl.akamaized.net/images/wappen/head/543.png"
+      },
+      "date": "2026-08-27",
+      "fee": 1500000,
+      "feeNote": null,
+      "marketValueAtTransfer": 800000,
+      "percent": null,
+      "percentNote": null,
+      "rightsSource": null,
+      "type": "Transferência",
+      "contractUntil": "2029-06-30",
+      "pending": false,
+      "url": "https://www.transfermarkt.pt/joao-virginia/transfers/spieler/329813/transfer_id/6539089"
+    },
+    {
+      "tm_id": "405564",
+      "name": "Giorgi Kochorashvili",
+      "photo": "https://img.a.transfermarkt.technology/portrait/big/405564-1759133137.jpg",
+      "position": "Central Midfield",
+      "dateOfBirth": "1999-06-29",
+      "nationality": [
+        "Georgia"
+      ],
+      "club": {
+        "id": "368",
+        "name": "Sevilha FC",
+        "crest": "https://tmssl.akamaized.net/images/wappen/head/368.png"
+      },
+      "date": "2026-08-21",
+      "fee": 4500000,
+      "feeNote": null,
+      "marketValueAtTransfer": 4000000,
+      "percent": null,
+      "percentNote": null,
+      "rightsSource": null,
+      "type": "Transferência",
+      "contractUntil": "2030-06-30",
+      "pending": false,
+      "url": "https://www.transfermarkt.pt/giorgi-kochorashvili/transfers/spieler/405564/transfer_id/6523941"
+    },
+    {
+      "tm_id": "974982",
+      "name": "Ousmane Diomande",
+      "photo": "https://img.a.transfermarkt.technology/portrait/big/974982-1759778940.jpg",
+      "position": "Centre-Back",
+      "dateOfBirth": "2003-12-04",
+      "nationality": [
+        "Cote d'Ivoire"
+      ],
+      "club": {
+        "id": "703",
+        "name": "Nott'm Forest",
+        "crest": "https://tmssl.akamaized.net/images/wappen/head/703.png"
+      },
+      "date": "2026-08-11",
+      "fee": 40000000,
+      "feeNote": null,
+      "marketValueAtTransfer": 42000000,
+      "percent": null,
+      "percentNote": null,
+      "rightsSource": null,
+      "type": "Transferência",
+      "contractUntil": "2030-06-30",
+      "pending": false,
+      "url": "https://www.transfermarkt.pt/ousmane-diomande/transfers/spieler/974982/transfer_id/6495053"
+    },
+    {
+      "tm_id": "666971",
+      "name": "Souleymane Faye",
+      "photo": "https://img.a.transfermarkt.technology/portrait/big/666971-1773786729.jpg",
+      "position": "Right Winger",
+      "dateOfBirth": "2003-02-08",
+      "nationality": [
+        "Senegal"
+      ],
+      "club": {
+        "id": "1158",
+        "name": "FC Lorient",
+        "crest": "https://tmssl.akamaized.net/images/wappen/head/1158.png"
+      },
+      "date": "2026-08-02",
+      "fee": null,
+      "feeNote": null,
+      "marketValueAtTransfer": 3000000,
+      "percent": null,
+      "percentNote": null,
+      "rightsSource": null,
+      "type": "Empréstimo",
+      "contractUntil": "2027-06-30",
+      "pending": false,
+      "url": "https://www.transfermarkt.pt/souleymane-faye/transfers/spieler/666971/transfer_id/6479882"
+    },
+    {
+      "tm_id": "314944",
+      "name": "Ricardo Mangas",
+      "photo": "https://img.a.transfermarkt.technology/portrait/big/314944-1765307316.jpg",
+      "position": "Left-Back",
+      "dateOfBirth": "1998-03-19",
+      "nationality": [
+        "Portugal"
+      ],
+      "club": {
+        "id": "2919",
+        "name": "Monza",
+        "crest": "https://tmssl.akamaized.net/images/wappen/head/2919.png"
+      },
+      "date": "2026-07-24",
+      "fee": null,
+      "feeNote": null,
+      "marketValueAtTransfer": 2000000,
+      "percent": null,
+      "percentNote": null,
+      "rightsSource": null,
+      "type": "Empréstimo",
+      "contractUntil": "2027-06-30",
+      "pending": false,
+      "url": "https://www.transfermarkt.pt/ricardo-mangas/transfers/spieler/314944/transfer_id/6453483"
+    },
+    {
+      "tm_id": "524315",
+      "name": "Hidemasa Morita",
+      "photo": "https://img.a.transfermarkt.technology/portrait/big/524315-1765307094.jpg",
+      "position": "Central Midfield",
+      "dateOfBirth": "1995-05-10",
+      "nationality": [
+        "Japan"
+      ],
+      "club": {
+        "id": "3008",
+        "name": "Hull City",
+        "crest": "https://tmssl.akamaized.net/images/wappen/head/3008.png"
+      },
+      "date": "2026-07-24",
+      "fee": null,
+      "feeNote": null,
+      "marketValueAtTransfer": 8000000,
+      "percent": null,
+      "percentNote": null,
+      "rightsSource": null,
+      "type": "Transferência",
+      "contractUntil": "2028-06-30",
+      "pending": false,
+      "url": "https://www.transfermarkt.pt/hidemasa-morita/transfers/spieler/524315/transfer_id/6454607"
+    },
+    {
+      "tm_id": "412669",
+      "name": "Francisco Trincão",
+      "photo": "https://img.a.transfermarkt.technology/portrait/big/412669-1739308729.jpg",
+      "position": "Right Winger",
+      "dateOfBirth": "1999-12-29",
+      "nationality": [
+        "Portugal"
+      ],
+      "club": {
+        "id": "18487",
+        "name": "Al-Ahli",
+        "crest": "https://tmssl.akamaized.net/images/wappen/head/18487.png"
+      },
+      "date": "2026-07-22",
+      "fee": 39350000,
+      "feeNote": null,
+      "marketValueAtTransfer": 40000000,
+      "percent": null,
+      "percentNote": null,
+      "rightsSource": null,
+      "type": "Transferência",
+      "contractUntil": "2030-06-30",
+      "pending": false,
+      "url": "https://www.transfermarkt.pt/francisco-trincao/transfers/spieler/412669/transfer_id/6437777"
+    },
+    {
+      "tm_id": "461496",
+      "name": "Morten Hjulmand",
+      "photo": "https://img.a.transfermarkt.technology/portrait/big/461496-1725633200.jpg",
+      "position": "Defensive Midfield",
+      "dateOfBirth": "1999-06-25",
+      "nationality": [
+        "Denmark"
+      ],
+      "club": {
+        "id": "13",
+        "name": "Atlético",
+        "crest": "https://tmssl.akamaized.net/images/wappen/head/13.png"
+      },
+      "date": "2026-07-11",
+      "fee": 40000000,
+      "feeNote": null,
+      "marketValueAtTransfer": 45000000,
+      "percent": null,
+      "percentNote": null,
+      "rightsSource": null,
+      "type": "Transferência",
+      "contractUntil": "2031-06-30",
+      "pending": false,
+      "url": "https://www.transfermarkt.pt/morten-hjulmand/transfers/spieler/461496/transfer_id/6419261"
+    },
+    {
+      "tm_id": "478317",
+      "name": "Diogo Travassos",
+      "photo": "https://img.a.transfermarkt.technology/portrait/big/478317-1743698526.jpg",
+      "position": "Right-Back",
+      "dateOfBirth": "2004-03-31",
+      "nationality": [
+        "Portugal"
+      ],
+      "club": {
+        "id": "1075",
+        "name": "Braga",
+        "crest": "https://tmssl.akamaized.net/images/wappen/head/1075.png"
+      },
+      "date": "2026-07-01",
+      "fee": 5500000,
+      "feeNote": null,
+      "marketValueAtTransfer": 6000000,
+      "percent": null,
+      "percentNote": null,
+      "rightsSource": null,
+      "type": "Transferência",
+      "contractUntil": "2031-06-30",
+      "pending": false,
+      "url": "https://www.transfermarkt.pt/diogo-travassos/transfers/spieler/478317/transfer_id/6324195"
+    },
+    {
+      "tm_id": "830365",
+      "name": "Alisson Santos",
+      "photo": "https://img.a.transfermarkt.technology/portrait/big/830365-1765306584.jpg",
+      "position": "Left Winger",
+      "dateOfBirth": "2002-09-27",
+      "nationality": [
+        "Brazil",
+        "Tunisia"
+      ],
+      "club": {
+        "id": "6195",
+        "name": "Nápoles",
+        "crest": "https://tmssl.akamaized.net/images/wappen/head/6195.png"
+      },
+      "date": "2026-07-01",
+      "fee": 17800000,
+      "feeNote": null,
+      "marketValueAtTransfer": 28000000,
+      "percent": null,
+      "percentNote": null,
+      "rightsSource": null,
+      "type": "Transferência",
+      "contractUntil": "2031-06-30",
+      "pending": false,
+      "url": "https://www.transfermarkt.pt/alisson-santos/transfers/spieler/830365/transfer_id/6339595"
+    },
+    {
+      "tm_id": "1138758",
+      "name": "Geovany Quenda",
+      "photo": "https://img.a.transfermarkt.technology/portrait/big/1138758-1761232238.jpg",
+      "position": "Right Winger",
+      "dateOfBirth": "2007-04-30",
+      "nationality": [
+        "Portugal",
+        "Guinea-Bissau"
+      ],
+      "club": {
+        "id": "631",
+        "name": "Chelsea",
+        "crest": "https://tmssl.akamaized.net/images/wappen/head/631.png"
+      },
+      "date": "2026-07-01",
+      "fee": 50778000,
+      "feeNote": null,
+      "marketValueAtTransfer": 42000000,
+      "percent": null,
+      "percentNote": null,
+      "rightsSource": null,
+      "type": "Transferência",
+      "contractUntil": "2034-06-30",
+      "pending": false,
+      "url": "https://www.transfermarkt.pt/geovany-quenda/transfers/spieler/1138758/transfer_id/5577631"
+    }
+  ],
+  "rumors": [
+    {
+      "title": "A baixa para o clássico, o alvo do Lyon que acabou no Sporting e o papel de Doumbia: o que disse Paulo Fonseca",
+      "url": "https://www.record.pt/futebol/futebol-nacional/liga-betclic/sporting/detalhe/em-direto-siga-a-conferencia-de-paulo-fonseca-de-antevisao-ao-jogo-com-o-fc-porto?ref=Sporting_BucketDestaquesPrincipais",
+      "source": "Record",
+      "image": "https://cdn.record.pt/images//2026-11/img_1200x721uu2026-11-28-10-18-54-2478070-im-639314581680741731.jpg",
+      "direction": "saida",
+      "players": [
+        "Issa Doumbia"
+      ],
+      "summary": "Duelo frente ao FC Porto está marcado para as 20h30 de domingo no Estádio do Dragão",
+      "seen": 1796051940,
+      "published": null
+    },
+    {
+      "title": "Em Itália revelam pormenores sobre o interesse do Milan e da Roma em Ioannidis",
+      "url": "https://www-ojogo-pt.translate.goog/futebol/artigo/em-italia-revelam-pormenores-sobre-o-interesse-do-milan-e-da-roma-em-ioannidis/18153395?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
+      "source": "O Jogo",
+      "image": "https://staticx.noticiasilimitadas.pt/oj/d1cc166f-2b59-4161-b193-e2fe4ea81543_1200x675.jpg",
+      "direction": "saida",
+      "players": [
+        "Fotis Ioannidis"
+      ],
+      "summary": "Milan, de Rúben Amorim, e Roma, de Rodrigo Mora, estarão de olho em Fotis Ioannidis, avançado do Sporting",
+      "seen": 1796051940,
+      "published": 1795897440
+    }
+  ],
+  "players": [
+    {
+      "tm_id": "234811",
+      "fotmob_id": 361717,
+      "name": "Rui Silva",
+      "marketValue": 5000000,
+      "marketValueDate": "2026-09-29",
+      "marketValuePrevious": 7000000,
+      "marketValueHighest": 15000000,
+      "contractUntil": "2028-06-30",
+      "joined": "2025-07-01",
+      "tm_url": "https://www.transfermarkt.pt/rui-silva/profil/spieler/234811",
+      "injuries": [
+        {
+          "season": "25/26",
+          "injury": "Hand injury",
+          "from": "2025-09-12",
+          "until": "2025-09-19",
+          "days": 8,
+          "gamesMissed": 2
+        },
+        {
+          "season": "20/21",
+          "injury": "Corona virus",
+          "from": "2020-11-06",
+          "until": "2020-11-09",
+          "days": 4,
+          "gamesMissed": 1
+        },
+        {
+          "season": "19/20",
+          "injury": "Groin injury",
+          "from": "2020-06-25",
+          "until": "2020-07-03",
+          "days": 9,
+          "gamesMissed": 2
+        }
+      ],
+      "injuriesChecked": "2026-11-30"
+    },
+    {
+      "tm_id": "964590",
+      "fotmob_id": 1320169,
+      "name": "Kaique Pereira",
+      "marketValue": 4000000,
+      "marketValueDate": "2026-09-29",
+      "marketValuePrevious": 2000000,
+      "marketValueHighest": 4000000,
+      "contractUntil": "2031-06-30",
+      "joined": "2026-08-29",
+      "tm_url": "https://www.transfermarkt.pt/kaique-pereira/profil/spieler/964590",
+      "injuries": [
+        {
+          "season": "24/25",
+          "injury": "Forearm fracture",
+          "from": "2024-07-12",
+          "until": "2024-10-31",
+          "days": 112,
+          "gamesMissed": 11
+        }
+      ],
+      "injuriesChecked": "2026-11-30"
+    },
+    {
+      "tm_id": "848875",
+      "fotmob_id": 1282449,
+      "name": "Diego Callai",
+      "marketValue": 1500000,
+      "marketValueDate": "2026-06-24",
+      "marketValuePrevious": 1200000,
+      "marketValueHighest": 1500000,
+      "contractUntil": "2030-06-30",
+      "joined": "2026-07-01",
+      "tm_url": "https://www.transfermarkt.pt/diego-callai/profil/spieler/848875",
+      "injuries": [],
+      "injuriesChecked": "2026-11-30"
+    },
+    {
+      "tm_id": "548193",
+      "fotmob_id": 1232172,
+      "name": "Zeno Debast",
+      "marketValue": 25000000,
+      "marketValueDate": "2026-09-29",
+      "marketValuePrevious": 28000000,
+      "marketValueHighest": 30000000,
+      "contractUntil": "2029-06-30",
+      "joined": "2024-07-04",
+      "tm_url": "https://www.transfermarkt.pt/zeno-debast/profil/spieler/548193",
+      "injuries": [
+        {
+          "season": "26/27",
+          "injury": "Muscle injury",
+          "from": "2026-10-06",
+          "until": "2026-11-28",
+          "days": 54,
+          "gamesMissed": 10
+        },
+        {
+          "season": "25/26",
+          "injury": "Hamstring muscle injury",
+          "from": "2026-05-10",
+          "until": "2026-07-05",
+          "days": 57,
+          "gamesMissed": 9
+        },
+        {
+          "season": "25/26",
+          "injury": "Knee injury",
+          "from": "2026-01-25",
+          "until": "2026-03-16",
+          "days": 51,
+          "gamesMissed": 8
+        },
+        {
+          "season": "25/26",
+          "injury": "Knee injury",
+          "from": "2025-10-22",
+          "until": "2026-01-14",
+          "days": 85,
+          "gamesMissed": 18
+        },
+        {
+          "season": "23/24",
+          "injury": "Calf injury",
+          "from": "2023-08-10",
+          "until": "2023-08-17",
+          "days": 8,
+          "gamesMissed": 1
+        },
+        {
+          "season": "22/23",
+          "injury": "Muscle injury",
+          "from": "2023-02-22",
+          "until": "2023-02-25",
+          "days": 4,
+          "gamesMissed": 1
+        },
+        {
+          "season": "22/23",
+          "injury": "Ankle injury",
+          "from": "2022-12-26",
+          "until": "2023-01-07",
+          "days": 13,
+          "gamesMissed": 0
+        },
+        {
+          "season": "22/23",
+          "injury": "Ankle injury",
+          "from": "2022-10-23",
+          "until": "2022-10-28",
+          "days": 6,
+          "gamesMissed": 1
+        },
+        {
+          "season": "21/22",
+          "injury": "Foot injury",
+          "from": "2022-03-01",
+          "until": "2022-05-31",
+          "days": 92,
+          "gamesMissed": 13
+        }
+      ],
+      "injuriesChecked": "2026-11-30"
+    },
+    {
+      "tm_id": "546186",
+      "fotmob_id": 1119687,
+      "name": "Georgios Vagiannidis",
+      "marketValue": 6000000,
+      "marketValueDate": "2026-09-29",
+      "marketValuePrevious": 8000000,
+      "marketValueHighest": 12000000,
+      "contractUntil": "2030-06-30",
+      "joined": "2025-08-06",
+      "tm_url": "https://www.transfermarkt.pt/georgios-vagiannidis/profil/spieler/546186",
+      "injuries": [
+        {
+          "season": "26/27",
+          "injury": "unknown injury",
+          "from": "2026-09-27",
+          "until": "2026-10-08",
+          "days": 12,
+          "gamesMissed": 2
+        },
+        {
+          "season": "25/26",
+          "injury": "unknown injury",
+          "from": "2026-05-06",
+          "until": "2026-05-13",
+          "days": 8,
+          "gamesMissed": 1
+        },
+        {
+          "season": "24/25",
+          "injury": "Muscle strain",
+          "from": "2025-02-28",
+          "until": "2025-03-05",
+          "days": 6,
+          "gamesMissed": 1
+        },
+        {
+          "season": "24/25",
+          "injury": "muscular problems",
+          "from": "2024-08-06",
+          "until": "2024-08-12",
+          "days": 7,
+          "gamesMissed": 1
+        },
+        {
+          "season": "23/24",
+          "injury": "bruise",
+          "from": "2024-01-29",
+          "until": "2024-02-08",
+          "days": 11,
+          "gamesMissed": 2
+        },
+        {
+          "season": "23/24",
+          "injury": "Muscle injury",
+          "from": "2023-09-03",
+          "until": "2023-10-03",
+          "days": 31,
+          "gamesMissed": 5
+        },
+        {
+          "season": "21/22",
+          "injury": "Hand injury",
+          "from": "2022-01-13",
+          "until": "2022-02-07",
+          "days": 26,
+          "gamesMissed": 11
+        }
+      ],
+      "injuriesChecked": "2026-11-30"
+    },
+    {
+      "tm_id": "1263687",
+      "fotmob_id": 1755850,
+      "name": "Moncef Zekri",
+      "marketValue": 4000000,
+      "marketValueDate": "2026-06-04",
+      "marketValuePrevious": 4000000,
+      "marketValueHighest": 4000000,
+      "contractUntil": "2031-06-30",
+      "joined": "2026-08-25",
+      "tm_url": "https://www.transfermarkt.pt/moncef-zekri/profil/spieler/1263687",
+      "injuries": [
+        {
+          "season": "25/26",
+          "injury": "Ankle injury",
+          "from": "2026-03-15",
+          "until": "2026-06-15",
+          "days": 93,
+          "gamesMissed": 11
+        },
+        {
+          "season": "25/26",
+          "injury": "unknown injury",
+          "from": "2026-01-12",
+          "until": "2026-02-03",
+          "days": 23,
+          "gamesMissed": 3
+        }
+      ],
+      "injuriesChecked": "2026-11-30"
+    },
+    {
+      "tm_id": "572675",
+      "fotmob_id": 1031656,
+      "name": "Maxi Araújo",
+      "marketValue": 40000000,
+      "marketValueDate": "2026-07-22",
+      "marketValuePrevious": 35000000,
+      "marketValueHighest": 40000000,
+      "contractUntil": "2030-06-30",
+      "joined": "2024-08-27",
+      "tm_url": "https://www.transfermarkt.pt/maxi-araujo/profil/spieler/572675",
+      "injuries": [
+        {
+          "season": "25/26",
+          "injury": "Muscle injury",
+          "from": "2025-08-09",
+          "until": "2025-09-12",
+          "days": 35,
+          "gamesMissed": 5
+        },
+        {
+          "season": "23/24",
+          "injury": "Ankle injury",
+          "from": "2023-11-18",
+          "until": "2023-12-31",
+          "days": 44,
+          "gamesMissed": 1
+        },
+        {
+          "season": "18/19",
+          "injury": "Meniscus injury",
+          "from": "2019-03-01",
+          "until": "2019-04-29",
+          "days": 60,
+          "gamesMissed": 12
+        }
+      ],
+      "injuriesChecked": "2026-11-30"
+    },
+    {
+      "tm_id": "946883",
+      "fotmob_id": 1325998,
+      "name": "Iván Fresneda",
+      "marketValue": 20000000,
+      "marketValueDate": "2026-09-29",
+      "marketValuePrevious": 15000000,
+      "marketValueHighest": 20000000,
+      "contractUntil": "2028-06-30",
+      "joined": "2023-08-30",
+      "tm_url": "https://www.transfermarkt.pt/ivan-fresneda/profil/spieler/946883",
+      "injuries": [
+        {
+          "season": "25/26",
+          "injury": "Muscle injury",
+          "from": "2026-04-12",
+          "until": "2026-06-30",
+          "days": 80,
+          "gamesMissed": 9
+        },
+        {
+          "season": "23/24",
+          "injury": "Shoulder injury",
+          "from": "2023-11-18",
+          "until": "2024-02-11",
+          "days": 86,
+          "gamesMissed": 15
+        },
+        {
+          "season": "22/23",
+          "injury": "Hamstring injury",
+          "from": "2022-10-15",
+          "until": "2022-10-27",
+          "days": 13,
+          "gamesMissed": 4
+        },
+        {
+          "season": "21/22",
+          "injury": "Shoulder injury",
+          "from": "2022-02-11",
+          "until": "2022-03-01",
+          "days": 19,
+          "gamesMissed": 6
+        },
+        {
+          "season": "21/22",
+          "injury": "Corona virus",
+          "from": "2022-01-12",
+          "until": "2022-01-19",
+          "days": 8,
+          "gamesMissed": 0
+        }
+      ],
+      "injuriesChecked": "2026-11-30"
+    },
+    {
+      "tm_id": "549006",
+      "fotmob_id": 1165710,
+      "name": "Gonçalo Inácio",
+      "marketValue": 35000000,
+      "marketValueDate": "2026-09-29",
+      "marketValuePrevious": 40000000,
+      "marketValueHighest": 45000000,
+      "contractUntil": "2030-06-30",
+      "joined": "2020-07-01",
+      "tm_url": "https://www.transfermarkt.pt/goncalo-inacio/profil/spieler/549006",
+      "injuries": [
+        {
+          "season": "25/26",
+          "injury": "sprain",
+          "from": "2026-04-23",
+          "until": "2026-05-03",
+          "days": 11,
+          "gamesMissed": 2
+        },
+        {
+          "season": "24/25",
+          "injury": "unknown injury",
+          "from": "2024-12-10",
+          "until": "2025-01-06",
+          "days": 28,
+          "gamesMissed": 6
+        },
+        {
+          "season": "24/25",
+          "injury": "unknown injury",
+          "from": "2024-11-02",
+          "until": "2024-11-07",
+          "days": 6,
+          "gamesMissed": 1
+        },
+        {
+          "season": "24/25",
+          "injury": "minor knock",
+          "from": "2024-10-07",
+          "until": "2024-10-13",
+          "days": 7,
+          "gamesMissed": 1
+        },
+        {
+          "season": "24/25",
+          "injury": "unknown injury",
+          "from": "2024-09-18",
+          "until": "2024-09-25",
+          "days": 8,
+          "gamesMissed": 1
+        },
+        {
+          "season": "23/24",
+          "injury": "Thigh problems",
+          "from": "2024-02-26",
+          "until": "2024-03-08",
+          "days": 12,
+          "gamesMissed": 3
+        },
+        {
+          "season": "21/22",
+          "injury": "flu",
+          "from": "2022-03-13",
+          "until": "2022-03-16",
+          "days": 4,
+          "gamesMissed": 1
+        },
+        {
+          "season": "21/22",
+          "injury": "unknown injury",
+          "from": "2021-09-16",
+          "until": "2021-10-08",
+          "days": 23,
+          "gamesMissed": 4
+        },
+        {
+          "season": "21/22",
+          "injury": "unknown injury",
+          "from": "2021-09-06",
+          "until": "2021-09-13",
+          "days": 8,
+          "gamesMissed": 1
+        },
+        {
+          "season": "20/21",
+          "injury": "unknown injury",
+          "from": "2021-04-10",
+          "until": "2021-04-14",
+          "days": 5,
+          "gamesMissed": 1
+        }
+      ],
+      "injuriesChecked": "2026-11-30"
+    },
+    {
+      "tm_id": "1086722",
+      "fotmob_id": 1703622,
+      "name": "Rodrigo Dias",
+      "marketValue": 1500000,
+      "marketValueDate": "2026-09-29",
+      "marketValuePrevious": 1300000,
+      "marketValueHighest": 1500000,
+      "contractUntil": "2028-06-30",
+      "joined": "2026-07-01",
+      "tm_url": "https://www.transfermarkt.pt/rodrigo-dias/profil/spieler/1086722",
+      "injuries": [],
+      "injuriesChecked": "2026-11-30"
+    },
+    {
+      "tm_id": "1191154",
+      "fotmob_id": 1609327,
+      "name": "Ibrahima Ba",
+      "marketValue": 20000000,
+      "marketValueDate": "2026-09-29",
+      "marketValuePrevious": 12000000,
+      "marketValueHighest": 20000000,
+      "contractUntil": "2031-06-30",
+      "joined": "2026-07-22",
+      "tm_url": "https://www.transfermarkt.pt/ibrahima-ba/profil/spieler/1191154",
+      "injuries": [],
+      "injuriesChecked": "2026-11-30"
+    },
+    {
+      "tm_id": "1294105",
+      "fotmob_id": 1712326,
+      "name": "Salvador Blopa",
+      "marketValue": 2500000,
+      "marketValueDate": "2026-05-28",
+      "marketValuePrevious": 2500000,
+      "marketValueHighest": 2500000,
+      "contractUntil": "2030-06-30",
+      "joined": null,
+      "tm_url": "https://www.transfermarkt.pt/salvador-blopa/profil/spieler/1294105",
+      "injuries": [
+        {
+          "season": "26/27",
+          "injury": "Muscle injury",
+          "from": "2026-07-01",
+          "until": "2026-10-09",
+          "days": 101,
+          "gamesMissed": 6
+        },
+        {
+          "season": "25/26",
+          "injury": "Calf injury",
+          "from": "2026-01-01",
+          "until": "2026-02-06",
+          "days": 37,
+          "gamesMissed": 14
+        }
+      ],
+      "injuriesChecked": "2026-11-30"
+    },
+    {
+      "tm_id": "504073",
+      "fotmob_id": 1156380,
+      "name": "Eduardo Quaresma",
+      "marketValue": 17000000,
+      "marketValueDate": "2026-05-28",
+      "marketValuePrevious": 15000000,
+      "marketValueHighest": 18000000,
+      "contractUntil": "2031-06-30",
+      "joined": "2020-03-01",
+      "tm_url": "https://www.transfermarkt.pt/eduardo-quaresma/profil/spieler/504073",
+      "injuries": [
+        {
+          "season": "25/26",
+          "injury": "Broken cheekbone",
+          "from": "2026-01-08",
+          "until": "2026-01-26",
+          "days": 19,
+          "gamesMissed": 3
+        },
+        {
+          "season": "24/25",
+          "injury": "unknown injury",
+          "from": "2025-02-24",
+          "until": "2025-03-13",
+          "days": 18,
+          "gamesMissed": 3
+        },
+        {
+          "season": "24/25",
+          "injury": "muscular problems",
+          "from": "2025-01-13",
+          "until": "2025-02-01",
+          "days": 20,
+          "gamesMissed": 4
+        },
+        {
+          "season": "24/25",
+          "injury": "Ankle injury",
+          "from": "2024-11-24",
+          "until": "2024-12-06",
+          "days": 13,
+          "gamesMissed": 3
+        },
+        {
+          "season": "24/25",
+          "injury": "unknown injury",
+          "from": "2024-10-07",
+          "until": "2024-11-03",
+          "days": 28,
+          "gamesMissed": 7
+        },
+        {
+          "season": "24/25",
+          "injury": "unknown injury",
+          "from": "2024-09-16",
+          "until": "2024-09-25",
+          "days": 10,
+          "gamesMissed": 2
+        },
+        {
+          "season": "21/22",
+          "injury": "Corona virus",
+          "from": "2021-12-29",
+          "until": "2022-01-06",
+          "days": 9,
+          "gamesMissed": 1
+        },
+        {
+          "season": "20/21",
+          "injury": "Lumbar vertebra problems",
+          "from": "2020-10-12",
+          "until": "2020-10-26",
+          "days": 15,
+          "gamesMissed": 2
+        },
+        {
+          "season": "20/21",
+          "injury": "Corona virus",
+          "from": "2020-09-19",
+          "until": "2020-09-26",
+          "days": 8,
+          "gamesMissed": 1
+        }
+      ],
+      "injuriesChecked": "2026-11-30"
+    },
+    {
+      "tm_id": "685657",
+      "fotmob_id": 1425101,
+      "name": "Silas Andersen",
+      "marketValue": 7000000,
+      "marketValueDate": "2026-06-29",
+      "marketValuePrevious": 2000000,
+      "marketValueHighest": 7000000,
+      "contractUntil": "2031-06-30",
+      "joined": "2026-07-01",
+      "tm_url": "https://www.transfermarkt.pt/silas-andersen/profil/spieler/685657",
+      "injuries": [],
+      "injuriesChecked": "2026-11-30"
+    },
+    {
+      "tm_id": "466801",
+      "fotmob_id": 1310480,
+      "name": "Sergi Altimira",
+      "marketValue": 25000000,
+      "marketValueDate": "2026-09-29",
+      "marketValuePrevious": 20000000,
+      "marketValueHighest": 25000000,
+      "contractUntil": "2031-06-30",
+      "joined": "2026-07-01",
+      "tm_url": "https://www.transfermarkt.pt/sergi-altimira/profil/spieler/466801",
+      "injuries": [
+        {
+          "season": "25/26",
+          "injury": "Calf injury",
+          "from": "2026-05-13",
+          "until": "2026-05-31",
+          "days": 19,
+          "gamesMissed": 2
+        },
+        {
+          "season": "25/26",
+          "injury": "Stomach flu",
+          "from": "2025-11-22",
+          "until": "2025-11-25",
+          "days": 4,
+          "gamesMissed": 1
+        },
+        {
+          "season": "23/24",
+          "injury": "Muscle injury",
+          "from": "2024-02-25",
+          "until": "2024-03-17",
+          "days": 22,
+          "gamesMissed": 1
+        }
+      ],
+      "injuriesChecked": "2026-11-30"
+    },
+    {
+      "tm_id": "958937",
+      "fotmob_id": 1663855,
+      "name": "João Simões",
+      "marketValue": 15000000,
+      "marketValueDate": "2026-05-28",
+      "marketValuePrevious": 15000000,
+      "marketValueHighest": 15000000,
+      "contractUntil": "2030-06-30",
+      "joined": "2024-11-01",
+      "tm_url": "https://www.transfermarkt.pt/joao-simoes/profil/spieler/958937",
+      "injuries": [
+        {
+          "season": "25/26",
+          "injury": "Foot injury",
+          "from": "2026-04-20",
+          "until": "2026-09-13",
+          "days": 147,
+          "gamesMissed": 14
+        },
+        {
+          "season": "24/25",
+          "injury": "Metatarsal fracture",
+          "from": "2025-02-20",
+          "until": "2025-07-01",
+          "days": 132,
+          "gamesMissed": 19
+        }
+      ],
+      "injuriesChecked": "2026-11-30"
+    },
+    {
+      "tm_id": "956920",
+      "fotmob_id": 1327214,
+      "name": "Nestory Irankunda",
+      "marketValue": 15000000,
+      "marketValueDate": "2026-09-29",
+      "marketValuePrevious": 10000000,
+      "marketValueHighest": 15000000,
+      "contractUntil": "2031-06-30",
+      "joined": "2026-08-15",
+      "tm_url": "https://www.transfermarkt.pt/nestory-irankunda/profil/spieler/956920",
+      "injuries": [],
+      "injuriesChecked": "2026-11-30"
+    },
+    {
+      "tm_id": "816135",
+      "fotmob_id": 1459257,
+      "name": "Pedro Lima",
+      "marketValue": 3000000,
+      "marketValueDate": "2026-05-28",
+      "marketValuePrevious": 400000,
+      "marketValueHighest": 3000000,
+      "contractUntil": "2031-06-30",
+      "joined": "2026-07-01",
+      "tm_url": "https://www.transfermarkt.pt/pedro-lima/profil/spieler/816135",
+      "injuries": [],
+      "injuriesChecked": "2026-11-30"
+    },
+    {
+      "tm_id": "924349",
+      "fotmob_id": 1339345,
+      "name": "Issa Doumbia",
+      "marketValue": 20000000,
+      "marketValueDate": "2026-06-04",
+      "marketValuePrevious": 8000000,
+      "marketValueHighest": 20000000,
+      "contractUntil": "2031-06-30",
+      "joined": "2026-07-01",
+      "tm_url": "https://www.transfermarkt.pt/issa-doumbia/profil/spieler/924349",
+      "injuries": [
+        {
+          "season": "24/25",
+          "injury": "Muscle injury",
+          "from": "2024-12-28",
+          "until": "2025-01-07",
+          "days": 11,
+          "gamesMissed": 2
+        }
+      ],
+      "injuriesChecked": "2026-11-30"
+    },
+    {
+      "tm_id": "532444",
+      "fotmob_id": 899701,
+      "name": "Fotis Ioannidis",
+      "marketValue": 16000000,
+      "marketValueDate": "2026-05-28",
+      "marketValuePrevious": 18000000,
+      "marketValueHighest": 22000000,
+      "contractUntil": "2030-06-30",
+      "joined": "2025-09-01",
+      "tm_url": "https://www.transfermarkt.pt/fotis-ioannidis/profil/spieler/532444",
+      "injuries": [
+        {
+          "season": "26/27",
+          "injury": "Muscle fatigue",
+          "from": "2026-08-15",
+          "until": "2026-08-23",
+          "days": 9,
+          "gamesMissed": 1
+        },
+        {
+          "season": "25/26",
+          "injury": "Inner ligament injury",
+          "from": "2026-02-23",
+          "until": "2026-05-31",
+          "days": 98,
+          "gamesMissed": 20
+        },
+        {
+          "season": "25/26",
+          "injury": "Inner ligament injury",
+          "from": "2026-01-13",
+          "until": "2026-02-19",
+          "days": 38,
+          "gamesMissed": 8
+        },
+        {
+          "season": "25/26",
+          "injury": "Inner ligament injury",
+          "from": "2025-11-10",
+          "until": "2025-12-04",
+          "days": 25,
+          "gamesMissed": 5
+        },
+        {
+          "season": "24/25",
+          "injury": "Back problems",
+          "from": "2025-05-10",
+          "until": "2025-05-26",
+          "days": 17,
+          "gamesMissed": 1
+        },
+        {
+          "season": "24/25",
+          "injury": "Achilles heel problems",
+          "from": "2024-11-15",
+          "until": "2024-11-25",
+          "days": 11,
+          "gamesMissed": 2
+        },
+        {
+          "season": "24/25",
+          "injury": "Muscle injury",
+          "from": "2024-10-06",
+          "until": "2024-10-25",
+          "days": 20,
+          "gamesMissed": 4
+        },
+        {
+          "season": "24/25",
+          "injury": "Rest",
+          "from": "2024-08-24",
+          "until": "2024-08-26",
+          "days": 3,
+          "gamesMissed": 1
+        },
+        {
+          "season": "23/24",
+          "injury": "Shoulder injury",
+          "from": "2024-06-07",
+          "until": "2024-06-30",
+          "days": 24,
+          "gamesMissed": 1
+        },
+        {
+          "season": "23/24",
+          "injury": "Muscle injury",
+          "from": "2024-01-25",
+          "until": "2024-02-18",
+          "days": 25,
+          "gamesMissed": 6
+        },
+        {
+          "season": "23/24",
+          "injury": "Muscle injury",
+          "from": "2024-01-14",
+          "until": "2024-01-22",
+          "days": 9,
+          "gamesMissed": 2
+        },
+        {
+          "season": "22/23",
+          "injury": "Pelvic contusion",
+          "from": "2023-06-14",
+          "until": "2023-06-28",
+          "days": 15,
+          "gamesMissed": 2
+        }
+      ],
+      "injuriesChecked": "2026-11-30"
+    },
+    {
+      "tm_id": "1057523",
+      "fotmob_id": 1525416,
+      "name": "Rafael Nel",
+      "marketValue": 4000000,
+      "marketValueDate": "2026-05-28",
+      "marketValuePrevious": 1500000,
+      "marketValueHighest": 4000000,
+      "contractUntil": "2029-06-30",
+      "joined": "2026-03-22",
+      "tm_url": "https://www.transfermarkt.pt/rafael-nel/profil/spieler/1057523",
+      "injuries": [],
+      "injuriesChecked": "2026-11-30"
+    },
+    {
+      "tm_id": "701979",
+      "fotmob_id": 1088753,
+      "name": "Geny Catamo",
+      "marketValue": 35000000,
+      "marketValueDate": "2026-09-29",
+      "marketValuePrevious": 25000000,
+      "marketValueHighest": 35000000,
+      "contractUntil": "2029-06-30",
+      "joined": "2023-07-01",
+      "tm_url": "https://www.transfermarkt.pt/geny-catamo/profil/spieler/701979",
+      "injuries": [
+        {
+          "season": "25/26",
+          "injury": "Muscle injury",
+          "from": "2025-09-12",
+          "until": "2025-09-19",
+          "days": 8,
+          "gamesMissed": 2
+        },
+        {
+          "season": "24/25",
+          "injury": "Ankle sprain",
+          "from": "2025-02-03",
+          "until": "2025-02-24",
+          "days": 22,
+          "gamesMissed": 5
+        },
+        {
+          "season": "23/24",
+          "injury": "unknown injury",
+          "from": "2024-05-08",
+          "until": "2024-05-22",
+          "days": 15,
+          "gamesMissed": 2
+        },
+        {
+          "season": "23/24",
+          "injury": "unknown injury",
+          "from": "2023-12-10",
+          "until": "2023-12-16",
+          "days": 7,
+          "gamesMissed": 1
+        },
+        {
+          "season": "23/24",
+          "injury": "Adductor injury",
+          "from": "2023-11-04",
+          "until": "2023-11-22",
+          "days": 19,
+          "gamesMissed": 5
+        },
+        {
+          "season": "22/23",
+          "injury": "unknown injury",
+          "from": "2022-10-13",
+          "until": "2023-02-14",
+          "days": 125,
+          "gamesMissed": 20
+        },
+        {
+          "season": "22/23",
+          "injury": "unknown injury",
+          "from": "2022-09-01",
+          "until": "2022-09-20",
+          "days": 20,
+          "gamesMissed": 3
+        },
+        {
+          "season": "21/22",
+          "injury": "Corona virus",
+          "from": "2022-01-03",
+          "until": "2022-01-14",
+          "days": 12,
+          "gamesMissed": 3
+        }
+      ],
+      "injuriesChecked": "2026-11-30"
+    },
+    {
+      "tm_id": "290391",
+      "fotmob_id": 554283,
+      "name": "Nuno Santos",
+      "marketValue": 2000000,
+      "marketValueDate": "2026-09-29",
+      "marketValuePrevious": 3000000,
+      "marketValueHighest": 14000000,
+      "contractUntil": "2027-06-30",
+      "joined": "2020-08-21",
+      "tm_url": "https://www.transfermarkt.pt/nuno-santos/profil/spieler/290391",
+      "injuries": [
+        {
+          "season": "26/27",
+          "injury": "Fitness",
+          "from": "2026-05-05",
+          "until": null,
+          "days": null,
+          "gamesMissed": 22
+        },
+        {
+          "season": "25/26",
+          "injury": "Hamstring injury",
+          "from": "2026-03-23",
+          "until": "2026-04-28",
+          "days": 37,
+          "gamesMissed": 7
+        },
+        {
+          "season": "24/25",
+          "injury": "Patellar tendon rupture",
+          "from": "2024-10-27",
+          "until": "2026-01-31",
+          "days": 462,
+          "gamesMissed": 74
+        },
+        {
+          "season": "24/25",
+          "injury": "Knee injury",
+          "from": "2024-07-25",
+          "until": "2024-08-20",
+          "days": 27,
+          "gamesMissed": 3
+        },
+        {
+          "season": "23/24",
+          "injury": "Injury to the ankle",
+          "from": "2023-08-01",
+          "until": "2023-08-16",
+          "days": 16,
+          "gamesMissed": 1
+        },
+        {
+          "season": "22/23",
+          "injury": "unknown injury",
+          "from": "2022-11-03",
+          "until": "2022-11-20",
+          "days": 18,
+          "gamesMissed": 2
+        },
+        {
+          "season": "20/21",
+          "injury": "Muscle injury",
+          "from": "2021-03-18",
+          "until": "2021-03-30",
+          "days": 13,
+          "gamesMissed": 1
+        },
+        {
+          "season": "19/20",
+          "injury": "unknown injury",
+          "from": "2019-11-20",
+          "until": "2019-12-05",
+          "days": 16,
+          "gamesMissed": 2
+        },
+        {
+          "season": "18/19",
+          "injury": "Cruciate ligament tear",
+          "from": "2018-07-16",
+          "until": "2019-03-20",
+          "days": 248,
+          "gamesMissed": 35
+        },
+        {
+          "season": "15/16",
+          "injury": "Cruciate ligament tear",
+          "from": "2015-12-21",
+          "until": "2016-06-30",
+          "days": 193,
+          "gamesMissed": 54
+        },
+        {
+          "season": "15/16",
+          "injury": "Tendonitis",
+          "from": "2015-10-15",
+          "until": "2015-10-22",
+          "days": 8,
+          "gamesMissed": 3
+        }
+      ],
+      "injuriesChecked": "2026-11-30"
+    },
+    {
+      "tm_id": "606752",
+      "fotmob_id": 1070776,
+      "name": "Rodrigo Zalazar",
+      "marketValue": 30000000,
+      "marketValueDate": "2026-05-28",
+      "marketValuePrevious": 22000000,
+      "marketValueHighest": 30000000,
+      "contractUntil": "2031-06-30",
+      "joined": "2026-07-01",
+      "tm_url": "https://www.transfermarkt.pt/rodrigo-zalazar/profil/spieler/606752",
+      "injuries": [
+        {
+          "season": "26/27",
+          "injury": "Hamstring injury",
+          "from": "2026-10-10",
+          "until": "2026-10-24",
+          "days": 15,
+          "gamesMissed": 2
+        },
+        {
+          "season": "25/26",
+          "injury": "Muscle injury",
+          "from": "2026-03-26",
+          "until": "2026-04-14",
+          "days": 20,
+          "gamesMissed": 5
+        },
+        {
+          "season": "24/25",
+          "injury": "Muscle injury",
+          "from": "2025-01-24",
+          "until": "2025-03-12",
+          "days": 48,
+          "gamesMissed": 9
+        },
+        {
+          "season": "24/25",
+          "injury": "Muscle injury",
+          "from": "2024-12-30",
+          "until": "2025-01-21",
+          "days": 23,
+          "gamesMissed": 4
+        },
+        {
+          "season": "24/25",
+          "injury": "Muscle injury",
+          "from": "2024-11-05",
+          "until": "2024-12-04",
+          "days": 30,
+          "gamesMissed": 7
+        },
+        {
+          "season": "24/25",
+          "injury": "Thigh problems",
+          "from": "2024-09-17",
+          "until": "2024-10-08",
+          "days": 22,
+          "gamesMissed": 5
+        },
+        {
+          "season": "24/25",
+          "injury": "Ankle sprain",
+          "from": "2024-09-01",
+          "until": "2024-09-11",
+          "days": 11,
+          "gamesMissed": 4
+        },
+        {
+          "season": "22/23",
+          "injury": "Fitness",
+          "from": "2023-01-17",
+          "until": "2023-01-28",
+          "days": 12,
+          "gamesMissed": 2
+        },
+        {
+          "season": "22/23",
+          "injury": "Metatarsal fracture",
+          "from": "2022-10-03",
+          "until": "2023-01-17",
+          "days": 107,
+          "gamesMissed": 8
+        },
+        {
+          "season": "21/22",
+          "injury": "Foot bruise",
+          "from": "2022-03-31",
+          "until": "2022-04-07",
+          "days": 8,
+          "gamesMissed": 1
+        }
+      ],
+      "injuriesChecked": "2026-11-30"
+    },
+    {
+      "tm_id": "1135611",
+      "fotmob_id": 1526704,
+      "name": "Jesse Derry",
+      "marketValue": 2000000,
+      "marketValueDate": "2026-06-03",
+      "marketValuePrevious": 2000000,
+      "marketValueHighest": 2000000,
+      "contractUntil": "2027-06-30",
+      "joined": "2026-07-11",
+      "tm_url": "https://www.transfermarkt.pt/jesse-derry/profil/spieler/1135611",
+      "injuries": [
+        {
+          "season": "25/26",
+          "injury": "concussion",
+          "from": "2026-05-04",
+          "until": "2026-05-31",
+          "days": 28,
+          "gamesMissed": 2
+        }
+      ],
+      "injuriesChecked": "2026-11-30"
+    },
+    {
+      "tm_id": "991800",
+      "fotmob_id": 1458757,
+      "name": "Luís Guilherme",
+      "marketValue": 12000000,
+      "marketValueDate": "2026-05-28",
+      "marketValuePrevious": 12000000,
+      "marketValueHighest": 24000000,
+      "contractUntil": "2030-06-30",
+      "joined": "2026-01-04",
+      "tm_url": "https://www.transfermarkt.pt/luis-guilherme/profil/spieler/991800",
+      "injuries": [
+        {
+          "season": "25/26",
+          "injury": "Ankle sprain",
+          "from": "2026-03-15",
+          "until": "2026-04-21",
+          "days": 38,
+          "gamesMissed": 7
+        },
+        {
+          "season": "25/26",
+          "injury": "Broken collarbone",
+          "from": "2025-08-17",
+          "until": "2025-09-12",
+          "days": 27,
+          "gamesMissed": 3
+        },
+        {
+          "season": "23/24",
+          "injury": "Thigh problems",
+          "from": "2023-08-16",
+          "until": "2023-09-23",
+          "days": 39,
+          "gamesMissed": 6
+        }
+      ],
+      "injuriesChecked": "2026-11-30"
+    },
+    {
+      "tm_id": "1294120",
+      "fotmob_id": 1691190,
+      "name": "Flávio Gonçalves",
+      "marketValue": 15000000,
+      "marketValueDate": "2026-09-29",
+      "marketValuePrevious": 2200000,
+      "marketValueHighest": 15000000,
+      "contractUntil": "2030-06-30",
+      "joined": "2026-07-01",
+      "tm_url": "https://www.transfermarkt.pt/flavio-goncalves/profil/spieler/1294120",
+      "injuries": [],
+      "injuriesChecked": "2026-11-30"
+    },
+    {
+      "tm_id": "424784",
+      "fotmob_id": 792303,
+      "name": "Luis Suárez",
+      "marketValue": 30000000,
+      "marketValueDate": "2026-05-28",
+      "marketValuePrevious": 28000000,
+      "marketValueHighest": 30000000,
+      "contractUntil": "2030-06-30",
+      "joined": "2025-07-28",
+      "tm_url": "https://www.transfermarkt.pt/luis-suarez/profil/spieler/424784",
+      "injuries": [
+        {
+          "season": "23/24",
+          "injury": "Broken fibula",
+          "from": "2023-10-01",
+          "until": "2024-01-01",
+          "days": 93,
+          "gamesMissed": 18
+        },
+        {
+          "season": "20/21",
+          "injury": "Muscle injury",
+          "from": "2021-04-19",
+          "until": "2021-04-23",
+          "days": 5,
+          "gamesMissed": 1
+        },
+        {
+          "season": "20/21",
+          "injury": "Muscle injury",
+          "from": "2021-02-14",
+          "until": "2021-04-07",
+          "days": 53,
+          "gamesMissed": 10
+        }
+      ],
+      "injuriesChecked": "2026-11-30"
+    }
+  ],
+  "source": "Transfermarkt (transferências, valores de mercado, lesões); imprensa (rumores); percentagens de passe: comunicados e imprensa"
+}
