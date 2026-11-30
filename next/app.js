@@ -919,6 +919,14 @@ route('classificacao',()=>{
   return `<div><div class="kick">Época 2026/27</div><div class="h1">Classificações</div></div><div class="chips sec" style="margin:14px 0">${opts.map(([k,l])=>`<button class="chip ${CL_COMP===k?'on':''}" onclick="CL_COMP='${k}';render()">${l}</button>`).join('')}</div>${body}`;
 });
 
+const _matchRow=matchRow;
+matchRow=function(f){
+  let h=_matchRow(f);if(!finished(f))return h;
+  const g=(IDX.det[String(f.id)]?.incidents?.incidents||[]).filter(i=>i.incidentType==='goal').sort((a,b)=>(+a.time||0)-(+b.time||0));
+  if(!g.length)return h;
+  const line=`<div class="row-sc">${g.map(x=>`<span class="${(!!x.isHome===isHome(f))?'us':''}">⚽ ${esc(shortName(x.player?.name||x.description).split(' ').pop())} ${esc(x.time)}'</span>`).join('')}</div>`;
+  return h.replace(/(<div style="margin-top:2px">[\s\S]*?<\/div>)(<\/div>)/,`$1${line}$2`);
+};
 /* ---- Leitor de notícias ---- */
 let NEWS_ALL=[];
 function newsItems(){
@@ -1016,10 +1024,25 @@ route('jogo',id=>{
      `<div class="panel" style="margin-bottom:12px;overflow:hidden"><div class="vwrap" id="vw" onclick="this.innerHTML='<iframe src=&quot;https://www.youtube-nocookie.com/embed/${esc(vid.video_id)}?autoplay=1&amp;rel=0&quot; allow=&quot;autoplay; encrypted-media; picture-in-picture&quot; allowfullscreen></iframe>'" style="background-image:url('${esc(vid.thumbnail)}')"><span class="btn" style="width:64px;height:64px;border-radius:50%;padding:0">${IC.play}</span></div><div class="pad" style="padding:12px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center"><div style="font-size:13px;font-weight:600">${esc(vid.title)}</div><a class="link" href="${esc(vid.url)}" target="_blank" rel="noopener" style="white-space:nowrap">YouTube ↗</a></div></div>`);
   }
   const det=IDX.det[String(id)];
-  // golos do Sporting com rostos por baixo do marcador
-  const goals=(det?.incidents?.incidents||[]).filter(i=>i.incidentType==='goal'&&!!i.isHome===isHome(f));
-  if(goals.length){const chips=goals.map(g=>{const p=playerByFid(g.player?.id)||playerByName(g.player?.name);return `<a class="chip" ${p?`href="${playerHref(p)}"`:''}>${p?face(p,22,false):'⚽'} ${esc(shortName(g.player?.name||g.description))} ${esc(g.time)}'</a>`}).join('');
-    h=h.replace('</section>\n  <div class="tabs">',`<div class="chips" style="justify-content:center;margin-top:12px;position:relative;z-index:1;flex-wrap:wrap">${chips}</div></section>\n  <div class="tabs">`)}
+  // marcadores das duas equipas por baixo de cada emblema + homem do jogo
+  const allGoals=(det?.incidents?.incidents||[]).filter(i=>i.incidentType==='goal').sort((a,b)=>(+a.time||0)-(+b.time||0));
+  if(allGoals.length){
+    const side=home=>allGoals.filter(g=>!!g.isHome===home).map(g=>{const us=home===isHome(f);const p=us?(playerByFid(g.player?.id)||playerByName(g.player?.name)):null;const nm=esc(shortName(g.player?.name||g.description));return `<div class="sc-g">${p?`<a href="${playerHref(p)}">${face(p,18,false)}${nm}</a>`:`⚽ ${nm}`} <span class="mut">${esc(g.time)}'${/own|autogolo/i.test(g.description||'')?' (p.b.)':''}</span></div>`}).join('');
+    h=h.replace('</section>\n  <div class="tabs">',`<div class="scorers"><div>${side(true)}</div><div></div><div>${side(false)}</div></div></section>\n  <div class="tabs">`);
+  }
+  if(finished(f)&&(t==null||t==='resumo')){
+    const off=(D.manual?.man_of_the_match||{})[String(id)];
+    const pl=[...(det?.lineups?.home?.players||[]).map(p=>({...p,_h:true})),...(det?.lineups?.away?.players||[]).map(p=>({...p,_h:false}))].filter(p=>p.statistics?.rating);
+    const best=pl.sort((a,b)=>(+b.statistics.rating)-(+a.statistics.rating))[0];
+    const offP=off&&playerByName(off.name);
+    const bestUs=best&&(best._h===isHome(f));const bestP=bestUs?(playerByFid(best.player?.id)||playerByName(best.player?.name)):null;
+    const card=(lbl,name,team,extra,p,col)=>`<${p?`a href="${playerHref(p)}"`:'div'} class="panel ${p?'hover':''} pad motm" style="--mc:${col}">${p?`<img src="${esc(photo(p))}" alt="" onerror="this.src='${esc(photoLo(p))}'">`:'<div class="motm-ic">🏅</div>'}<div><div class="kick" style="color:var(--mc)">${lbl}</div><div style="font-weight:800;font-size:17px;margin-top:2px">${esc(name)}</div><div class="mut" style="font-size:12px">${esc(team)}${extra?' · '+extra:''}</div></div></${p?'a':'div'}>`;
+    let motm='';
+    if(off)motm+=card('Homem do jogo · oficial',off.name,off.team||'Sporting CP','',offP,'var(--gold)');
+    if(best&&(!off||norm(off.name)!==norm(best.player?.name)))motm+=card(off?'Melhor nota em campo':'Homem do jogo',best.player?.name,best._h?f.home?.name:f.away?.name,'nota <b style="color:var(--neon)">'+fmt1(+best.statistics.rating)+'</b> (FotMob)',bestP,off?'var(--neon)':'var(--gold)');
+    h=h.replace(/<div class="panel pad" style="display:flex;gap:12px;align-items:center;margin-bottom:12px;background:linear-gradient\(120deg,rgba\(242,201,76,.16\),transparent\)">[\s\S]*?<\/div><\/div><\/div>/,'');
+    if(motm)h=h.replace('</div>\n  ',`</div>\n  `).replace(/(<div class="tabs">[\s\S]*?<\/div>)/,`$1<div class="motm-wrap">${motm}</div>`);
+  }
   // tabela na antevisão
   if((t==null||t==='pre')&&!finished(f)&&compKey(f.competition?.name)==='primeira-liga'){
     const tb=D.standings?.table||[];const ids=[f.home?.id,f.away?.id];
