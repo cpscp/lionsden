@@ -1,0 +1,43 @@
+name: tmp-probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q requests pillow
+          mkdir -p out
+          python3 - <<'PY'
+          import requests,io,time
+          from PIL import Image, ImageDraw
+          UA={"User-Agent":"LionsDen/1.0 (github.com/cpscp/lionsden; contact via github)"}
+          A="https://commons.wikimedia.org/w/api.php"
+          seen=[]
+          for q in ["Liga Portugal trophy champions","Primeira Liga champions trophy 2024","Sporting campeão nacional 2023-24 troféu","Liga Portugal Betclic troféu","Benfica campeão 2022-23 troféu Liga","FC Porto campeão 2021-22 troféu","Sporting CP champions 2021 trophy","Taça de campeão nacional Liga Portugal"]:
+              r=requests.get(A,params={"action":"query","list":"search","srsearch":q,"srnamespace":6,"srlimit":12,"format":"json"},headers=UA,timeout=30).json()
+              for m in r.get('query',{}).get('search',[]):
+                  if m['title'] not in seen: seen.append(m['title'])
+          print(seen)
+          want=["File:Liga Portugal Legacy 3.jpg","File:TrofeuPrimeiraLiga2016.png","File:TrofeuPrimeiraLiga2017.png","File:Primeira Liga Trophy.svg"]+[t for t in seen if any(k in t.lower() for k in ('trof','troph','taça','taca','campe','champion'))][:16]
+          tiles=[]
+          for i,t in enumerate(want):
+              r=requests.get(A,params={"action":"query","titles":t,"prop":"imageinfo","iiprop":"url|extmetadata","iiurlwidth":400,"format":"json"},headers=UA,timeout=30).json()
+              pg=list(r['query']['pages'].values())[0]
+              if 'imageinfo' not in pg: continue
+              u=pg['imageinfo'][0].get('thumburl')
+              for k in range(5):
+                  rr=requests.get(u,headers=UA,timeout=60)
+                  if rr.status_code==200: break
+                  time.sleep(10)
+              try: im=Image.open(io.BytesIO(rr.content)).convert('RGB')
+              except Exception: print('fail',t);continue
+              time.sleep(4)
+              im.thumbnail((300,300));tl=Image.new('RGB',(300,330),(255,255,255));tl.paste(im,(0,0));ImageDraw.Draw(tl).text((4,312),f"{i} {t[5:45]}",fill=(200,0,0));tiles.append(tl);print(i,t)
+          sheet=Image.new('RGB',(1200,330*((len(tiles)+3)//4)),(255,255,255))
+          for k,t in enumerate(tiles): sheet.paste(t,((k%4)*300,(k//4)*330))
+          sheet.save('out/sheet.png')
+          PY
+          git config user.name bot; git config user.email bot@x
+          git checkout -b tmp-imgs2; git add -f out; git commit -qm imgs; git push -f origin tmp-imgs2
