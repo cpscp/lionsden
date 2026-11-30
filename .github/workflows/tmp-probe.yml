@@ -7,6 +7,11 @@ jobs:
       - run: |
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
           curl -s -A "$UA" https://sporting.pt/ -o /tmp/h.html
-          grep -o 'href:"[^"]*"\|to:"[^"]*"\|path:"[^"]*"' /tmp/h.html | sort -u | head -60
-          grep -o '"/[a-z0-9/-]*"' /tmp/h.html | sort -u | grep -i "plant\|equip\|jogad\|futebol\|squad\|team" | head -30
-          curl -s -o /dev/null -w "%{redirect_url}\n" -A "$UA" https://sporting.pt/futebol/plantel
+          python3 - <<'PY'
+          import re
+          s=open('/tmp/h.html','rb').read().decode('utf8','ignore')
+          for pat in [r'href="(/[^"#?]{2,60})"', r'"(/(?:futebol|plantel|equipa|jogador)[^"]{0,60})"']:
+              print(sorted(set(re.findall(pat,s)))[:80])
+          for k in ['plantel','Plantel','jogador','Hjulmand','Suárez','Ioannidis','Catamo']:
+              i=s.find(k); print(k,i, s[max(0,i-200):i+300].replace('\n',' ') if i>0 else '')
+          PY
