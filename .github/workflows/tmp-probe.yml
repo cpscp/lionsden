@@ -5,13 +5,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
+          pip install -q pillow
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
-          curl -s -A "$UA" https://sporting.pt/ -o /tmp/h.html
-          python3 - <<'PY'
-          import re
-          s=open('/tmp/h.html','rb').read().decode('utf8','ignore')
-          for pat in [r'href="(/[^"#?]{2,60})"', r'"(/(?:futebol|plantel|equipa|jogador)[^"]{0,60})"']:
-              print(sorted(set(re.findall(pat,s)))[:80])
-          for k in ['plantel','Plantel','jogador','Hjulmand','Suárez','Ioannidis','Catamo']:
-              i=s.find(k); print(k,i, s[max(0,i-200):i+300].replace('\n',' ') if i>0 else '')
-          PY
+          curl -s -A "$UA" "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/teams" | python3 -c "
+          import json,sys;d=json.load(sys.stdin)
+          for t in d['sports'][0]['leagues'][0]['teams']:
+            t=t['team']
+            if 'Sporting' in t['displayName']: print(t['id'],t['displayName'])"
+          curl -s -A "$UA" "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/teams/2250/roster" | python3 -c "
+          import json,sys;d=json.load(sys.stdin);a=d.get('athletes',[]);print(len(a))
+          for x in a[:40]: print(x.get('displayName'),(x.get('headshot') or {}).get('href'))" 
+          for u in "https://a.espncdn.com/i/headshots/soccer/players/full/253989.png"; do curl -s -A "$UA" -o /tmp/i "$u"; python3 -c "from PIL import Image;im=Image.open('/tmp/i');print(im.size,im.mode)"; done
+          c=$(curl -s -o /tmp/l.html -w "%{http_code}" -A "$UA" "https://www.ligaportugal.pt/pt/liga/clube/20262027/sportingcp"); echo "LP $c $(wc -c </tmp/l.html)"; grep -o 'https://[^"]*\.\(png\|webp\|jpg\)' /tmp/l.html | grep -iv logo | head -8
