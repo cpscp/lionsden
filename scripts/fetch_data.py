@@ -8732,7 +8732,39 @@ def fetch_match_media():
                 kk = (v.get("kind"), v.get("duration") or v["id"])
             seen_k.setdefault(kk, v)
         order = {"Flash interview": 0, "Conferência": 1, "Pós-jogo": 2, "Resumo": 3, "Golo": 4, "Bastidores": 5}
-        rec["videos"] = sorted(seen_k.values(), key=lambda v: (order.get(v["kind"], 9), v.get("channel") != "Sporting CP"))[:14]
+        # apenas conteúdo do Sporting: canal do clube + flash/conferências de treinador e jogadores do Sporting
+        sp_names = []
+        for sp in speakers:
+            if sp[2] != "sporting":
+                continue
+            w = zz_norm(sp[0]).split()
+            if len(w) >= 2:
+                sp_names += [" ".join(w), f"{w[0][0]} {w[-1]}"] + ([f"{NICK[w[0]]} {w[-1]}"] if w[0] in NICK else [])
+            elif w:
+                sp_names.append(w[0])
+        def is_scp(v):
+            if v.get("channel") == "Sporting CP":
+                return True
+            tl = zz_norm(v.get("title") or "")
+            if v.get("kind") in ("Flash interview", "Conferência", "Pós-jogo"):
+                tail = tl.split(":", 1)[-1] if ":" in tl else tl
+                tail = re.sub(r"[^a-z0-9 ]", " ", tail)
+                tail = re.sub(r"\s+", " ", tail)
+                return any(re.search(rf"\b{re.escape(t)}\b", tail) for t in sp_names)
+            return False
+        kept = [v for v in seen_k.values() if is_scp(v)]
+        if not any(v.get("kind") == "Resumo" for v in kept):
+            kept += [v for v in seen_k.values() if v.get("kind") == "Resumo"][:1]
+        for v in kept:
+            if "embed" not in v:
+                try:
+                    h = session.get(f"https://www.youtube.com/embed/{v['id']}", timeout=20,
+                                    headers={"Referer": "https://lionsdenscp.web.app/", "Accept-Language": "pt-PT"}).text
+                    v["embed"] = not ('"UNPLAYABLE"' in h or "UNPLAYABLE" in h or "playabilityStatus\":{\"status\":\"ERROR" in h)
+                except Exception:
+                    pass
+        rec["videos"] = sorted(kept, key=lambda v: (order.get(v["kind"], 9), v.get("channel") != "Sporting CP"))[:12]
+        rec["quotes"] = [q for q in rec["quotes"] if q.get("team") == "sporting"]
         if rec["quotes"] or rec["videos"]:
             store[mid] = rec
     write_json("match-media.json", {"source": "Imprensa (Record, O Jogo, A Bola, Sporting.pt) e canais oficiais no YouTube (Sporting CP, clubes adversários, Liga Portugal/VSPORTS)", "matches": store,

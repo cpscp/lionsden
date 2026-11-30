@@ -1092,11 +1092,11 @@ function mediaBlock(f){
   const m=D['match-media']?.matches?.[String(f.id)]||{quotes:[],videos:[]};
   const vids=[...(m.videos||[])];const hv=(D['match-videos']?.videos||[]).find(v=>String(v.match_id)===String(f.id));
   if(hv&&hv.video_id&&!vids.some(v=>v.id===hv.video_id))vids.push({id:hv.video_id,title:hv.title,url:hv.url,kind:'Resumo',channel:'Sporting CP'});
-  const all=(m.quotes||[]).filter(q=>q.phase!=='Antevisão');const nS=all.filter(q=>q.team==='sporting').length;
+  const all=(m.quotes||[]).filter(q=>q.phase!=='Antevisão'&&q.team==='sporting');const nS=all.filter(q=>q.team==='sporting').length;
   const oppName=(isHome(f)?f.away:f.home)?.name||'Adversário';
   if(!finished(f))return `<div class="panel empty">O media center abre no fim do jogo, com as flash interviews, as conferências de imprensa e os vídeos oficiais.</div>`;
   if(!all.length&&!vids.length)return `<div class="panel empty">Ainda não há declarações nem vídeos deste jogo. As reações da flash interview e da conferência de imprensa aparecem aqui automaticamente à medida que são publicadas.</div>`;
-  const qs=all.filter(q=>MED_F==='todos'||(MED_F==='sporting'?q.team==='sporting':MED_F==='adversario'?q.team!=='sporting':MED_F==='treinadores'?q.role==='Treinador':q.role==='Jogador'));
+  const qs=all.filter(q=>MED_F==='todos'||(MED_F==='treinadores'?q.role==='Treinador':q.role==='Jogador'));
   const qcard=(q,i)=>{const p=q.fid?playerByFid(q.fid):(q.team==='sporting'?playerByName(q.speaker):null);
     const coachImg=q.team==='sporting'&&q.role==='Treinador'?photoHD(361759):'';
     const av=p?`<img src="${esc(photoSm(p))}" alt="">`:coachImg?`<img src="${coachImg}" alt="">`:`<span>${esc(initials(q.speaker))}</span>`;
@@ -1108,12 +1108,18 @@ function mediaBlock(f){
      <p class="${long&&!open?'clamp':''}">${esc(q.text)}</p>
      ${long?`<button class="link qmore" onclick="MED_OPEN.${open?'delete':'add'}('${key}');render()">${open?'Mostrar menos':'Ler declaração completa'}</button>`:''}
      <div class="qmeta"><span class="mut">${q.published?new Date(q.published*1000).toLocaleString('pt-PT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''}</span>${ai>=0?`<button class="link" onclick="openArticle(${ai})">${esc(q.source||'Notícia')} →</button>`:`<a class="link" href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.source||'Fonte')} ↗</a>`}</div></article>`};
-  return `<div class="panel pad media-hero"><div><div class="kick neon">Media center · pós-jogo</div><div style="font-weight:800;font-size:18px;margin-top:4px">${esc(f.home?.name)} ${scoreOf(f).join('–')} ${esc(f.away?.name)}</div><div class="sub">${all.length} declarações · ${vids.length} vídeos oficiais</div></div><div class="mic">🎙️</div></div>
-  ${vids.length?`<div class="sec-h" style="margin-top:16px"><span class="kick">Vídeos oficiais</span></div><div class="vgrid">${vids.map(v=>`<div class="panel vcard"><div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.id)}?rel=0&modestbranding=1" title="${esc(v.title)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="vinfo"><div class="vtags"><span class="badge ${v.kind==='Flash interview'||v.kind==='Conferência'?'b-neon':'b-red'}">${esc(v.kind)}</span><span class="mut">${esc(v.channel||'YouTube')}</span></div><div class="vt">${esc(v.title)}</div></div></div>`).join('')}</div>`:''}
+  return `<div class="panel pad media-hero"><div><div class="kick neon">Media center · pós-jogo</div><div style="font-weight:800;font-size:18px;margin-top:4px">${esc(f.home?.name)} ${scoreOf(f).join('–')} ${esc(f.away?.name)}</div><div class="sub">${all.length} declarações · ${vids.length} vídeos do Sporting</div></div><div class="mic">🎙️</div></div>
+  ${vids.length?`<div class="sec-h" style="margin-top:16px"><span class="kick">Vídeos</span></div><div class="vgrid">${vids.map(v=>{const ok=v.embed!==false;const th=`https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg`;
+     return `<div class="panel vcard"><div class="vframe vthumb" style="background-image:url('${th}')" ${ok?`onclick="playYT(this,'${esc(v.id)}')"`:''}>${ok?`<span class="vplay">${IC.play}</span>`:`<a class="vyt" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">Ver no YouTube ↗</a>`}</div><div class="vinfo"><div class="vtags"><span class="badge ${v.kind==='Flash interview'||v.kind==='Conferência'?'b-neon':'b-red'}">${esc(v.kind)}</span><span class="mut">${esc(v.channel||'YouTube')}${ok?'':' · só disponível no YouTube'}</span></div><div class="vt">${esc(v.title)}</div></div></div>`}).join('')}</div>`:''}
   ${all.length?`<div class="sec-h" style="margin-top:18px"><span class="kick">Declarações</span><span class="mut" style="font-size:11px">flash interview e conferência de imprensa</span></div>
-   <div class="chips" style="margin-bottom:10px">${[['todos','Todas',all.length],['sporting','Sporting',nS],['adversario',oppName,all.length-nS],['treinadores','Treinadores'],['jogadores','Jogadores']].map(([k,l,n])=>`<button class="chip ${MED_F===k?'on':''}" onclick="MED_F='${k}';render()">${esc(l)}${n!=null?` <span class="mut">${n}</span>`:''}</button>`).join('')}</div>
+   <div class="chips" style="margin-bottom:10px">${[['todos','Todas',all.length],['treinadores','Treinador'],['jogadores','Jogadores']].map(([k,l,n])=>`<button class="chip ${MED_F===k?'on':''}" onclick="MED_F='${k}';render()">${esc(l)}${n!=null?` <span class="mut">${n}</span>`:''}</button>`).join('')}</div>
    <div class="qgrid">${qs.map((q,i)=>qcard(q,all.indexOf(q))).join('')||'<div class="panel empty">Sem declarações neste filtro.</div>'}</div>
    <div class="mut" style="font-size:11px;margin-top:10px">Respostas completas recolhidas automaticamente das notícias publicadas após o jogo (Record, O Jogo, A Bola, Sporting.pt). Toca na fonte para ler a notícia.</div>`:''}`;
+}
+
+function playYT(el,id){
+  el.onclick=null;el.classList.remove('vthumb');
+  el.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
 }
 /* ---- arranque ---- */
 (async function boot(){
