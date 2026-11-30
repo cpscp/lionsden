@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-11-29T20:44:36.975945+00:00",
+  "_updated_at": "2026-11-30T01:19:54.853902+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -1656,7 +1656,7 @@
           }
         ]
       },
-      "news_count": 17
+      "news_count": 16
     },
     {
       "key": "basquetebol",
@@ -1690,10 +1690,10 @@
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
           "date": "2026-12-12T16:00:00.000Z",
-          "competition": "Campeonato Portugal · Fase regular, Jornada 10",
-          "opponent": "UD Oliveirense",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 11",
+          "opponent": "AD Sanjoanense",
           "home_away": "fora",
-          "venue": "Simoldes Arena",
+          "venue": "Pavilhão Municipal Paulo Pinto",
           "labels": [],
           "tickets": null,
           "source": "Sporting.pt"
@@ -2447,18 +2447,6 @@
         {
           "sport": "voleibol",
           "sport_label": "Voleibol",
-          "date": "2026-11-29T18:30:00.000Z",
-          "competition": "Liga · Fase regular, Jornada 7",
-          "opponent": "AA Espinho",
-          "home_away": "fora",
-          "venue": "Pavilhão Arquitecto Jerónimo Reis",
-          "labels": [],
-          "tickets": null,
-          "source": "Sporting.pt"
-        },
-        {
-          "sport": "voleibol",
-          "sport_label": "Voleibol",
           "date": "2026-12-05T16:00:00.000Z",
           "competition": "Liga · Fase regular, Jornada 9",
           "opponent": "VC Viana",
@@ -2626,6 +2614,22 @@
         }
       ],
       "results": [
+        {
+          "sport": "voleibol",
+          "sport_label": "Voleibol",
+          "date": "2026-11-29T18:30:00+00:00",
+          "competition": "Liga Una Seguros",
+          "home": "AA Espinho",
+          "away": "Sporting CP",
+          "home_score": 1,
+          "away_score": 3,
+          "sporting_home": false,
+          "outcome": "V",
+          "date_iso": "2026-11-29T18:30:00Z",
+          "source": "365scores",
+          "id": 4856484,
+          "competition_id": 5747
+        },
         {
           "sport": "voleibol",
           "sport_label": "Voleibol",
@@ -2896,7 +2900,7 @@
           }
         ]
       },
-      "news_count": 15
+      "news_count": 17
     },
     {
       "key": "voleibol-feminino",
@@ -3060,6 +3064,22 @@
         }
       ],
       "results": [
+        {
+          "sport": "voleibol-feminino",
+          "sport_label": "Voleibol Feminino",
+          "date": "2026-11-29T18:00:00+00:00",
+          "competition": "Liga Solverde.Pt",
+          "home": "Vitoria SC",
+          "away": "Sporting CP",
+          "home_score": 1,
+          "away_score": 3,
+          "sporting_home": false,
+          "outcome": "V",
+          "date_iso": "2026-11-29T18:00:00Z",
+          "source": "365scores",
+          "id": 4797698,
+          "competition_id": 8383
+        },
         {
           "sport": "voleibol-feminino",
           "sport_label": "Voleibol Feminino",
@@ -3346,7 +3366,7 @@
           }
         ]
       },
-      "news_count": 16
+      "news_count": 18
     },
     {
       "key": "atletismo",
@@ -3402,6 +3422,46 @@
       "published": "2026-11-29T12:00:00Z",
       "sport": "judo",
       "sport_label": "Judo",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Mais três pontos em jogo de elevada dificuldade",
+      "summary": "Sporting CP venceu em casa da AA Espinho por 1-3 e segue com pontuação máxima na Liga",
+      "url": "https://sporting.pt/noticias/mais-tres-pontos-em-jogo-de-elevada-dificuldade",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795986585019-PHbN5GSQ.webp",
+      "published": "2026-11-29T12:00:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "João Coelho: \"Fizemos um jogo em crescendo\"",
+      "summary": "Reacção do treinador de voleibol do Sporting CP ao triunfo Leonino em casa da AA Espinho, por 1-3",
+      "url": "https://sporting.pt/noticias/joao-coelho-fizemos-um-jogo-em-crescendo",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795989035562-SM1_1152.webp",
+      "published": "2026-11-29T12:00:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Leoas vencem em casa do Vitória SC",
+      "summary": "1-3 em jogo da nona jornada da fase regular do campeonato",
+      "url": "https://sporting.pt/noticias/leoas-vencem-em-casa-do-vitoria-sc",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795973198657-1ANhwwqf.webp",
+      "published": "2026-11-29T12:00:00Z",
+      "sport": "voleibol-feminino",
+      "sport_label": "Voleibol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Tiago Sineiro: \"Foi bom pelos três pontos\"",
+      "summary": "Declarações do técnico verde e branco após o triunfo em Guimarães",
+      "url": "https://sporting.pt/noticias/tiago-sineiro-foi-bom-pelos-tres-pontos",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795973199300-7X6Ez0lF.webp",
+      "published": "2026-11-29T12:00:00Z",
+      "sport": "voleibol-feminino",
+      "sport_label": "Voleibol Feminino",
       "source": "Sporting.pt"
     },
     {
@@ -3543,16 +3603,6 @@
       "sport": "voleibol-feminino",
       "sport_label": "Voleibol Feminino",
       "source": "Sporting.pt"
-    },
-    {
-      "title": "Sporting bate OC Barcelos no arranque da Liga dos Campeões de hóquei em patins",
-      "summary": "Leões chegaram a estar em desvantagem",
-      "url": "https://www.record.pt/modalidades/hoquei-em-patins/detalhe/sporting-bate-oc-barcelos-no-arranque-da-liga-dos-campeoes-de-hoquei-em-patins?ref=Modalidades_BucketDestaquesPrincipais",
-      "image": "https://cdn.record.pt/images/2026-11/img_1200x721uu2026-11-26-21-34-45-2477765.jpg",
-      "published": "2026-11-26T22:11:33Z",
-      "sport": "hoquei-em-patins",
-      "sport_label": "Hóquei em Patins",
-      "source": "Record"
     },
     {
       "title": "Bilhetes exclusivamente online para a deslocação à Luz",
@@ -4542,36 +4592,6 @@
       "published": "2026-11-04T12:00:00Z",
       "sport": "basquetebol",
       "sport_label": "Basquetebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Bernardo Pires: \"Não conseguimos estar ao nosso nível\"",
-      "summary": "Reacção ao jogo na FIBA Europe Cup",
-      "url": "https://sporting.pt/noticias/bernardo-pires-nao-conseguimos-estar-ao-nosso-nivel",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1793818319922-IISA1545.webp",
-      "published": "2026-11-04T12:00:00Z",
-      "sport": "basquetebol",
-      "sport_label": "Basquetebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Trevor Baskin: \"Estamos preparados para o desafio\"",
-      "summary": "Basquetebol do Sporting CP joga esta quarta-feira na Turquia para a FIBA Europe Cup",
-      "url": "https://sporting.pt/noticias/trevor-baskin-estamos-preparados-para-o-desafio",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1793702286854-ISAA0940.webp",
-      "published": "2026-11-03T12:00:00Z",
-      "sport": "basquetebol",
-      "sport_label": "Basquetebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Desaire na estreia europeia",
-      "summary": "Equipa feminina de voleibol perdeu por 1-3 frente ao Maccabi Ashdod",
-      "url": "https://sporting.pt/noticias/desaire-na-estreia-europeia",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1793745299281-SM1_8782.webp",
-      "published": "2026-11-03T12:00:00Z",
-      "sport": "voleibol-feminino",
-      "sport_label": "Voleibol Feminino",
       "source": "Sporting.pt"
     }
   ],

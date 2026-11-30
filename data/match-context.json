@@ -1,19 +1,11 @@
 {
-  "_updated_at": "2026-11-29T20:45:24.761751+00:00",
+  "_updated_at": "2026-11-30T01:20:25.357637+00:00",
   "fixtures": {
     "5887698": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 2",
-            "date": "2026-10-30T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Casa Pia AC",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "0 - 1",
@@ -45,12 +37,20 @@
             "competition": "Champions League",
             "opponent": "Manchester United",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-11-29T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "FC Porto",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 11,
-          "points": 24,
+          "played": 12,
+          "points": 25,
           "name": "Sporting CP"
         }
       },
@@ -150,7 +150,7 @@
         "away_wins": 6,
         "total": 34
       },
-      "updated_at": "2026-11-29T20:45:21.449413+00:00"
+      "updated_at": "2026-11-30T01:20:22.336305+00:00"
     },
     "6106275": {
       "home": {
@@ -211,14 +211,6 @@
         "form": [
           {
             "result": "W",
-            "score": "0 - 2",
-            "date": "2026-10-30T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Casa Pia AC",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "0 - 1",
             "date": "2026-11-03T17:45:00.000Z",
             "competition": "Champions League",
@@ -247,6 +239,14 @@
             "date": "2026-11-25T20:00:00.000Z",
             "competition": "Champions League",
             "opponent": "Manchester United",
+            "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-11-29T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "FC Porto",
             "match_id": null
           }
         ],
@@ -283,7 +283,7 @@
         "away_wins": 2,
         "total": 2
       },
-      "updated_at": "2026-11-29T20:45:21.456398+00:00"
+      "updated_at": "2026-11-30T01:20:22.353888+00:00"
     },
     "5887702": {
       "home": {
@@ -332,9 +332,9 @@
           }
         ],
         "table": {
-          "position": 7,
-          "played": 11,
-          "points": 18,
+          "position": 5,
+          "played": 12,
+          "points": 21,
           "name": "Gil Vicente"
         }
       },
@@ -342,14 +342,6 @@
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 2",
-            "date": "2026-10-30T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Casa Pia AC",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "0 - 1",
@@ -381,12 +373,20 @@
             "competition": "Champions League",
             "opponent": "Manchester United",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-11-29T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "FC Porto",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 11,
-          "points": 24,
+          "played": 12,
+          "points": 25,
           "name": "Sporting CP"
         }
       },
@@ -434,21 +434,13 @@
         "away_wins": 19,
         "total": 25
       },
-      "updated_at": "2026-11-29T20:45:21.464055+00:00"
+      "updated_at": "2026-11-30T01:20:22.371582+00:00"
     },
     "6739522": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 2",
-            "date": "2026-10-30T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Casa Pia AC",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "0 - 1",
@@ -480,12 +472,20 @@
             "competition": "Champions League",
             "opponent": "Manchester United",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-11-29T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "FC Porto",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
           "played": 12,
-          "points": 25,
+          "points": 24,
           "name": "Sporting CP"
         }
       },
@@ -543,21 +543,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-29T20:45:21.470267+00:00"
+      "updated_at": "2026-11-30T01:20:22.389431+00:00"
     },
     "5887716": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 2",
-            "date": "2026-10-30T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Casa Pia AC",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "0 - 1",
@@ -589,12 +581,20 @@
             "competition": "Champions League",
             "opponent": "Manchester United",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-11-29T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "FC Porto",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 11,
-          "points": 24,
+          "played": 12,
+          "points": 25,
           "name": "Sporting CP"
         }
       },
@@ -645,7 +645,7 @@
         ],
         "table": {
           "position": 18,
-          "played": 10,
+          "played": 11,
           "points": 2,
           "name": "Estoril"
         }
@@ -694,7 +694,7 @@
         "away_wins": 5,
         "total": 24
       },
-      "updated_at": "2026-11-29T20:45:21.477617+00:00"
+      "updated_at": "2026-11-30T01:20:22.407243+00:00"
     },
     "5887724": {
       "home": {
@@ -755,14 +755,6 @@
         "form": [
           {
             "result": "W",
-            "score": "0 - 2",
-            "date": "2026-10-30T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Casa Pia AC",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "0 - 1",
             "date": "2026-11-03T17:45:00.000Z",
             "competition": "Champions League",
@@ -792,12 +784,20 @@
             "competition": "Champions League",
             "opponent": "Manchester United",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-11-29T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "FC Porto",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 11,
-          "points": 24,
+          "played": 12,
+          "points": 25,
           "name": "Sporting CP"
         }
       },
@@ -845,21 +845,13 @@
         "away_wins": 13,
         "total": 46
       },
-      "updated_at": "2026-11-29T20:45:21.485748+00:00"
+      "updated_at": "2026-11-30T01:20:22.425586+00:00"
     },
     "5887734": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 2",
-            "date": "2026-10-30T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Casa Pia AC",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "0 - 1",
@@ -891,12 +883,20 @@
             "competition": "Champions League",
             "opponent": "Manchester United",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-11-29T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "FC Porto",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 11,
-          "points": 24,
+          "played": 12,
+          "points": 25,
           "name": "Sporting CP"
         }
       },
@@ -996,21 +996,13 @@
         "away_wins": 2,
         "total": 17
       },
-      "updated_at": "2026-11-29T20:45:21.492769+00:00"
+      "updated_at": "2026-11-30T01:20:22.443942+00:00"
     },
     "5985969": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 2",
-            "date": "2026-10-30T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Casa Pia AC",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "0 - 1",
@@ -1042,12 +1034,20 @@
             "competition": "Champions League",
             "opponent": "Manchester United",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-11-29T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "FC Porto",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
           "played": 12,
-          "points": 25,
+          "points": 24,
           "name": "Sporting CP"
         }
       },
@@ -1147,21 +1147,13 @@
         "away_wins": 2,
         "total": 18
       },
-      "updated_at": "2026-11-29T20:45:21.499593+00:00"
+      "updated_at": "2026-11-30T01:20:22.462709+00:00"
     },
     "5887735": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 2",
-            "date": "2026-10-30T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Casa Pia AC",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "0 - 1",
@@ -1193,12 +1185,20 @@
             "competition": "Champions League",
             "opponent": "Manchester United",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-11-29T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "FC Porto",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 11,
-          "points": 24,
+          "played": 12,
+          "points": 25,
           "name": "Sporting CP"
         }
       },
@@ -1298,21 +1298,13 @@
         "away_wins": 0,
         "total": 7
       },
-      "updated_at": "2026-11-29T20:45:21.702503+00:00"
+      "updated_at": "2026-11-30T01:20:22.600351+00:00"
     },
     "6106278": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 2",
-            "date": "2026-10-30T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Casa Pia AC",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "0 - 1",
@@ -1343,6 +1335,14 @@
             "date": "2026-11-25T20:00:00.000Z",
             "competition": "Champions League",
             "opponent": "Manchester United",
+            "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-11-29T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "FC Porto",
             "match_id": null
           }
         ],
@@ -1431,7 +1431,7 @@
         "away_wins": 2,
         "total": 2
       },
-      "updated_at": "2026-11-29T20:45:21.913163+00:00"
+      "updated_at": "2026-11-30T01:20:23.206822+00:00"
     },
     "5887752": {
       "home": {
@@ -1492,14 +1492,6 @@
         "form": [
           {
             "result": "W",
-            "score": "0 - 2",
-            "date": "2026-10-30T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Casa Pia AC",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "0 - 1",
             "date": "2026-11-03T17:45:00.000Z",
             "competition": "Champions League",
@@ -1529,12 +1521,20 @@
             "competition": "Champions League",
             "opponent": "Manchester United",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-11-29T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "FC Porto",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 11,
-          "points": 24,
+          "played": 12,
+          "points": 25,
           "name": "Sporting CP"
         }
       },
@@ -1582,7 +1582,7 @@
         "away_wins": 22,
         "total": 36
       },
-      "updated_at": "2026-11-29T20:45:22.173803+00:00"
+      "updated_at": "2026-11-30T01:20:23.387971+00:00"
     },
     "6106255": {
       "home": {
@@ -1643,14 +1643,6 @@
         "form": [
           {
             "result": "W",
-            "score": "0 - 2",
-            "date": "2026-10-30T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Casa Pia AC",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "0 - 1",
             "date": "2026-11-03T17:45:00.000Z",
             "competition": "Champions League",
@@ -1679,6 +1671,14 @@
             "date": "2026-11-25T20:00:00.000Z",
             "competition": "Champions League",
             "opponent": "Manchester United",
+            "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-11-29T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "FC Porto",
             "match_id": null
           }
         ],
@@ -1733,7 +1733,7 @@
         "away_wins": 3,
         "total": 6
       },
-      "updated_at": "2026-11-29T20:45:22.375287+00:00"
+      "updated_at": "2026-11-30T01:20:23.539095+00:00"
     },
     "5887760": {
       "home": {
@@ -1794,14 +1794,6 @@
         "form": [
           {
             "result": "W",
-            "score": "0 - 2",
-            "date": "2026-10-30T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Casa Pia AC",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "0 - 1",
             "date": "2026-11-03T17:45:00.000Z",
             "competition": "Champions League",
@@ -1831,12 +1823,20 @@
             "competition": "Champions League",
             "opponent": "Manchester United",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-11-29T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "FC Porto",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 11,
-          "points": 24,
+          "played": 12,
+          "points": 25,
           "name": "Sporting CP"
         }
       },
@@ -1847,21 +1847,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-29T20:45:22.578297+00:00"
+      "updated_at": "2026-11-30T01:20:23.713444+00:00"
     },
     "5887769": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 2",
-            "date": "2026-10-30T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Casa Pia AC",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "0 - 1",
@@ -1893,12 +1885,20 @@
             "competition": "Champions League",
             "opponent": "Manchester United",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-11-29T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "FC Porto",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 11,
-          "points": 24,
+          "played": 12,
+          "points": 25,
           "name": "Sporting CP"
         }
       },
@@ -1961,7 +1961,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-29T20:45:22.762120+00:00"
+      "updated_at": "2026-11-30T01:20:23.869017+00:00"
     },
     "5887778": {
       "home": {
@@ -2022,14 +2022,6 @@
         "form": [
           {
             "result": "W",
-            "score": "0 - 2",
-            "date": "2026-10-30T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Casa Pia AC",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "0 - 1",
             "date": "2026-11-03T17:45:00.000Z",
             "competition": "Champions League",
@@ -2059,12 +2051,20 @@
             "competition": "Champions League",
             "opponent": "Manchester United",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-11-29T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "FC Porto",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 11,
-          "points": 24,
+          "played": 12,
+          "points": 25,
           "name": "Sporting CP"
         }
       },
@@ -2075,21 +2075,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-29T20:45:22.955213+00:00"
+      "updated_at": "2026-11-30T01:20:24.014935+00:00"
     },
     "5887784": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 2",
-            "date": "2026-10-30T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Casa Pia AC",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "0 - 1",
@@ -2121,12 +2113,20 @@
             "competition": "Champions League",
             "opponent": "Manchester United",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-11-29T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "FC Porto",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 11,
-          "points": 24,
+          "played": 12,
+          "points": 25,
           "name": "Sporting CP"
         }
       },
@@ -2189,7 +2189,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-29T20:45:23.169786+00:00"
+      "updated_at": "2026-11-30T01:20:24.182279+00:00"
     },
     "5887796": {
       "home": {
@@ -2238,7 +2238,7 @@
           }
         ],
         "table": {
-          "position": 5,
+          "position": 6,
           "played": 12,
           "points": 21,
           "name": "Arouca"
@@ -2250,14 +2250,6 @@
         "form": [
           {
             "result": "W",
-            "score": "0 - 2",
-            "date": "2026-10-30T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Casa Pia AC",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "0 - 1",
             "date": "2026-11-03T17:45:00.000Z",
             "competition": "Champions League",
@@ -2287,60 +2279,31 @@
             "competition": "Champions League",
             "opponent": "Manchester United",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-11-29T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "FC Porto",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 11,
-          "points": 24,
+          "played": 12,
+          "points": 25,
           "name": "Sporting CP"
         }
       },
       "h2h": {
-        "matches": [
-          {
-            "id": null,
-            "date": "2026-09-19T19:30:00.000Z",
-            "home": "Sporting CP",
-            "away": "Arouca",
-            "home_score": 2,
-            "away_score": 2,
-            "competition": "Liga Portugal"
-          },
-          {
-            "id": null,
-            "date": "2026-01-24T18:00:00.000Z",
-            "home": "Arouca",
-            "away": "Sporting CP",
-            "home_score": 1,
-            "away_score": 2,
-            "competition": "Liga Portugal"
-          },
-          {
-            "id": null,
-            "date": "2025-08-17T19:30:00.000Z",
-            "home": "Sporting CP",
-            "away": "Arouca",
-            "home_score": 6,
-            "away_score": 0,
-            "competition": "Liga Portugal"
-          },
-          {
-            "id": null,
-            "date": "2025-02-15T20:30:00.000Z",
-            "home": "Sporting CP",
-            "away": "Arouca",
-            "home_score": 2,
-            "away_score": 2,
-            "competition": "Liga Portugal"
-          }
-        ],
-        "home_wins": 1,
-        "draws": 3,
-        "away_wins": 18,
-        "total": 22
+        "matches": [],
+        "home_wins": 0,
+        "draws": 0,
+        "away_wins": 0,
+        "total": 0
       },
-      "updated_at": "2026-11-29T20:45:23.463058+00:00"
+      "updated_at": "2026-11-30T01:20:24.328993+00:00"
     },
     "5887800": {
       "home": {
@@ -2349,14 +2312,6 @@
         "form": [
           {
             "result": "W",
-            "score": "0 - 2",
-            "date": "2026-10-30T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Casa Pia AC",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "0 - 1",
             "date": "2026-11-03T17:45:00.000Z",
             "competition": "Champions League",
@@ -2386,12 +2341,20 @@
             "competition": "Champions League",
             "opponent": "Manchester United",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-11-29T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "FC Porto",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 11,
-          "points": 24,
+          "played": 12,
+          "points": 25,
           "name": "Sporting CP"
         }
       },
@@ -2454,7 +2417,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-29T20:45:23.722813+00:00"
+      "updated_at": "2026-11-30T01:20:24.481880+00:00"
     },
     "5887814": {
       "home": {
@@ -2503,7 +2466,7 @@
           }
         ],
         "table": {
-          "position": 6,
+          "position": 7,
           "played": 12,
           "points": 20,
           "name": "Académico Viseu"
@@ -2515,14 +2478,6 @@
         "form": [
           {
             "result": "W",
-            "score": "0 - 2",
-            "date": "2026-10-30T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Casa Pia AC",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "0 - 1",
             "date": "2026-11-03T17:45:00.000Z",
             "competition": "Champions League",
@@ -2552,12 +2507,20 @@
             "competition": "Champions League",
             "opponent": "Manchester United",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-11-29T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "FC Porto",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 11,
-          "points": 24,
+          "played": 12,
+          "points": 25,
           "name": "Sporting CP"
         }
       },
@@ -2568,21 +2531,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-29T20:45:23.915764+00:00"
+      "updated_at": "2026-11-30T01:20:24.630454+00:00"
     },
     "5887819": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 2",
-            "date": "2026-10-30T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Casa Pia AC",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "0 - 1",
@@ -2614,12 +2569,20 @@
             "competition": "Champions League",
             "opponent": "Manchester United",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-11-29T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "FC Porto",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 11,
-          "points": 24,
+          "played": 12,
+          "points": 25,
           "name": "Sporting CP"
         }
       },
@@ -2682,7 +2645,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-29T20:45:24.125337+00:00"
+      "updated_at": "2026-11-30T01:20:24.822492+00:00"
     },
     "5887832": {
       "home": {
@@ -2743,14 +2706,6 @@
         "form": [
           {
             "result": "W",
-            "score": "0 - 2",
-            "date": "2026-10-30T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Casa Pia AC",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "0 - 1",
             "date": "2026-11-03T17:45:00.000Z",
             "competition": "Champions League",
@@ -2780,12 +2735,20 @@
             "competition": "Champions League",
             "opponent": "Manchester United",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-11-29T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "FC Porto",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 11,
-          "points": 24,
+          "played": 12,
+          "points": 25,
           "name": "Sporting CP"
         }
       },
@@ -2796,21 +2759,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-29T20:45:24.349848+00:00"
+      "updated_at": "2026-11-30T01:20:24.981733+00:00"
     },
     "5887840": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 2",
-            "date": "2026-10-30T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Casa Pia AC",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "0 - 1",
@@ -2842,12 +2797,20 @@
             "competition": "Champions League",
             "opponent": "Manchester United",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-11-29T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "FC Porto",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 11,
-          "points": 24,
+          "played": 12,
+          "points": 25,
           "name": "Sporting CP"
         }
       },
@@ -2855,14 +2818,6 @@
         "id": 9773,
         "name": "FC Porto",
         "form": [
-          {
-            "result": "W",
-            "score": "4 - 0",
-            "date": "2026-10-31T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Estoril",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "4 - 1",
@@ -2894,12 +2849,20 @@
             "competition": "Champions League",
             "opponent": "Feyenoord",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "2 - 0",
+            "date": "2026-11-29T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Sporting CP",
+            "match_id": null
           }
         ],
         "table": {
           "position": 1,
-          "played": 11,
-          "points": 33,
+          "played": 12,
+          "points": 34,
           "name": "FC Porto"
         }
       },
@@ -2910,7 +2873,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-29T20:45:24.534083+00:00"
+      "updated_at": "2026-11-30T01:20:25.125639+00:00"
     },
     "5887851": {
       "home": {
@@ -2971,14 +2934,6 @@
         "form": [
           {
             "result": "W",
-            "score": "0 - 2",
-            "date": "2026-10-30T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Casa Pia AC",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "0 - 1",
             "date": "2026-11-03T17:45:00.000Z",
             "competition": "Champions League",
@@ -3008,12 +2963,20 @@
             "competition": "Champions League",
             "opponent": "Manchester United",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-11-29T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "FC Porto",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 11,
-          "points": 24,
+          "played": 12,
+          "points": 25,
           "name": "Sporting CP"
         }
       },
@@ -3024,21 +2987,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-29T20:45:24.736252+00:00"
+      "updated_at": "2026-11-30T01:20:25.291430+00:00"
     },
     "5887855": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 2",
-            "date": "2026-10-30T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Casa Pia AC",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "0 - 1",
@@ -3070,12 +3025,20 @@
             "competition": "Champions League",
             "opponent": "Manchester United",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-11-29T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "FC Porto",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 11,
-          "points": 24,
+          "played": 12,
+          "points": 25,
           "name": "Sporting CP"
         }
       },
@@ -3125,9 +3088,9 @@
           }
         ],
         "table": {
-          "position": 7,
-          "played": 11,
-          "points": 18,
+          "position": 5,
+          "played": 12,
+          "points": 21,
           "name": "Gil Vicente"
         }
       },
@@ -3138,7 +3101,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-29T20:45:24.743130+00:00"
+      "updated_at": "2026-11-30T01:20:25.307476+00:00"
     },
     "5887869": {
       "home": {
@@ -3188,7 +3151,7 @@
         ],
         "table": {
           "position": 18,
-          "played": 10,
+          "played": 11,
           "points": 2,
           "name": "Estoril"
         }
@@ -3199,14 +3162,6 @@
         "form": [
           {
             "result": "W",
-            "score": "0 - 2",
-            "date": "2026-10-30T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Casa Pia AC",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "0 - 1",
             "date": "2026-11-03T17:45:00.000Z",
             "competition": "Champions League",
@@ -3236,12 +3191,20 @@
             "competition": "Champions League",
             "opponent": "Manchester United",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-11-29T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "FC Porto",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 11,
-          "points": 24,
+          "played": 12,
+          "points": 25,
           "name": "Sporting CP"
         }
       },
@@ -3252,21 +3215,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-29T20:45:24.749389+00:00"
+      "updated_at": "2026-11-30T01:20:25.323884+00:00"
     },
     "5887877": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 2",
-            "date": "2026-10-30T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Casa Pia AC",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "0 - 1",
@@ -3298,12 +3253,20 @@
             "competition": "Champions League",
             "opponent": "Manchester United",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-11-29T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "FC Porto",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 11,
-          "points": 24,
+          "played": 12,
+          "points": 25,
           "name": "Sporting CP"
         }
       },
@@ -3366,7 +3329,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-29T20:45:24.755811+00:00"
+      "updated_at": "2026-11-30T01:20:25.340556+00:00"
     },
     "5887887": {
       "home": {
@@ -3427,14 +3390,6 @@
         "form": [
           {
             "result": "W",
-            "score": "0 - 2",
-            "date": "2026-10-30T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Casa Pia AC",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "0 - 1",
             "date": "2026-11-03T17:45:00.000Z",
             "competition": "Champions League",
@@ -3464,12 +3419,20 @@
             "competition": "Champions League",
             "opponent": "Manchester United",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-11-29T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "FC Porto",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 11,
-          "points": 24,
+          "played": 12,
+          "points": 25,
           "name": "Sporting CP"
         }
       },
@@ -3480,7 +3443,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-29T20:45:24.761743+00:00"
+      "updated_at": "2026-11-30T01:20:25.357620+00:00"
     }
   },
   "source": "FotMob · current standings · team form · match H2H",
