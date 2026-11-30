@@ -7935,6 +7935,8 @@ def _rumor_player(text, squad):
             continue
         if m.start() == 0 and len(words) == 1:
             continue
+        if m.start() > 0 and text[m.start() - 1] in "\"«“'‘:":
+            continue  # início de citação ou de frase após dois pontos
         if len(cand) < 4:
             continue
         return cand, False
