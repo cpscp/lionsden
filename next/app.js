@@ -1,7 +1,7 @@
 /* Lion's Den Next — app (núcleo) */
 'use strict';
 const D={};
-const FILES=['fixtures','standings','standings-competitions','squad','team-stats','news','match-details','match-videos','match-context','h2h','manual','modalidades','mercado','player-analysis','match-extra','venues','betano-odds','youtube'];
+const FILES=['fixtures','standings','standings-competitions','squad','team-stats','news','match-details','match-videos','match-context','h2h','manual','modalidades','mercado','player-analysis','match-extra','venues','betano-odds','youtube','match-media'];
 const SPORTING_ID=9768;
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -372,7 +372,7 @@ route('jogo',id=>{
   const f=IDX.fx.find(x=>String(x.id)===String(id));if(!f)return '<div class="panel empty">Jogo não encontrado.</div>';
   const det=IDX.det[String(id)],x=D['match-extra']?.matches?.[String(id)];
   const li=liveInfo(f),[h,a]=scoreOf(f),done=finished(f)&&!li.live,upcoming=!done&&!li.live;
-  const tabs=upcoming?[['pre','Antevisão'],['h2h','Confrontos'],['info','Local e TV']]:[['resumo','Resumo'],['momentum','Momentum'],['remates','Remates'],['onzes','Onzes'],['stats','Estatísticas'],['h2h','Confrontos'],['info','Local']];
+  const tabs=upcoming?[['pre','Antevisão'],['media','Media'],['h2h','Confrontos'],['info','Local e TV']]:[['resumo','Resumo'],['media','Media'],['momentum','Momentum'],['remates','Remates'],['onzes','Onzes'],['stats','Estatísticas'],['h2h','Confrontos'],['info','Local']];
   const t=MC_TAB[id]&&tabs.some(x=>x[0]===MC_TAB[id])?MC_TAB[id]:tabs[0][0];
   const ref=det?.event?.referee?.name||'';const venue=det?.event?.venue?.name||f.venue?.name||'';
   const motm=(D.manual?.man_of_the_match||{})[String(id)];
@@ -387,6 +387,7 @@ route('jogo',id=>{
   if(t==='stats')body=`<div class="panel pad">${statBars(det,f)}</div>`;
   if(t==='h2h')body=h2hBlock(f);
   if(t==='info')body=venueBlock(f,det);
+  if(t==='media')body=mediaBlock(f);
   if(t==='pre'){const ctx=D['match-context']?.fixtures?.[String(id)];const pred=LS.get('pred.'+id,null);
     const fr=side=>(ctx?.[side]?.form||[]).slice(-5).map(r=>`<i class="${r.result}">${{W:'V',D:'E',L:'D'}[r.result]||r.result}</i>`).join('');
     body=`<div class="panel pad"><div class="count" data-count="${f.date}"></div></div>
@@ -1081,6 +1082,30 @@ route('stats',()=>{
   const dock=$('#dock');if(dock&&!$('#dockMore')){const b=document.createElement('button');b.id='dockMore';b.setAttribute('aria-label','Mais');b.innerHTML='<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg><span>Mais</span>';b.onclick=e=>{e.stopPropagation();toggleFloat()};dock.appendChild(b)}
   if(!$('#floatMenu')){const m=document.createElement('div');m.id='floatMenu';m.className='float-menu';document.body.appendChild(m)}
 })();
+
+/* ---- Media center por jogo ---- */
+let MED_F='todos';
+function mediaBlock(f){
+  const m=D['match-media']?.matches?.[String(f.id)]||{quotes:[],videos:[]};
+  const vids=m.videos||[];const hv=(D['match-videos']?.videos||[]).find(v=>String(v.match_id)===String(f.id));
+  if(hv&&hv.video_id&&!vids.some(v=>v.id===hv.video_id))vids.unshift({id:hv.video_id,title:hv.title,url:hv.url,thumbnail:hv.thumbnail,kind:'Resumo'});
+  let qs=(m.quotes||[]).filter(q=>MED_F==='todos'||(MED_F==='sporting'?q.team==='sporting':MED_F==='adversario'?q.team!=='sporting':q.phase===MED_F));
+  const all=m.quotes||[];const nS=all.filter(q=>q.team==='sporting').length;
+  if(!all.length&&!vids.length)return `<div class="panel empty">Ainda não há declarações nem vídeos deste jogo. As reações da conferência de imprensa e da flash interview aparecem aqui automaticamente à medida que são publicadas.</div>`;
+  const opp=opp=>opp;
+  const qcard=q=>{const p=q.fid?playerByFid(q.fid):(q.team==='sporting'?playerByName(q.speaker):null);const coachImg=q.team==='sporting'&&q.role==='Treinador'?'https://images.fotmob.com/image_resources/playerimages/361759.png':'';
+    const av=p?`<img src="${esc(photoLo(p))}" alt="">`:coachImg?`<img src="${coachImg}" alt="">`:`<span>${esc(initials(q.speaker))}</span>`;
+    const art=NEWS_ALL.length?NEWS_ALL:newsItems();const ai=art.findIndex(n=>n.url===q.url);
+    return `<article class="panel qcard ${q.team==='sporting'?'us':''}"><div class="qmark">“</div><p>${esc(q.text)}</p>
+     <div class="qfoot"><${p?`a href="${playerHref(p)}"`:'div'} class="qwho"><div class="qav">${av}</div><div><b>${esc(q.speaker)}</b><small>${esc(q.role)} · ${q.team==='sporting'?'Sporting CP':esc((isHome(f)?f.away:f.home)?.name||'')}</small></div></${p?'a':'div'}>
+     <div class="qmeta"><span class="badge ${q.phase==='Reação'?'b-neon':'b-blue'}">${esc(q.phase)}</span>${ai>=0?`<button class="link" onclick="openArticle(${ai})">${esc(q.source||'Notícia')} →</button>`:`<a class="link" href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.source||'Fonte')} ↗</a>`}</div></div></article>`};
+  return `<div class="panel pad media-hero"><div><div class="kick neon">Media center</div><div style="font-weight:800;font-size:18px;margin-top:4px">${esc(f.home?.name)} ${finished(f)?scoreOf(f).join('–'):'vs'} ${esc(f.away?.name)}</div><div class="sub">${all.length} declarações · ${vids.length} vídeos</div></div><div class="mic">🎙️</div></div>
+  ${vids.length?`<div class="sec-h" style="margin-top:16px"><span class="kick">Vídeos</span><span class="mut" style="font-size:11px">canal oficial Sporting CP</span></div><div class="rail vids">${vids.map(v=>`<div class="panel vcard"><div class="vwrap" style="background-image:url('${esc(v.thumbnail)}')" onclick="this.innerHTML='<iframe src=&quot;https://www.youtube-nocookie.com/embed/${esc(v.id)}?autoplay=1&amp;rel=0&quot; allow=&quot;autoplay; encrypted-media; picture-in-picture&quot; allowfullscreen></iframe>'"><span class="btn" style="width:52px;height:52px;border-radius:50%;padding:0">${IC.play}</span><span class="badge b-red vk">${esc(v.kind)}</span></div><div style="padding:10px 12px;font-size:12.5px;font-weight:600;line-height:1.35">${esc(v.title)}</div></div>`).join('')}</div>`:''}
+  ${all.length?`<div class="sec-h" style="margin-top:18px"><span class="kick">Declarações</span></div>
+   <div class="chips" style="margin-bottom:10px">${[['todos','Todas',all.length],['sporting','Sporting',nS],['adversario','Adversário',all.length-nS],['Reação','Reação'],['Antevisão','Antevisão']].map(([k,l,n])=>`<button class="chip ${MED_F===k?'on':''}" onclick="MED_F='${k}';render()">${l}${n!=null?` <span class="mut">${n}</span>`:''}</button>`).join('')}</div>
+   <div class="qgrid">${qs.map(qcard).join('')||'<div class="panel empty">Sem declarações neste filtro.</div>'}</div>
+   <div class="mut" style="font-size:11px;margin-top:10px">Declarações recolhidas automaticamente de conferências de imprensa e flash interviews publicadas na imprensa. Toca na fonte para ler a notícia completa.</div>`:''}`;
+}
 /* ---- arranque ---- */
 (async function boot(){
   if(LS.get('calm',false))document.body.classList.add('calm');

@@ -8365,6 +8365,178 @@ def fetch_match_extras():
     print(f"Match extra: {len(todo)} jogos atualizados, {len(store)} guardados.")
 
 
+def _rel_to_ts(text, now):
+    """'há 3 dias' / 'Transmitido há 2 semanas' -> timestamp aproximado."""
+    t = zz_norm(text or "")
+    m = re.search(r"(\d+)\s+(segundo|minuto|hora|dia|semana|mes|ano)", t)
+    if not m:
+        return None
+    n, u = int(m.group(1)), m.group(2)
+    sec = {"segundo": 1, "minuto": 60, "hora": 3600, "dia": 86400, "semana": 604800, "mes": 2592000, "ano": 31536000}[u]
+    return int(now - n * sec)
+
+
+def fetch_match_media():
+    """Media center por jogo: declarações (conferências/flash) extraídas das notícias e vídeos oficiais."""
+    import time as _t
+    from datetime import datetime as _dt
+    now = int(_t.time())
+    fixtures = (safe_existing("fixtures.json") or {}).get("fixtures") or []
+    details = {str(d.get("match_id")): d for d in (safe_existing("match-details.json") or {}).get("fixtures") or []}
+    squad = (safe_existing("squad.json") or {})
+    players = [p for p in (squad.get("squad") or squad.get("players") or []) if p.get("name")]
+    coach = squad.get("coach") or "Paulo Fonseca"
+    prev = safe_existing("match-media.json") or {}
+    store = prev.get("matches") or {}
+    yt_seen = prev.get("yt_seen") or {}
+
+    news = []
+    for n in (safe_existing("news.json") or {}).get("items") or []:
+        try:
+            ts = int(_dt.fromisoformat(str(n.get("published")).replace("Z", "+00:00")).timestamp())
+        except Exception:
+            continue
+        news.append((ts, n))
+    yt = []
+    for v in (safe_existing("youtube.json") or {}).get("items") or []:
+        vid = v.get("id")
+        if not vid:
+            continue
+        if vid not in yt_seen:
+            yt_seen[vid] = _rel_to_ts(v.get("published_text") or v.get("published"), now) or now
+        yt.append((yt_seen[vid], v))
+
+    def toks(name):
+        return [w for w in zz_norm(name).split() if len(w) > 3 and w not in ("sporting", "clube", "futebol", "club")]
+
+    # cada notícia pertence a um só jogo: o adversário citado decide; senão o jogo mais próximo no tempo
+    win = []
+    for f in fixtures:
+        ko = int(f.get("date") or 0)
+        if ko:
+            o = (f.get("away") if "sporting" in zz_norm((f.get("home") or {}).get("name")) else f.get("home")) or {}
+            win.append((str(f.get("id")), ko, toks(o.get("name") or "")))
+    owner = {}
+    for ts, n in news:
+        blob = zz_norm((n.get("title") or "") + " " + (n.get("article_text") or "")[:1500])
+        cand = [(mid, ko, ot) for mid, ko, ot in win if ko - 2 * 86400 <= ts <= ko + 3 * 86400]
+        hit = [c for c in cand if c[2] and any(t in blob for t in c[2])]
+        pool = hit or cand
+        if pool:
+            owner[id(n)] = min(pool, key=lambda c: (ts - c[1]) if ts >= c[1] else (c[1] - ts) * 1.5)[0]
+    QUOTE = re.compile(r"[«“\"]([^«»“”\"]{25,320})[»”\"]")
+    for f in fixtures:
+        st = (f.get("status") or {}).get("short")
+        ko = int(f.get("date") or 0)
+        if not ko or ko > now + 3 * 86400 or now - ko > 120 * 86400:
+            continue
+        mid = str(f.get("id"))
+        home = (f.get("home") or {}).get("name") or ""
+        away = (f.get("away") or {}).get("name") or ""
+        s_home = "sporting" in zz_norm(home)
+        opp = away if s_home else home
+        opp_t = toks(opp)
+        det = details.get(mid) or {}
+        lu = det.get("lineups") or {}
+        opp_side = lu.get("away" if s_home else "home") or {}
+        speakers = []  # (nome, tokens, equipa, papel, fid)
+        speakers.append((coach, toks(coach)[-1:], "sporting", "Treinador", None))
+        for p in players:
+            t = toks(p.get("name"))
+            if t:
+                speakers.append((p["name"], t[-1:], "sporting", "Jogador", p.get("fotmob_id")))
+        opp_coach = (det.get("managers") or {}).get("away" if s_home else "home") if isinstance(det.get("managers"), dict) else None
+        if isinstance(opp_coach, dict):
+            opp_coach = opp_coach.get("name")
+        if not opp_coach:
+            opp_coach = opp_side.get("coach")
+        if opp_coach:
+            speakers.append((opp_coach, toks(opp_coach)[-1:], "adversario", "Treinador", None))
+        for pl in opp_side.get("players") or []:
+            nm = (pl.get("player") or {}).get("name")
+            t = toks(nm)
+            if t:
+                speakers.append((nm, t[-1:], "adversario", "Jogador", None))
+
+        def who(text, last=False):
+            tn = zz_norm(text)
+            best = None
+            for sp in speakers:
+                for tk in sp[1]:
+                    i = tn.rfind(tk) if last else tn.find(tk)
+                    if i >= 0 and (best is None or (i > best[0] if last else i < best[0])):
+                        best = (i, sp)
+            return best[1] if best else None
+
+        NARR = re.compile(r"\b(disse|declara|afirmou|apontou|referiu|explicou|questionad|pergunt|garantiu|acrescentou|sublinhou|atirou|confessou|rematou)\b", re.I)
+        def good(q):
+            q = q.strip()
+            return (len(q) >= 20 and not q.endswith("?") and (q[0].isupper() or q[0] in "….") and not NARR.search(q)
+                    and q.count(" ") >= 3)
+        MATCHY = re.compile(r"reac|reag|flash|conferencia|apos|antevis|vitoria|derrota|empate|classico|derbi|triunfo|jogo|resultado|golo", re.I)
+
+        rec = store.get(mid) or {"quotes": [], "videos": []}
+        have = {q["text"][:60] for q in rec["quotes"]}
+        for ts, n in news:
+            if owner.get(id(n)) != mid:
+                continue
+            title = n.get("title") or ""
+            body = n.get("article_text") or ""
+            blob = zz_norm(title + " " + body[:1500])
+            if opp_t and not any(t in blob for t in opp_t) and "sporting" not in zz_norm(title):
+                continue
+            phase = "Antevisão" if ts < ko else "Reação"
+            # 1) título "Nome ...: «citação»"
+            tnorm = zz_norm(title)
+            about = any(t in tnorm for t in opp_t) or MATCHY.search(tnorm)
+            m = re.match(r"^(.{2,90}?)[:,]\s*[«“\"](.{15,260})[»”\"]", title)
+            cands = []
+            title_sp = None
+            if m and (about or 0 <= ts - ko <= 86400):
+                title_sp = who(m.group(1))
+                if title_sp and good(m.group(2)):
+                    cands.append((title_sp, m.group(2)))
+            # 2) citações no corpo: só em artigos sobre o jogo; orador mais próximo antes da citação
+            if about:
+                for mm in re.finditer(r"[«“]([^«»“”]{25,320})[»”]", body):
+                    q = mm.group(1)
+                    if not good(q):
+                        continue
+                    sp = who(body[max(0, mm.start() - 260):mm.start()], last=True) or title_sp
+                    if sp:
+                        cands.append((sp, q))
+                    if len(cands) >= 4:
+                        break
+            for sp, text in cands:
+                text = clean(text).strip(" .,;")
+                k = text[:60]
+                if len(text) < 20 or k in have:
+                    continue
+                have.add(k)
+                rec["quotes"].append({"speaker": sp[0], "team": sp[2], "role": sp[3], "fid": sp[4], "text": text, "title": title,
+                                      "url": n.get("url"), "source": n.get("source"), "published": ts, "phase": phase})
+        rec["quotes"].sort(key=lambda q: (q["team"] != "sporting", q["phase"] != "Reação", q["published"]))
+        rec["quotes"] = rec["quotes"][:24]
+        vids = {v["id"]: v for v in rec.get("videos") or []}
+        for ts, v in yt:
+            tt = zz_norm(v.get("title"))
+            if not opp_t or not any(t in tt for t in opp_t):
+                continue
+            if abs(ts - ko) > 6 * 86400:
+                continue
+            if any(x in tt for x in ("youth league", "sub-", "sporting b ", "feminino", "unlocked")):
+                continue
+            kind = "Pós-jogo" if "pos-jogo" in tt or "flash" in tt else "Resumo" if "highlights" in tt or "resumo" in tt else "Antevisão" if "antevisao" in tt or "conferencia" in tt else "Bastidores" if "backstage" in tt else "Vídeo"
+            vids[v["id"]] = {"id": v["id"], "title": v.get("title"), "url": v.get("url"), "thumbnail": v.get("thumbnail") or f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg", "kind": kind, "published": ts}
+        order = {"Pós-jogo": 0, "Resumo": 1, "Antevisão": 2, "Bastidores": 3, "Vídeo": 4}
+        rec["videos"] = sorted(vids.values(), key=lambda v: order.get(v["kind"], 9))
+        if rec["quotes"] or rec["videos"]:
+            store[mid] = rec
+    write_json("match-media.json", {"source": "Imprensa (Record, O Jogo, A Bola, Sporting.pt) e YouTube Sporting CP", "matches": store,
+                                     "yt_seen": {k: v for k, v in yt_seen.items() if now - v < 200 * 86400}})
+    print(f"Media center: {len(store)} jogos com declarações/vídeos.")
+
+
 def main():
     mode = os.environ.get("LIONS_DEN_MODE", "full")
     errors = []
@@ -8496,7 +8668,7 @@ def main():
             finalize_player_stats()
         except Exception as e:
             print(f"Final player stats skipped: {e}")
-        for step in (fill_player_trophies, fetch_player_analysis, fetch_mercado_and_player_extras, fetch_match_extras):
+        for step in (fill_player_trophies, fetch_player_analysis, fetch_mercado_and_player_extras, fetch_match_extras, fetch_match_media):
             try:
                 step()
             except Exception as e:
