@@ -1312,10 +1312,10 @@ function wallFabric(ctx,W,H,st,fonts){
   if(st.ano!==false)put('120',fonts.digits,W/2,H*.045+W*.035,W*.035,.04,W);
   // bloco nome + número centrado entre o relógio e as faixas
   const name=(st.name||'').trim().toUpperCase().slice(0,13),num=String(st.num||'').slice(0,2);
-  const nameH=W*.062,gap=W*.075,numH=W*.5,blockH=(name?nameH+gap:0)+(num?numH:0);
+  const nameH=W*.08,gap=W*.085,numH=W*.58,blockH=(name?nameH+gap:0)+(num?numH:0);
   const zTop=st.clock?H*.27:H*.12,zBot=y1-H*.045,start=zTop+Math.max(0,(zBot-zTop-blockH)/2);
-  if(name)put(name,fonts.letters,W/2,start+nameH,nameH,.08,W*.8);
-  if(num)put(num,fonts.digits,W/2,start+(name?nameH+gap:0)+numH,numH,.04,W*.8);
+  if(name)put(name,fonts.letters,W/2,start+nameH,nameH,.07,W*.86);
+  if(num)put(num,fonts.digits,W/2,start+(name?nameH+gap:0)+numH,numH,.04,W*.88);
   // ---- relevo do tecido: pregas suaves (campo de alturas) iluminadas de cima à esquerda ----
   const sc=6,w=Math.ceil(W/sc),h=Math.ceil(H/sc),n1=wallNoise(7),n2=wallNoise(19);
   const folds=[[.92,.08,-.6,.22,.55],[.08,.62,-.55,.26,-.45]];
