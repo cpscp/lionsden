@@ -5,12 +5,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          pip install -q pillow
-          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
-          for u in "https://comp.uefa.com/v2/teams/50149/squad?competitionId=1&seasonYear=2027&phase=ALL" "https://comp.uefa.com/v2/players?competitionId=1&seasonYear=2027&clubId=50149&offset=0&limit=100" "https://comp.uefa.com/v2/players?competitionId=1&seasonYear=2027&clubIds=50149&offset=0&limit=100"; do
-            echo "== $u"; curl -s -A "$UA" "$u" > /tmp/u.json; python3 -c "
-          import json;d=json.load(open('/tmp/u.json'))
-          s=json.dumps(d);print(len(s));import re
-          print(re.findall(r'\"internationalName\": \"([^\"]+)\"',s)[:40]);print(re.findall(r'imageUrl\": \"([^\"]+)',s)[:2])" || head -c 300 /tmp/u.json
-          done
-          curl -s -A "$UA" -o /tmp/i.jpg "https://img.uefa.com/imgml/TP/players/1/2027/324x324/250105396.jpg"; python3 -c "from PIL import Image;im=Image.open('/tmp/i.jpg');print(im.size,im.mode,im.getpixel((5,5)),im.getpixel((160,5)))" || true
+          pip install -q requests pillow
+          python3 - <<'PY'
+          import requests,time
+          UA={"User-Agent":"Mozilla/5.0"}
+          found=[];off=0;n=0
+          while off<6000:
+              r=requests.get("https://comp.uefa.com/v2/players",params={"competitionId":1,"seasonYear":2027,"offset":off,"limit":100},headers=UA,timeout=30)
+              L=r.json() if r.ok else []
+              if not L: break
+              n+=len(L)
+              found+=[(p.get('internationalName'),p.get('birthDate'),p.get('imageUrl')) for p in L if str(p.get('clubId'))=='50149']
+              off+=100
+          print('total',n,'sporting',len(found))
+          for f in found: print(f)
+          if found:
+              from PIL import Image;import io
+              im=Image.open(io.BytesIO(requests.get(found[0][2],headers=UA).content));print(im.size,im.mode,im.getpixel((3,3)),im.getpixel((160,3)))
+          PY
