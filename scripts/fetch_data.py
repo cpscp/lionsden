@@ -8717,12 +8717,21 @@ def fetch_match_media():
         # duplicados (mesma entrevista publicada por dois canais): fica o canal oficial
         seen_k = {}
         PRI = {"Sporting CP": 0, "Liga Portugal": 1, "Taça de Portugal": 1, "Taça da Liga": 1, "UEFA": 1}
+        for v in vids.values():
+            if re.search(r",\s*golo,", zz_norm(v.get("title") or "")):
+                v["kind"] = "Golo"
         for v in sorted(vids.values(), key=lambda v: PRI.get(v.get("channel"), 2)):
-            kk = (v.get("kind"), v.get("duration") or v["id"], nk(v.get("title") or "")[-25:])
-            if v.get("duration"):
-                kk = (v.get("kind"), v.get("duration"))
+            tl = zz_norm(v.get("title") or "")
+            if v.get("kind") == "Flash interview":
+                tail = tl.split(":", 1)[-1]
+                tail = re.sub(r"flash interview( with)?|entrevista rapida( de)?|[^a-z ]", " ", tail)
+                kk = ("flash", " ".join(sorted(w for w in tail.split() if len(w) > 2)))
+            elif v.get("kind") in ("Resumo", "Conferência", "Pós-jogo") and v.get("channel") != "Sporting CP":
+                kk = (v.get("kind"), v.get("channel") if v.get("kind") != "Resumo" else "")
+            else:
+                kk = (v.get("kind"), v.get("duration") or v["id"])
             seen_k.setdefault(kk, v)
-        order = {"Flash interview": 0, "Conferência": 1, "Pós-jogo": 2, "Resumo": 3, "Bastidores": 4}
+        order = {"Flash interview": 0, "Conferência": 1, "Pós-jogo": 2, "Resumo": 3, "Golo": 4, "Bastidores": 5}
         rec["videos"] = sorted(seen_k.values(), key=lambda v: (order.get(v["kind"], 9), v.get("channel") != "Sporting CP"))[:14]
         if rec["quotes"] or rec["videos"]:
             store[mid] = rec
