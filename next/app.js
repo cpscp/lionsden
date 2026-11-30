@@ -1257,7 +1257,7 @@ let WALL_BG=null;
 function wallBgImg(){if(WALL_BG)return Promise.resolve(WALL_BG);return new Promise(r=>{const i=new Image();i.onload=()=>{WALL_BG=i;r(i)};i.onerror=()=>r(null);i.src='../assets/estadio3.png'})}
 async function wallRender(cv,W,H){
   const st=wallState(),fonts=await wallFont(),font=fonts.letters,ctx=cv.getContext('2d');cv.width=W;cv.height=H;
-  if(st.style!=='camisola'||(st.kit&&st.kit!=='principal'))return wallFabric(ctx,W,H,st,fonts);
+  if(st.style!=='camisola'||(st.kit&&st.kit!=='principal'))return await wallFabric(ctx,W,H,st,fonts);
   const G='#0f5a37',GD='#0a4127',WH='#f3f4f1';
   // fundo
   if(st.bg==='preto'){ctx.fillStyle='#050807';ctx.fillRect(0,0,W,H)}
@@ -1297,7 +1297,7 @@ async function wallSave(){const st=wallState(),[w,h]=st.res.split('x').map(Numbe
 function wallNoise(seed){let s=seed>>>0;const rnd=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;const N=64,g=new Float32Array(N*N);for(let i=0;i<N*N;i++)g[i]=rnd();
   const f=t=>t*t*(3-2*t);return (x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=f(x-xi),yf=f(y-yi),i0=((xi%N)+N)%N,j0=((yi%N)+N)%N,i1=(i0+1)%N,j1=(j0+1)%N;
     const a=g[j0*N+i0],b=g[j0*N+i1],c=g[j1*N+i0],d=g[j1*N+i1];return a+(b-a)*xf+(c-a)*yf+(a-b-c+d)*xf*yf}}
-function wallFabric(ctx,W,H,st,fonts){
+async function wallFabric(ctx,W,H,st,fonts){
   const alt=!!st.kit&&st.kit!=='principal';
   const put=(s,fam,cx,base,capH,spacing,maxW,col)=>{ctx.textBaseline='alphabetic';ctx.textAlign='left';let size=100;ctx.font=`${size}px ${fam}`;
     const m=ctx.measureText(s.replace(/[^A-Z0-9]/g,'')||'0');size=size*capH/(m.actualBoundingBoxAscent||70);ctx.font=`${size}px ${fam}`;
@@ -1328,25 +1328,9 @@ function wallFabric(ctx,W,H,st,fonts){
       ctx.fillStyle='#e8538f';ctx.globalAlpha=.25;ctx.fillRect(0,yB,W,H*.02);ctx.globalAlpha=1;
     }
     if(k==='gr'){
-      // ziguezagues finos e densos (preto alternado com petróleo/cinza), inclinados e "dobrados" ao longo de uma diagonal
-      {const img=ctx.createImageData(W,H),d=img.data,rh=W*.048,per=W*.058,amp=rh*.6,ang=-.22,ca=Math.cos(ang),sa=Math.sin(ang);
-       const K=[21,20,26],T=[30,104,118],G=[104,102,114];
-       for(let y=0;y<H;y++)for(let x=0;x<W;x++){
-         let u=x*ca-y*sa,v=x*sa+y*ca;
-         // dobra diagonal (canto sup. direito -> inf. esquerdo): comprime as filas e torce o padrão
-         const dd=((x/W)*.9+(y/H)*.42-.78)*W, fold=Math.tanh(dd/(W*.06));
-         v+=fold*rh*2.5+Math.exp(-(dd*dd)/(W*W*.01))*rh*.9; u+=fold*per*1.3;
-         const ph=((u/per)%1+1)%1,tri=(ph<.5?ph*4-1:3-ph*4);
-         const vv=v+amp*tri,row=Math.floor(vv/rh),fr=vv/rh-row;
-         const o=(y*W+x)*4;let c;
-         if((row&1)===0)c=K;else{const t=.5+.5*Math.sin((x*.9+y*.55)/W*5.2+.6);c=[G[0]+(T[0]-G[0])*t,G[1]+(T[1]-G[1])*t,G[2]+(T[2]-G[2])*t]}
-         const edge=Math.min(fr,1-fr)*rh;const aa=Math.min(1,edge*1.2+.35);
-         // brilho na dobra
-         const hl=1+.35*Math.exp(-(dd*dd)/(W*W*.006));
-         d[o]=Math.min(255,c[0]*aa*hl+K[0]*(1-aa));d[o+1]=Math.min(255,c[1]*aa*hl+K[1]*(1-aa));d[o+2]=Math.min(255,c[2]*aa*hl+K[2]*(1-aa));d[o+3]=255}
-       ctx.putImageData(img,0,0)}
+      // padrão real das costas do equipamento de guarda-redes
+      {const im=await wallImg('../assets/kit/gr-padrao.webp');if(im){const sc=Math.max(W/im.width,H/im.height),iw=im.width*sc,ih=im.height*sc;ctx.drawImage(im,(W-iw)/2,(H-ih)/2,iw,ih)}}
       // painéis laterais pretos lisos
-      ctx.fillStyle='rgba(8,8,10,.9)';ctx.fillRect(0,0,W*.035,H);ctx.fillRect(W*.965,0,W*.035,H);
     }
     if(k==='stromp'){
       // bipartido: quarto inferior esquerdo verde (e faixa superior esquerda junto à manga)
@@ -1403,6 +1387,8 @@ function wallFabric(ctx,W,H,st,fonts){
   // vinheta
   const v=ctx.createRadialGradient(W/2,H*.48,W*.35,W/2,H*.5,H*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.22)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
 }
+
+const WALL_IMGS={};function wallImg(src){if(WALL_IMGS[src])return Promise.resolve(WALL_IMGS[src]);return new Promise(r=>{const i=new Image();i.onload=()=>{WALL_IMGS[src]=i;r(i)};i.onerror=()=>r(null);i.src=src})}
 /* ---- arranque ---- */
 (async function boot(){
   if(LS.get('calm',false))document.body.classList.add('calm');
