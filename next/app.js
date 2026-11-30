@@ -1230,9 +1230,9 @@ function wallUI(){
     </div>
     <div class="panel pad" style="margin-top:10px">
      <div class="kick" style="margin-bottom:10px">Equipamento</div>
-     <div class="chips" style="margin-bottom:14px">${[['principal','Principal'],['alternativo','Alternativo']].map(([k,l])=>`<button class="chip ${(st.kit||'principal')===k?'on':''}" onclick="wallSet('kit','${k}');${k==='alternativo'?"wallSet('style','tecido');":''}render()">${l}</button>`).join('')}</div>
+     <div class="chips" style="margin-bottom:14px">${[['principal','Principal'],['alternativo','Alternativo'],['verde','120 Anos'],['rosa','Pink October'],['gr','Guarda-redes'],['stromp','Stromp']].map(([k,l])=>`<button class="chip ${(st.kit||'principal')===k?'on':''}" onclick="wallSet('kit','${k}');${k!=='principal'?"wallSet('style','tecido');":''}render()">${l}</button>`).join('')}</div>
      <div class="kick" style="margin-bottom:10px">Estilo</div>
-     <div class="chips" style="margin-bottom:14px">${[['tecido','Tecido da camisola'],...(st.kit==='alternativo'?[]:[['camisola','Camisola inteira']])].map(([k,l])=>`<button class="chip ${st.style===k?'on':''}" onclick="wallSet('style','${k}');render()">${l}</button>`).join('')}</div>
+     <div class="chips" style="margin-bottom:14px">${[['tecido','Tecido da camisola'],...(st.kit&&st.kit!=='principal'?[]:[['camisola','Camisola inteira']])].map(([k,l])=>`<button class="chip ${st.style===k?'on':''}" onclick="wallSet('style','${k}');render()">${l}</button>`).join('')}</div>
      ${st.style==='camisola'?`<div class="kick" style="margin-bottom:10px">Fundo</div>
      <div class="chips">${[['estadio','Alvalade'],['verde','Verde'],['riscas','Listras'],['preto','Preto']].map(([k,l])=>`<button class="chip ${st.bg===k?'on':''}" onclick="wallSet('bg','${k}');render()">${l}</button>`).join('')}</div>`:''}
      <div class="kick" style="margin:14px 0 10px">Ecrã</div>
@@ -1249,6 +1249,7 @@ let WALL_FONT=null;
 async function wallFont(){if(WALL_FONT)return WALL_FONT;const r={letters:'Georgia',digits:'Georgia'};
   try{const f=new FontFace('LDKitL','url(fonts/kit-letters.ttf)');await f.load();document.fonts.add(f);r.letters='LDKitL';r.kit=true}catch{try{const f=new FontFace('LDKitF','url(fonts/Federant-Regular.ttf)');await f.load();document.fonts.add(f);r.letters='LDKitF'}catch{}}
   if(r.kit)r.digits='LDKitL';else{try{const f=new FontFace('LDKitD','url(../assets/CustomDigits.ttf)');await f.load();document.fonts.add(f);r.digits='LDKitD'}catch{}}
+  try{const f=new FontFace('LDStromp','url(fonts/kit-stromp.ttf)');await f.load();document.fonts.add(f);r.stromp='LDStromp'}catch{r.stromp=r.letters}
   WALL_FONT=r;return r}
 let WALL_KIT=null;
 function wallKitImg(){if(WALL_KIT)return Promise.resolve(WALL_KIT);return new Promise(r=>{const i=new Image();i.onload=()=>{WALL_KIT=i;r(i)};i.onerror=()=>r(null);i.src='../assets/kit/costas-120.webp'})}
@@ -1256,7 +1257,7 @@ let WALL_BG=null;
 function wallBgImg(){if(WALL_BG)return Promise.resolve(WALL_BG);return new Promise(r=>{const i=new Image();i.onload=()=>{WALL_BG=i;r(i)};i.onerror=()=>r(null);i.src='../assets/estadio3.png'})}
 async function wallRender(cv,W,H){
   const st=wallState(),fonts=await wallFont(),font=fonts.letters,ctx=cv.getContext('2d');cv.width=W;cv.height=H;
-  if(st.style!=='camisola'||st.kit==='alternativo')return wallFabric(ctx,W,H,st,fonts);
+  if(st.style!=='camisola'||(st.kit&&st.kit!=='principal'))return wallFabric(ctx,W,H,st,fonts);
   const G='#0f5a37',GD='#0a4127',WH='#f3f4f1';
   // fundo
   if(st.bg==='preto'){ctx.fillStyle='#050807';ctx.fillRect(0,0,W,H)}
@@ -1288,7 +1289,7 @@ async function wallRender(cv,W,H){
 }
 async function wallDraw(){const cv=document.getElementById('wallCv');if(!cv)return;const [w,h]=wallState().res.split('x').map(Number);const k=585/w;await wallRender(cv,Math.round(w*k),Math.round(h*k))}
 async function wallSave(){const st=wallState(),[w,h]=st.res.split('x').map(Number);const cv=document.createElement('canvas');await wallRender(cv,w,h);
-  cv.toBlob(async b=>{const fn=`sporting-${st.kit==='alternativo'?'alt-':''}${(st.name||'leao').toLowerCase().replace(/[^a-z0-9]+/g,'-')}-${st.num||''}.png`;
+  cv.toBlob(async b=>{const fn=`sporting-${st.kit&&st.kit!=='principal'?st.kit+'-':''}${(st.name||'leao').toLowerCase().replace(/[^a-z0-9]+/g,'-')}-${st.num||''}.png`;
     try{const file=new File([b],fn,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Wallpaper Sporting'});return}}catch(e){if(e&&e.name==='AbortError')return}
     const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('<b>Wallpaper guardado</b>')},'image/png')}
 
@@ -1297,7 +1298,7 @@ function wallNoise(seed){let s=seed>>>0;const rnd=()=>(s=(s*1664525+1013904223)>
   const f=t=>t*t*(3-2*t);return (x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=f(x-xi),yf=f(y-yi),i0=((xi%N)+N)%N,j0=((yi%N)+N)%N,i1=(i0+1)%N,j1=(j0+1)%N;
     const a=g[j0*N+i0],b=g[j0*N+i1],c=g[j1*N+i0],d=g[j1*N+i1];return a+(b-a)*xf+(c-a)*yf+(a-b-c+d)*xf*yf}}
 function wallFabric(ctx,W,H,st,fonts){
-  const alt=st.kit==='alternativo';
+  const alt=!!st.kit&&st.kit!=='principal';
   const put=(s,fam,cx,base,capH,spacing,maxW,col)=>{ctx.textBaseline='alphabetic';ctx.textAlign='left';let size=100;ctx.font=`${size}px ${fam}`;
     const m=ctx.measureText(s.replace(/[^A-Z0-9]/g,'')||'0');size=size*capH/(m.actualBoundingBoxAscent||70);ctx.font=`${size}px ${fam}`;
     let ws=[...s].map(c=>ctx.measureText(c).width),sp=size*spacing,tw=ws.reduce((a,b)=>a+b,0)+sp*(s.length-1);
@@ -1317,6 +1318,37 @@ function wallFabric(ctx,W,H,st,fonts){
     const zBot=y1-H*.045,start=zTop+Math.max(0,(zBot-zTop-blockH)/2);
     if(name)put(name,fonts.letters,W/2,start+nameH,nameH,.07,W*.86,GOLD);
     if(num)put(num,fonts.digits,W/2,start+(name?nameH+gap:0)+numH,numH,.04,W*.88,GOLD);
+  }else if(st.kit==='verde'||st.kit==='rosa'||st.kit==='gr'||st.kit==='stromp'){
+    const k=st.kit,K={verde:{bg:'#253d32',ink:'#bf9a4c',t120:'#c9b67c',above:true},rosa:{bg:'#f6f4f8',ink:'#cc0f69',t120:'#cc0f69',above:false},gr:{bg:'#17171a',ink:'#ffffff',t120:'#d6be71',above:true},stromp:{bg:'#f4f4f4',ink:'#0b0b0b',t120:'#0b0b0b',above:true}}[k];
+    ctx.fillStyle=K.bg;ctx.fillRect(0,0,W,H);
+    if(k==='rosa'){
+      // degradé de pontos (halftone) para a base rosa
+      const yA=H*.66,yB=H*.8;ctx.fillStyle='#df1268';ctx.fillRect(0,yB,W,H-yB);
+      const st2=W/70;for(let y=yA;y<yB+st2;y+=st2){const t=(y-yA)/(yB-yA);for(let x=((y/st2)%2?st2/2:0);x<W+st2;x+=st2){ctx.fillStyle='#e0186c';ctx.beginPath();ctx.arc(x,y,Math.max(0,st2*.62*t+.2),0,7);ctx.fill()}}
+      ctx.fillStyle='#e8538f';ctx.globalAlpha=.25;ctx.fillRect(0,yB,W,H*.02);ctx.globalAlpha=1;
+    }
+    if(k==='gr'){
+      // ziguezagues preto/petróleo/cinza com ondulação diagonal (como o equipamento de guarda-redes)
+      const rh=W*.034,rows=Math.ceil(H/rh)+2,per=W/15,amp=rh*.5;
+      const cols=['#0b0b0d','#1e5a63','#0b0b0d','#55565c'];
+      for(let r=-1;r<rows;r++){const y0=r*rh;ctx.beginPath();
+        for(let i=-1;i*per/2<=W+per;i++){const x=i*per/2,wv=Math.sin(x/W*3.1-y0/H*6.5)*rh*1.1;ctx.lineTo(x,y0+wv+(i%2?amp:-amp))}
+        const diag=Math.sin((r*rh/H)*7+1.2)*.5+.5;ctx.globalAlpha=r%4===0||r%4===2?1:.45+diag*.55;
+        ctx.strokeStyle=cols[((r%4)+4)%4];ctx.lineWidth=rh*.62;ctx.lineJoin='miter';ctx.miterLimit=4;ctx.stroke()}
+      ctx.globalAlpha=1;
+      // painéis laterais pretos lisos
+      ctx.fillStyle='rgba(8,8,10,.9)';ctx.fillRect(0,0,W*.05,H);ctx.fillRect(W*.95,0,W*.05,H);
+    }
+    if(k==='stromp'){
+      // bipartido: quarto inferior esquerdo verde (e faixa superior esquerda junto à manga)
+      ctx.fillStyle='#284735';ctx.fillRect(0,H*.66,W*.5,H*.34);
+      ctx.fillStyle='#111';ctx.beginPath();ctx.moveTo(W*.22,0);ctx.quadraticCurveTo(W*.5,H*.06,W*.78,0);ctx.lineTo(W*.69,0);ctx.quadraticCurveTo(W*.5,H*.035,W*.31,0);ctx.closePath();ctx.fill();
+    }
+    const fam=k==='stromp'?fonts.stromp:fonts.letters,dfam=k==='stromp'?fonts.stromp:fonts.digits;
+    if(st.ano!==false&&k!=='stromp')put('120',fonts.digits,W/2,H*.05+W*.035,W*.035,.04,W,K.t120);
+    const zBot=k==='rosa'?H*.64:k==='stromp'?H*.64:H*.86,start=zTop+Math.max(0,(zBot-zTop-blockH)/2);
+    if(K.above){if(name)put(name,fam,W/2,start+nameH,nameH,.05,W*.84,K.ink);if(num)put(num,dfam,W/2,start+(name?nameH+gap:0)+numH,numH,.04,W*.86,K.ink)}
+    else{if(num)put(num,dfam,W/2,start+numH,numH,.04,W*.84,K.ink);if(name)put(name,fam,W/2,start+(num?numH+gap:0)+nameH,nameH,.05,W*.8,K.ink)}
   }else{
     // alternativo: dourado-areia, gola e vivos pretos; número por cima do V, nome por baixo, 120 a preto
     const SAND='#c8a263',BLK='#1a1816';
