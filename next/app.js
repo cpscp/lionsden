@@ -1230,18 +1230,14 @@ function wallUI(){
     </div>
     <div class="panel pad" style="margin-top:10px">
      <div class="kick" style="margin-bottom:10px">Equipamento</div>
-     <div class="chips" style="margin-bottom:14px">${[['principal','Principal'],['alternativo','Alternativo'],['verde','120 Anos'],['rosa','Pink October'],['gr','Guarda-redes'],['stromp','Stromp']].map(([k,l])=>`<button class="chip ${(st.kit||'principal')===k?'on':''}" onclick="wallSet('kit','${k}');${k!=='principal'?"wallSet('style','tecido');":''}render()">${l}</button>`).join('')}</div>
-     <div class="kick" style="margin-bottom:10px">Estilo</div>
-     <div class="chips" style="margin-bottom:14px">${[['tecido','Tecido da camisola'],...(st.kit&&st.kit!=='principal'?[]:[['camisola','Camisola inteira']])].map(([k,l])=>`<button class="chip ${st.style===k?'on':''}" onclick="wallSet('style','${k}');render()">${l}</button>`).join('')}</div>
-     ${st.style==='camisola'?`<div class="kick" style="margin-bottom:10px">Fundo</div>
-     <div class="chips">${[['estadio','Alvalade'],['verde','Verde'],['riscas','Listras'],['preto','Preto']].map(([k,l])=>`<button class="chip ${st.bg===k?'on':''}" onclick="wallSet('bg','${k}');render()">${l}</button>`).join('')}</div>`:''}
+     <div class="chips" style="margin-bottom:14px">${[['principal','Principal'],['alternativo','Alternativo'],['verde','120 Anos'],['rosa','Pink October'],['gr','Guarda-redes'],['stromp','Stromp']].map(([k,l])=>`<button class="chip ${(st.kit||'principal')===k?'on':''}" onclick="wallSet('kit','${k}');render()">${l}</button>`).join('')}</div>
      <div class="kick" style="margin:14px 0 10px">Ecrã</div>
      <div class="chips">${[['1170x2532','iPhone'],['1080x2400','Android'],['1440x3200','Android QHD']].map(([k,l])=>`<button class="chip ${st.res===k?'on':''}" onclick="wallSet('res','${k}');render()">${l}</button>`).join('')}</div>
      <label class="wtog"><input type="checkbox" ${st.clock?'checked':''} onchange="wallSet('clock',this.checked)"> Espaço para o relógio do ecrã de bloqueio</label>
-     ${st.style!=='camisola'?`<label class="wtog"><input type="checkbox" ${st.ano!==false?'checked':''} onchange="wallSet('ano',this.checked)"> “120” dourado</label>`:''}
+     <label class="wtog"><input type="checkbox" ${st.ano!==false?'checked':''} onchange="wallSet('ano',this.checked)"> Mostrar “120”</label>
     </div>
     <button class="btn" style="width:100%;margin-top:12px" onclick="wallSave()">⬇ Guardar wallpaper</button>
-    <div class="mut" style="font-size:11px;margin-top:8px;line-height:1.5">Imagem em alta resolução para o ecrã do telemóvel. Costas do equipamento principal dos 120 anos, com nome e número a dourado. No estilo Tecido, o ecrã inteiro é a malha da camisola.</div>
+    <div class="mut" style="font-size:11px;margin-top:8px;line-height:1.5">Imagem em alta resolução para o ecrã do telemóvel. Escolhe o equipamento, o nome e o número. As cores e a fonte seguem cada camisola.</div>
    </div></div>`;
 }
 function kitName(n){const w=(n||'').trim().split(/\s+/);return (w.length>1?w[w.length-1]:w[0]||'').toUpperCase()}
@@ -1257,7 +1253,7 @@ let WALL_BG=null;
 function wallBgImg(){if(WALL_BG)return Promise.resolve(WALL_BG);return new Promise(r=>{const i=new Image();i.onload=()=>{WALL_BG=i;r(i)};i.onerror=()=>r(null);i.src='../assets/estadio3.png'})}
 async function wallRender(cv,W,H){
   const st=wallState(),fonts=await wallFont(),font=fonts.letters,ctx=cv.getContext('2d');cv.width=W;cv.height=H;
-  if(st.style!=='camisola'||(st.kit&&st.kit!=='principal'))return await wallFabric(ctx,W,H,st,fonts);
+  return await wallFabric(ctx,W,H,st,fonts);
   const G='#0f5a37',GD='#0a4127',WH='#f3f4f1';
   // fundo
   if(st.bg==='preto'){ctx.fillStyle='#050807';ctx.fillRect(0,0,W,H)}
@@ -1329,7 +1325,7 @@ async function wallFabric(ctx,W,H,st,fonts){
     }
     if(k==='gr'){
       // padrão real das costas do equipamento de guarda-redes
-      {const im=await wallImg('../assets/kit/gr-padrao.webp?v=6');if(im){const sc=Math.max(W/im.width,H/im.height),iw=im.width*sc,ih=im.height*sc;ctx.drawImage(im,(W-iw)/2,(H-ih)/2,iw,ih)}}
+      {const im=await wallImg('../assets/kit/gr-padrao.webp?v=7');if(im){const sc=Math.max(W/im.width,H/im.height),iw=im.width*sc,ih=im.height*sc;ctx.drawImage(im,(W-iw)/2,(H-ih)/2,iw,ih)}}
       // painéis laterais pretos lisos
     }
     if(k==='stromp'){
