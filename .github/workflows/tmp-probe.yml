@@ -5,13 +5,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
+          pip install -q pillow
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
-          curl -sL -A "$UA" https://www.ligaportugal.pt/pt/liga -o /tmp/l.html
-          python3 - <<'PY'
-          import re
-          s=open('/tmp/l.html',errors='ignore').read()
-          print(sorted(set(re.findall(r'https?://[a-z0-9.-]*ligaportugal[a-z0-9./_-]*api[^"\' ]{0,80}',s)))[:20])
-          print(sorted(set(re.findall(r'"(/api/[^"]{0,100})"',s)))[:20])
-          print(sorted(set(re.findall(r'href="(/pt/liga/(?:clube|club|equipa|jogador)[^"]{0,80})"',s)))[:20])
-          print(sorted(set(re.findall(r'(/pt/[a-z/]*clube[^"\' ]{0,80})',s)))[:20])
+          for q in "competitionId=1&seasonYear=2027&teamIds=50149&offset=0&limit=100" "competitionId=1&seasonYear=2027&teamId=50149&offset=0&limit=100" "competitionId=1&seasonYear=2026&teamIds=50149&offset=0&limit=100"; do
+            echo "== $q"; curl -s -A "$UA" "https://comp.uefa.com/v2/players?$q" > /tmp/u.json; head -c 300 /tmp/u.json; echo
+            python3 - <<'PY'
+          import json
+          try:
+            d=json.load(open('/tmp/u.json'))
+            L=d if isinstance(d,list) else d.get('data') or []
+            for p in L[:3]: print(json.dumps(p)[:900])
+          except Exception as e: print('x',e)
           PY
+          done
