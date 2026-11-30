@@ -5,12 +5,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          pip install -q pillow
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
-          for u in "https://www.ligaportugal.pt/pt/liga/clube/20262027/sportingcp" "https://www.ligaportugal.pt/pt/liga/clube/plantel/20262027/sportingcp" "https://www.ligaportugal.pt/en/liga/club/20262027/sportingcp"; do
-            c=$(curl -sL -o /tmp/l.html -w "%{http_code}" -A "$UA" "$u"); echo "LP $c $(wc -c </tmp/l.html) $u"; grep -o 'https\?://[^"'"'"' ]*\.\(png\|webp\|jpg\)[^"'"'"' ]*' /tmp/l.html | grep -iv "logo\|icon" | head -6 || true
-          done
-          curl -s -A "$UA" "https://www.ligaportugal.pt/pt/liga/jogador/20262027/luis-suarez" -o /tmp/j.html -w "%{http_code}\n" || true
-          grep -o 'https\?://[^"]*\(jogador\|player\|Player\)[^"]*\.\(png\|webp\|jpg\)' /tmp/j.html | head -5 || true
-          curl -s -A "$UA" "https://compstats.uefa.com/v1/player-ranking?competitionId=1&limit=1" -o /dev/null -w "uefa %{http_code}\n" || true
-          curl -s -A "$UA" "https://comp.uefa.com/v2/players?competitionId=1&teamIds=50149&limit=5&seasonYear=2027" | head -c 1200; echo
+          curl -sL -A "$UA" https://www.ligaportugal.pt/pt/liga -o /tmp/l.html
+          python3 - <<'PY'
+          import re
+          s=open('/tmp/l.html',errors='ignore').read()
+          print(sorted(set(re.findall(r'https?://[a-z0-9.-]*ligaportugal[a-z0-9./_-]*api[^"\' ]{0,80}',s)))[:20])
+          print(sorted(set(re.findall(r'"(/api/[^"]{0,100})"',s)))[:20])
+          print(sorted(set(re.findall(r'href="(/pt/liga/(?:clube|club|equipa|jogador)[^"]{0,80})"',s)))[:20])
+          print(sorted(set(re.findall(r'(/pt/[a-z/]*clube[^"\' ]{0,80})',s)))[:20])
+          PY
