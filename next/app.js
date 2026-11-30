@@ -517,7 +517,7 @@ route('jogador',fid=>{
     body=`<div class="panel">${rows.length?`<table class="tbl"><tr><th style="text-align:left;padding-left:16px">Época</th><th style="text-align:left">Clube</th><th>J</th><th>G</th><th>A</th></tr>${rows.map(r=>`<tr><td style="text-align:left;padding-left:16px" class="mono">${esc(r.season)}</td><td style="text-align:left">${esc(r.club)}</td><td>${r.matches??'—'}</td><td>${r.goals??0}</td><td>${r.assists??0}</td></tr>`).join('')}</table>`:'<div class="empty">Percurso indisponível.</div>'}</div>`;
   }
   return `<a href="#/clube" class="link">← Plantel</a>
-  <section class="panel ph" style="margin-top:10px"><div class="art"></div><span class="big-no">${esc(p.shirtNumber??'')}</span><img class="photo" src="${esc(photo(p))}" alt="" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src='${esc(photoLo(p))}'}">
+  <section class="panel ph" style="margin-top:10px"><div class="art"></div><span class="big-no">${esc(p.shirtNumber??'')}</span><img class="photo cut" src="${esc(photoLo(p))}" alt="" onerror="this.remove()">
    <div class="info"><span class="badge b-neon">${POS_L[g]}</span><div class="h1" style="margin-top:10px">${esc(p.name)}</div>
     <div class="facts"><div><span>Nacionalidade</span>${esc(natPT(p.nationality))}</div><div><span>Idade</span>${age?age+' anos':'—'}</div>${mk?.marketValue?`<div><span>Valor</span><b style="color:var(--neon)">${money(mk.marketValue)}</b></div>`:''}</div></div></section>
   <div class="tabs">${[['perfil','Perfil'],['analise','Análise'],['comparar','Comparar'],['percurso','Percurso']].map(([k,l])=>`<button class="${k===t?'on':''}" onclick="PL_TAB['${fid}']='${k}';render()">${l}</button>`).join('')}</div>${body}`;
@@ -880,7 +880,7 @@ function modBrief(){
 /* ---- Plantel: cartões com cara em destaque (substitui) ---- */
 holoCard=function(p){
   const a=ana(p),mk=IDX.market[String(p.fotmob_id)];
-  return `<a class="holo" href="${playerHref(p)}" data-holo><div class="in"><img src="${esc(photo(p))}" alt="${esc(p.name)}" loading="lazy" onerror="if(this.dataset.f){this.style.display='none'}else{this.dataset.f=1;this.src='${esc(photoLo(p))}'}"><div class="shine"></div>
+  return `<a class="holo cut" href="${playerHref(p)}" data-holo><div class="in"><img src="${esc(photoLo(p))}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none'"><div class="shine"></div>
    <span class="no">${esc(p.shirtNumber??'')}</span><span class="pos badge b-neon">${posGroup(p.position)}</span>
    <div class="bot"><b>${esc(shortName(p.name))}</b><div class="meta"><span>${mk?.marketValue?money(mk.marketValue):natPT(p.nationality)}</span>${a?.rating?`<span class="rt">★ ${fmt1(a.rating,1)}</span>`:''}</div>
    <div class="mini">${[['J',p.stats?.matches],['G',p.stats?.goals],['A',p.stats?.assists]].map(([k,v])=>`<span><i>${k}</i>${v??0}</span>`).join('')}</div></div></div></a>`;

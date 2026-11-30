@@ -403,4 +403,12 @@ kbd{font-family:var(--f-m);font-size:10px;color:var(--mut);border:1px solid var(
 .row-sc{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:10.5px;color:var(--mut);margin-top:2px}.row-sc .us{color:var(--neon)}
 
 .face{object-position:50% 30%}
-.face.lf{width:24px;height:24px;box-shadow:0 0 0 1.5px rgba(29,242,160,.5)}
+.face.lf{width:26px;height:26px;box-shadow:none;border:1.5px solid rgba(29,242,160,.55);box-sizing:border-box;object-fit:cover;object-position:50% 20%;background:#0b2a1e}
+
+.face{box-sizing:border-box}
+
+/* fotos oficiais recortadas (sem fundo) */
+.holo.cut .in{background:radial-gradient(120% 80% at 50% 25%,#1a5a3f 0%,#0c2a1e 45%,#06140e 80%)}
+.holo.cut img{inset:auto;left:50%;bottom:22%;top:auto;transform:translateX(-50%);width:auto;height:60%;max-width:90%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 10px 16px rgba(0,0,0,.55))}
+.holo.cut .bot{padding-top:16px;background:linear-gradient(to top,rgba(3,9,7,.98) 70%,rgba(3,9,7,.6) 90%,transparent)}
+.ph img.photo.cut{top:auto;bottom:0;right:4%;height:88%;width:auto;max-width:56%;object-fit:contain;object-position:bottom;-webkit-mask-image:none;mask-image:none;opacity:1;filter:drop-shadow(0 18px 26px rgba(0,0,0,.6))}
