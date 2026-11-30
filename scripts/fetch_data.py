@@ -7456,6 +7456,11 @@ def enforce_manual_squad():
 
     # Remove explicit exclusions first.
     players = [p for p in players if clean(p.get("name")) != "Sotiris Alexandropoulos"]
+    # Jogadores escondidos do plantel até se estrearem (manual.json → squad_hidden_until_played)
+    hidden = {zz_norm(n) for n in ((safe_existing("manual.json") or {}).get("squad_hidden_until_played") or [])}
+    if hidden:
+        players = [p for p in players if zz_norm(p.get("name")) not in hidden
+                   or int(((p.get("stats") or {}).get("matches")) or 0) > 0]
 
     by_name = {zz_norm(p.get("name")): p for p in players if p.get("name")}
     for name, data in manual.items():
