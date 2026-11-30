@@ -8317,6 +8317,53 @@ def fill_player_trophies():
     print(f"Troféus: {changed} jogadores verificados.")
 
 
+def fetch_match_extras():
+    """Momentum, mapa de remates e estado ao vivo (FotMob) para o Match Center do /next.
+    Jogos terminados ficam guardados; o jogo do dia é sempre atualizado."""
+    import time as _t
+    fixtures = (safe_existing("fixtures.json") or {}).get("fixtures") or []
+    prev = safe_existing("match-extra.json") or {}
+    store = prev.get("matches") or {}
+    now = int(_t.time())
+    todo = []
+    for f in fixtures:
+        st = (f.get("status") or {}).get("short")
+        ts = int(f.get("date") or 0)
+        mid = str(f.get("id"))
+        live_window = abs(now - ts) < 4 * 3600 and st != "finished" or (st == "finished" and now - ts < 3 * 3600)
+        if st == "finished" and mid in store and store[mid].get("final") and not live_window:
+            continue
+        if st == "finished" or live_window or st in ("live", "inprogress"):
+            if ts <= now + 900:
+                todo.append(f)
+    for f in todo[-40:]:
+        mid = str(f.get("id"))
+        try:
+            raw = fotmob_get("/api/data/matchDetails", {"matchId": mid}) or {}
+        except Exception as e:
+            print("Match extra warning:", mid, e); continue
+        content = raw.get("content") or {}
+        header = raw.get("header") or {}
+        general = raw.get("general") or {}
+        mom = (((content.get("matchFacts") or {}).get("momentum") or {}).get("main") or {}).get("data") or []
+        shots = []
+        for sh in ((content.get("shotmap") or {}).get("shots") or []):
+            shots.append({k: sh.get(k) for k in ("eventType", "teamId", "playerId", "playerName", "x", "y", "min", "minAdded", "isOnTarget",
+                                                  "isBlocked", "expectedGoals", "shotType", "situation", "isOwnGoal", "period")})
+        status = header.get("status") or {}
+        teams = header.get("teams") or []
+        store[mid] = {
+            "momentum": [{"m": x.get("minute"), "v": x.get("value")} for x in mom if isinstance(x, dict)],
+            "shots": shots,
+            "homeTeamId": (general.get("homeTeam") or {}).get("id"), "awayTeamId": (general.get("awayTeam") or {}).get("id"),
+            "live": {"started": status.get("started"), "finished": status.get("finished"), "liveTime": (status.get("liveTime") or {}).get("short"),
+                     "score": status.get("scoreStr"), "teams": [{"id": t.get("id"), "score": t.get("score")} for t in teams]},
+            "final": bool(status.get("finished")), "updated": now,
+        }
+    write_json("match-extra.json", {"source": "FotMob", "matches": store})
+    print(f"Match extra: {len(todo)} jogos atualizados, {len(store)} guardados.")
+
+
 def main():
     mode = os.environ.get("LIONS_DEN_MODE", "full")
     errors = []
@@ -8328,6 +8375,10 @@ def main():
             fetch_live_updates()
         except Exception as e:
             errors.append(f"live: {e}")
+        try:
+            fetch_match_extras()
+        except Exception as e:
+            errors.append(f"match extras: {e}")
         write_json("status.json", {
             "mode": mode,
             "errors": errors,
@@ -8444,7 +8495,7 @@ def main():
             finalize_player_stats()
         except Exception as e:
             print(f"Final player stats skipped: {e}")
-        for step in (fill_player_trophies, fetch_player_analysis, fetch_mercado_and_player_extras):
+        for step in (fill_player_trophies, fetch_player_analysis, fetch_mercado_and_player_extras, fetch_match_extras):
             try:
                 step()
             except Exception as e:
