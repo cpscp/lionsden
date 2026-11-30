@@ -18,6 +18,7 @@ on:
       - Atualizar notícias
       - Atualizar futebol e estatísticas
       - Atualizar H2H
+      - Fotos HD do plantel
     types:
       - completed
     branches:
