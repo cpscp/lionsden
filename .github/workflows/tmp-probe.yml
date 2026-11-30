@@ -11,29 +11,43 @@ jobs:
           pip install -q spandrel requests pillow numpy
           mkdir out models
           curl -sL -o models/x4.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth
+          curl -sL -o models/g.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-x4v3.pth
+          curl -sL -o models/gw.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-wdn-x4v3.pth
           python3 - <<'PY'
           import requests,io,json,time,torch,numpy as np
           from PIL import Image
           from spandrel import ModelLoader
           UA={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Safari/537.36"}
           P=json.load(open('data/mercado.json'))['players'][:4]
-          m=ModelLoader().load_from_file('models/x4.pth').eval()
-          def up(im):
-              a=np.asarray(im.convert('RGBA')).astype(np.float32)/255
+          from PIL import ImageFilter
+          L=ModelLoader()
+          m4=L.load_from_file('models/x4.pth').eval();g=L.load_from_file('models/g.pth').eval();gw=L.load_from_file('models/gw.pth').eval()
+          import copy
+          gd=copy.deepcopy(g);sd={k:0.5*v+0.5*gw.model.state_dict()[k] for k,v in g.model.state_dict().items()};gd.model.load_state_dict(sd)
+          def run(m,a):
               rgb=torch.from_numpy(a[...,:3]).permute(2,0,1)[None]
-              with torch.no_grad(): o=m(rgb).clamp(0,1)[0].permute(1,2,0).numpy()
-              al=Image.fromarray((a[...,3]*255).astype('uint8')).resize((o.shape[1],o.shape[0]),Image.LANCZOS)
+              with torch.no_grad(): return m(rgb).clamp(0,1)[0].permute(1,2,0).numpy()
+          def finish(o,a,im):
+              al=Image.fromarray((a[...,3]*255).astype('uint8')).resize((o.shape[1],o.shape[0]),Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.2))
               out=Image.fromarray((o*255).astype('uint8')).convert('RGBA');out.putalpha(al);return out
+          V={}
           for p in P:
               f=requests.get(f"https://images.fotmob.com/image_resources/playerimages/{p['fotmob_id']}.png",headers=UA,timeout=30).content
-              im=Image.open(io.BytesIO(f));print(im.size,im.mode);im.save(f"out/{p['tm_id']}_fm.png")
-              t=time.time();u=up(im);print('up',u.size,round(time.time()-t,1));u.save(f"out/{p['tm_id']}_up.png")
-          ids=[p['tm_id'] for p in P];W=420
-          sheet=Image.new('RGB',(W*2,W*len(ids)),(10,23,16))
+              im=Image.open(io.BytesIO(f)).convert('RGBA');a=np.asarray(im).astype(np.float32)/255
+              bic=np.asarray(im.convert('RGB').resize((768,768),Image.BICUBIC)).astype(np.float32)/255
+              vs={'bicubic':bic,'x4blend':0.55*run(m4,a)+0.45*bic,'general':run(g,a),'general_dni':run(gd,a)}
+              for k,o in vs.items(): finish(o,a,im).save(f"out/{p['tm_id']}_{k}.png")
+          ids=[p['tm_id'] for p in P];ks=['bicubic','x4blend','general','general_dni'];W=400
+          sheet=Image.new('RGB',(W*4,W*len(ids)),(10,23,16))
           for i,pid in enumerate(ids):
-              a=Image.open(f'out/{pid}_fm.png').convert('RGBA').resize((W,W),Image.BICUBIC);sheet.paste(a,(0,i*W),a)
-              b=Image.open(f'out/{pid}_up.png').convert('RGBA').resize((W,W),Image.LANCZOS);sheet.paste(b,(W,i*W),b)
+              for j,k in enumerate(ks):
+                  b=Image.open(f'out/{pid}_{k}.png').resize((W,W),Image.LANCZOS);sheet.paste(b,(j*W,i*W),b)
           sheet.save('out/sheet.png')
+          # crop zoom
+          z=Image.new('RGB',(4*384,384),(10,23,16))
+          for j,k in enumerate(ks):
+              b=Image.open(f'out/{ids[1]}_{k}.png').crop((192,192,576,576));z.paste(b,(j*384,0),b)
+          z.save('out/zoom.png')
           PY
           git config user.name bot; git config user.email bot@x
           git checkout -b tmp-imgs; git add -f out; git commit -qm imgs; git push -f origin tmp-imgs
