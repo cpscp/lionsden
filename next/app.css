@@ -35,7 +35,7 @@ body.calm .aurora,body.calm .grid-floor{animation:none}
 .topbar{position:sticky;top:0;z-index:40;height:calc(var(--top-h) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 16px 0;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(to bottom,rgba(3,9,7,.92),rgba(3,9,7,.55));backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px}
 .brand img{filter:drop-shadow(0 0 12px rgba(29,242,160,.45))}
-.brand-txt{display:flex;align-items:center;gap:7px;font-family:var(--f-d)}
+.brand-txt{display:flex;flex-direction:column;align-items:flex-start;gap:1px;font-family:var(--f-d);line-height:1.05}
 .brand-txt b{font-size:16px;letter-spacing:.14em}
 .brand-txt i{font-style:normal;font-size:9px;font-weight:700;letter-spacing:.2em;color:#03140d;background:linear-gradient(90deg,var(--neon),#8bffd6);padding:3px 6px 3px 7px;border-radius:6px}
 .top-actions{display:flex;align-items:center;gap:6px}
@@ -387,6 +387,8 @@ kbd{font-family:var(--f-m);font-size:10px;color:var(--mut);border:1px solid var(
 .st-car .dots{display:flex;gap:6px}.st-car .dots i{width:6px;height:6px;border-radius:9px;background:rgba(255,255,255,.5);transition:.3s}.st-car .dots i.on{width:18px;background:var(--neon)}
 
 .nm-hero{background:radial-gradient(100% 130% at 15% 0%,#123d29 0%,#0a1710 48%,#0a100c 100%)}
-.nm-hero::before{content:"";position:absolute;inset:0;padding:0;border-radius:inherit;background:url('../assets/estadio2.png') center/cover no-repeat;opacity:.10;pointer-events:none;z-index:0;-webkit-mask:none;mask:none}
+.nm-hero::before{content:"";position:absolute;inset:0;padding:0;border-radius:inherit;background:url('../assets/estadio2.png') center 18%/cover no-repeat;opacity:.13;pointer-events:none;z-index:0;-webkit-mask:linear-gradient(to bottom,#000 0%,#000 42%,transparent 78%);mask:linear-gradient(to bottom,#000 0%,#000 42%,transparent 78%)}
 .nm-hero::after{display:none}
 .nm-hero>*{position:relative;z-index:1}
+
+.brand-txt small{font-size:10.5px;font-weight:600;letter-spacing:.32em;color:var(--mut)}
