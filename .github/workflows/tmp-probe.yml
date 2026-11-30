@@ -3,17 +3,39 @@ on: workflow_dispatch
 jobs:
   p:
     runs-on: ubuntu-latest
+    permissions: {contents: write}
     steps:
+      - uses: actions/checkout@v4
       - run: |
-          pip install -q requests
+          pip install -q "rembg[cpu]" requests pillow
+          mkdir -p out
           python3 - <<'PY'
-          import requests
+          import requests,io
+          from PIL import Image
+          from rembg import remove,new_session
           UA={"User-Agent":"LionsDen/1.0 (github.com/cpscp/lionsden)"}
           A="https://commons.wikimedia.org/w/api.php"
-          for cat in ["Category:Trophies_of_association_football_of_Portugal","Category:Taça_da_Liga","Category:Supertaça_Cândido_de_Oliveira","Category:Primeira_Liga_trophies","Category:Taça_de_Portugal","Category:Museu_Sporting","Category:Taça_da_Liga_trophy"]:
-              r=requests.get(A,params={"action":"query","list":"categorymembers","cmtitle":cat,"cmlimit":200,"format":"json"},headers=UA,timeout=30).json()
-              print('==',cat,[m['title'] for m in r.get('query',{}).get('categorymembers',[])])
-          for q in ["Taça da Liga trophy","Primeira Liga trophy","Liga Portugal trophy","Supertaça Cândido de Oliveira trophy","Allianz Cup trophy","Taça de Portugal troféu"]:
-              r=requests.get(A,params={"action":"query","list":"search","srsearch":q,"srnamespace":6,"srlimit":15,"format":"json"},headers=UA,timeout=30).json()
-              print('##',q,[m['title'] for m in r.get('query',{}).get('search',[])])
+          F=["The 2016-17 Primeira Liga Trophy.jpg","TrofeuPrimeiraLiga2016.png","TrofeuPrimeiraLiga2017.png","Liga Portugal Legacy 3.jpg","Taça da Primeira Liga de 2016.jpg",
+             "Portuguese Cup Trophy at Museum Mundo Sporting.JPG","Close view of the original Taça de Portugal.jpg","Braga - Taça de Portugal 2016 (3).jpg",
+             "2015 Supertaça Cândido de Oliveira Trophy at Museum Mundo Sporting.JPG","TAÇA PT 5.png","Taça da Liga 2011-12 no Museu Cosme Damião.jpg","Taça da Primeira Liga de 2016.jpg"]
+          s=new_session('birefnet-general')
+          tiles=[]
+          for i,f in enumerate(F):
+              r=requests.get(A,params={"action":"query","titles":"File:"+f,"prop":"imageinfo","iiprop":"url|extmetadata","iiurlwidth":1000,"format":"json"},headers=UA,timeout=30).json()
+              pg=list(r['query']['pages'].values())[0]
+              if 'imageinfo' not in pg: print('missing',f);continue
+              ii=pg['imageinfo'][0];u=ii.get('thumburl') or ii['url']
+              lic=ii.get('extmetadata',{}).get('LicenseShortName',{}).get('value');art=ii.get('extmetadata',{}).get('Artist',{}).get('value','')[:80]
+              im=Image.open(io.BytesIO(requests.get(u,headers=UA,timeout=60).content)).convert('RGB')
+              o=remove(im,session=s,post_process_mask=True)
+              bb=o.getbbox();o=o.crop(bb) if bb else o
+              o.save(f'out/{i}.png');print(i,f,im.size,lic,art)
+              t=Image.new('RGB',(300,400),(255,255,255));c=o.copy();c.thumbnail((280,330));t.paste(c,((300-c.width)//2,10),c)
+              from PIL import ImageDraw;ImageDraw.Draw(t).text((5,380),str(i),fill=(255,0,0))
+              tiles.append(t)
+          sheet=Image.new('RGB',(300*4,400*((len(tiles)+3)//4)),(255,255,255))
+          for k,t in enumerate(tiles): sheet.paste(t,((k%4)*300,(k//4)*400))
+          sheet.save('out/sheet.png')
           PY
+          git config user.name bot; git config user.email bot@x
+          git checkout -b tmp-imgs; git add -f out; git commit -qm imgs; git push -f origin tmp-imgs
