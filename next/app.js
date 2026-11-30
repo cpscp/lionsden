@@ -837,7 +837,7 @@ route('bilhetes',()=>{
 });
 
 /* ---- Fontes ---- */
-const SOURCES=[['Imagens',[['Wikimedia Commons','Troféus: imagem oficial do troféu de campeão da Liga Portugal e fotografias de Threeohsix (CC BY-SA 4.0), recortadas e convertidas a preto e branco.','https://commons.wikimedia.org/wiki/Category:Trophies_of_association_football_of_Portugal']]],['Dados de futebol',[['FotMob','Jogos, estatísticas, momentum, mapas de remates, onzes e notas.','https://www.fotmob.com/'],['Transfermarkt','Valores de mercado, transferências e lesões.','https://www.transfermarkt.pt/'],['365Scores e ESPN','Detalhes de jogos quando faltam dados.','https://www.365scores.com/'],['FBref','Estatísticas e informação histórica de competições.','https://fbref.com/'],['ZeroZero','Informação complementar de jogadores e carreiras.','https://www.zerozero.pt/'],['SofaScore','Informação complementar de jogos quando disponível.','https://www.sofascore.com/']]],
+const SOURCES=[['Tipografia',[['Sporting CP 120 Years 2026','Letra e números da camisola no gerador de wallpaper (fonte de MazuFontLocker).','https://www.mazufontlocker.com/']]],['Imagens',[['Wikimedia Commons','Troféus: imagem oficial do troféu de campeão da Liga Portugal e fotografias de Threeohsix (CC BY-SA 4.0), recortadas e convertidas a preto e branco.','https://commons.wikimedia.org/wiki/Category:Trophies_of_association_football_of_Portugal']]],['Dados de futebol',[['FotMob','Jogos, estatísticas, momentum, mapas de remates, onzes e notas.','https://www.fotmob.com/'],['Transfermarkt','Valores de mercado, transferências e lesões.','https://www.transfermarkt.pt/'],['365Scores e ESPN','Detalhes de jogos quando faltam dados.','https://www.365scores.com/'],['FBref','Estatísticas e informação histórica de competições.','https://fbref.com/'],['ZeroZero','Informação complementar de jogadores e carreiras.','https://www.zerozero.pt/'],['SofaScore','Informação complementar de jogos quando disponível.','https://www.sofascore.com/']]],
  ['Modalidades',[['Sporting.pt','Calendário oficial das modalidades.','https://www.sporting.pt/'],['Flashscore','Resultados e classificações (futsal, andebol).','https://www.flashscore.pt/'],['Federação de Patinagem de Portugal','Hóquei em patins.','https://hp.fpp.pt/']]],
  ['Notícias e conteúdo',[['Sporting Clube de Portugal','Notícias e conteúdos institucionais do clube.','https://www.sporting.pt/'],['Record, A Bola, O Jogo, Maisfutebol','Notícias e rumores de mercado.','https://news.google.com/'],['YouTube · Sporting CP','Vídeos oficiais e resumos.','https://www.youtube.com/@SportingCP']]],
  ['Estádio e localização',[['Sporting CP · conteúdos oficiais','Mapa de setores e portas.','https://scpconteudos.pt/'],['Google Maps / OpenStreetMap','Mapas, direções e localização dos estádios.','https://www.openstreetmap.org/']]],
@@ -1245,8 +1245,8 @@ function wallUI(){
 function kitName(n){const w=(n||'').trim().split(/\s+/);return (w.length>1?w[w.length-1]:w[0]||'').toUpperCase()}
 let WALL_FONT=null;
 async function wallFont(){if(WALL_FONT)return WALL_FONT;const r={letters:'Georgia',digits:'Georgia'};
-  try{const f=new FontFace('LDKitL','url(fonts/kit-letters.ttf)');await f.load();document.fonts.add(f);r.letters='LDKitL'}catch{try{const f=new FontFace('LDKitF','url(fonts/Federant-Regular.ttf)');await f.load();document.fonts.add(f);r.letters='LDKitF'}catch{}}
-  try{const f=new FontFace('LDKitD','url(../assets/CustomDigits.ttf)');await f.load();document.fonts.add(f);r.digits='LDKitD'}catch{}
+  try{const f=new FontFace('LDKitL','url(fonts/kit-letters.ttf)');await f.load();document.fonts.add(f);r.letters='LDKitL';r.kit=true}catch{try{const f=new FontFace('LDKitF','url(fonts/Federant-Regular.ttf)');await f.load();document.fonts.add(f);r.letters='LDKitF'}catch{}}
+  if(r.kit)r.digits='LDKitL';else{try{const f=new FontFace('LDKitD','url(../assets/CustomDigits.ttf)');await f.load();document.fonts.add(f);r.digits='LDKitD'}catch{}}
   WALL_FONT=r;return r}
 let WALL_KIT=null;
 function wallKitImg(){if(WALL_KIT)return Promise.resolve(WALL_KIT);return new Promise(r=>{const i=new Image();i.onload=()=>{WALL_KIT=i;r(i)};i.onerror=()=>r(null);i.src='../assets/kit/costas-120.webp'})}
@@ -1308,12 +1308,14 @@ function wallFabric(ctx,W,H,st,fonts){
     let ws=[...s].map(c=>ctx.measureText(c).width),sp=size*spacing,tw=ws.reduce((a,b)=>a+b,0)+sp*(s.length-1);
     if(tw>maxW){const k=maxW/tw;size*=k;ctx.font=`${size}px ${fam}`;ws=[...s].map(c=>ctx.measureText(c).width);sp=size*spacing;tw=ws.reduce((a,b)=>a+b,0)+sp*(s.length-1)}
     let x=cx-tw/2;ctx.fillStyle=GOLD;[...s].forEach((c,i)=>{ctx.fillText(c,x,base);x+=ws[i]+sp})};
-  const top=st.clock?H*.28:H*.12;
-  if(st.ano!==false)put('120',fonts.digits,W/2,top+W*.035,W*.03,.04,W);
-  const name=(st.name||'').trim().toUpperCase().slice(0,13);
-  if(name)put(name,fonts.letters,W/2,top+W*.17,W*.06,.08,W*.8);
-  const num=String(st.num||'').slice(0,2);
-  if(num)put(num,fonts.digits,W/2,top+W*.87,W*.62,.03,W*.86);
+  // "120" no topo, como sob a gola
+  if(st.ano!==false)put('120',fonts.digits,W/2,H*.045+W*.035,W*.035,.04,W);
+  // bloco nome + número centrado entre o relógio e as faixas
+  const name=(st.name||'').trim().toUpperCase().slice(0,13),num=String(st.num||'').slice(0,2);
+  const nameH=W*.062,gap=W*.075,numH=W*.5,blockH=(name?nameH+gap:0)+(num?numH:0);
+  const zTop=st.clock?H*.27:H*.12,zBot=y1-H*.045,start=zTop+Math.max(0,(zBot-zTop-blockH)/2);
+  if(name)put(name,fonts.letters,W/2,start+nameH,nameH,.08,W*.8);
+  if(num)put(num,fonts.digits,W/2,start+(name?nameH+gap:0)+numH,numH,.04,W*.8);
   // ---- relevo do tecido: pregas suaves (campo de alturas) iluminadas de cima à esquerda ----
   const sc=6,w=Math.ceil(W/sc),h=Math.ceil(H/sc),n1=wallNoise(7),n2=wallNoise(19);
   const folds=[[.92,.08,-.6,.22,.55],[.08,.62,-.55,.26,-.45]];
