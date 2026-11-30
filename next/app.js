@@ -577,14 +577,19 @@ function stLeaders(key){
     Object.entries(m.players||{}).forEach(([pid,r])=>{const p=IDX.pByFid[pid],s=r.s||{},min=+((s.minutes_played||[0])[0]||0);if(!p||!min)return;
       const a=agg[pid]=agg[pid]||{p,min:0,rs:0,rn:0,kp:0,dr:0,dw:0,dl:0,g:0,as:0,xg:0};const v=k=>+((s[k]||[0])[0]||0);
       a.min+=min;const rt=v('rating_title');if(rt){a.rs+=rt;a.rn++}a.kp+=v('chances_created');a.dr+=v('dribbles_succeeded');a.dw+=v('duel_won');a.dl+=v('duel_lost');a.g+=v('goals');a.as+=v('assists');a.xg+=v('expected_goals')})});
-  const rows=Object.values(agg),mx=Math.max(0,...rows.map(r=>r.min)),reg=rows.filter(r=>r.min>=mx*.25);
+  let rows=Object.values(agg);const mx=Math.max(0,...rows.map(r=>r.min)),reg=rows.filter(r=>r.min>=mx*.25);
   const by=(arr,f)=>arr.map(r=>({p:r.p,v:f(r)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+  // golos e assistências: usa o maior valor entre as estatísticas por jogo e as do perfil (que contam todos os jogos oficiais)
+  const CL={'primeira-liga':'Liga Portugal','champions':'Champions League','taca-portugal':'Taça de Portugal','taca-liga':'Taça da Liga'};
+  const prof=(p,k)=>key==='geral'?+(p.stats?.[k]||0):+((p.stats?.byCompetition||{})[CL[key]]?.[k]||0);
+  IDX.squad.forEach(p=>{const pid=String(p.fotmob_id);if(!agg[pid]&&(prof(p,'goals')||prof(p,'assists')))agg[pid]={p,min:0,rs:0,rn:0,kp:0,dr:0,dw:0,dl:0,g:0,as:0,xg:0};if(agg[pid]){agg[pid].g=Math.max(agg[pid].g,prof(p,'goals'));agg[pid].as=Math.max(agg[pid].as,prof(p,'assists'))}});
+  rows.splice(0,rows.length,...Object.values(agg));
   return {rating:by(reg.filter(r=>r.rn),r=>r.rs/r.rn),goals:by(rows,r=>r.g),assists:by(rows,r=>r.as),kp:by(rows,r=>r.kp),dr:by(rows,r=>r.dr),duel:by(reg.filter(r=>r.dw+r.dl>=20),r=>r.dw/(r.dw+r.dl)*100),xg:by(rows,r=>r.xg)};
 }
 function leadCard(id,title,list,f,max){
   if(!list.length)return '';const open=ST_LEAD===id,top=list.slice(0,open?10:3),hi=max||list[0].v;
   return `<div class="panel pad" style="cursor:pointer" onclick="ST_LEAD=ST_LEAD==='${id}'?null:'${id}';render()"><div class="kick" style="font-size:10px;margin-bottom:6px">${title}</div>
-   ${top.map((x,i)=>`<a href="${playerHref(x.p)}" onclick="event.stopPropagation()" style="display:block;padding:7px 0"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${open?`<span class="mut">${i+1}.</span> `:''}${esc(shortName(x.p.name))}</span><b class="num" style="font-size:17px">${f(x.v)}</b></div><div class="rx-bar" style="height:5px;margin-top:6px"><i style="width:${Math.max(4,x.v/hi*100)}%"></i></div></a>`).join('')}
+   ${top.map((x,i)=>`<a href="${playerHref(x.p)}" onclick="event.stopPropagation()" style="display:block;padding:7px 0"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span style="display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${open?`<span class="mut">${i+1}.</span>`:''}<img class="face" src="${esc(photo(x.p))}" alt="" style="width:26px;height:26px" onerror="this.style.visibility='hidden'">${esc(shortName(x.p.name))}</span><b class="num" style="font-size:17px">${f(x.v)}</b></div><div class="rx-bar" style="height:5px;margin-top:6px"><i style="width:${Math.max(4,x.v/hi*100)}%"></i></div></a>`).join('')}
    ${list.length>3?`<div class="link" style="font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-top:6px">${open?'Mostrar menos':'Top '+Math.min(10,list.length)}</div>`:''}</div>`;
 }
 function donut(v,l){const p=v==null?0:Math.max(0,Math.min(100,v)),r=42,c=2*Math.PI*r;return `<div class="donut"><svg viewBox="0 0 100 100"><defs><linearGradient id="dg"><stop offset="0" stop-color="#00c27a"/><stop offset="1" stop-color="#7dffd0"/></linearGradient></defs><circle class="bg" cx="50" cy="50" r="${r}"/><circle class="fg" cx="50" cy="50" r="${r}" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle">${v==null?'—':Math.round(v)+'%'}</text></svg><div>${l}</div></div>`}
@@ -607,7 +612,7 @@ route('stats',()=>{
   </div>
   <section class="sec"><div class="sec-h"><span class="kick">Líderes do plantel</span><button class="link" onclick="ST_LEAD=ST_LEAD==='goals'?null:'goals';render()">${ST_LEAD==='goals'?'Fechar':'Ver marcadores'}</button></div>
    ${ST_LEAD==='goals'?`<div style="margin-bottom:10px">${leadCard('goals','Marcadores',L.goals,v=>v)}</div>`:''}
-   <div class="grid2">${leadCard('rating','Nota média',L.rating,v=>fmt1(v),10)}${leadCard('kp','Passes-chave',L.kp,v=>v)}${leadCard('dr','Dribles certos',L.dr,v=>v)}${leadCard('duel','Duelos ganhos',L.duel,v=>Math.round(v)+'%',100)}${leadCard('assists','Assistências',L.assists,v=>v)}${leadCard('xg','Golos esperados',L.xg,v=>fmt1(v))}</div></section>
+   <div class="grid2">${leadCard('goals2','Golos',L.goals,v=>v)}${leadCard('assists','Assistências',L.assists,v=>v)}${leadCard('rating','Nota média',L.rating,v=>fmt1(v),10)}${leadCard('kp','Passes-chave',L.kp,v=>v)}${leadCard('dr','Dribles certos',L.dr,v=>v)}${leadCard('duel','Duelos ganhos',L.duel,v=>Math.round(v)+'%',100)}${leadCard('xg','Golos esperados (xG)',L.xg,v=>fmt1(v))}</div></section>
   <div class="cols">
    <section class="sec"><div class="kick" style="margin-bottom:10px">RX da equipa · por jogo</div><div class="panel"><div class="grid3" style="gap:0">${[[fmt1(T.gf/N),'Golos'],[T.xgN?fmt1(T.xg/T.xgN):'—','xG'],[T.n?fmt1(T.sh/n,0):'—','Remates'],[fmt1(T.ga/N),'Sofridos'],[T.n?fmt1(T.cor/n):'—','Cantos'],[T.cs,'Sem sofrer']].map(([v,l],i)=>`<div style="text-align:center;padding:16px 4px;${i<3?'border-bottom:1px solid var(--line);':''}${i%3<2?'border-right:1px solid var(--line)':''}"><b class="num" style="display:block;font-size:26px">${v}</b><span class="kick" style="font-size:9.5px">${l}</span></div>`).join('')}</div></div>
     <div class="mut" style="font-size:11px;margin:8px 2px">Médias de ${T.n} dos ${fx.length} jogos com estatísticas.</div>
