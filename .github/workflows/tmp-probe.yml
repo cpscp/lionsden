@@ -8,12 +8,13 @@ jobs:
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
           curl -s -A "$UA" -H "Referer: https://www.fotmob.com/" "https://www.fotmob.com/api/data/matchDetails?matchId=6106279" | python3 -c "
           import json,sys;d=json.load(sys.stdin);ps=d['content'].get('playerStats') or {}
-          print(len(ps)); k=list(ps)[0]; print(json.dumps(ps[k])[:3500])"
-          sleep 3; curl -s -A "$UA" https://transfermarkt-api.fly.dev/players/290391/injuries | head -c 1500; echo
-          sleep 3; curl -s -A "$UA" https://transfermarkt-api.fly.dev/players/964590/market_value | head -c 800; echo
-          B=https://tmapi-alpha.transfermarkt.technology
-          curl -s -A "$UA" "$B/club/1023" | head -c 400; echo
-          curl -s -A "$UA" "$B/player/964590" | python3 -c "import json,sys;d=json.load(sys.stdin)['data'];print(list(d.keys()));print(json.dumps({k:d[k] for k in d if k not in ('birthPlaceDetails',)})[:2500])"
-          curl -s -A "$UA" "$B/clubs?ids[]=1023&ids[]=982" | head -c 600; echo
-          curl -s -A "$UA" "$B/player/964590/injury-history" | head -c 300; echo
-          curl -s -A "$UA" "$B/injuries/player/964590" | head -c 300; echo
+          for k,v in ps.items():
+            if v.get('teamId')==9768 and v.get('stats') and not v.get('isGoalkeeper'):
+              for g in v['stats']:
+                print(g.get('title'), g.get('key'), {kk:(vv.get('key'),vv.get('stat')) for kk,vv in (g.get('stats') or {}).items()})
+              break
+          for k,v in ps.items():
+            if v.get('teamId')==9768 and v.get('isGoalkeeper') and v.get('stats'):
+              for g in v['stats']: print('GK',g.get('title'), {kk:(vv.get('key'),vv.get('stat')) for kk,vv in (g.get('stats') or {}).items()})
+              break"
+          curl -sI -A "$UA" https://tmssl.akamaized.net/images/wappen/head/1023.png | head -3
