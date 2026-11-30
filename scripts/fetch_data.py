@@ -8309,10 +8309,38 @@ def fill_player_trophies():
                     won.append({"name": t.get("leagueName"), "seasons": t.get("seasonsWon")})
         info = {x.get("title"): x.get("value") for x in (data.get("playerInformation") or [])}
         p["sportingTrophies"] = won
+        hv = info.get("Height")
+        if isinstance(hv, dict) and hv.get("numberValue"):
+            p["height"] = int(hv["numberValue"])
         mv = (info.get("Market value") or {}).get("numberValue") if isinstance(info.get("Market value"), dict) else None
         if mv and not p.get("marketValueFotmob"):
             p["marketValueFotmob"] = mv
         changed += 1
+    # Peso (e altura em falta) do plantel publicado pela ESPN (lbs/polegadas -> kg/cm)
+    try:
+        r = session.get("https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/teams/2250/roster", timeout=30)
+        athletes = r.json().get("athletes") or []
+        def _tk(n):
+            return {w for w in zz_norm(n).split() if len(w) > 2}
+        for p in players:
+            pt = _tk(p.get("name") or "")
+            best = None
+            for a in athletes:
+                at = _tk(a.get("displayName") or a.get("fullName") or "")
+                inter = len(pt & at)
+                if inter and (best is None or inter > best[0]):
+                    best = (inter, a)
+            if not best:
+                continue
+            a = best[1]
+            if best[0] == 1 and len(pt) > 1 and len(_tk(a.get("displayName") or "")) > 1 and zz_norm(p.get("name")).split()[-1] not in zz_norm(a.get("displayName") or ""):
+                continue
+            if a.get("weight"):
+                p["weight"] = int(round(float(a["weight"]) * 0.45359237))
+            if not p.get("height") and a.get("height"):
+                p["height"] = int(round(float(a["height"]) * 2.54))
+    except Exception as e:
+        print("ESPN peso/altura:", e)
     if changed:
         write_json("squad.json", squad_doc)
     print(f"Troféus: {changed} jogadores verificados.")
@@ -8374,6 +8402,81 @@ def _rel_to_ts(text, now):
     n, u = int(m.group(1)), m.group(2)
     sec = {"segundo": 1, "minuto": 60, "hora": 3600, "dia": 86400, "semana": 604800, "mes": 2592000, "ano": 31536000}[u]
     return int(now - n * sec)
+
+
+_YT_MEDIA_BAD = re.compile(r"record|a bola|o jogo|cmtv|tvi|sic |rtp|now canal|noticias|news|fans|adeptos|portistas|benfiquistas|sportinguistas|rapaziada|apogee|vlog|livemode|daizer|pressnet|super |dragao nove|bein|espn|dazn|eleven", re.I)
+
+
+def _official_match_videos(home, away, opp, ko, now):
+    """Vídeos pós-jogo publicados por canais oficiais (sem API paga: pesquisa InnerTube do YouTube)."""
+    ctx = {"client": {"clientName": "WEB", "clientVersion": "2.20260924.01.00", "hl": "pt-PT", "gl": "PT"}}
+    def short(n):
+        n = re.sub(r"\b(SAD|Futebol|Clube|Club|CF|SC|FC|AC|CD|GD|FK|SK)\b", "", n or "").strip()
+        return n or (n or "")
+    h, a = (home or "").replace("Sporting CP", "Sporting"), (away or "").replace("Sporting CP", "Sporting")
+    opp_tok = [w for w in zz_norm(short(opp)).split() if len(w) > 2]
+    queries = [f"{h} {a} flash interview", f"{h} {a} conferência de imprensa pós-jogo", f"{h} {a} resumo"]
+    out = {}
+    def walk(o):
+        if isinstance(o, dict):
+            vr = o.get("videoRenderer")
+            if isinstance(vr, dict):
+                yield vr
+            for v in o.values():
+                yield from walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                yield from walk(v)
+    for q in queries:
+        try:
+            r = session.post("https://www.youtube.com/youtubei/v1/search?prettyPrint=false",
+                             json={"context": ctx, "query": q, "params": "EgIQAQ=="}, timeout=30)
+            data = r.json()
+        except Exception as e:
+            print("YouTube pesquisa media:", e)
+            continue
+        for vr in walk(data):
+            vid = vr.get("videoId")
+            title = "".join(x.get("text", "") for x in (vr.get("title") or {}).get("runs") or [])
+            own = clean("".join(x.get("text", "") for x in (vr.get("ownerText") or {}).get("runs") or []))
+            on = zz_norm(own)
+            verified = any("VERIFIED" in str((b.get("metadataBadgeRenderer") or {}).get("style")) for b in vr.get("ownerBadges") or [])
+            if not vid or vid in out:
+                continue
+            if "vsports" in on and "liga" in on:
+                ch = "Liga Portugal"
+            elif "vsports" in on and "taca" in on:
+                ch = "Taça de Portugal"
+            elif "allianz cup" in on or "taca da liga" in on:
+                ch = "Taça da Liga"
+            elif on.startswith("uefa") or "champions league" in on:
+                ch = "UEFA"
+            elif on in ("sporting clube de portugal", "sporting cp", "sporting tv"):
+                ch = "Sporting CP"
+            elif on == "sport tv":
+                ch = "Sport TV"
+            elif opp_tok and all(re.search(rf"\b{re.escape(t)}\b", on) for t in opp_tok[:2]) and len(on.split()) <= 4 and not _YT_MEDIA_BAD.search(on):
+                ch = own
+            else:
+                continue
+            tt = zz_norm(title)
+            if not (any(t in tt for t in opp_tok) and ("sporting" in tt or "scp" in tt or ch == "Sporting CP")):
+                continue
+            if re.search(r"antevis|antes do|youth|sub-\d|feminin|sporting b\b|unlocked", tt):
+                continue
+            pt = _rel_to_ts((vr.get("publishedTimeText") or {}).get("simpleText"), now)
+            if not pt or pt < ko - 2 * 3600 or pt > ko + 6 * 86400:
+                continue
+            if not re.search(r"flash|entrevista|conferencia|pos-jogo|pos jogo|apos|resumo|highlights|golos|goals|melhores momentos|\d\s*-\s*\d", tt):
+                continue
+            thumbs = (vr.get("thumbnail") or {}).get("thumbnails") or []
+            kind = ("Flash interview" if "flash" in tt or "entrevista rapida" in tt else "Conferência" if "conferencia" in tt else
+                    "Resumo" if re.search(r"resumo|highlights|golos|goals|melhores momentos", tt) else "Pós-jogo")
+            out[vid] = {"id": vid, "title": clean(title), "url": f"https://www.youtube.com/watch?v={vid}",
+                        "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg", "kind": kind, "published": max(pt, ko),
+                        "channel": ch, "verified": verified, "duration": (vr.get("lengthText") or {}).get("simpleText")}
+    print(f"Media center: {len(out)} vídeos oficiais para {h} x {a}.")
+    return list(out.values())
 
 
 def fetch_match_media():
@@ -8458,6 +8561,15 @@ def fetch_match_media():
             if t:
                 speakers.append((nm, t[-1:], "adversario", "Jogador", None))
 
+        # primeiro nome também identifica o orador quando é único (ex.: "Samu", "Maxi")
+        _first = {}
+        for sp in speakers:
+            ft = [w for w in zz_norm(sp[0]).split() if len(w) > 3]
+            if len(ft) > 1:
+                _first.setdefault(ft[0], []).append(sp)
+        NICK = {"samuel": "samu", "maximiliano": "maxi", "gabriel": "gabri", "alexandre": "alex", "francisco": "chico", "goncalo": "goncalo", "nestory": "nestory"}
+        speakers = [(sp[0], sp[1] + ([NICK[zz_norm(sp[0]).split()[0]]] if zz_norm(sp[0]).split() and zz_norm(sp[0]).split()[0] in NICK and len(_first.get(zz_norm(sp[0]).split()[0], [])) == 1 else []) + ([zz_norm(sp[0]).split()[0]] if len(_first.get(zz_norm(sp[0]).split()[0], [])) == 1 and zz_norm(sp[0]).split()[0] not in ("paulo", "pedro", "joao", "jose", "rodrigo", "diogo", "luis", "francisco", "ricardo") else []), sp[2], sp[3], sp[4]) for sp in speakers]
+
         def who(text, last=False):
             tn = zz_norm(text)
             best = None
@@ -8476,63 +8588,145 @@ def fetch_match_media():
         MATCHY = re.compile(r"reac|reag|flash|conferencia|apos|antevis|vitoria|derrota|empate|classico|derbi|triunfo|jogo|resultado|golo", re.I)
 
         rec = store.get(mid) or {"quotes": [], "videos": []}
-        have = {q["text"][:60] for q in rec["quotes"]}
+        # só declarações pós-jogo (flash interview / conferência depois do apito final)
+        post_from = ko + 95 * 60
+        rec["quotes"] = [q for q in rec.get("quotes") or [] if q.get("phase") == "Reação" and (q.get("published") or 0) >= post_from]
+        PRE = re.compile(r"antevis|antes do|antes de |lanca o|lancou o|na vespera|amanha|projeta|projetou", re.I)
+        def nk(t):
+            return re.sub(r"[^a-z0-9 ]", "", zz_norm(t))
+        def add_quote(sp, text, n, ts, title, ctx=""):
+            text = re.sub(r"\s+", " ", clean(text)).strip(" ,;")
+            if len(text) < 30:
+                return
+            k = nk(text)
+            for q in rec["quotes"]:
+                qk = nk(q["text"])
+                if qk[:60] == k[:60] or qk in k or k in qk:
+                    if len(k) > len(qk) and q["speaker"] == sp[0]:
+                        q.update({"text": text, "title": title, "url": n.get("url"), "source": n.get("source"), "context": ctx or q.get("context", "")})
+                    return
+            rec["quotes"].append({"speaker": sp[0], "team": sp[2], "role": sp[3], "fid": sp[4], "text": text, "title": title,
+                                  "url": n.get("url"), "source": n.get("source"), "published": ts, "phase": "Reação", "context": ctx})
         for ts, n in news:
-            if owner.get(id(n)) != mid:
+            if owner.get(id(n)) != mid or ts < post_from:
                 continue
             title = n.get("title") or ""
             body = n.get("article_text") or ""
+            if "URL Source:" in body[:400]:
+                body = body.split("Published Time:", 1)[-1]
+            for _ in range(3):
+                body = re.sub(r"!?\[[^\[\]]*\]\([^)]*\)", " ", body)
             blob = zz_norm(title + " " + body[:1500])
             if opp_t and not any(t in blob for t in opp_t) and "sporting" not in zz_norm(title):
                 continue
-            phase = "Antevisão" if ts < ko else "Reação"
-            # 1) título "Nome ...: «citação»"
             tnorm = zz_norm(title)
+            if PRE.search(tnorm):
+                continue
             about = any(t in tnorm for t in opp_t) or MATCHY.search(tnorm)
             m = re.match(r"^(.{2,90}?)[:,]\s*[«“\"](.{15,260})[»”\"]", title)
-            cands = []
             title_sp = None
-            if m and (about or 0 <= ts - ko <= 86400):
+            title_q = None
+            if m and (about or ts - ko <= 86400):
                 title_sp = who(m.group(1))
                 if title_sp and good(m.group(2)):
-                    cands.append((title_sp, m.group(2)))
-            # 2) citações no corpo: só em artigos sobre o jogo; orador mais próximo antes da citação
-            if about:
-                for mm in re.finditer(r"[«“]([^«»“”]{25,320})[»”]", body):
-                    q = mm.group(1)
+                    title_q = m.group(2)
+            # artigo de declarações de uma só pessoa ("Paulo Fonseca: ...", "Declarações de Farioli após ...")
+            art_sp = who(title[:70]) if re.match(r"^[^:«\"“]{2,70}:", title) or re.search(r"declara|conferencia|flash|entrevista|reac", tnorm) else None
+            if not art_sp:
+                lead = body.strip()[:220]
+                if re.search(r"declara|conferencia|flash", zz_norm(lead)):
+                    art_sp = who(lead)
+            blocks = []  # [orador, [fragmentos], fim, contexto]
+            cur = art_sp
+            if about or title_sp or art_sp:
+                for mm in re.finditer(r"[«“\"]([^«»“”\"\n]{20,1600})[»”\"]", body):
+                    q = mm.group(1).strip()
                     if not good(q):
                         continue
-                    sp = who(body[max(0, mm.start() - 260):mm.start()], last=True) or title_sp
+                    para_start = body.rfind("\n", 0, mm.start()) + 1
+                    pre = body[para_start:mm.start()].strip()
+                    if not pre:
+                        prev_par = [x.strip() for x in body[:para_start].split("\n") if x.strip()]
+                        pre = prev_par[-1] if prev_par and prev_par[-1].endswith("?") else ""
+                    gap = body[blocks[-1][2]:mm.start()] if blocks else ""
+                    near = who(body[max(0, mm.start() - 150):mm.start()], last=True)
+                    if blocks and len(gap) < 140 and "?" not in gap and (near is None or near[0] == blocks[-1][0][0]):
+                        blocks[-1][1].append(q); blocks[-1][2] = mm.end()
+                        continue
+                    line = body[para_start:body.find("\n", mm.end()) if body.find("\n", mm.end()) > 0 else len(body)].strip()
+                    if re.match(r"^[*#|>-]", line) or (pre and not (pre.endswith("?") or pre.endswith(":") or len(pre) < 140)):
+                        continue
+                    # cabeçalho "Nome:" ou "Declarações de Nome" entre respostas muda o orador
+                    seg = body[(blocks[-1][2] if blocks else 0):mm.start()]
+                    for hl in re.findall(r"(?m)^\s*(?:Declara\w+ de |)([A-ZÀ-Ý][\w'À-ÿ. -]{1,40}?)(?::| após| depois)", seg):
+                        hs = who(hl)
+                        if hs:
+                            cur = hs
+                    if cur and len(q) >= 60:
+                        sp = cur
+                    else:
+                        sp = near or cur or title_sp
                     if sp:
-                        cands.append((sp, q))
-                    if len(cands) >= 4:
+                        ctx = pre if (pre.endswith("?") or pre.endswith(":")) and 10 < len(pre) < 260 else ""
+                        blocks.append([sp, [q], mm.end(), ctx])
+                    if len(blocks) >= 10:
                         break
-            for sp, text in cands:
-                text = clean(text).strip(" .,;")
-                k = text[:60]
-                if len(text) < 20 or k in have:
-                    continue
-                have.add(k)
-                rec["quotes"].append({"speaker": sp[0], "team": sp[2], "role": sp[3], "fid": sp[4], "text": text, "title": title,
-                                      "url": n.get("url"), "source": n.get("source"), "published": ts, "phase": phase})
-        rec["quotes"].sort(key=lambda q: (q["team"] != "sporting", q["phase"] != "Reação", q["published"]))
-        rec["quotes"] = rec["quotes"][:24]
-        vids = {v["id"]: v for v in rec.get("videos") or []}
+            used_title = False
+            for sp, frags, _, ctx in blocks:
+                txt = " ".join(f if f[-1:] in ".!?…" else f + "." for f in frags).rstrip(".") if len(frags) > 1 else frags[0]
+                if title_q and nk(title_q)[:40] in nk(txt):
+                    used_title = True
+                add_quote(sp, txt[:1600], n, ts, title, ctx)
+            if title_q and not used_title:
+                add_quote(title_sp, title_q, n, ts, title, "")
+        rec["quotes"].sort(key=lambda q: (q["team"] != "sporting", q["role"] != "Treinador", -len(q["text"])))
+        # quando há respostas completas, os excertos curtos que já estão contidos nelas saem
+        rec["quotes"] = [q for q in rec["quotes"] if not any(o is not q and len(o["text"]) > len(q["text"]) and nk(q["text"])[:50] in nk(o["text"]) for o in rec["quotes"])]
+        if sum(1 for q in rec["quotes"] if len(q["text"]) >= 120) >= 4:
+            rec["quotes"] = [q for q in rec["quotes"] if len(q["text"]) >= 50]
+        per = {}
+        keep = []
+        for q in rec["quotes"]:
+            per[q["speaker"]] = per.get(q["speaker"], 0) + 1
+            if per[q["speaker"]] <= 6:
+                keep.append(q)
+        rec["quotes"] = keep[:30]
+        # vídeos: só pós-jogo, canais oficiais (Sporting, adversário, Liga/Taça/UEFA e detentor dos direitos)
+        vids = {v["id"]: v for v in rec.get("videos") or [] if v.get("kind") != "Antevisão" and (v.get("published") or 0) >= ko - 3600}
+        POSTK = re.compile(r"flash|entrevista|conferencia|pos-jogo|pos jogo|apos|reac|resumo|highlights|golos|goals|melhores momentos|\d\s*-\s*\d|\d\s*x\s*\d", re.I)
+        def vkind(tt):
+            return ("Flash interview" if "flash" in tt or "entrevista rapida" in tt else
+                    "Conferência" if "conferencia" in tt else
+                    "Resumo" if re.search(r"resumo|highlights|melhores momentos|golos|goals", tt) else
+                    "Bastidores" if "backstage" in tt or "bastidores" in tt else "Pós-jogo")
         for ts, v in yt:
             tt = zz_norm(v.get("title"))
             if not opp_t or not any(t in tt for t in opp_t):
                 continue
-            if abs(ts - ko) > 6 * 86400:
+            if ts < ko - 3600 or ts > ko + 6 * 86400 or PRE.search(tt):
                 continue
             if any(x in tt for x in ("youth league", "sub-", "sporting b ", "feminino", "unlocked")):
                 continue
-            kind = "Pós-jogo" if "pos-jogo" in tt or "flash" in tt else "Resumo" if "highlights" in tt or "resumo" in tt else "Antevisão" if "antevisao" in tt or "conferencia" in tt else "Bastidores" if "backstage" in tt else "Vídeo"
-            vids[v["id"]] = {"id": v["id"], "title": v.get("title"), "url": v.get("url"), "thumbnail": v.get("thumbnail") or f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg", "kind": kind, "published": ts}
-        order = {"Pós-jogo": 0, "Resumo": 1, "Antevisão": 2, "Bastidores": 3, "Vídeo": 4}
-        rec["videos"] = sorted(vids.values(), key=lambda v: order.get(v["kind"], 9))
+            vids[v["id"]] = {"id": v["id"], "title": v.get("title"), "url": v.get("url"), "thumbnail": v.get("thumbnail") or f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg",
+                             "kind": vkind(tt), "published": ts, "channel": "Sporting CP"}
+        if st == "finished" and ko <= now and (now - ko < 5 * 86400 or not rec.get("yt_searched")) and now - (rec.get("yt_searched") or 0) > 2 * 3600:
+            for v in _official_match_videos(home, away, opp, ko, now):
+                if v["id"] not in vids:
+                    vids[v["id"]] = v
+            rec["yt_searched"] = now
+        # duplicados (mesma entrevista publicada por dois canais): fica o canal oficial
+        seen_k = {}
+        PRI = {"Sporting CP": 0, "Liga Portugal": 1, "Taça de Portugal": 1, "Taça da Liga": 1, "UEFA": 1}
+        for v in sorted(vids.values(), key=lambda v: PRI.get(v.get("channel"), 2)):
+            kk = (v.get("kind"), v.get("duration") or v["id"], nk(v.get("title") or "")[-25:])
+            if v.get("duration"):
+                kk = (v.get("kind"), v.get("duration"))
+            seen_k.setdefault(kk, v)
+        order = {"Flash interview": 0, "Conferência": 1, "Pós-jogo": 2, "Resumo": 3, "Bastidores": 4}
+        rec["videos"] = sorted(seen_k.values(), key=lambda v: (order.get(v["kind"], 9), v.get("channel") != "Sporting CP"))[:14]
         if rec["quotes"] or rec["videos"]:
             store[mid] = rec
-    write_json("match-media.json", {"source": "Imprensa (Record, O Jogo, A Bola, Sporting.pt) e YouTube Sporting CP", "matches": store,
+    write_json("match-media.json", {"source": "Imprensa (Record, O Jogo, A Bola, Sporting.pt) e canais oficiais no YouTube (Sporting CP, clubes adversários, Liga Portugal/VSPORTS)", "matches": store,
                                      "yt_seen": {k: v for k, v in yt_seen.items() if now - v < 200 * 86400}})
     print(f"Media center: {len(store)} jogos com declarações/vídeos.")
 
