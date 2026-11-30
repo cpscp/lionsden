@@ -322,6 +322,51 @@
 .mod-source{font-size:9px;color:var(--muted);text-align:center;padding:4px 0 2px}
 </style>
 <style id="lineup-list-v1">.lineup-list{display:flex;flex-direction:column;gap:2px;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:6px 10px;background:rgba(8,165,110,.06)}.lineup-list-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:12px}.lineup-list-row:last-child{border-bottom:0}.lineup-list-num{min-width:24px;height:24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.92);color:#0b1410;font-weight:700;font-size:11px}.lineup-list-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lineup-list-note{margin-top:6px;font-size:9px;color:var(--muted);letter-spacing:.04em}</style>
+<style id="mercado-v1">
+.mk-kicker{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.mk-list>.card+.card{margin-top:10px}
+.mk-card{display:block;padding:14px 14px 12px}
+.mk-head{display:flex;gap:12px;align-items:flex-start}
+.mk-photo{width:46px;height:46px;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.06);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.mk-photo img{width:100%;height:100%;object-fit:cover}
+.mk-name{font-weight:700;font-size:15px}
+.mk-meta{font-size:11px;color:var(--muted);margin-top:2px}
+.mk-club{display:flex;align-items:center;gap:6px;font-size:12px;margin-top:6px}
+.mk-crest{width:18px;height:18px;object-fit:contain}
+.mk-badge{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:999px}
+.mk-in{background:rgba(0,168,120,.16);color:#35d49b}.mk-out{background:rgba(224,91,91,.14);color:#ff8a8a}
+.mk-date{font-size:10px;color:var(--muted);margin-top:6px}
+.mk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.mk-k{font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.mk-v{font-size:13px;font-weight:600;margin-top:3px}
+.mk-note{font-size:10px;font-weight:400;color:var(--muted);margin-top:2px;line-height:1.35}
+.mk-src{font-size:10px;color:var(--muted);margin-top:10px}
+.mk-pos{color:#35d49b}.mk-neg{color:#ff8a8a}
+.mk-delta{font-size:11px;font-weight:600;margin-top:2px}
+.mk-row{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:10px 0;border-top:1px solid var(--line)}
+.mk-row:first-of-type{border-top:0;padding-top:0}
+.mk-trophy{font-size:13px}
+.rt-top{color:#35d49b}.rt-good{color:#8fe0b9}.rt-mid{color:#e6c25c}.rt-low{color:#ff8a8a}
+.an-text p{font-size:13px;line-height:1.55;margin:0}.an-text p+p{margin-top:8px}
+.rd-svg{width:100%;max-width:360px;display:block;margin:0 auto;overflow:visible}
+.rd-ring{fill:none;stroke:rgba(255,255,255,.12);stroke-width:1}
+.rd-axis{stroke:rgba(255,255,255,.12);stroke-width:1}
+.rd-player{fill:rgba(53,212,155,.28);stroke:#35d49b;stroke-width:2.5;stroke-linejoin:round}
+.rd-avg{fill:none;stroke:#fff;stroke-width:2.5;stroke-linejoin:round}
+.rd-label{fill:#e8efe9;font-size:12px}
+.rd-key{display:inline-block;width:10px;height:3px;border-radius:2px;vertical-align:middle;margin:0 5px 0 2px}
+.rd-key-p{background:#35d49b}.rd-key-a{background:#fff;margin-left:8px}
+.rx-row+.rx-row{margin-top:16px}
+.rx-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.rx-name{font-size:14px;font-weight:600}
+.rx-vals{display:flex;align-items:baseline;gap:10px;font-size:11px}
+.rx-vals b{font-size:19px;font-weight:700}
+.rx-better{color:#35d49b}
+.rx-bar{position:relative;height:6px;border-radius:999px;background:rgba(255,255,255,.1);margin-top:8px}
+.rx-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px}
+.rx-fill{background:#2f9e74}.rx-fill-hi{background:#35d49b}
+.rx-bar em{position:absolute;top:-5px;width:2px;height:16px;background:#fff;border-radius:1px;transform:translateX(-1px)}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -345,7 +390,7 @@
 <div class="games-tabs"><button id="gamesTabUpcoming" class="games-tab active" onclick="setGamesTab('upcoming')">Próximos</button><button id="gamesTabPast" class="games-tab" onclick="setGamesTab('past')">Resultados</button></div>
 <div id="gamesList" class="space-y-4"></div>
 </section>
-<section id="squad" class="screen space-y-5"><div><h2 class="text-[21px] font-bold">Plantel</h2><p class="text-[11px] muted">Época 2026/27 · todas as competições</p></div><div class="card overflow-hidden h-44 sm:h-52 relative border-white/10"><img src="https://www.wikisporting.com/images/b/b0/Sporting_7.26.jpg" alt="Sporting CP" class="absolute inset-0 w-full h-full object-cover object-[center_24%]"><div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/65 to-transparent"></div><div class="absolute bottom-0 right-0 w-28 h-10 bg-black/25"></div><div class="absolute bottom-0 left-0 p-4"><div class="text-[10px] uppercase tracking-[.18em] text-white/70">Sporting Clube de Portugal</div></div></div><div id="squadList" class="space-y-6"></div></section>
+<section id="squad" class="screen space-y-5"><div><h2 class="text-[21px] font-bold">Plantel</h2><p class="text-[11px] muted">Época 2026/27 · todas as competições</p></div><div id="squadTabs" class="games-tabs"></div><div id="squadHero" class="card overflow-hidden h-44 sm:h-52 relative border-white/10"><img src="https://www.wikisporting.com/images/b/b0/Sporting_7.26.jpg" alt="Sporting CP" class="absolute inset-0 w-full h-full object-cover object-[center_24%]"><div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/65 to-transparent"></div><div class="absolute bottom-0 right-0 w-28 h-10 bg-black/25"></div><div class="absolute bottom-0 left-0 p-4"><div class="text-[10px] uppercase tracking-[.18em] text-white/70">Sporting Clube de Portugal</div></div></div><div id="squadList" class="space-y-6"></div><div id="mercadoView" class="space-y-4 hidden"></div></section>
 <section id="stats" class="screen space-y-4">
 <div><h2 class="text-[21px] font-bold">Estatísticas</h2><p class="text-[11px] muted">Sporting CP · todas as competições</p></div>
 <div id="teamStats"></div>
@@ -533,7 +578,7 @@ async function ensureCustomDigitsFont(){
     return false;
   }
 }
-const files=['fixtures.json','standings.json','standings-competitions.json','squad.json','team-stats.json','team-stats-history.json','news.json','venues.json','match-details.json','match-videos.json','match-context.json','h2h.json','betano-odds.json','public-odds.json','fbref-schedule.json','status.json','youtube.json','manual.json','modalidades.json'];const D={};
+const files=['fixtures.json','standings.json','standings-competitions.json','squad.json','team-stats.json','team-stats-history.json','news.json','venues.json','match-details.json','match-videos.json','match-context.json','h2h.json','betano-odds.json','public-odds.json','fbref-schedule.json','status.json','youtube.json','manual.json','modalidades.json','mercado.json','player-analysis.json'];const D={};
 async function load(){
   // A fonte é apenas visual: nunca pode bloquear o carregamento da app.
   await Promise.race([ensureCustomDigitsFont(), new Promise(resolve=>setTimeout(resolve,2500))]);
@@ -1684,6 +1729,235 @@ ${metric('Jogos',p.stats?.matches??p.matches)}${metric('Minutos',p.stats?.minute
 <div class="card p-4 mt-3"><div class="font-semibold">Época 2026/27</div><p class="text-[11px] muted mt-2">Estatísticas apenas dos jogos do Sporting Clube de Portugal. Jogos de seleções não são incluídos.</p></div>`;
 openModal();
 }
+// ---- Mercado (Plantel) e página do jogador: valor de mercado, nota, troféus, lesões e Análise ----
+function mkMoney(v){
+ const n=Number(v);if(!isFinite(n)||v==null)return null;
+ if(n>=1e6){const m=n/1e6;return (m>=10?m.toFixed(m%1?1:0):m.toFixed(m%1?2:0)).replace(/\.?0+$/,'').replace('.',',')+' M€';}
+ if(n>=1e3)return Math.round(n/1e3)+' mil €';
+ return n+' €';
+}
+function mkDay(iso){if(!iso)return '—';const m=String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)return esc(iso);return (+m[3])+' '+['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'][+m[2]-1]+' '+m[1];}
+function mkLow(t){return t.charAt(0).toLowerCase()+t.slice(1)}
+function mkMercado(){return D['mercado.json']||{}}
+function mkPlayerMarket(p){const fid=String(p?.fotmob_id??p?.id??'');return (mkMercado().players||[]).find(x=>String(x.fotmob_id)===fid)||null}
+function mkAnalysis(p){const a=(D['player-analysis.json']||{}).players||{};return a[String(p?.fotmob_id??p?.id??'')]||null}
+function mkPosPT(v){const s=String(v||'').toLowerCase();if(/keeper|guarda/.test(s))return 'Guarda-redes';if(/back|defen|defesa/.test(s))return 'Defesa';if(/midfield|médio|medio/.test(s))return 'Médio';if(/wing|forward|striker|avan|extremo/.test(s))return 'Avançado';return v||''}
+function mkAge(dob){if(!dob)return '';const d=new Date(dob);if(isNaN(d))return '';const n=new Date();let a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;return a+' anos'}
+
+function renderSquadTabs(){
+ const tabs=document.getElementById('squadTabs'),list=document.getElementById('squadList'),merc=document.getElementById('mercadoView');
+ if(!tabs||!list||!merc)return;
+ const t=window._squadTab||'plantel';
+ tabs.innerHTML=[['plantel','Plantel'],['mercado','Mercado']].map(([k,l])=>'<button class="games-tab '+(k===t?'active':'')+'" onclick="setSquadTab(\''+k+'\')">'+l+'</button>').join('');
+ list.classList.toggle('hidden',t!=='plantel');
+ document.getElementById('squadHero')?.classList.toggle('hidden',t!=='plantel');
+ merc.classList.toggle('hidden',t!=='mercado');
+ if(t==='mercado')renderMercado();
+}
+function setSquadTab(k){window._squadTab=k;renderSquadTabs();}
+
+function renderMercado(){
+ const el=document.getElementById('mercadoView');if(!el)return;
+ const m=mkMercado(),ins=m.ins||[],outs=m.outs||[],rum=m.rumors||[],s=m.summary||{};
+ const tab=window._mercadoTab||'entradas';
+ if(!ins.length&&!outs.length&&!rum.length){el.innerHTML='<div class="card p-6 text-center"><div class="font-semibold">Mercado</div><p class="text-[11px] muted mt-2">Os dados de transferências ainda não estão disponíveis.</p></div>';return;}
+ const bal=Number(s.balance||0);
+ const sum='<div class="grid grid-cols-3 gap-2">'+
+   mkStat('Investido',mkMoney(s.spent)||'—','')+mkStat('Encaixe',mkMoney(s.received)||'—','')+
+   mkStat('Saldo',(bal>=0?'+':'−')+(mkMoney(Math.abs(bal))||'0 €'),bal>=0?'mk-pos':'mk-neg')+'</div>';
+ const tabs='<div class="games-tabs mod-tabs" style="--n:3">'+[['entradas','Entradas',ins.length],['saidas','Saídas',outs.length],['rumores','Rumores',rum.length]].map(([k,l,n])=>
+   '<button class="games-tab '+(k===tab?'active':'')+'" onclick="window._mercadoTab=\''+k+'\';renderMercado()">'+l+'<span class="mod-tab-count">'+n+'</span></button>').join('')+'</div>';
+ let body='';
+ if(tab==='entradas')body=ins.length?ins.map(x=>mkTransferCard(x,'in')).join(''):mkEmpty('Sem entradas registadas.');
+ if(tab==='saidas')body=outs.length?outs.map(x=>mkTransferCard(x,'out')).join(''):mkEmpty('Sem saídas registadas.');
+ if(tab==='rumores')body=rum.length?rum.map(mkRumorCard).join(''):mkEmpty('Sem rumores na imprensa nos últimos dias.');
+ el.innerHTML='<div><div class="mk-kicker">Época '+esc(m.season||'2026/27')+' · transferências</div></div>'+sum+tabs+'<div class="mk-list">'+body+'</div>'+
+   '<p class="text-[10px] muted leading-relaxed">'+(tab==='rumores'
+     ?'Rumores recolhidos automaticamente das notícias do Record, O Jogo e Sporting.pt sobre o mercado. Não são confirmações.'
+     :'Valores fixos de transferência (Transfermarkt e comunicados à CMVM). Saldo sem regressos de empréstimo nem promoções. Percentagem do passe só quando foi divulgada.')+'</p>';
+}
+function mkStat(k,v,cls){return '<div class="statbox p-3"><div class="text-[9px] uppercase tracking-widest muted">'+k+'</div><div class="text-[17px] font-bold mt-1 '+cls+'">'+esc(v)+'</div></div>'}
+function mkEmpty(t){return '<div class="card p-5 text-center text-[12px] muted">'+esc(t)+'</div>'}
+function mkTransferCard(x,dir){
+ const c=x.club||{};
+ const crest=c.crest?'<img src="'+esc(c.crest)+'" alt="" class="mk-crest" loading="lazy" onerror="this.remove()">':'';
+ const photo=x.photo?'<img src="'+esc(x.photo)+'" alt="" loading="lazy" onerror="this.parentElement.innerHTML=\''+esc((x.name||'').split(' ').map(w=>w[0]).join('').slice(0,2))+'\'">':esc((x.name||'').split(' ').map(w=>w[0]).join('').slice(0,2));
+ const free=/custo zero|fim de empr|promovido/i.test(x.type||'');
+ const fee=x.fee?mkMoney(x.fee):(free?(/fim de empr/i.test(x.type)?'Regresso':/promovido/i.test(x.type)?'Formação':'Custo zero'):'Não divulgado');
+ const pct=x.percent!=null?x.percent+'%':'Não divulgada';
+ const rows=[
+   ['Valor',fee+(x.feeNote?'<div class="mk-note">'+esc(x.feeNote)+'</div>':'')],
+   ['Passe adquirido',(dir==='in'?pct:(x.percent!=null?x.percent+'% vendido':'Não divulgada'))+(x.percentNote?'<div class="mk-note">'+esc(x.percentNote)+'</div>':'')],
+   ['Valor de mercado na altura',mkMoney(x.marketValueAtTransfer)||'—'],
+   ['Contrato até',x.contractUntil?mkDay(x.contractUntil):'—'],
+ ];
+ if(dir==='out')rows[1][0]='Passe';
+ const meta=[mkPosPT(x.position),mkAge(x.dateOfBirth)].filter(Boolean).join(' · ');
+ return '<article class="card mk-card">'+
+  '<div class="mk-head"><div class="mk-photo">'+photo+'</div><div class="min-w-0 flex-1"><div class="mk-name">'+esc(x.name||'')+'</div><div class="mk-meta">'+esc(meta)+'</div>'+
+  '<div class="mk-club">'+crest+'<span>'+(dir==='in'?'de ':'para ')+esc(c.name||'—')+'</span></div></div>'+
+  '<div class="text-right shrink-0"><span class="mk-badge '+(dir==='in'?'mk-in':'mk-out')+'">'+esc(x.type||'')+'</span><div class="mk-date">'+mkDay(x.date)+'</div></div></div>'+
+  '<div class="mk-grid">'+rows.map(([k,v])=>'<div><div class="mk-k">'+k+'</div><div class="mk-v">'+v+'</div></div>').join('')+'</div>'+
+  (x.rightsSource?'<div class="mk-src">Fonte: '+esc(x.rightsSource)+'</div>':'')+
+ '</article>';
+}
+function mkRumorCard(r){
+ const when=r.published?mkDay(new Date(r.published*1000).toISOString()):'';
+ const pl=(r.players||[]).length?'<div class="mk-note mt-1">'+esc(r.players.join(', '))+'</div>':'';
+ return '<a class="card mk-card mk-rumor" href="'+esc(r.url||'#')+'" target="_blank" rel="noopener">'+
+  '<div class="flex items-center gap-2 mb-2"><span class="mk-badge '+(r.direction==='saida'?'mk-out':'mk-in')+'">'+(r.direction==='saida'?'Saída':'Entrada')+'</span><span class="mk-date">'+esc(r.source||'')+(when?' · '+when:'')+'</span></div>'+
+  '<div class="mk-name text-[14px] leading-snug">'+esc(r.title||'')+'</div>'+(r.summary?'<div class="text-[11px] muted mt-2 leading-relaxed">'+esc(r.summary)+'</div>':'')+pl+
+ '</a>';
+}
+
+// ---- Página do jogador ----
+const MK_INJ=[[/patellar tendon rupture/i,'Rotura do tendão rotuliano'],[/achilles/i,'Lesão no tendão de Aquiles'],[/cruciate ligament/i,'Rotura do ligamento cruzado'],[/torn muscle fib|muscle fib/i,'Rotura de fibras musculares'],[/hamstring/i,'Lesão nos isquiotibiais'],[/adductor/i,'Lesão nos adutores'],[/groin/i,'Lesão na virilha'],[/calf/i,'Lesão nos gémeos'],[/thigh/i,'Lesão na coxa'],[/muscle fatigue/i,'Fadiga muscular'],[/muscle/i,'Lesão muscular'],[/meniscus/i,'Lesão no menisco'],[/knee/i,'Lesão no joelho'],[/ankle/i,'Lesão no tornozelo'],[/foot|toe/i,'Lesão no pé'],[/shoulder/i,'Lesão no ombro'],[/hip/i,'Lesão na anca'],[/back|lumbago/i,'Lesão nas costas'],[/fracture|broken/i,'Fratura'],[/bruise|contusion/i,'Contusão'],[/knock/i,'Pancada'],[/concussion/i,'Concussão'],[/corona|covid/i,'Covid-19'],[/ill|flu|cold|virus|infection/i,'Doença'],[/fitness/i,'Condição física'],[/suspen|ban/i,'Castigo'],[/tendon/i,'Tendinite'],[/unknown|injury/i,'Lesão']];
+function mkInjuryPT(s){const t=String(s||'');for(const [re,pt] of MK_INJ)if(re.test(t))return pt;return t||'Lesão'}
+const MK_TROPHY={'Super Cup':'Supertaça','League Cup':'Taça da Liga','Liga Portugal':'Liga Portugal','Taça de Portugal':'Taça de Portugal','Taca de Portugal':'Taça de Portugal','Primeira Liga':'Liga Portugal'};
+function mkSeason(s){const m=String(s).match(/^(\d{4})\/(\d{4})$/);return m?m[1]+'/'+m[2].slice(2):s}
+function mkRatingClass(r){return r>=7.5?'rt-top':r>=7?'rt-good':r>=6.5?'rt-mid':'rt-low'}
+
+function mkInfoSections(p){
+ const mk=mkPlayerMarket(p),an=mkAnalysis(p);
+ let html='';
+ // Valor de mercado + nota média
+ const mv=mk?.marketValue;
+ let delta='';
+ if(mk?.marketValue&&mk?.marketValuePrevious&&mk.marketValue!==mk.marketValuePrevious){const up=mk.marketValue>mk.marketValuePrevious;delta='<div class="mk-delta '+(up?'mk-pos':'mk-neg')+'">'+(up?'▲ ':'▼ ')+mkMoney(Math.abs(mk.marketValue-mk.marketValuePrevious))+'</div>';}
+ const rating=an?.rating;
+ html+='<div class="grid grid-cols-2 gap-2 mt-2">'+
+   '<div class="statbox p-4"><div class="text-[10px] uppercase tracking-widest muted">Valor de mercado</div><div class="text-[23px] font-bold mt-1">'+esc(mkMoney(mv)||'—')+'</div>'+delta+
+     (mk?.marketValueDate?'<div class="text-[10px] muted mt-1">Atualizado a '+mkDay(mk.marketValueDate)+'</div>':'')+'</div>'+
+   '<div class="statbox p-4"><div class="text-[10px] uppercase tracking-widest muted">Nota média</div><div class="text-[23px] font-bold mt-1 '+(rating?mkRatingClass(rating):'')+'">'+(rating?rating.toFixed(2).replace('.',','):'—')+'</div>'+
+     '<div class="text-[10px] muted mt-1">'+(an?.ratedMatches?an.ratedMatches+' jogos com nota · época':'Sem jogos com nota')+'</div></div>'+
+ '</div>';
+ const extra=[];
+ if(mk?.marketValueHighest)extra.push(['Valor mais alto',mkMoney(mk.marketValueHighest)]);
+ if(mk?.contractUntil)extra.push(['Contrato até',mkDay(mk.contractUntil)]);
+ if(mk?.joined)extra.push(['No Sporting desde',mkDay(mk.joined)]);
+ if(extra.length)html+='<div class="card p-4 mt-3">'+extra.map(([k,v])=>'<div class="mk-row"><span class="muted">'+k+'</span><span>'+esc(v)+'</span></div>').join('')+
+   (mk?.tm_url?'<div class="text-[10px] muted mt-3">Fonte: <a class="underline" href="'+esc(mk.tm_url)+'" target="_blank" rel="noopener">Transfermarkt</a></div>':'')+'</div>';
+ // Troféus no Sporting
+ const tro=p.sportingTrophies||[];
+ html+='<div class="card p-4 mt-3"><div class="font-semibold mb-3">Troféus no Sporting</div>'+(tro.length
+   ?tro.map(t=>'<div class="mk-row"><span class="flex items-center gap-2"><span class="mk-trophy">🏆</span>'+esc(MK_TROPHY[t.name]||t.name)+(t.seasons.length>1?' <span class="muted">×'+t.seasons.length+'</span>':'')+'</span><span class="muted text-right">'+esc(t.seasons.map(mkSeason).join(', '))+'</span></div>').join('')
+   :'<div class="text-[11px] muted">Ainda sem troféus conquistados pelo Sporting.</div>')+'</div>';
+ // Histórico de lesões
+ const inj=mk?.injuries||[];
+ if(inj.length)html+='<div class="card p-4 mt-3"><div class="font-semibold mb-3">Histórico de lesões</div>'+inj.slice(0,8).map(i=>'<div class="mk-row"><span class="truncate pr-3">'+esc(mkInjuryPT(i.injury))+'</span><span class="muted text-right shrink-0">'+mkDay(i.from)+' a '+(i.until?mkDay(i.until):'—')+(i.gamesMissed?'<div class="text-[10px]">'+i.gamesMissed+' jogos falhados</div>':'')+'</span></div>').join('')+'</div>';
+ return html;
+}
+
+// Métricas por posição: [rótulo, tipo, chave(s)]
+const MK_METRICS={
+ 'Avançado':{radar:['shots','goals','chances','dribbles','duels','pass'],rx:['shots','sot','goals','xg','chances','dribbles','duels','pass']},
+ 'Médio':{radar:['chances','pass','final3','recov','tackles','duels'],rx:['goals','assists','chances','final3','pass','dribbles','recov','tackles','duels']},
+ 'Defesa':{radar:['tackles','inter','clear','aerial','pass','recov'],rx:['tackles','inter','clear','recov','aerial','duels','pass','final3']},
+ 'Guarda-redes':{radar:['saves','prevented','box','pass','long','sweeper'],rx:['saves','box','prevented','conceded','pass','long','sweeper']},
+};
+const MK_DEF={
+ shots:['Remates','p90','total_shots'],sot:['Remates à baliza','p90','ShotsOnTarget'],goals:['Golos','p90','goals'],assists:['Assistências','p90','assists'],
+ xg:['Golos esperados (xG)','p90','expected_goals'],chances:['Passes-chave','p90','chances_created'],dribbles:['Dribles certos','p90','dribbles_succeeded'],
+ duels:['Duelos ganhos','duelpct'],pass:['Passe certo','pct','accurate_passes'],final3:['Passes p/ último terço','p90','passes_into_final_third'],
+ recov:['Recuperações','p90','recoveries'],tackles:['Desarmes','p90','matchstats.headers.tackles'],inter:['Interceções','p90','interceptions'],
+ clear:['Alívios','p90','clearances'],aerial:['Duelos aéreos','pct','aerials_won'],
+ saves:['Defesas','p90','saves'],prevented:['Golos evitados','p90','goals_prevented'],box:['Defesas na área','p90','saves_inside_box'],
+ conceded:['Golos sofridos','p90','goals_conceded',true],long:['Bolas longas certas','pct','long_balls_accurate'],sweeper:['Saídas da baliza','p90','keeper_sweeper'],
+};
+const MK_RADAR_LABEL={shots:'Remates',goals:'Golos',chances:'Passes-chave',dribbles:'Dribles',duels:'Duelos',pass:'Passe certo',final3:'Último terço',recov:'Recuperações',tackles:'Desarmes',inter:'Interceções',clear:'Alívios',aerial:'Jogo aéreo',saves:'Defesas',prevented:'Golos evitados',box:'Na área',long:'Bolas longas',sweeper:'Saídas'};
+function mkVal(a,id){
+ const d=MK_DEF[id];if(!a||!d)return null;const t=a.totals||{},min=a.minutes||0;
+ if(d[1]==='p90'){const v=t[d[2]];if(!v||!min)return v&&!min?null:(min?0:null);return v[0]/min*90;}
+ if(d[1]==='pct'){const v=t[d[2]];if(!v||!v[1])return null;return v[0]/v[1]*100;}
+ if(d[1]==='duelpct'){const w=(t.duel_won||[0])[0],l=(t.duel_lost||[0])[0];return (w+l)?w/(w+l)*100:null;}
+ return null;
+}
+function mkFmt(id,v){if(v==null)return '—';const d=MK_DEF[id];if(d[1]!=='p90')return Math.round(v)+'%';const r=Math.round(v*10)/10;return String(r).replace('.',',')}
+function mkPeers(group){
+ const sq=(D['squad.json']?.players||D['squad.json']?.squad||[]);
+ const rows=sq.filter(p=>positionLabel(p.position||p.officialPosition)===group).map(p=>({p,a:mkAnalysis(p)})).filter(x=>x.a&&x.a.minutes>0);
+ const maxMin=Math.max(0,...rows.map(x=>x.a.minutes));
+ return {all:rows,regular:rows.filter(x=>x.a.minutes>=maxMin*0.25)};
+}
+function mkStatsFor(group,a,ids){
+ const peers=mkPeers(group);
+ return ids.map(id=>{
+   const v=mkVal(a,id);
+   const vals=peers.regular.map(x=>mkVal(x.a,id)).filter(x=>x!=null);
+   const allv=peers.all.filter(x=>x.a.minutes>=90).map(x=>mkVal(x.a,id)).concat(vals,[v]).filter(x=>x!=null);
+   const avg=vals.length?vals.reduce((s,x)=>s+x,0)/vals.length:null;
+   const inv=!!MK_DEF[id][3];
+   const hi=Math.max(...allv,0.0001),lo=Math.min(0,...allv);
+   return {id,v,avg,hi,lo,inv};
+ });
+}
+function mkRadar(stats,name){
+ const N=stats.length,cx=160,cy=150,R=96;
+ const pt=(i,f)=>{const ang=-Math.PI/2+i*2*Math.PI/N;return [cx+Math.cos(ang)*R*f,cy+Math.sin(ang)*R*f]};
+ const norm=(s,x)=>x==null?0:Math.max(0.02,Math.min(1,(x-s.lo)/((s.hi-s.lo)||1)));
+ const ring=f=>'<polygon points="'+stats.map((_,i)=>pt(i,f).join(',')).join(' ')+'" class="rd-ring"/>';
+ const axes=stats.map((_,i)=>'<line x1="'+cx+'" y1="'+cy+'" x2="'+pt(i,1)[0]+'" y2="'+pt(i,1)[1]+'" class="rd-axis"/>').join('');
+ const poly=(key,cls)=>'<polygon points="'+stats.map((s,i)=>pt(i,norm(s,s[key])).join(',')).join(' ')+'" class="'+cls+'"/>';
+ const labels=stats.map((s,i)=>{const [x,y]=pt(i,1.2);const anchor=Math.abs(x-cx)<8?'middle':x>cx?'start':'end';return '<text x="'+x+'" y="'+(y+4)+'" text-anchor="'+anchor+'" class="rd-label">'+esc(MK_RADAR_LABEL[s.id]||MK_DEF[s.id][0])+'</text>'}).join('');
+ return '<svg viewBox="-24 -6 368 312" class="rd-svg" role="img" aria-label="Perfil de '+esc(name)+'">'+ring(1/3)+ring(2/3)+ring(1)+axes+poly('v','rd-player')+poly('avg','rd-avg')+labels+'</svg>';
+}
+function mkRx(stats){
+ return stats.map(s=>{
+   const span=(s.hi-s.lo)||1,w=s.v==null?0:Math.max(0,Math.min(100,(s.v-s.lo)/span*100)),t=s.avg==null?null:Math.max(0,Math.min(100,(s.avg-s.lo)/span*100));
+   const better=s.v!=null&&s.avg!=null&&(s.inv?s.v<s.avg:s.v>s.avg);
+   return '<div class="rx-row"><div class="rx-top"><span class="rx-name">'+esc(MK_DEF[s.id][0])+'</span><span class="rx-vals"><span class="muted">média '+mkFmt(s.id,s.avg)+'</span><b class="'+(better?'rx-better':'')+'">'+mkFmt(s.id,s.v)+'</b></span></div>'+
+     '<div class="rx-bar"><i class="'+(better?'rx-fill-hi':'rx-fill')+'" style="width:'+w+'%"></i>'+(t!=null?'<em style="left:'+t+'%"></em>':'')+'</div></div>';
+ }).join('');
+}
+function mkAnalysisHtml(p){
+ const a=mkAnalysis(p),group=positionLabel(p.position||p.officialPosition);
+ const cfg=MK_METRICS[group];
+ if(!a||!cfg)return '<div class="card p-5 text-center text-[12px] muted">Ainda não há minutos suficientes em jogos oficiais para analisar este jogador.</div>';
+ const plural={'Avançado':'avançados','Médio':'médios','Defesa':'defesas','Guarda-redes':'guarda-redes'}[group];
+ const short=personShortName?personShortName(p.name):p.name;
+ const radar=mkStatsFor(group,a,cfg.radar),rx=mkStatsFor(group,a,cfg.rx);
+ // análise individual em texto
+ const rel=rx.filter(s=>s.v!=null&&s.avg).map(s=>({s,r:(s.inv?(s.avg-s.v):(s.v-s.avg))/Math.abs(s.avg)}));
+ const strong=rel.filter(x=>x.r>0.1).sort((x,y)=>y.r-x.r).slice(0,3),weak=rel.filter(x=>x.r<-0.1).sort((x,y)=>x.r-y.r).slice(0,3);
+ const sq=(D['squad.json']?.players||D['squad.json']?.squad||[]).map(q=>({q,a:mkAnalysis(q)})).filter(x=>x.a&&x.a.rating&&x.a.minutes>=270).sort((x,y)=>y.a.rating-x.a.rating);
+ const rank=sq.findIndex(x=>x.q===p)+1;
+ const teamMin=Math.max(...sq.map(x=>x.a.minutes),1);
+ const lines=[];
+ lines.push(esc(short)+' leva '+a.matches+' jogos oficiais e '+a.minutes+' minutos esta época'+(a.minutes<270?', ainda pouco para conclusões firmes':'')+'.');
+ if(a.rating)lines.push('Nota média de '+a.rating.toFixed(2).replace('.',',')+(rank?' — '+rank+'.º do plantel entre os jogadores com pelo menos 270 minutos':'')+'.');
+ if(strong.length)lines.push('<b>Acima da média dos '+plural+':</b> '+strong.map(x=>mkLow(MK_DEF[x.s.id][0])+' ('+mkFmt(x.s.id,x.s.v)+' vs '+mkFmt(x.s.id,x.s.avg)+')').join(', ')+'.');
+ if(weak.length)lines.push('<b>Abaixo da média:</b> '+weak.map(x=>mkLow(MK_DEF[x.s.id][0])+' ('+mkFmt(x.s.id,x.s.v)+' vs '+mkFmt(x.s.id,x.s.avg)+')').join(', ')+'.');
+ if(!strong.length&&!weak.length)lines.push('Números em linha com a média dos '+plural+' do plantel.');
+ return '<div class="mk-kicker">Análise individual</div><div class="card p-4 mt-2 an-text">'+lines.map(l=>'<p>'+l+'</p>').join('')+'</div>'+
+  '<div class="mk-kicker mt-5">Perfil · contra a média dos '+plural+'</div><div class="card p-4 mt-2">'+mkRadar(radar,short)+
+  '<p class="text-[11px] muted mt-2"><span class="rd-key rd-key-p"></span>'+esc(short)+'. <span class="rd-key rd-key-a"></span>Média dos '+plural+' do plantel. A ponta de cada eixo é o melhor da posição.</p></div>'+
+  '<div class="mk-kicker mt-5">RX · por 90 minutos</div><div class="card p-4 mt-2">'+mkRx(rx)+
+  '<p class="text-[11px] muted mt-3 pt-3 border-t border-white/10">Barra: o jogador. Traço branco: média dos '+plural+' do plantel com pelo menos 25% dos minutos. Jogos oficiais da equipa principal (FotMob).</p></div>';
+}
+function setPlayerTab(t){
+ window._playerTab=t;
+ document.querySelectorAll('[data-ptab]').forEach(b=>b.classList.toggle('active',b.dataset.ptab===t));
+ document.querySelectorAll('[data-ppane]').forEach(x=>x.classList.toggle('hidden',x.dataset.ppane!==t));
+}
+const _mkOpenPlayer=openPlayer;
+openPlayer=function(i){
+ _mkOpenPlayer(i);
+ const p=((D['squad.json']?.players||D['squad.json']?.squad||[]))[i];const body=document.getElementById('modalBody');if(!p||!body)return;
+ window._playerTab='info';
+ const head=body.firstElementChild;const rest=[...body.children].slice(1);
+ const info=document.createElement('div');info.dataset.ppane='info';
+ const career=rest.find(x=>/Percurso/.test(x.textContent||''));
+ rest.forEach(x=>info.appendChild(x));
+ const extra=document.createElement('div');extra.innerHTML=mkInfoSections(p);
+ if(career)info.insertBefore(extra,career);else info.appendChild(extra);
+ const ana=document.createElement('div');ana.dataset.ppane='analise';ana.className='hidden';ana.innerHTML=mkAnalysisHtml(p);
+ const tabs=document.createElement('div');tabs.className='games-tabs mb-4';
+ tabs.innerHTML='<button class="games-tab active" data-ptab="info" onclick="setPlayerTab(\'info\')">Perfil</button><button class="games-tab" data-ptab="analise" onclick="setPlayerTab(\'analise\')">Análise</button>';
+ head.after(tabs);tabs.after(info);info.after(ana);
+};
+const _mkRenderSquad=renderSquad;
+renderSquad=function(){_mkRenderSquad();renderSquadTabs();};
+
 function findFixture(id){return allFixtures().find(x=>String(x.id)===String(id))}
 function gameInfoIcon(type){
  const icons={

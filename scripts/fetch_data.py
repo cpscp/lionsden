@@ -7824,7 +7824,10 @@ def tm_clubs(ids):
             r = session.get(f"{TM_API}/clubs?{q}", headers={"User-Agent": _TM_BROWSER_UA}, timeout=25)
             for c in (r.json().get("data") or []):
                 bd = c.get("baseDetails") or {}
-                _TM_CLUB_CACHE[str(c.get("id"))] = {"id": str(c.get("id")), "name": bd.get("shortName") or c.get("name"), "fullName": c.get("name"), "crest": tm_crest(c.get("id"))}
+                short = bd.get("shortName") or c.get("name")
+                if short in ("Atlético", "Sporting", "Nacional", "Real", "Inter"):  # nomes curtos ambíguos
+                    short = re.sub(r"^(Club|CF|FC|SC)\s+", "", c.get("name") or short)
+                _TM_CLUB_CACHE[str(c.get("id"))] = {"id": str(c.get("id")), "name": short, "fullName": c.get("name"), "crest": tm_crest(c.get("id"))}
         except Exception as e:
             print("TM clubs warning:", e)
     return _TM_CLUB_CACHE
@@ -7948,6 +7951,13 @@ def fetch_mercado_and_player_extras():
     today = _t.strftime("%Y-%m-%d")
     for p in players:
         t = _match_tm_player(p, tm_now)
+        if not t:
+            # jogadores da equipa B/formação: procura por nome e confirma pela data de nascimento
+            try:
+                res = (tm_fly(f"/players/search/{p.get('name')}") or {}).get("results") or []
+                t = _match_tm_player(p, [dict(r, dateOfBirth=r.get("dateOfBirth") or r.get("birthDate")) for r in res if str(r.get("dateOfBirth") or r.get("birthDate") or "")[:10] == str(p.get("dateOfBirth") or "")[:10]])
+            except Exception as e:
+                print("TM search warning:", p.get("name"), e)
         if not t:
             continue
         tid = str(t.get("id"))

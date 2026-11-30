@@ -1,5 +1,5 @@
 {
-  "_info": "Dados introduzidos à mão quando nenhuma fonte automática os tem. man_of_the_match: id do jogo -> homem do jogo oficial. modalidades_fixtures: jogos das modalidades em falta no calendário oficial. cup_pending: próximas eliminatórias já sorteadas mas ainda sem jogo nas fontes (saem sozinhas quando o jogo aparece).",
+  "_info": "Dados introduzidos à mão quando nenhuma fonte automática os tem. man_of_the_match: id do jogo -> homem do jogo oficial. modalidades_fixtures: jogos das modalidades em falta no calendário oficial. cup_pending: próximas eliminatórias já sorteadas mas ainda sem jogo nas fontes (saem sozinhas quando o jogo aparece). transfer_rights: notas de valores/percentagens de passe confirmadas (por nome Transfermarkt). transfers_extra: movimentos que o Transfermarkt não lista.",
   "man_of_the_match": {
     "6506259": {
       "name": "Nestory Irankunda",
@@ -24,6 +24,80 @@
       "venue": "Estádio José Alvalade",
       "date_label": "15 a 17 dez · Estádio José Alvalade",
       "source": "Sorteio FPF (ligaportugal.pt, abola.pt)"
+    }
+  ],
+  "transfer_rights": {
+    "Sergi Altimira": {
+      "percent": 100,
+      "fee_note": "+2 M€ por objetivos",
+      "source": "Comunicado à CMVM (A Bola, 1 jul 2026)"
+    },
+    "Rodrigo Zalazar": {
+      "fee_note": "Cláusula de rescisão de 80 M€",
+      "source": "Comunicado à CMVM (ECO/Lusa, 15 mai 2026)"
+    },
+    "Issa Doumbia": {
+      "fee_note": "+6,3 M€ em variáveis",
+      "percent_note": "Venezia fica com 10% da mais-valia de uma venda futura",
+      "source": "Comunicado à CMVM (Renascença, 1 jun 2026)"
+    },
+    "Ibrahima Ba": {
+      "percent_note": "Famalicão fica com 10% da mais-valia de uma venda futura",
+      "source": "A Bola (26 jul 2026)"
+    },
+    "Nestory Irankunda": {
+      "fee_note": "+3 M€ por objetivos",
+      "source": "A Bola — balanço oficial do mercado de verão (29 out 2026)"
+    },
+    "Silas Andersen": {
+      "fee_note": "+2,75 M€ em variáveis",
+      "source": "A Bola — balanço oficial do mercado de verão (29 out 2026)"
+    },
+    "Pedro Lima": {
+      "fee_note": "+2 M€ em variáveis",
+      "source": "A Bola — balanço oficial do mercado de verão (29 out 2026)"
+    },
+    "Moncef Zekri": {
+      "fee_note": "+2 M€ em variáveis",
+      "source": "A Bola — balanço oficial do mercado de verão (29 out 2026)"
+    },
+    "Alisson Santos": {
+      "fee": 16500000,
+      "fee_note": "Mais 3,5 M€ do empréstimo em janeiro",
+      "source": "A Bola — balanço oficial do mercado de verão (29 out 2026)"
+    },
+    "Giorgi Kochorashvili": {
+      "fee_note": "+1 M€ em variáveis",
+      "source": "A Bola — balanço oficial do mercado de verão (29 out 2026)"
+    },
+    "João Virgínia": {
+      "fee_note": "+1 M€ em variáveis",
+      "source": "A Bola — balanço oficial do mercado de verão (29 out 2026)"
+    },
+    "Daniel Bragança": {
+      "fee_note": "Opção de compra, obrigatória mediante objetivos",
+      "source": "A Bola — balanço oficial do mercado de verão (29 out 2026)"
+    },
+    "Pedro Gonçalves": {
+      "fee_note": "Opção de compra, obrigatória mediante objetivos",
+      "source": "A Bola — balanço oficial do mercado de verão (29 out 2026)"
+    },
+    "Ousmane Diomande": {
+      "source": "A Bola — balanço oficial do mercado de verão (29 out 2026)"
+    }
+  },
+  "transfers_extra": [
+    {
+      "direction": "out",
+      "name": "Biel",
+      "club": {
+        "name": "Pafos"
+      },
+      "date": "2026-09-01",
+      "fee": 250000,
+      "feeNote": "Empréstimo com opção de compra",
+      "type": "Empréstimo",
+      "rightsSource": "A Bola — balanço oficial do mercado de verão (29 out 2026)"
     }
   ]
 }
