@@ -1290,40 +1290,56 @@ async function wallSave(){const st=wallState(),[w,h]=st.res.split('x').map(Numbe
     try{const file=new File([b],fn,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Wallpaper Sporting'});return}}catch(e){if(e&&e.name==='AbortError')return}
     const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('<b>Wallpaper guardado</b>')},'image/png')}
 
-/* estilo Tecido: o ecrã inteiro é a malha das costas da camisola (verde, faixas em baixo), nome e número a dourado */
+/* estilo Tecido: o ecrã inteiro é a malha das costas da camisola 2026/27, nome e número a dourado liso */
+function wallNoise(seed){let s=seed>>>0;const rnd=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;const N=64,g=new Float32Array(N*N);for(let i=0;i<N*N;i++)g[i]=rnd();
+  const f=t=>t*t*(3-2*t);return (x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=f(x-xi),yf=f(y-yi),i0=((xi%N)+N)%N,j0=((yi%N)+N)%N,i1=(i0+1)%N,j1=(j0+1)%N;
+    const a=g[j0*N+i0],b=g[j0*N+i1],c=g[j1*N+i0],d=g[j1*N+i1];return a+(b-a)*xf+(c-a)*yf+(a-b-c+d)*xf*yf}}
 function wallFabric(ctx,W,H,st,fonts){
-  const G='#1e5b3e',WH='#eef0ec';
+  const G='#163d2b',WH='#e9ebe6',GOLD='#a37d27';
   ctx.fillStyle=G;ctx.fillRect(0,0,W,H);
-  // faixas em baixo (branco / verde / branco), como nas costas da camisola
   const y1=H*.79,y2=H*.855,y3=H*.925;
   ctx.fillStyle=WH;ctx.fillRect(0,y1,W,y2-y1);ctx.fillStyle=G;ctx.fillRect(0,y2,W,y3-y2);ctx.fillStyle=WH;ctx.fillRect(0,y3,W,H-y3);
-  // costura entre o painel verde e a faixa branca
-  ctx.strokeStyle='rgba(0,0,0,.18)';ctx.lineWidth=Math.max(1,W/700);ctx.setLineDash([W/160,W/240]);ctx.beginPath();ctx.moveTo(0,y1-W*.004);ctx.lineTo(W,y1-W*.004);ctx.stroke();ctx.setLineDash([]);
-  // dourado mate, impresso
-  const gold=(y,h)=>{const g=ctx.createLinearGradient(0,y-h,0,y);g.addColorStop(0,'#d9b552');g.addColorStop(.55,'#c79a33');g.addColorStop(1,'#b0832a');return g};
+  // costuras
+  ctx.save();ctx.strokeStyle='rgba(0,0,0,.25)';ctx.lineWidth=Math.max(1,W/650);ctx.setLineDash([W/170,W/260]);
+  for(const y of [y1,y3]){ctx.beginPath();ctx.moveTo(0,y-W*.005);ctx.lineTo(W,y-W*.005);ctx.stroke()}ctx.restore();
+  // nome e número: dourado liso (sem gradiente), como na camisola
   const put=(s,fam,cx,base,capH,spacing,maxW)=>{ctx.textBaseline='alphabetic';ctx.textAlign='left';let size=100;ctx.font=`${size}px ${fam}`;
     const m=ctx.measureText(s.replace(/[^A-Z0-9]/g,'')||'0');size=size*capH/(m.actualBoundingBoxAscent||70);ctx.font=`${size}px ${fam}`;
     let ws=[...s].map(c=>ctx.measureText(c).width),sp=size*spacing,tw=ws.reduce((a,b)=>a+b,0)+sp*(s.length-1);
-    if(tw>maxW){const k=maxW/tw;size*=k;capH*=k;ctx.font=`${size}px ${fam}`;ws=[...s].map(c=>ctx.measureText(c).width);sp=size*spacing;tw=ws.reduce((a,b)=>a+b,0)+sp*(s.length-1)}
-    let x=cx-tw/2;ctx.fillStyle=gold(base,capH);[...s].forEach((c,i)=>{ctx.fillText(c,x,base);x+=ws[i]+sp})};
+    if(tw>maxW){const k=maxW/tw;size*=k;ctx.font=`${size}px ${fam}`;ws=[...s].map(c=>ctx.measureText(c).width);sp=size*spacing;tw=ws.reduce((a,b)=>a+b,0)+sp*(s.length-1)}
+    let x=cx-tw/2;ctx.fillStyle=GOLD;[...s].forEach((c,i)=>{ctx.fillText(c,x,base);x+=ws[i]+sp})};
   const top=st.clock?H*.28:H*.12;
   if(st.ano!==false)put('120',fonts.digits,W/2,top+W*.035,W*.03,.04,W);
   const name=(st.name||'').trim().toUpperCase().slice(0,13);
   if(name)put(name,fonts.letters,W/2,top+W*.17,W*.06,.08,W*.8);
   const num=String(st.num||'').slice(0,2);
-  if(num)put(num,fonts.digits,W/2,top+W*.17+W*.08+W*.62,W*.62,.03,W*.86);
-  // malha (furos em quincôncio) por cima de tudo, para o dourado parecer impresso no tecido
-  const t=Math.max(6,Math.round(W/120)),tile=document.createElement('canvas');tile.width=t;tile.height=t;const tc=tile.getContext('2d');
-  const hole=(x,y)=>{tc.fillStyle='rgba(0,0,0,.30)';tc.beginPath();tc.ellipse(x,y,t*.2,t*.17,0,0,7);tc.fill();tc.fillStyle='rgba(255,255,255,.10)';tc.beginPath();tc.ellipse(x,y+t*.16,t*.17,t*.07,0,0,7);tc.fill()};
-  hole(t*.25,t*.25);hole(t*.75,t*.75);
-  ctx.save();ctx.fillStyle=ctx.createPattern(tile,'repeat');ctx.globalAlpha=.65;ctx.fillRect(0,0,W,H);ctx.restore();
-  // pregas suaves do tecido (luz e sombra em diagonal)
-  const fold=(cx,cy,ang,len,wid,col,a)=>{ctx.save();ctx.translate(cx,cy);ctx.rotate(ang);const g=ctx.createLinearGradient(0,-wid/2,0,wid/2);g.addColorStop(0,'rgba('+col+',0)');g.addColorStop(.5,'rgba('+col+','+a+')');g.addColorStop(1,'rgba('+col+',0)');ctx.fillStyle=g;ctx.fillRect(-H*1.5,-wid/2,H*3,wid);ctx.restore()};
-  fold(W*.85,H*.06,-.62,H*.9,W*.22,'255,255,255',.16);fold(W*.95,H*.16,-.62,H*.9,W*.16,'0,0,0',.22);
-  fold(W*.1,H*.62,-.55,H*.8,W*.26,'0,0,0',.20);fold(W*.02,H*.55,-.55,H*.8,W*.18,'255,255,255',.12);
-  fold(W*.55,H*.98,-.35,H*.7,W*.20,'255,255,255',.10);fold(W*.3,H*.2,.9,H*.5,W*.12,'0,0,0',.10);
-  // vinheta leve
-  const v=ctx.createRadialGradient(W/2,H*.48,W*.3,W/2,H*.5,H*.72);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.28)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+  if(num)put(num,fonts.digits,W/2,top+W*.87,W*.62,.03,W*.86);
+  // ---- relevo do tecido: pregas suaves (campo de alturas) iluminadas de cima à esquerda ----
+  const sc=6,w=Math.ceil(W/sc),h=Math.ceil(H/sc),n1=wallNoise(7),n2=wallNoise(19);
+  const folds=[[.95,.02,-.62,.10,1],[.05,.58,-.58,.13,-.9],[.62,.30,-.66,.06,.55],[.30,.95,-.40,.09,.7],[.85,.70,-.70,.05,-.45],[.15,.20,.85,.05,.35]];
+  const hf=new Float32Array(w*h);
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const x=i/w,y=j*sc/W;let v=0;
+    for(const [fx,fy,ang,wid,amp] of folds){const ca=Math.cos(ang),sa=Math.sin(ang);const d=(-(x-fx)*sa+(y-fy*H/W)*ca);const along=(x-fx)*ca+(y-fy*H/W)*sa;
+      const ww=wid*(0.75+0.5*n1(along*3+fx*10,fy*7));v+=amp*Math.exp(-(d*d)/(ww*ww))*(0.7+0.6*n2(along*4,amp*5))}
+    v+=0.35*(n1(x*3,y*3)-.5)+0.15*(n2(x*7,y*7)-.5);hf[j*w+i]=v}
+  const img=ctx.createImageData(w,h),L=[-.55,-.65,.52];
+  for(let j=1;j<h-1;j++)for(let i=1;i<w-1;i++){const k=j*w+i;const dx=(hf[k+1]-hf[k-1])*9,dy=(hf[k+w]-hf[k-w])*9;
+    const nl=1/Math.hypot(dx,dy,1),dot=(-dx*L[0]-dy*L[1]+L[2])*nl;let sh=128+(dot-.52)*150+hf[k]*8;sh=Math.max(60,Math.min(200,sh));
+    const o=k*4;img.data[o]=img.data[o+1]=img.data[o+2]=sh;img.data[o+3]=255}
+  for(let i=0;i<w;i++){for(const j of [0,h-1]){const o=(j*w+i)*4,o2=((j?h-2:1)*w+i)*4;img.data.set(img.data.slice(o2,o2+4),o)}}
+  for(let j=0;j<h;j++){for(const i of [0,w-1]){const o=(j*w+i)*4,o2=(j*w+(i?w-2:1))*4;img.data.set(img.data.slice(o2,o2+4),o)}}
+  const hc=document.createElement('canvas');hc.width=w;hc.height=h;hc.getContext('2d').putImageData(img,0,0);
+  ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.globalCompositeOperation='soft-light';ctx.drawImage(hc,0,0,W,H);ctx.globalAlpha=.55;ctx.drawImage(hc,0,0,W,H);ctx.restore();
+  // ---- malha desportiva: furos em quincôncio + fio do tecido ----
+  const t=Math.max(7,Math.round(W/118)),tile=document.createElement('canvas');tile.width=t;tile.height=Math.round(t*0.866*2);const tc=tile.getContext('2d'),th=tile.height;
+  const hole=(x,y)=>{tc.fillStyle='rgba(0,0,0,.42)';tc.beginPath();tc.ellipse(x,y,t*.2,t*.16,0,0,7);tc.fill();tc.fillStyle='rgba(255,255,255,.09)';tc.beginPath();tc.ellipse(x,y+t*.17,t*.16,t*.05,0,0,7);tc.fill()};
+  hole(t*.25,th*.25);hole(t*.75,th*.75);
+  ctx.save();ctx.globalCompositeOperation='multiply';ctx.fillStyle=ctx.createPattern(tile,'repeat');ctx.globalAlpha=.75;ctx.fillRect(0,0,W,H);ctx.restore();
+  const nz=document.createElement('canvas');nz.width=nz.height=160;const nzc=nz.getContext('2d'),nd=nzc.createImageData(160,160);let sd=99;
+  for(let i=0;i<nd.data.length;i+=4){sd=(sd*1103515245+12345)>>>0;const v=118+((sd>>>16)%22);nd.data[i]=nd.data[i+1]=nd.data[i+2]=v;nd.data[i+3]=255}
+  nzc.putImageData(nd,0,0);ctx.save();ctx.globalCompositeOperation='overlay';ctx.globalAlpha=.5;ctx.fillStyle=ctx.createPattern(nz,'repeat');ctx.fillRect(0,0,W,H);ctx.restore();
+  // vinheta
+  const v=ctx.createRadialGradient(W/2,H*.48,W*.35,W/2,H*.5,H*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.32)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
 }
 /* ---- arranque ---- */
 (async function boot(){
