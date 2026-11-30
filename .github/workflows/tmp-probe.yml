@@ -3,6 +3,7 @@ on: workflow_dispatch
 jobs:
   p:
     runs-on: ubuntu-latest
+    permissions: {contents: write}
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -22,5 +23,16 @@ jobs:
                   t=time.time();o=remove(im,session=s,post_process_mask=True);print(m,round(time.time()-t,1));o.save(f"out/{p['tm_id']}_{m}.png")
               f=requests.get(f"https://images.fotmob.com/image_resources/playerimages/{p['fotmob_id']}.png",headers=UA,timeout=30).content;open(f"out/{p['tm_id']}_fotmob.png",'wb').write(f)
           PY
-      - uses: actions/upload-artifact@v4
-        with: {name: imgs, path: out}
+      - run: |
+          python3 - <<'PY'
+          from PIL import Image;import glob,os
+          ids=sorted({os.path.basename(f).split('_')[0] for f in glob.glob('out/*')})
+          cols=['orig.jpg','birefnet-portrait.png','isnet-general-use.png','fotmob.png']
+          W,H=300,390;sheet=Image.new('RGB',(W*4,H*len(ids)),(10,23,16))
+          for i,pid in enumerate(ids):
+              for j,c in enumerate(cols):
+                  im=Image.open(f'out/{pid}_{c}').convert('RGBA');im.thumbnail((W,H));sheet.paste(im,(j*W,i*H),im)
+          sheet.save('out/sheet.png')
+          PY
+          git config user.name bot; git config user.email bot@x
+          git checkout -b tmp-imgs; git add -f out; git commit -qm imgs; git push -f origin tmp-imgs
