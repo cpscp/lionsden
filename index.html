@@ -341,7 +341,7 @@
 .mk-v{font-size:13px;font-weight:600;margin-top:3px}
 .mk-note{font-size:10px;font-weight:400;color:var(--muted);margin-top:2px;line-height:1.35}
 .mk-src{font-size:10px;color:var(--muted);margin-top:10px}
-.mk-pos{color:#35d49b}.mk-neg{color:#ff8a8a}
+.mk-rumor summary{list-style:none;cursor:pointer}.mk-rumor summary::-webkit-details-marker{display:none}.mk-arts{margin-top:12px;padding-top:6px;border-top:1px solid var(--line)}.mk-arts a{display:block;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px;line-height:1.4}.mk-arts a:last-child{border-bottom:0}.mk-arts em{display:block;font-style:normal;font-size:10px;color:var(--muted);margin-top:2px}.mk-pos{color:#35d49b}.mk-neg{color:#ff8a8a}
 .mk-delta{font-size:11px;font-weight:600;margin-top:2px}
 .mk-row{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:10px 0;border-top:1px solid var(--line)}
 .mk-row:first-of-type{border-top:0;padding-top:0}
@@ -1781,10 +1781,12 @@ function renderMercado(){
  if(tab==='saidas')body=outs.length?outs.map(x=>mkTransferCard(x,'out')).join(''):mkEmpty('Sem saídas registadas.');
  if(tab==='emprestimos')body=(loanOut.length?'<div class="mk-kicker mb-2">Cedidos ('+loanOut.length+')</div>'+loanOut.map(x=>mkTransferCard(x,'out')).join(''):'')+
    (loanIn.length?'<div class="mk-kicker mb-2 mt-4">Recebidos ('+loanIn.length+')</div>'+loanIn.map(x=>mkTransferCard(x,'in')).join(''):'')||mkEmpty('Sem empréstimos registados.');
- if(tab==='rumores')body=rum.length?rum.map(mkRumorCard).join(''):mkEmpty('Sem rumores na imprensa nos últimos dias.');
+ if(tab==='rumores'){const ri=rum.filter(r=>r.direction!=='saida'),ro=rum.filter(r=>r.direction==='saida');
+   body=(ri.length?'<div class="mk-kicker mb-2">Possíveis entradas ('+ri.length+')</div>'+ri.map(mkRumorCard).join(''):'')+
+     (ro.length?'<div class="mk-kicker mb-2 mt-4">Possíveis saídas ('+ro.length+')</div>'+ro.map(mkRumorCard).join(''):'')||mkEmpty('Sem rumores na imprensa nos últimos dias.');}
  el.innerHTML='<div class="mk-kicker">Época '+esc(m.season||'2026/27')+' · em destaque</div>'+counts+money+records+tabs+'<div class="mk-list">'+body+'</div>'+
    '<p class="text-[10px] muted leading-relaxed">'+(tab==='rumores'
-     ?'Rumores recolhidos automaticamente das notícias do Record, O Jogo e Sporting.pt sobre o mercado. Não são confirmações.'
+     ?'Rumores recolhidos automaticamente da imprensa (Record, A Bola, O Jogo, Maisfutebol e outros), agrupados por jogador. Toca num jogador para ver as notícias. Não são confirmações.'
      :'Os totais de entradas, saídas, investido, encaixe e saldo incluem os empréstimos (número e taxas); as listas de empréstimos estão na aba própria. Valores fixos (Transfermarkt e comunicados à CMVM). Percentagem do passe só quando foi divulgada.')+'</p>';
 }
 function mkStatSub(k,v,cls,sub){return '<div class="statbox p-3"><div class="text-[9px] uppercase tracking-widest muted">'+k+'</div><div class="text-[17px] font-bold mt-1 '+cls+'">'+v+'</div>'+(sub?'<div class="text-[9px] muted mt-1">'+esc(sub)+'</div>':'')+'</div>'}
@@ -1815,12 +1817,15 @@ function mkTransferCard(x,dir){
  '</article>';
 }
 function mkRumorCard(r){
- const when=r.published?mkDay(new Date(r.published*1000).toISOString()):'';
- const pl=(r.players||[]).length?'<div class="mk-note mt-1">'+esc(r.players.join(', '))+'</div>':'';
- return '<a class="card mk-card mk-rumor" href="'+esc(r.url||'#')+'" target="_blank" rel="noopener">'+
-  '<div class="flex items-center gap-2 mb-2"><span class="mk-badge '+(r.direction==='saida'?'mk-out':'mk-in')+'">'+(r.direction==='saida'?'Saída':'Entrada')+'</span><span class="mk-date">'+esc(r.source||'')+(when?' · '+when:'')+'</span></div>'+
-  '<div class="mk-name text-[14px] leading-snug">'+esc(r.title||'')+'</div>'+(r.summary?'<div class="text-[11px] muted mt-2 leading-relaxed">'+esc(r.summary)+'</div>':'')+pl+
- '</a>';
+ const out=r.direction==='saida',arts=r.articles||[];
+ const clubs=(r.clubs||[]).join(', ');
+ const when=r.updated?mkDay(new Date(r.updated*1000).toISOString()):'';
+ return '<details class="card mk-card mk-rumor"><summary class="mk-head">'+
+  '<div class="min-w-0 flex-1"><div class="mk-name">'+esc(r.player||'')+'</div>'+
+  '<div class="mk-club"><span>'+(out?'para ':'de ')+esc(clubs||'clube não indicado')+'</span></div>'+
+  '<div class="mk-meta mt-1">'+arts.length+' notícia'+(arts.length===1?'':'s')+(when?' · '+when:'')+'</div></div>'+
+  '<span class="mk-badge '+(out?'mk-out':'mk-in')+'">'+(out?'Saída':'Entrada')+'</span></summary>'+
+  '<div class="mk-arts">'+arts.map(a=>'<a href="'+esc(a.url||'#')+'" target="_blank" rel="noopener"><span>'+esc(a.title||'')+'</span><em>'+esc(a.source||'')+(a.published?' · '+mkDay(new Date(a.published*1000).toISOString()):'')+'</em></a>').join('')+'</div></details>';
 }
 
 // ---- Página do jogador ----

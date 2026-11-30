@@ -7887,38 +7887,143 @@ def _match_tm_player(p, tm_players):
     return best[1] if best else None
 
 
-RUMOR_RE = re.compile(r"interess|propost|oferta|negoci|transfer[êe]ncia|contrata|sondag|cl[áa]usula|empr[ée]st|pr[ée]-acordo|acordo (para|com)|"
+RUMOR_RE = re.compile(r"interess|corrida (por|a)|na mira|\bsonda|cobi[çc]|seduz|negócio|propost|oferta|negoci|transfer[êe]ncia|contrata|sondag|cl[áa]usula|empr[ée]st|pr[ée]-acordo|acordo (para|com)|"
                       r"rumo ao?\b|quer (contratar|levar|o |a )|vend[ae]|venda\b|mercado de (inverno|janeiro|ver[ãa]o)|reabertura do mercado|"
                       r"\bjaneiro\b.*(sair|chegar|refor)|refor[çc]o para|na agenda d|alvo d[aeo] (?!homenagem)[A-Z]", re.I)
 NOT_RUMOR = ("bilhete", "lugar anual", "modalidade", "futsal", "andebol", "hóquei", "voleibol", "basquetebol", "feminino", "sub-", "homenagem",
              "boletim clínico", "na bagagem", "treinador", "técnico")
 
 
-def _rumors_from_news(squad_names, previous):
-    items = (safe_existing("news.json") or {}).get("items") or []
-    out = {r.get("url"): r for r in (previous or []) if r.get("url")}
-    import time as _t
-    now = int(_t.time())
-    for n in items:
-        title = clean(n.get("title"))
-        tn = (title or "").lower()
-        if not title or not RUMOR_RE.search(title) or any(w in tn for w in NOT_RUMOR):
+RUMOR_CLUBS = [
+ "Benfica","FC Porto","Porto","Braga","SC Braga","Vitória SC","Vitória de Guimarães","Famalicão","Gil Vicente","Rio Ave","Estoril","Casa Pia","Moreirense","Santa Clara","Arouca","Estrela da Amadora","Nacional","Tondela","Alverca","AVS","Boavista","Marítimo","Farense","Torreense",
+ "Real Madrid","Barcelona","Atlético de Madrid","Atlético Madrid","Sevilha","Sevilla","Betis","Valencia","Villarreal","Real Sociedad","Athletic","Athletic Bilbao","Celta","Girona","Getafe","Osasuna","Mallorca","Espanyol","Rayo Vallecano","Levante","Elche","Almería",
+ "Manchester United","Manchester City","Man United","Man City","Liverpool","Arsenal","Chelsea","Tottenham","Newcastle","Aston Villa","West Ham","Brighton","Wolves","Wolverhampton","Everton","Fulham","Brentford","Crystal Palace","Nottingham Forest","Bournemouth","Leeds","Burnley","Sunderland","Leicester","Southampton","Watford","Hull City","Coventry",
+ "Juventus","Inter","Inter de Milão","Milan","AC Milan","Napoli","Nápoles","Roma","Lazio","Atalanta","Fiorentina","Torino","Bolonha","Bologna","Genoa","Udinese","Como","Sassuolo","Cagliari","Parma","Lecce","Verona","Monza","Venezia","Veneza",
+ "Bayern","Bayern Munique","Borussia Dortmund","Dortmund","Leipzig","RB Leipzig","Leverkusen","Bayer Leverkusen","Estugarda","Stuttgart","Eintracht Frankfurt","Wolfsburg","Hoffenheim","Mönchengladbach","Werder Bremen","Friburgo","Freiburg","Mainz","Augsburg","Union Berlin",
+ "PSG","Paris Saint-Germain","Marselha","Marseille","Lyon","Lille","Monaco","Mónaco","Nice","Rennes","Lens","Estrasburgo","Strasbourg","Nantes","Lorient","Toulouse","Brest","Paris FC",
+ "Ajax","PSV","Feyenoord","AZ Alkmaar","Twente","Club Brugge","Anderlecht","Genk","Gent","Celtic","Rangers","Galatasaray","Fenerbahçe","Besiktas","Trabzonspor","Olympiacos","Panathinaikos","AEK","PAOK","Shakhtar","Dínamo Zagreb","Estrela Vermelha","Salzburgo","Salzburg","Basileia","Young Boys","Copenhaga","Midtjylland","Nordsjaelland","Malmö","Häcken","Bodø/Glimt","Slavia Praga","Sparta Praga",
+ "Al Hilal","Al-Hilal","Al Nassr","Al-Nassr","Al Ahli","Al-Ahli","Al Ittihad","Al-Ittihad","Al Qadsiah","Al Shabab","Palmeiras","Flamengo","Corinthians","São Paulo","Santos","Fluminense","Botafogo","Grémio","Internacional","Atlético Mineiro","Cruzeiro","Vasco","River Plate","Boca Juniors","Peñarol","Nacional de Montevideu","Club América","América","Tigres","Monterrey","Toluca","Inter Miami","LA Galaxy"]
+_RUMOR_CLUB_RE = re.compile(r"(?<![\wÀ-ÿ])(" + "|".join(sorted((re.escape(c) for c in RUMOR_CLUBS), key=len, reverse=True)) + r")(?![\wÀ-ÿ])")
+_NAME_STOP = set("""Sporting Benfica Porto Em Na No Da Do De O A Os As Um Uma Mercado Oficial Exclusivo Itália Espanha Inglaterra França Alemanha Brasil Portugal Argentina Uruguai
+ Bélgica Holanda Turquia Grécia Arábia Saudita Janeiro Fevereiro Junho Julho Agosto Leões Leão Alvalade Liga Champions Premier League Serie Bundesliga Ligue LaLiga Taça Varandas
+ Frederico Hugo Viana Paulo Fonseca Rui Borges SAD CMVM Record Bola Jogo Maisfutebol Zerozero Sporting.pt Imprensa Mundial Europa Conference Também Ainda Afinal Depois Antes Sem Com Para
+ Agora Hoje Ontem Amanhã Já Não Sim Quem Quanto Como Porquê Treinador Presidente Diretor Médio Avançado Defesa Lateral Extremo Central Guarda-redes Jogador Internacional Seleção""".split())
+
+
+def _rumor_player(text, squad):
+    """Nome do jogador: primeiro um do plantel; senão a primeira sequência de nomes próprios que não é clube/palavra comum."""
+    tl = text.lower()
+    for nm in squad:
+        last = (nm or "").split()[-1].lower() if nm else ""
+        if last and len(last) > 3 and re.search(r"(?<![\wà-ÿ])" + re.escape(last) + r"(?![\wà-ÿ])", tl):
+            return nm, True
+    clubs = {c.lower() for c in RUMOR_CLUBS}
+    text = _RUMOR_CLUB_RE.sub(" | ", text)
+    for m in re.finditer(r"(?<![\wÀ-ÿ'])([A-ZÀ-Ý][a-zà-ÿ'’\-]+(?:\s+(?:de\s+|da\s+|van\s+|der\s+)?[A-ZÀ-Ý][a-zà-ÿ'’\-]+){0,2})", text):
+        cand = m.group(1).strip()
+        words = cand.split()
+        if any(w in _NAME_STOP for w in words) or cand.lower() in clubs or any(cand.lower() in c or c in cand.lower() for c in clubs if len(c) > 4):
             continue
-        players = [nm for nm in squad_names if nm and re.search(r"\b" + re.escape(nm.split()[-1].lower()) + r"\b", tn)]
-        direction = "saida" if players or re.search(r"sa[ií]da|deixar|vender|venda|cláusula|clausula|rumo a|emprest", tn) else "entrada"
-        url = n.get("url")
+        if m.start() == 0 and len(words) == 1:
+            continue
+        if len(cand) < 4:
+            continue
+        return cand, False
+    return None, False
+
+
+def _rumor_feed():
+    """Notícias de mercado do Sporting via Google News (Record, A Bola, O Jogo, Maisfutebol, Zerozero)."""
+    from urllib.parse import quote
+    out = []
+    queries = ["Sporting mercado transferência when:21d", "Sporting interesse contratação when:21d", "Sporting proposta jogador when:21d",
+               "Sporting reforço janeiro when:21d", "Sporting saída Alvalade mercado when:21d", "leões mercado de inverno when:21d"]
+    for q in queries:
+        try:
+            raw = session.get("https://news.google.com/rss/search?q=" + quote(q) + "&hl=pt-PT&gl=PT&ceid=PT:pt", timeout=18, headers={"User-Agent": USER_AGENT})
+            xml = BeautifulSoup(raw.text, "xml")
+        except Exception as e:
+            print("Rumores feed warning:", q, e); continue
+        for node in xml.find_all("item")[:40]:
+            title = clean(node.find("title").get_text(" ", strip=True) if node.find("title") else "")
+            src = clean(node.find("source").get_text(" ", strip=True)) if node.find("source") else ""
+            title = re.sub(r"\s+-\s+[^-]{2,40}$", "", title).strip()
+            link = (node.find("link").get_text(" ", strip=True) if node.find("link") else "").strip()
+            pub = node.find("pubDate").get_text(" ", strip=True) if node.find("pubDate") else ""
+            ts = None
+            try:
+                from email.utils import parsedate_to_datetime
+                ts = int(parsedate_to_datetime(pub).timestamp()) if pub else None
+            except Exception:
+                pass
+            if title and link:
+                out.append({"title": title, "url": link, "source": src, "published": ts, "description": ""})
+    return out
+
+
+def _rumors_from_news(squad_names, previous):
+    import time as _t
+    from datetime import datetime as _dt
+    now = int(_t.time())
+    items = []
+    for n in (safe_existing("news.json") or {}).get("items") or []:
         ts = None
         try:
-            from datetime import datetime as _dt
             ts = int(_dt.fromisoformat(str(n.get("published")).replace("Z", "+00:00")).timestamp()) if n.get("published") else None
         except Exception:
-            ts = None
-        if url and url not in out:
-            out[url] = {"title": title, "url": url, "source": n.get("source"), "image": n.get("image"), "direction": direction,
-                        "players": players, "summary": clean(n.get("description"))[:240] if n.get("description") else None,
-                        "seen": now, "published": ts}
-    rows = [r for r in out.values() if now - int(r.get("seen") or now) <= 45 * 86400]
-    rows.sort(key=lambda r: -(r.get("published") or r.get("seen") or 0))
+            pass
+        items.append({"title": clean(n.get("title")), "url": n.get("url"), "source": n.get("source"), "published": ts, "description": clean(n.get("description") or "")})
+    try:
+        items += _rumor_feed()
+    except Exception as e:
+        print("Rumores feed skipped:", e)
+    # artigos anteriores continuam (até 45 dias)
+    for r in previous or []:
+        for a in r.get("articles") or []:
+            items.append(dict(a, description="", _kept=True))
+    seen, groups = set(), {}
+    for n in items:
+        title = n.get("title") or ""
+        tn = title.lower()
+        key = re.sub(r"[^a-z0-9]+", "", zz_norm(title))[:80]
+        if not title or key in seen:
+            continue
+        if not n.get("_kept"):
+            if not RUMOR_RE.search(title) or any(w in tn for w in NOT_RUMOR) or re.search(r"acabou n[oa]|ex-jogador|antigo jogador|modalidades", tn):
+                continue
+            if not re.search(r"sporting|leões|leão|alvalade|leonin", tn + " " + (n.get("description") or "").lower()) and not _rumor_player(title, squad_names)[1]:
+                continue
+        if n.get("published") and now - int(n["published"]) > 45 * 86400:
+            continue
+        seen.add(key)
+        text = title + ". " + (n.get("description") or "")
+        player, in_squad = _rumor_player(title, squad_names)
+        if not player:
+            player, in_squad = _rumor_player(text, squad_names)
+        if not player:
+            continue
+        clubs = []
+        for m in _RUMOR_CLUB_RE.finditer(text):
+            c = m.group(1)
+            if c.lower() not in ("sporting",) and c not in clubs:
+                clubs.append(c)
+        direction = "saida" if in_squad else "entrada"
+        if direction == "entrada":
+            # procedência: clube referido como "do/da/ao/junto do X" (não rivais na corrida)
+            clubs = [c for c in clubs if re.search(r"(?:\b(?:do|da|ao|à|no|na)\s+(?:o\s+)?)" + re.escape(c) + r"(?![\wÀ-ÿ])", text)]
+        g = groups.setdefault(zz_norm(player), {"player": player, "direction": direction, "clubs": [], "articles": [], "updated": 0})
+        for c in clubs:
+            if c not in g["clubs"]:
+                g["clubs"].append(c)
+        g["articles"].append({"title": title, "url": n.get("url"), "source": n.get("source"), "published": n.get("published") or now})
+        g["updated"] = max(g["updated"], n.get("published") or now)
+    rows = []
+    for g in groups.values():
+        g["articles"].sort(key=lambda a: -(a.get("published") or 0))
+        g["articles"] = g["articles"][:5]
+        g["clubs"] = g["clubs"][:3]
+        rows.append(g)
+    rows.sort(key=lambda r: -r["updated"])
     return rows[:40]
 
 
