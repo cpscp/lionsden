@@ -7,13 +7,10 @@ jobs:
       - run: |
           pip install -q pillow
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
-          curl -s -A "$UA" "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/teams" | python3 -c "
-          import json,sys;d=json.load(sys.stdin)
-          for t in d['sports'][0]['leagues'][0]['teams']:
-            t=t['team']
-            if 'Sporting' in t['displayName']: print(t['id'],t['displayName'])"
-          curl -s -A "$UA" "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/teams/2250/roster" | python3 -c "
-          import json,sys;d=json.load(sys.stdin);a=d.get('athletes',[]);print(len(a))
-          for x in a[:40]: print(x.get('displayName'),(x.get('headshot') or {}).get('href'))" 
-          for u in "https://a.espncdn.com/i/headshots/soccer/players/full/253989.png"; do curl -s -A "$UA" -o /tmp/i "$u"; python3 -c "from PIL import Image;im=Image.open('/tmp/i');print(im.size,im.mode)"; done
-          c=$(curl -s -o /tmp/l.html -w "%{http_code}" -A "$UA" "https://www.ligaportugal.pt/pt/liga/clube/20262027/sportingcp"); echo "LP $c $(wc -c </tmp/l.html)"; grep -o 'https://[^"]*\.\(png\|webp\|jpg\)' /tmp/l.html | grep -iv logo | head -8
+          for u in "https://www.ligaportugal.pt/pt/liga/clube/20262027/sportingcp" "https://www.ligaportugal.pt/pt/liga/clube/plantel/20262027/sportingcp" "https://www.ligaportugal.pt/en/liga/club/20262027/sportingcp"; do
+            c=$(curl -sL -o /tmp/l.html -w "%{http_code}" -A "$UA" "$u"); echo "LP $c $(wc -c </tmp/l.html) $u"; grep -o 'https\?://[^"'"'"' ]*\.\(png\|webp\|jpg\)[^"'"'"' ]*' /tmp/l.html | grep -iv "logo\|icon" | head -6 || true
+          done
+          curl -s -A "$UA" "https://www.ligaportugal.pt/pt/liga/jogador/20262027/luis-suarez" -o /tmp/j.html -w "%{http_code}\n" || true
+          grep -o 'https\?://[^"]*\(jogador\|player\|Player\)[^"]*\.\(png\|webp\|jpg\)' /tmp/j.html | head -5 || true
+          curl -s -A "$UA" "https://compstats.uefa.com/v1/player-ranking?competitionId=1&limit=1" -o /dev/null -w "uefa %{http_code}\n" || true
+          curl -s -A "$UA" "https://comp.uefa.com/v2/players?competitionId=1&teamIds=50149&limit=5&seasonYear=2027" | head -c 1200; echo
