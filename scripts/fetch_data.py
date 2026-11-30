@@ -7921,11 +7921,27 @@ _RUMOR_COUNTRY_RE = re.compile(r"(?:clube|emblema|equipa|tubarão|gigante)s?\s+(
 
 def _rumor_player(text, squad):
     """Nome do jogador: primeiro um do plantel; senão a primeira sequência de nomes próprios que não é clube/palavra comum."""
-    tl = text.lower()
+    tn = zz_norm(text)
+    aliases = {"pote": "Pedro Gonçalves", "geny": "Geny Catamo", "quaresma": "Eduardo Quaresma", "debast": "Zeno Debast", "hjulmand": "Morten Hjulmand"}
+    for al, full in aliases.items():
+        if full in squad and re.search(r"(?<![a-z0-9])" + al + r"(?![a-z0-9])", tn):
+            return full, True
     for nm in squad:
-        last = (nm or "").split()[-1].lower() if nm else ""
-        if last and len(last) > 3 and re.search(r"(?<![\wà-ÿ])" + re.escape(last) + r"(?![\wà-ÿ])", tl):
+        parts = zz_norm(nm or "").split()
+        if not parts:
+            continue
+        first, last = parts[0], parts[-1]
+        if re.search(r"(?<![a-z0-9])" + re.escape(" ".join(parts)) + r"(?![a-z0-9])", tn):
             return nm, True
+        if len(last) > 3:
+            for m in re.finditer(r"(?<![a-z0-9])" + re.escape(last) + r"(?![a-z0-9])", tn):
+                # "Ronald Araújo" não é "Maxi Araújo": outro nome próprio antes do apelido invalida
+                before = text[:m.start()] if len(text) == len(tn) else None
+                if before is not None:
+                    pm = re.search(r"([A-ZÀ-Ý][\wà-ÿ]+)\s+$", before)
+                    if pm and zz_norm(pm.group(1)) != first and pm.group(1) not in _NAME_STOP and zz_norm(pm.group(1)) not in _COMMON_WORDS:
+                        continue
+                return nm, True
     clubs = {c.lower() for c in RUMOR_CLUBS}
     text = _RUMOR_CLUB_RE.sub(" | ", text)
     for m in re.finditer(r"(?<![\wÀ-ÿ'])([A-ZÀ-Ý][a-zà-ÿ'’\-]+(?:\s+(?:de\s+|da\s+|van\s+|der\s+)?[A-ZÀ-Ý][a-zà-ÿ'’\-]+){0,2})", text):
@@ -8183,7 +8199,7 @@ def fetch_mercado_and_player_extras():
         if top and top["fee"] > int((records.get(key) or {}).get("fee") or 0):
             records[key] = {"name": top["name"], "club": (top.get("club") or {}).get("name"), "year": int((top.get("date") or "2026")[:4]),
                             "fee": top["fee"], "note": top.get("feeNote"), "source": "Transfermarkt"}
-    squad_names = [p.get("name") for p in players]
+    squad_names = [p.get("name") for p in players] + [x.get("name") for x in out_rows if x.get("type") == "Empréstimo"]
     rumors = _rumors_from_news(squad_names, previous.get("rumors"))
     write_json("mercado.json", {
         "season": "2026/27", "summary": summary, "records": records, "ins": in_rows, "outs": out_rows, "rumors": rumors, "players": player_rows,
