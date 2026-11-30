@@ -26,7 +26,14 @@ jobs:
               if 'imageinfo' not in pg: print('missing',f);continue
               ii=pg['imageinfo'][0];u=ii.get('thumburl') or ii['url']
               lic=ii.get('extmetadata',{}).get('LicenseShortName',{}).get('value');art=ii.get('extmetadata',{}).get('Artist',{}).get('value','')[:80]
-              im=Image.open(io.BytesIO(requests.get(u,headers=UA,timeout=60).content)).convert('RGB')
+              import time
+              im=None
+              for k in range(4):
+                  rr=requests.get(u,headers=UA,timeout=60)
+                  try: im=Image.open(io.BytesIO(rr.content)).convert('RGB');break
+                  except Exception: print('retry',f,rr.status_code);time.sleep(8)
+              if im is None: continue
+              time.sleep(3)
               o=remove(im,session=s,post_process_mask=True)
               bb=o.getbbox();o=o.crop(bb) if bb else o
               o.save(f'out/{i}.png');print(i,f,im.size,lic,art)
