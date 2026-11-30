@@ -1328,16 +1328,25 @@ function wallFabric(ctx,W,H,st,fonts){
       ctx.fillStyle='#e8538f';ctx.globalAlpha=.25;ctx.fillRect(0,yB,W,H*.02);ctx.globalAlpha=1;
     }
     if(k==='gr'){
-      // ziguezagues preto/petróleo/cinza com ondulação diagonal (como o equipamento de guarda-redes)
-      const rh=W*.034,rows=Math.ceil(H/rh)+2,per=W/15,amp=rh*.5;
-      const cols=['#0b0b0d','#1e5a63','#0b0b0d','#55565c'];
-      for(let r=-1;r<rows;r++){const y0=r*rh;ctx.beginPath();
-        for(let i=-1;i*per/2<=W+per;i++){const x=i*per/2,wv=Math.sin(x/W*3.1-y0/H*6.5)*rh*1.1;ctx.lineTo(x,y0+wv+(i%2?amp:-amp))}
-        const diag=Math.sin((r*rh/H)*7+1.2)*.5+.5;ctx.globalAlpha=r%4===0||r%4===2?1:.45+diag*.55;
-        ctx.strokeStyle=cols[((r%4)+4)%4];ctx.lineWidth=rh*.62;ctx.lineJoin='miter';ctx.miterLimit=4;ctx.stroke()}
-      ctx.globalAlpha=1;
+      // ziguezagues finos e densos (preto alternado com petróleo/cinza), inclinados e "dobrados" ao longo de uma diagonal
+      {const img=ctx.createImageData(W,H),d=img.data,rh=W*.048,per=W*.058,amp=rh*.6,ang=-.22,ca=Math.cos(ang),sa=Math.sin(ang);
+       const K=[21,20,26],T=[30,104,118],G=[104,102,114];
+       for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+         let u=x*ca-y*sa,v=x*sa+y*ca;
+         // dobra diagonal (canto sup. direito -> inf. esquerdo): comprime as filas e torce o padrão
+         const dd=((x/W)*.9+(y/H)*.42-.78)*W, fold=Math.tanh(dd/(W*.06));
+         v+=fold*rh*2.5+Math.exp(-(dd*dd)/(W*W*.01))*rh*.9; u+=fold*per*1.3;
+         const ph=((u/per)%1+1)%1,tri=(ph<.5?ph*4-1:3-ph*4);
+         const vv=v+amp*tri,row=Math.floor(vv/rh),fr=vv/rh-row;
+         const o=(y*W+x)*4;let c;
+         if((row&1)===0)c=K;else{const t=.5+.5*Math.sin((x*.9+y*.55)/W*5.2+.6);c=[G[0]+(T[0]-G[0])*t,G[1]+(T[1]-G[1])*t,G[2]+(T[2]-G[2])*t]}
+         const edge=Math.min(fr,1-fr)*rh;const aa=Math.min(1,edge*1.2+.35);
+         // brilho na dobra
+         const hl=1+.35*Math.exp(-(dd*dd)/(W*W*.006));
+         d[o]=Math.min(255,c[0]*aa*hl+K[0]*(1-aa));d[o+1]=Math.min(255,c[1]*aa*hl+K[1]*(1-aa));d[o+2]=Math.min(255,c[2]*aa*hl+K[2]*(1-aa));d[o+3]=255}
+       ctx.putImageData(img,0,0)}
       // painéis laterais pretos lisos
-      ctx.fillStyle='rgba(8,8,10,.9)';ctx.fillRect(0,0,W*.05,H);ctx.fillRect(W*.95,0,W*.05,H);
+      ctx.fillStyle='rgba(8,8,10,.9)';ctx.fillRect(0,0,W*.035,H);ctx.fillRect(W*.965,0,W*.035,H);
     }
     if(k==='stromp'){
       // bipartido: quarto inferior esquerdo verde (e faixa superior esquerda junto à manga)
