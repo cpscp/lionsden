@@ -202,13 +202,16 @@ function heroMatch(f,label){
   else if(done)mid=`<div class="score num">${h}<span class="sep">:</span>${a}</div><div class="mut" style="font-size:11px;margin-top:6px">FINAL</div>`;
   else mid=`<div class="mono" style="font-size:26px;font-weight:700">${hhmm(f.date)}</div><div class="mut" style="font-size:11px;margin-top:4px">${dShort(f.date)}</div>`;
   const tv=f.transmission||null;
-  return `<a href="#/jogo/${f.id}" class="panel hero hover" style="display:block">
+  const bg=venuePhoto(f);
+  return `<a href="#/jogo/${f.id}" class="panel hero hover has-bg" style="display:block;background-image:url('${bg}')">
    <div class="hero-top"><span class="kick neon">${esc(label)}</span>${compBadge(f.competition?.name)}</div>
    <div class="vs"><div class="t">${crest(f.home,'xl')}<span>${esc(f.home?.name)}</span></div><div class="mid">${mid}</div><div class="t">${crest(f.away,'xl')}<span>${esc(f.away?.name)}</span></div></div>
    ${!done&&!li.live?`<div class="count" data-count="${f.date}"></div>`:''}
    <div class="hero-meta" style="margin-top:14px">${f.venue?.name?`<span>${IC.pin}${esc(f.venue.name)}</span>`:''}${tv?`<span>${IC.tv}${esc(tv)}</span>`:''}</div>
   </a>`;
 }
+function venuePhoto(f){const n=norm(f.venue?.name||'');const map=[['alvalade','../assets/estadio1.png?v=3'],['municipal de braga','https://commons.wikimedia.org/wiki/Special:FilePath/Estadio%20Municipal%20de%20Braga.jpg'],['bollaert','https://commons.wikimedia.org/wiki/Special:FilePath/Stade%20Bollaert-Delelis.jpg'],['dragao','https://commons.wikimedia.org/wiki/Special:FilePath/Est%C3%A1dio%20do%20Drag%C3%A3o.jpg'],['da luz','https://commons.wikimedia.org/wiki/Special:FilePath/Est%C3%A1dio%20da%20Luz.jpg']];
+  const hit=map.find(([k])=>n.includes(k));return hit?hit[1]:(isHome(f)?'../assets/estadio1.png?v=3':'../assets/estadio3.png')}
 function tickCountdowns(){
   $$('[data-count]').forEach(el=>{const s=Math.max(0,Number(el.dataset.count)-Date.now()/1000);const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=Math.floor(s%60);
     el.innerHTML=[[d,'dias'],[h,'horas'],[m,'min'],[x,'seg']].map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`).join('')});
@@ -735,9 +738,9 @@ async function exportXI(){
   const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#06140e');g.addColorStop(1,'#030907');x.fillStyle=g;x.fillRect(0,0,W,H);
   const px=60,py=200,pw=W-120,ph=H-300;for(let i=0;i<10;i++){x.fillStyle=i%2?'#0b3322':'#0d3a27';x.fillRect(px,py+i*ph/10,pw,ph/10)}
   x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=3;x.strokeRect(px,py,pw,ph);x.beginPath();x.moveTo(px,py+ph/2);x.lineTo(px+pw,py+ph/2);x.stroke();x.beginPath();x.arc(W/2,py+ph/2,90,0,7);x.stroke();
-  x.fillStyle='#1df2a0';x.font='700 54px Space Grotesk, sans-serif';x.fillText('O MEU ONZE',px,110);x.fillStyle='#b9d4c8';x.font='500 30px Inter, sans-serif';x.fillText("Sporting CP · "+st.f+" · Lion's Den Next",px,160);
+  x.fillStyle='#1df2a0';x.font='700 54px Inter, sans-serif';x.fillText('O MEU ONZE',px,110);x.fillStyle='#b9d4c8';x.font='500 30px Inter, sans-serif';x.fillText("Sporting CP · "+st.f+" · Lion's Den Next",px,160);
   fm.forEach(([sx,sy],i)=>{const p=IDX.pByFid[st.p[i]];const cx=px+sx/100*pw,cy=py+sy/100*ph;x.beginPath();x.arc(cx,cy,42,0,7);x.fillStyle=p?'#1df2a0':'rgba(0,0,0,.4)';x.fill();
-    x.fillStyle='#03140d';x.font='700 30px Space Grotesk, sans-serif';x.textAlign='center';x.fillText(p?String(p.shirtNumber??''):'?',cx,cy+11);
+    x.fillStyle='#03140d';x.font='700 30px Inter, sans-serif';x.textAlign='center';x.fillText(p?String(p.shirtNumber??''):'?',cx,cy+11);
     x.fillStyle='#fff';x.font='700 26px Inter, sans-serif';x.fillText(p?shortName(p.name).split(' ').pop():'',cx,cy+78);x.textAlign='left'});
   const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],'onze-ideal.png',{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'O meu onze do Sporting'});return}catch{}}
@@ -784,7 +787,7 @@ let ST_VIEW='fotos',GATE_Q='',ST_PH=0;
 const ST_PHOTOS=[['../assets/estadio1.png?v=3','Exterior · noite'],['../assets/estadio2.png','Ilustração'],['../assets/estadio3.png','Ilustração verde']];
 route('estadio',()=>{
   const home=IDX.fx.filter(f=>!finished(f)&&isHome(f)).slice(0,3);
-  if(ST_VIEW==='3d')after(()=>{import('./stadium.js?v=3').then(m=>m.mount($('#stage'))).catch(()=>{const l=$('#stage .ld');if(l)l.textContent='Não foi possível carregar o modo 3D neste dispositivo.'})});
+  if(ST_VIEW==='3d')after(()=>{import('./stadium.js?v=4').then(m=>m.mount($('#stage'))).catch(()=>{const l=$('#stage .ld');if(l)l.textContent='Não foi possível carregar o modo 3D neste dispositivo.'})});
   const gq=norm(GATE_Q).replace(/\s/g,'');const gates=GATES.filter(([g,s])=>!gq||norm(s).replace(/\s/g,'').includes(gq)||('porta'+g)===gq||g===gq);
   return `<div><div class="kick">José Alvalade · Alvalade XXI</div><div class="h1">Estádio</div></div>
   <section class="panel sec" style="margin-top:14px;padding:0"><div style="position:relative;aspect-ratio:16/9;background:#0b1712 url('../assets/estadio1.png?v=3') center/cover"><div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(3,9,7,.92),transparent 55%)"></div><div style="position:absolute;left:18px;right:18px;bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px"><div><div style="font-family:var(--f-d);font-weight:700;font-size:20px">Estádio José Alvalade</div><div class="sub">Lisboa · 52 095 lugares · inaugurado em 2003</div></div><span class="badge b-neon">Alvalade XXI</span></div></div></section>
@@ -860,9 +863,27 @@ route('inicio',()=>{
   const extra=`<section class="sec"><div class="sec-h"><span class="kick">Destaques do plantel</span><a class="link" href="#/stats">Estatísticas</a></div><div class="stars">${top.map(([l,x,f])=>`<a class="panel hover star" href="${playerHref(x.p)}"><img src="${esc(photo(x.p))}" alt="" onerror="this.src='${esc(photoLo(x.p))}'"><div class="sc"><span class="kick" style="font-size:9.5px">${l}</span><b>${esc(shortName(x.p.name))}</b><em>${f(x.v)}</em></div></a>`).join('')}</div></section>
   <div class="cols"><section class="sec"><div class="sec-h"><span class="kick">Liga Portugal</span><a class="link" href="#/classificacao">Tabela completa</a></div><div class="panel">${mini.map(r=>`<a class="li tbl-row ${r.team?.id==SPORTING_ID?'us':''}" href="#/classificacao" style="padding:11px 16px"><span style="display:flex;gap:10px;align-items:center"><b class="mono" style="width:20px;color:var(--mut)">${r.position}</b>${crest(r.team,'xs')}${esc(r.team?.shortName||r.team?.name)}</span><span class="mono"><span class="mut">${r.playedGames}J</span> <b>${r.points}</b></span></a>`).join('')}</div></section>
   <section class="sec"><div class="sec-h"><span class="kick">Forma · últimos 6</span><span class="mut" style="font-size:11px">mais antigo → recente</span></div><div class="grid3" style="grid-template-columns:repeat(6,1fr);gap:6px">${form.map(f=>{const r=resultOf(f),[h,a]=scoreOf(f);return `<a class="panel hover formc ${r}" href="#/jogo/${f.id}">${crest(opp(f),'sm')}<b>${{W:'V',D:'E',L:'D'}[r]}</b><small>${isHome(f)?h+'-'+a:a+'-'+h}</small></a>`}).join('')}</div></section></div>`;
+  html=html.replace(/<section class="sec"><div class="sec-h"><span class="kick">Modalidades · próximos jogos[\s\S]*?<\/section>/,'');
   const i=html.indexOf('<section class="sec"><div class="sec-h"><span class="kick">Notícias');
-  return i>0?html.slice(0,i)+extra+html.slice(i):html+extra;
+  return i>0?html.slice(0,i)+extra+modBrief()+html.slice(i):html+extra+modBrief();
 });
+function modBrief(){
+  const sp=(D.modalidades?.sports||[]).filter(s=>(s.fixtures||[]).length||(s.results||[]).length);if(!sp.length)return '';
+  const now=Date.now();
+  const cards=sp.map(s=>{
+    const nx=(s.fixtures||[]).filter(x=>Date.parse(x.date)>now-2*3600e3).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date))[0];
+    const last=(s.results||[]).slice().sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))[0];
+    const tb=Array.isArray(s.standings)?s.standings[0]:s.standings;const me=(tb?.rows||[]).find(r=>r.sporting);
+    const d=nx?new Date(nx.date):null;
+    return `<a class="panel hover mb-card" href="#/modalidades" onclick="MOD_SP='${s.key}'" style="--sc:${SPORT_COL[s.key]||'var(--neon)'}"><div class="top"><span class="lbl"><span style="font-size:20px">${SPORT_IC[s.key]||'🏟️'}</span>${esc(s.label)}</span>${me?`<span class="pos">${me.pos}.º</span>`:''}</div>
+     ${last?`<div class="row"><div><small>Último</small>${esc(last.sporting_home?last.away:last.home)}</div><span class="res" style="color:${last.outcome==='V'?'var(--neon)':last.outcome==='D'?'#ff8d98':'var(--gold)'}">${last.outcome||''} ${last.home_score}–${last.away_score}</span></div>`:''}
+     ${nx?`<div class="row"><div><small>Próximo</small>${nx.home_away==='casa'?'vs ':'@ '}${esc(nx.opponent)}</div><span class="mono" style="text-align:right;font-weight:700">${WD[d.getDay()]} ${d.getDate()}<br><span class="mut" style="font-weight:500">${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</span></span></div>`:'<div class="row mut">Sem jogos agendados</div>'}
+     ${me?`<div class="row mut" style="font-size:11px">${esc(tb.competition||'')} · ${me.points} pts</div>`:''}</a>`}).join('');
+  const today=modUpcoming(40).filter(x=>new Date(x.date).toDateString()===new Date().toDateString());
+  return `<section class="sec"><div class="sec-h"><span class="kick">Modalidades · brief</span><a class="link" href="#/modalidades">Ver tudo</a></div>
+   ${today.length?`<div class="panel" style="margin-bottom:10px"><div class="kick neon" style="padding:12px 16px 0">Hoje</div>${today.map(modRow).join('')}</div>`:''}
+   <div class="rail mb">${cards}</div></section>`;
+}
 
 /* ---- Plantel: cartões com cara em destaque (substitui) ---- */
 holoCard=function(p){
@@ -1024,7 +1045,7 @@ route('stats',()=>{
   const fx=officialDone(ST_COMP);const T={W:0,D:0,L:0};fx.forEach(f=>T[resultOf(f)]++);const n=fx.length||1;
   const margin=f=>{const [a,b]=scoreOf(f);return isHome(f)?a-b:b-a};
   const best=fx.slice().sort((a,b)=>margin(b)-margin(a))[0],worst=fx.slice().sort((a,b)=>margin(a)-margin(b))[0];
-  const ring=(()=>{const r=46,c=2*Math.PI*r;let off=0;return `<svg viewBox="0 0 120 120" style="width:130px">${[['W','#1df2a0'],['D','#f2c94c'],['L','#ff5d6c']].map(([k,col])=>{const len=T[k]/n*c;const s=`<circle cx="60" cy="60" r="${r}" fill="none" stroke="${col}" stroke-width="12" stroke-dasharray="${len} ${c}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`;off+=len;return s}).join('')}<text x="60" y="58" text-anchor="middle" fill="#fff" font-family="Space Grotesk" font-weight="700" font-size="24">${fx.length}</text><text x="60" y="76" text-anchor="middle" fill="#7c9a8d" font-size="10">JOGOS</text></svg>`})();
+  const ring=(()=>{const r=46,c=2*Math.PI*r;let off=0;return `<svg viewBox="0 0 120 120" style="width:130px">${[['W','#1df2a0'],['D','#f2c94c'],['L','#ff5d6c']].map(([k,col])=>{const len=T[k]/n*c;const s=`<circle cx="60" cy="60" r="${r}" fill="none" stroke="${col}" stroke-width="12" stroke-dasharray="${len} ${c}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`;off+=len;return s}).join('')}<text x="60" y="58" text-anchor="middle" fill="#fff" font-family="Inter" font-weight="700" font-size="24">${fx.length}</text><text x="60" y="76" text-anchor="middle" fill="#7c9a8d" font-size="10">JOGOS</text></svg>`})();
   const cards=IDX.squad.map(p=>({p,y:p.stats?.yellow||0,r:p.stats?.red||0})).filter(x=>x.y||x.r).sort((a,b)=>b.r*3+b.y-(a.r*3+a.y)).slice(0,5);
   const res=f=>f?`<a class="panel hover pad" href="#/jogo/${f.id}" style="display:flex;gap:10px;align-items:center">${crest(opp(f),'sm')}<div><b class="num">${esc(f.home?.name)} ${scoreOf(f).join('–')} ${esc(f.away?.name)}</b><small class="mut" style="display:block">${compLabel(f.competition?.name)} · ${dayISO(new Date(f.date*1000).toISOString())}</small></div></a>`:'<div class="panel empty">—</div>';
   const hist=D['team-stats-history']?.seasons||{};const seasons=Object.keys(hist).sort().reverse();

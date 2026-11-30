@@ -63,8 +63,8 @@ function boardTexture(lines) {
   const c = document.createElement('canvas'); c.width = 512; c.height = 256; const x = c.getContext('2d');
   x.fillStyle = '#020806'; x.fillRect(0, 0, 512, 256);
   x.strokeStyle = '#1df2a0'; x.lineWidth = 6; x.strokeRect(6, 6, 500, 244);
-  x.fillStyle = '#1df2a0'; x.font = '700 30px "Space Grotesk", sans-serif'; x.textAlign = 'center'; x.fillText(lines[0], 256, 70);
-  x.fillStyle = '#ffffff'; x.font = '700 44px "Space Grotesk", sans-serif'; x.fillText(lines[1], 256, 140);
+  x.fillStyle = '#1df2a0'; x.font = '700 30px Inter, sans-serif'; x.textAlign = 'center'; x.fillText(lines[0], 256, 70);
+  x.fillStyle = '#ffffff'; x.font = '700 44px Inter, sans-serif'; x.fillText(lines[1], 256, 140);
   x.fillStyle = '#b9d4c8'; x.font = '500 26px Inter, sans-serif'; x.fillText(lines[2] || '', 256, 200);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
