@@ -11,7 +11,7 @@ jobs:
           from PIL import Image
           UA={"User-Agent":"Mozilla/5.0","Accept":"application/json"}
           r=requests.get("https://match.uefa.com/v5/matches?competitionId=1&seasonYear=2027&teamIds=50149&offset=0&limit=10&order=DESC",headers=UA,timeout=30)
-          print(r.status_code); L=r.json(); ids=[m['id'] for m in L if m.get('status')=='FINISHED']; print(ids)
+          print(r.status_code); L=r.json(); print([(m['id'],m.get('status'),m.get('kickOffTime',{}).get('date')) for m in L]); ids=[m['id'] for m in L if m.get('status') in ('FINISHED','PLAYED') or m.get('score')]; print(ids)
           lu=requests.get(f"https://match.uefa.com/v5/matches/{ids[0]}/lineups",headers=UA,timeout=30).json()
           side='homeTeam' if str(lu['homeTeam']['team']['id'])=='50149' else 'awayTeam'
           pl=lu[side]['field']+lu[side].get('bench',[])
