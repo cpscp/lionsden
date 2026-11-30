@@ -7,31 +7,32 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          pip install -q "rembg[cpu]" requests pillow
-          mkdir out
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q spandrel requests pillow numpy
+          mkdir out models
+          curl -sL -o models/x4.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth
           python3 - <<'PY'
-          import requests,io,json,time
+          import requests,io,json,time,torch,numpy as np
           from PIL import Image
-          from rembg import remove,new_session
+          from spandrel import ModelLoader
           UA={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Safari/537.36"}
           P=json.load(open('data/mercado.json'))['players'][:4]
-          sess={m:new_session(m) for m in ['birefnet-portrait','isnet-general-use']}
+          m=ModelLoader().load_from_file('models/x4.pth').eval()
+          def up(im):
+              a=np.asarray(im.convert('RGBA')).astype(np.float32)/255
+              rgb=torch.from_numpy(a[...,:3]).permute(2,0,1)[None]
+              with torch.no_grad(): o=m(rgb).clamp(0,1)[0].permute(1,2,0).numpy()
+              al=Image.fromarray((a[...,3]*255).astype('uint8')).resize((o.shape[1],o.shape[0]),Image.LANCZOS)
+              out=Image.fromarray((o*255).astype('uint8')).convert('RGBA');out.putalpha(al);return out
           for p in P:
-              u=p['portrait'];r=requests.get(u,headers=UA,timeout=30);im=Image.open(io.BytesIO(r.content)).convert('RGB')
-              print(u,im.size);im.save(f"out/{p['tm_id']}_orig.jpg")
-              for m,s in sess.items():
-                  t=time.time();o=remove(im,session=s,post_process_mask=True);print(m,round(time.time()-t,1));o.save(f"out/{p['tm_id']}_{m}.png")
-              f=requests.get(f"https://images.fotmob.com/image_resources/playerimages/{p['fotmob_id']}.png",headers=UA,timeout=30).content;open(f"out/{p['tm_id']}_fotmob.png",'wb').write(f)
-          PY
-      - run: |
-          python3 - <<'PY'
-          from PIL import Image;import glob,os
-          ids=sorted({os.path.basename(f).split('_')[0] for f in glob.glob('out/*')})
-          cols=['orig.jpg','birefnet-portrait.png','isnet-general-use.png','fotmob.png']
-          W,H=300,390;sheet=Image.new('RGB',(W*4,H*len(ids)),(10,23,16))
+              f=requests.get(f"https://images.fotmob.com/image_resources/playerimages/{p['fotmob_id']}.png",headers=UA,timeout=30).content
+              im=Image.open(io.BytesIO(f));print(im.size,im.mode);im.save(f"out/{p['tm_id']}_fm.png")
+              t=time.time();u=up(im);print('up',u.size,round(time.time()-t,1));u.save(f"out/{p['tm_id']}_up.png")
+          ids=[p['tm_id'] for p in P];W=420
+          sheet=Image.new('RGB',(W*2,W*len(ids)),(10,23,16))
           for i,pid in enumerate(ids):
-              for j,c in enumerate(cols):
-                  im=Image.open(f'out/{pid}_{c}').convert('RGBA');im.thumbnail((W,H));sheet.paste(im,(j*W,i*H),im)
+              a=Image.open(f'out/{pid}_fm.png').convert('RGBA').resize((W,W),Image.BICUBIC);sheet.paste(a,(0,i*W),a)
+              b=Image.open(f'out/{pid}_up.png').convert('RGBA').resize((W,W),Image.LANCZOS);sheet.paste(b,(W,i*W),b)
           sheet.save('out/sheet.png')
           PY
           git config user.name bot; git config user.email bot@x
