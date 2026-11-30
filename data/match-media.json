@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-11-30T19:43:52.246235+00:00",
+  "_updated_at": "2026-11-30T19:47:58.738670+00:00",
   "source": "Imprensa (Record, O Jogo, A Bola, Sporting.pt) e canais oficiais no YouTube (Sporting CP, clubes adversários, Liga Portugal/VSPORTS)",
   "matches": {
     "5887666": {
@@ -944,11 +944,22 @@
           "duration": "8:11"
         },
         {
+          "id": "N3YqBpvmDbo",
+          "title": "Taça da Liga (Quartos-de-Final): Resumo Sporting 2-1 Marítimo",
+          "url": "https://www.youtube.com/watch?v=N3YqBpvmDbo",
+          "thumbnail": "https://i.ytimg.com/vi/N3YqBpvmDbo/hqdefault.jpg",
+          "kind": "Resumo",
+          "published": 1793475804,
+          "channel": "Taça da Liga",
+          "verified": true,
+          "duration": "5:20"
+        },
+        {
           "id": "Qafl9mqhUyY",
           "title": "Sporting, Golo, Pedro Lima, 44m, 1-0 | Sporting - Marítimo (Taça da Liga - Quartos de Final 26/27)",
           "url": "https://www.youtube.com/watch?v=Qafl9mqhUyY",
           "thumbnail": "https://i.ytimg.com/vi/Qafl9mqhUyY/hqdefault.jpg",
-          "kind": "Pós-jogo",
+          "kind": "Golo",
           "published": 1793475804,
           "channel": "Taça da Liga",
           "verified": true,
@@ -959,22 +970,11 @@
           "title": "Sporting, Golo, Pedro Lima, 71m, 2-0 | Sporting - Marítimo (Taça da Liga - Quartos de Final 26/27)",
           "url": "https://www.youtube.com/watch?v=ynxCvmHNUeE",
           "thumbnail": "https://i.ytimg.com/vi/ynxCvmHNUeE/hqdefault.jpg",
-          "kind": "Pós-jogo",
+          "kind": "Golo",
           "published": 1793475804,
           "channel": "Taça da Liga",
           "verified": true,
           "duration": "0:37"
-        },
-        {
-          "id": "N3YqBpvmDbo",
-          "title": "Taça da Liga (Quartos-de-Final): Resumo Sporting 2-1 Marítimo",
-          "url": "https://www.youtube.com/watch?v=N3YqBpvmDbo",
-          "thumbnail": "https://i.ytimg.com/vi/N3YqBpvmDbo/hqdefault.jpg",
-          "kind": "Resumo",
-          "published": 1793475804,
-          "channel": "Taça da Liga",
-          "verified": true,
-          "duration": "5:20"
         }
       ],
       "yt_searched": 1796067804
