@@ -1286,8 +1286,12 @@ async function wallRender(cv,W,H){
 async function wallDraw(){const cv=document.getElementById('wallCv');if(!cv)return;const [w,h]=wallState().res.split('x').map(Number);const k=585/w;await wallRender(cv,Math.round(w*k),Math.round(h*k))}
 async function wallSave(){const st=wallState(),[w,h]=st.res.split('x').map(Number);const cv=document.createElement('canvas');await wallRender(cv,w,h);
   cv.toBlob(async b=>{const fn=`sporting-${st.kit&&st.kit!=='principal'?st.kit+'-':''}${(st.name||'leao').toLowerCase().replace(/[^a-z0-9]+/g,'-')}-${st.num||''}.png`;
-    try{const file=new File([b],fn,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Wallpaper Sporting'});return}}catch(e){if(e&&e.name==='AbortError')return}
-    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('<b>Wallpaper guardado</b>')},'image/png')}
+    const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    // iPhone/iPad: o browser não deixa gravar diretamente nas Fotos, por isso abre a folha "Guardar imagem"
+    if(iOS){try{const file=new File([b],fn,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e&&e.name==='AbortError')return}}
+    // Android e computador: descarrega logo para o telemóvel (pasta Transferências / Galeria)
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+    toast('<b>Wallpaper guardado</b> nas Transferências');vibrate(20)},'image/png')}
 
 /* estilo Tecido: o ecrã inteiro é a malha das costas da camisola 2026/27, nome e número a dourado liso */
 function wallNoise(seed){let s=seed>>>0;const rnd=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;const N=64,g=new Float32Array(N*N);for(let i=0;i<N*N;i++)g[i]=rnd();
