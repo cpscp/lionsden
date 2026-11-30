@@ -1329,7 +1329,7 @@ async function wallFabric(ctx,W,H,st,fonts){
     }
     if(k==='gr'){
       // padrão real das costas do equipamento de guarda-redes
-      {const im=await wallImg('../assets/kit/gr-padrao.webp?v=3');if(im){const sc=Math.max(W/im.width,H/im.height),iw=im.width*sc,ih=im.height*sc;ctx.drawImage(im,(W-iw)/2,(H-ih)/2,iw,ih)}}
+      {const im=await wallImg('../assets/kit/gr-padrao.webp?v=4');if(im){const sc=Math.max(W/im.width,H/im.height),iw=im.width*sc,ih=im.height*sc;ctx.drawImage(im,(W-iw)/2,(H-ih)/2,iw,ih)}}
       // painéis laterais pretos lisos
     }
     if(k==='stromp'){

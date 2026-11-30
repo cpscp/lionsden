@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install -q requests
-      - run: git push origin --delete tmp-imgs tmp-imgs2 || true
+      - run: git push origin --delete tmp-imgs tmp-imgs2 tmp-gr || true
       - id: chk
         run: python scripts/hd_photos.py --check
       - if: steps.chk.outputs.todo == 'true'
