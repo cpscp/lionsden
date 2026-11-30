@@ -10,13 +10,14 @@ jobs:
             "https://www.transfermarkt.pt/sporting-cp/transfers/verein/336/saison_id/2026" \
             "https://www.transfermarkt.pt/sporting-cp/kader/verein/336/saison_id/2026/plus/1" \
             "https://www.transfermarkt.pt/sporting-cp/geruechte/verein/336" \
+            "https://www.transfermarkt.com/ceapi/marketValueDevelopment/graph/361717" \
             "https://tmapi-alpha.transfermarkt.technology/club/336" \
-            "https://www.transfermarkt.com/ceapi/transferHistory/list/1" ; do
-            code=$(curl -s -o /tmp/o -w "%{http_code}" -A "$UA" -H "Accept-Language: pt-PT,pt;q=0.9" "$u"); echo "== $code $(wc -c </tmp/o) $u"
+            "https://transfermarkt-api.fly.dev/clubs/336/players" ; do
+            code=$(curl -s -o /tmp/o -w "%{http_code}" -A "$UA" -H "Accept-Language: pt-PT,pt;q=0.9" "$u")
+            echo "=== $code $(wc -c </tmp/o) $u"
             python3 - <<'PY'
           import re
           s=open('/tmp/o',errors='ignore').read()
-          print(re.sub(r'\s+',' ',re.sub(r'<script.*?</script>|<style.*?</style>|<[^>]+>',' ',s,flags=re.S))[:200])
-          i=s.find('Entradas'); print(re.sub(r'\s+',' ',s[i:i+3000]) if i>0 else 'no Entradas')
+          print(re.sub(r'\s+',' ',re.sub(r'<script.*?</script>|<style.*?</style>','',s,flags=re.S))[:1500])
           PY
           done
