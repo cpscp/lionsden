@@ -324,7 +324,7 @@
 <style id="lineup-list-v1">.lineup-list{display:flex;flex-direction:column;gap:2px;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:6px 10px;background:rgba(8,165,110,.06)}.lineup-list-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:12px}.lineup-list-row:last-child{border-bottom:0}.lineup-list-num{min-width:24px;height:24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.92);color:#0b1410;font-weight:700;font-size:11px}.lineup-list-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lineup-list-note{margin-top:6px;font-size:9px;color:var(--muted);letter-spacing:.04em}</style>
 <style id="mercado-v1">
 .mk-kicker{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.mk-list>.card+.card{margin-top:10px}
+.mk-list>.card+.card{margin-top:10px}.mk-list>.mk-kicker{margin-top:4px}
 .mk-card{display:block;padding:14px 14px 12px}
 .mk-head{display:flex;gap:12px;align-items:flex-start}
 .mk-photo{width:46px;height:46px;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.06);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
@@ -1732,7 +1732,7 @@ openModal();
 // ---- Mercado (Plantel) e página do jogador: valor de mercado, nota, troféus, lesões e Análise ----
 function mkMoney(v){
  const n=Number(v);if(!isFinite(n)||v==null)return null;
- if(n>=1e6){const m=n/1e6;return (m>=10?m.toFixed(m%1?1:0):m.toFixed(m%1?2:0)).replace(/\.?0+$/,'').replace('.',',')+' M€';}
+ if(n>=1e6){const m=n/1e6;let t=m.toFixed(m>=10?1:2);if(t.includes('.'))t=t.replace(/0+$/,'').replace(/\.$/,'');return t.replace('.',',')+' M€';}
  if(n>=1e3)return Math.round(n/1e3)+' mil €';
  return n+' €';
 }
@@ -1756,25 +1756,35 @@ function renderSquadTabs(){
 }
 function setSquadTab(k){window._squadTab=k;renderSquadTabs();}
 
+function mkIsLoan(x){return /empr[ée]stimo/i.test(x.type||'')}
 function renderMercado(){
  const el=document.getElementById('mercadoView');if(!el)return;
- const m=mkMercado(),ins=m.ins||[],outs=m.outs||[],rum=m.rumors||[],s=m.summary||{};
+ const m=mkMercado(),allIn=(m.ins||[]).filter(x=>!/promovido/i.test(x.type||'')),allOut=m.outs||[],rum=m.rumors||[],s=m.summary||{},rec=m.records||{};
+ const ins=allIn.filter(x=>!mkIsLoan(x)),outs=allOut.filter(x=>!mkIsLoan(x));
+ const loanIn=allIn.filter(mkIsLoan),loanOut=allOut.filter(mkIsLoan);
  const tab=window._mercadoTab||'entradas';
- if(!ins.length&&!outs.length&&!rum.length){el.innerHTML='<div class="card p-6 text-center"><div class="font-semibold">Mercado</div><p class="text-[11px] muted mt-2">Os dados de transferências ainda não estão disponíveis.</p></div>';return;}
+ if(!allIn.length&&!allOut.length&&!rum.length){el.innerHTML='<div class="card p-6 text-center"><div class="font-semibold">Mercado</div><p class="text-[11px] muted mt-2">Os dados de transferências ainda não estão disponíveis.</p></div>';return;}
  const bal=Number(s.balance||0);
- const sum='<div class="grid grid-cols-3 gap-2">'+
+ const counts='<div class="grid grid-cols-3 gap-2">'+
+   mkStat('Entraram',String(ins.length),'mk-pos')+mkStat('Saíram',String(outs.length),'mk-neg')+
+   '<div class="statbox p-3"><div class="text-[9px] uppercase tracking-widest muted">Empréstimos</div><div class="text-[17px] font-bold mt-1">'+(loanIn.length+loanOut.length)+'</div><div class="text-[9px] muted mt-1">'+loanOut.length+' cedidos · '+loanIn.length+' recebidos</div></div></div>';
+ const money='<div class="grid grid-cols-3 gap-2">'+
    mkStat('Investido',mkMoney(s.spent)||'—','')+mkStat('Encaixe',mkMoney(s.received)||'—','')+
    mkStat('Saldo',(bal>=0?'+':'−')+(mkMoney(Math.abs(bal))||'0 €'),bal>=0?'mk-pos':'mk-neg')+'</div>';
- const tabs='<div class="games-tabs mod-tabs" style="--n:3">'+[['entradas','Entradas',ins.length],['saidas','Saídas',outs.length],['rumores','Rumores',rum.length]].map(([k,l,n])=>
+ const recCard=(r,lab,cls)=>r?'<div class="statbox p-3 mk-rec"><div class="text-[9px] uppercase tracking-widest muted">'+lab+'</div><div class="text-[17px] font-bold mt-1 '+cls+'">'+esc(mkMoney(r.fee)||'—')+'</div><div class="text-[12px] font-semibold mt-1">'+esc(r.name||'')+'</div><div class="text-[10px] muted mt-0.5">'+esc((r.club||'')+(r.year?' · '+r.year:''))+'</div>'+(r.note?'<div class="text-[10px] muted mt-1">'+esc(r.note)+'</div>':'')+'</div>':'';
+ const records=(rec.in||rec.out)?'<div class="mk-kicker">Recordes do Sporting</div><div class="grid grid-cols-2 gap-2">'+recCard(rec.in,'Compra mais cara','mk-pos')+recCard(rec.out,'Venda mais cara','mk-pos')+'</div>':'';
+ const tabs='<div class="games-tabs mod-tabs" style="--n:4">'+[['entradas','Entradas',ins.length],['saidas','Saídas',outs.length],['emprestimos','Empréstimos',loanIn.length+loanOut.length],['rumores','Rumores',rum.length]].map(([k,l,n])=>
    '<button class="games-tab '+(k===tab?'active':'')+'" onclick="window._mercadoTab=\''+k+'\';renderMercado()">'+l+'<span class="mod-tab-count">'+n+'</span></button>').join('')+'</div>';
  let body='';
  if(tab==='entradas')body=ins.length?ins.map(x=>mkTransferCard(x,'in')).join(''):mkEmpty('Sem entradas registadas.');
  if(tab==='saidas')body=outs.length?outs.map(x=>mkTransferCard(x,'out')).join(''):mkEmpty('Sem saídas registadas.');
+ if(tab==='emprestimos')body=(loanOut.length?'<div class="mk-kicker mb-2">Cedidos ('+loanOut.length+')</div>'+loanOut.map(x=>mkTransferCard(x,'out')).join(''):'')+
+   (loanIn.length?'<div class="mk-kicker mb-2 mt-4">Recebidos ('+loanIn.length+')</div>'+loanIn.map(x=>mkTransferCard(x,'in')).join(''):'')||mkEmpty('Sem empréstimos registados.');
  if(tab==='rumores')body=rum.length?rum.map(mkRumorCard).join(''):mkEmpty('Sem rumores na imprensa nos últimos dias.');
- el.innerHTML='<div><div class="mk-kicker">Época '+esc(m.season||'2026/27')+' · transferências</div></div>'+sum+tabs+'<div class="mk-list">'+body+'</div>'+
+ el.innerHTML='<div class="mk-kicker">Época '+esc(m.season||'2026/27')+' · em destaque</div>'+counts+money+records+tabs+'<div class="mk-list">'+body+'</div>'+
    '<p class="text-[10px] muted leading-relaxed">'+(tab==='rumores'
      ?'Rumores recolhidos automaticamente das notícias do Record, O Jogo e Sporting.pt sobre o mercado. Não são confirmações.'
-     :'Valores fixos de transferência (Transfermarkt e comunicados à CMVM). Saldo sem regressos de empréstimo nem promoções. Percentagem do passe só quando foi divulgada.')+'</p>';
+     :'Entradas e saídas em definitivo; empréstimos à parte. Valores fixos (Transfermarkt e comunicados à CMVM). Saldo inclui taxas de empréstimo. Percentagem do passe só quando foi divulgada.')+'</p>';
 }
 function mkStat(k,v,cls){return '<div class="statbox p-3"><div class="text-[9px] uppercase tracking-widest muted">'+k+'</div><div class="text-[17px] font-bold mt-1 '+cls+'">'+esc(v)+'</div></div>'}
 function mkEmpty(t){return '<div class="card p-5 text-center text-[12px] muted">'+esc(t)+'</div>'}
@@ -1792,6 +1802,7 @@ function mkTransferCard(x,dir){
    ['Contrato até',x.contractUntil?mkDay(x.contractUntil):'—'],
  ];
  if(dir==='out')rows[1][0]='Passe';
+ if(mkIsLoan(x))rows.splice(1,1);
  const meta=[mkPosPT(x.position),mkAge(x.dateOfBirth)].filter(Boolean).join(' · ');
  return '<article class="card mk-card">'+
   '<div class="mk-head"><div class="mk-photo">'+photo+'</div><div class="min-w-0 flex-1"><div class="mk-name">'+esc(x.name||'')+'</div><div class="mk-meta">'+esc(meta)+'</div>'+

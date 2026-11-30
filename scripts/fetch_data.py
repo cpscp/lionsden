@@ -8041,7 +8041,7 @@ def fetch_mercado_and_player_extras():
             "marketValueAtTransfer": r["marketValue"], "percent": rr.get("percent"), "percentNote": rr.get("percent_note"),
             "rightsSource": rr.get("source"), "type": label, "contractUntil": r["contractUntil"], "pending": r["pending"], "url": r["url"],
         }
-    in_rows = sorted([move_row(t, r, "in") for t, r in ins], key=lambda x: (x["date"] or ""), reverse=True)
+    in_rows = sorted([x for x in (move_row(t, r, "in") for t, r in ins) if x["type"] != "Promovido"], key=lambda x: (x["date"] or ""), reverse=True)
     out_rows = sorted([move_row(t, r, "out") for t, r in outs], key=lambda x: (x["date"] or ""), reverse=True)
     for x in manual.get("transfers_extra") or []:
         (in_rows if x.get("direction") == "in" else out_rows).append({k: v for k, v in x.items() if k != "direction"})
@@ -8051,10 +8051,18 @@ def fetch_mercado_and_player_extras():
     summary = {"spent": total(in_rows, "fee"), "received": total(out_rows, "fee")}
     summary["balance"] = summary["received"] - summary["spent"]
 
+    # Recordes históricos (manual.json), atualizados se esta época os bater.
+    records = dict(manual.get("transfer_records") or {})
+    for key, rows in (("in", in_rows), ("out", out_rows)):
+        perm = [x for x in rows if x.get("fee") and x.get("type") not in ("Empréstimo", "Fim de empréstimo")]
+        top = max(perm, key=lambda x: x["fee"], default=None)
+        if top and top["fee"] > int((records.get(key) or {}).get("fee") or 0):
+            records[key] = {"name": top["name"], "club": (top.get("club") or {}).get("name"), "year": int((top.get("date") or "2026")[:4]),
+                            "fee": top["fee"], "note": top.get("feeNote"), "source": "Transfermarkt"}
     squad_names = [p.get("name") for p in players]
     rumors = _rumors_from_news(squad_names, previous.get("rumors"))
     write_json("mercado.json", {
-        "season": "2026/27", "summary": summary, "ins": in_rows, "outs": out_rows, "rumors": rumors, "players": player_rows,
+        "season": "2026/27", "summary": summary, "records": records, "ins": in_rows, "outs": out_rows, "rumors": rumors, "players": player_rows,
         "source": "Transfermarkt (transferências, valores de mercado, lesões); imprensa (rumores); percentagens de passe: comunicados e imprensa",
     })
     print(f"Mercado: {len(in_rows)} entradas, {len(out_rows)} saídas, {len(rumors)} rumores, {len(player_rows)} jogadores com valor.")

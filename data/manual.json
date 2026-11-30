@@ -99,5 +99,23 @@
       "type": "Empréstimo",
       "rightsSource": "A Bola — balanço oficial do mercado de verão (29 out 2026)"
     }
-  ]
+  ],
+  "transfer_records": {
+    "in": {
+      "name": "Rodrigo Zalazar",
+      "club": "Sporting de Braga",
+      "year": 2026,
+      "fee": 30000000,
+      "note": "Contratação mais cara de sempre",
+      "source": "RTP/Lusa (15 mai 2026)"
+    },
+    "out": {
+      "name": "Viktor Gyökeres",
+      "club": "Arsenal",
+      "year": 2025,
+      "fee": 65800000,
+      "note": "+10,3 M€ em objetivos",
+      "source": "Flashscore/Lusa (2025)"
+    }
+  }
 }
