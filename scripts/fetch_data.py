@@ -7774,6 +7774,387 @@ def fill_cup_rounds_from_fixtures():
     if changed:
         write_json("standings-competitions.json", sc)
 
+# ---------------------------------------------------------------------------
+# Mercado (transferências 2026/27, rumores) e dados extra dos jogadores:
+# valor de mercado e lesões (Transfermarkt), nota média, troféus no Sporting e
+# análise por 90 minutos (FotMob, jogos oficiais da época).
+# ---------------------------------------------------------------------------
+TM_API = "https://tmapi-alpha.transfermarkt.technology"
+TM_FLY = "https://transfermarkt-api.fly.dev"
+TM_CLUB = "336"
+TM_SEASON = 2026
+_TM_BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+_TM_CLUB_CACHE = {}
+_TM_FLY_LAST = [0.0]
+
+
+def tm_get(path, params=None):
+    r = session.get(TM_API + path, params=params or {}, headers={"User-Agent": _TM_BROWSER_UA, "Accept": "application/json"}, timeout=25)
+    r.raise_for_status()
+    d = r.json()
+    return d.get("data") if isinstance(d, dict) else None
+
+
+def tm_fly(path, params=None):
+    import time as _t
+    wait = 1.7 - (_t.time() - _TM_FLY_LAST[0])
+    if wait > 0:
+        _t.sleep(wait)
+    for attempt in range(3):
+        r = session.get(TM_FLY + path, params=params or {}, headers={"User-Agent": _TM_BROWSER_UA}, timeout=40)
+        _TM_FLY_LAST[0] = _t.time()
+        if r.status_code == 429:
+            _t.sleep(3 + attempt * 2)
+            continue
+        r.raise_for_status()
+        return r.json()
+    return {}
+
+
+def tm_crest(club_id):
+    return f"https://tmssl.akamaized.net/images/wappen/head/{club_id}.png" if club_id else None
+
+
+def tm_clubs(ids):
+    ids = [str(i) for i in ids if i and str(i) not in _TM_CLUB_CACHE and str(i) != "0"]
+    for i in range(0, len(ids), 20):
+        chunk = ids[i:i + 20]
+        try:
+            q = "&".join(f"ids[]={c}" for c in chunk)
+            r = session.get(f"{TM_API}/clubs?{q}", headers={"User-Agent": _TM_BROWSER_UA}, timeout=25)
+            for c in (r.json().get("data") or []):
+                bd = c.get("baseDetails") or {}
+                _TM_CLUB_CACHE[str(c.get("id"))] = {"id": str(c.get("id")), "name": bd.get("shortName") or c.get("name"), "fullName": c.get("name"), "crest": tm_crest(c.get("id"))}
+        except Exception as e:
+            print("TM clubs warning:", e)
+    return _TM_CLUB_CACHE
+
+
+def _money(v):
+    try:
+        return int((v or {}).get("value")) if isinstance(v, dict) and (v or {}).get("value") is not None else None
+    except Exception:
+        return None
+
+
+TM_TYPE_PT = {
+    "STANDARD": "Transferência", "ACTIVE_LOAN_TRANSFER": "Empréstimo", "RETURNED_FROM_PREVIOUS_LOAN": "Fim de empréstimo",
+    "FREE_TRANSFER": "Custo zero", "PROMOTION": "Promovido", "END_OF_CAREER": "Fim de carreira",
+    "WITHOUT_CLUB": "Sem clube", "UNKNOWN": "Transferência",
+}
+
+
+def _tm_transfer_rows(tm_id):
+    try:
+        h = (tm_get(f"/transfer/history/player/{tm_id}") or {}).get("history") or {}
+    except Exception as e:
+        print("TM transfers warning:", tm_id, e)
+        return []
+    rows = []
+    for key in ("terminated", "pending", "upcoming"):
+        for t in (h.get(key) or []):
+            d = t.get("details") or {}
+            typ = (t.get("typeDetails") or {})
+            rows.append({
+                "id": t.get("id"), "from": str((t.get("transferSource") or {}).get("clubId") or ""), "to": str((t.get("transferDestination") or {}).get("clubId") or ""),
+                "date": (d.get("date") or "")[:10], "season": d.get("seasonId"), "fee": _money(d.get("fee")), "marketValue": _money(d.get("marketValue")),
+                "contractUntil": (d.get("contractUntilDate") or "")[:10] or None, "type": typ.get("type") or "", "typeName": typ.get("feeDescription") or typ.get("name") or "",
+                "pending": bool(d.get("isPending")), "url": "https://www.transfermarkt.pt" + (t.get("relativeUrl") or "") if t.get("relativeUrl") else None,
+            })
+    return rows
+
+
+def _name_key(n):
+    return zz_norm(n or "").replace("-", " ")
+
+
+def _match_tm_player(p, tm_players):
+    """Liga um jogador do plantel (FotMob) ao Transfermarkt por data de nascimento e nome."""
+    dob = str(p.get("dateOfBirth") or "")[:10]
+    toks = set(_name_key(p.get("name")).split())
+    best = None
+    for t in tm_players:
+        ttoks = set(_name_key(t.get("name")).split())
+        common = len(toks & ttoks)
+        same_dob = dob and str(t.get("dateOfBirth") or "")[:10] == dob
+        score = (2 if same_dob else 0) + common
+        if (same_dob and common) or common >= 2 or (same_dob and len(tm_players) and score >= 2):
+            if best is None or score > best[0]:
+                best = (score, t)
+    return best[1] if best else None
+
+
+RUMOR_RE = re.compile(r"interess|propost|oferta|negoci|transfer[êe]ncia|contrata|sondag|cl[áa]usula|empr[ée]st|pr[ée]-acordo|acordo (para|com)|"
+                      r"rumo ao?\b|quer (contratar|levar|o |a )|vend[ae]|venda\b|mercado de (inverno|janeiro|ver[ãa]o)|reabertura do mercado|"
+                      r"\bjaneiro\b.*(sair|chegar|refor)|refor[çc]o para|na agenda d|alvo d[aeo] (?!homenagem)[A-Z]", re.I)
+NOT_RUMOR = ("bilhete", "lugar anual", "modalidade", "futsal", "andebol", "hóquei", "voleibol", "basquetebol", "feminino", "sub-", "homenagem",
+             "boletim clínico", "na bagagem", "treinador", "técnico")
+
+
+def _rumors_from_news(squad_names, previous):
+    items = (safe_existing("news.json") or {}).get("items") or []
+    out = {r.get("url"): r for r in (previous or []) if r.get("url")}
+    import time as _t
+    now = int(_t.time())
+    for n in items:
+        title = clean(n.get("title"))
+        tn = (title or "").lower()
+        if not title or not RUMOR_RE.search(title) or any(w in tn for w in NOT_RUMOR):
+            continue
+        players = [nm for nm in squad_names if nm and re.search(r"\b" + re.escape(nm.split()[-1].lower()) + r"\b", tn)]
+        direction = "saida" if players or re.search(r"sa[ií]da|deixar|vender|venda|cláusula|clausula|rumo a|emprest", tn) else "entrada"
+        url = n.get("url")
+        ts = None
+        try:
+            from datetime import datetime as _dt
+            ts = int(_dt.fromisoformat(str(n.get("published")).replace("Z", "+00:00")).timestamp()) if n.get("published") else None
+        except Exception:
+            ts = None
+        if url and url not in out:
+            out[url] = {"title": title, "url": url, "source": n.get("source"), "image": n.get("image"), "direction": direction,
+                        "players": players, "summary": clean(n.get("description"))[:240] if n.get("description") else None,
+                        "seen": now, "published": ts}
+    rows = [r for r in out.values() if now - int(r.get("seen") or now) <= 45 * 86400]
+    rows.sort(key=lambda r: -(r.get("published") or r.get("seen") or 0))
+    return rows[:40]
+
+
+def fetch_mercado_and_player_extras():
+    manual = safe_existing("manual.json") or {}
+    squad_doc = safe_existing("squad.json") or {}
+    players = squad_doc.get("squad") or squad_doc.get("players") or []
+    previous = safe_existing("mercado.json") or {}
+
+    # --- plantel no Transfermarkt (atual e época anterior) ---
+    try:
+        tm_now = (tm_fly(f"/clubs/{TM_CLUB}/players") or {}).get("players") or []
+    except Exception as e:
+        print("TM squad warning:", e); tm_now = []
+    try:
+        tm_prev = (tm_fly(f"/clubs/{TM_CLUB}/players", {"season_id": TM_SEASON - 1}) or {}).get("players") or []
+    except Exception as e:
+        print("TM previous squad warning:", e); tm_prev = []
+    if not tm_now:
+        print("Mercado: Transfermarkt indisponível; mantém dados anteriores.")
+        return
+
+    rights = {(_name_key(k)): v for k, v in (manual.get("transfer_rights") or {}).items()}
+    prev_players = {str(x.get("tm_id")): x for x in (previous.get("players") or [])}
+
+    # --- dados por jogador do plantel ---
+    tm_by_fid = {}
+    player_rows = []
+    import time as _t
+    today = _t.strftime("%Y-%m-%d")
+    for p in players:
+        t = _match_tm_player(p, tm_now)
+        if not t:
+            continue
+        tid = str(t.get("id"))
+        tm_by_fid[str(p.get("fotmob_id"))] = tid
+        row = {"tm_id": tid, "fotmob_id": p.get("fotmob_id"), "name": p.get("name")}
+        try:
+            info = tm_get(f"/player/{tid}") or {}
+            mv = info.get("marketValueDetails") or {}
+            row.update({
+                "marketValue": _money(mv.get("current")), "marketValueDate": ((mv.get("current") or {}).get("determined") or "")[:10] or None,
+                "marketValuePrevious": _money(mv.get("previous")), "marketValueHighest": _money(mv.get("highest")),
+                "contractUntil": ((info.get("attributes") or {}).get("contractUntil") or "")[:10] or None,
+                "joined": next((a.get("start") for a in (info.get("clubAssignments") or []) if str(a.get("clubId")) == TM_CLUB), None),
+                "tm_url": "https://www.transfermarkt.pt" + info["relativeUrl"] if info.get("relativeUrl") else None,
+            })
+        except Exception as e:
+            print("TM player warning:", tid, e)
+        # Lesões: uma vez por dia (API comunitária com limite de pedidos).
+        old = prev_players.get(tid) or {}
+        if old.get("injuriesChecked") == today:
+            row["injuries"] = old.get("injuries") or []
+            row["injuriesChecked"] = today
+        else:
+            try:
+                inj = (tm_fly(f"/players/{tid}/injuries") or {}).get("injuries")
+                row["injuries"] = [{"season": i.get("season"), "injury": i.get("injury"), "from": i.get("fromDate"), "until": i.get("untilDate"),
+                                    "days": i.get("days"), "gamesMissed": i.get("gamesMissed")} for i in (inj or [])][:12]
+                row["injuriesChecked"] = today
+            except Exception as e:
+                print("TM injuries warning:", tid, e)
+                row["injuries"] = old.get("injuries") or []
+        player_rows.append(row)
+
+    # --- entradas e saídas da época ---
+    now_ids = {str(t.get("id")) for t in tm_now}
+    ins, outs, club_ids = [], [], set()
+    candidates_in = [t for t in tm_now]
+    candidates_out = [t for t in tm_prev if str(t.get("id")) not in now_ids]
+    def season_moves(t, direction):
+        moves = []
+        for r in _tm_transfer_rows(t.get("id")):
+            if r["season"] != TM_SEASON:
+                continue
+            if direction == "in" and r["to"] == TM_CLUB:
+                moves.append(r)
+            if direction == "out" and r["from"] == TM_CLUB:
+                moves.append(r)
+        return moves
+    for t in candidates_in:
+        for r in season_moves(t, "in"):
+            ins.append((t, r)); club_ids.add(r["from"])
+    for t in candidates_out:
+        for r in season_moves(t, "out"):
+            outs.append((t, r)); club_ids.add(r["to"])
+    # empréstimos de jogadores que continuam ligados ao clube mas jogam fora
+    for t in tm_now:
+        if (t.get("currentClub") or "Sporting CP") not in ("Sporting CP",) and not str(t.get("currentClub") or "").startswith("Sporting CP"):
+            for r in season_moves(t, "out"):
+                if r not in [x[1] for x in outs]:
+                    outs.append((t, r)); club_ids.add(r["to"])
+    clubs = tm_clubs(club_ids)
+
+    def club(cid):
+        c = clubs.get(str(cid)) or {}
+        return {"id": cid, "name": c.get("name") or ("Sem clube" if str(cid) in ("", "0", "515") else None), "crest": c.get("crest") or tm_crest(cid)}
+
+    def move_row(t, r, direction):
+        other = r["from"] if direction == "in" else r["to"]
+        nm = t.get("name")
+        rr = rights.get(_name_key(nm)) or {}
+        typ = r["type"]
+        label = TM_TYPE_PT.get(typ) or "Transferência"
+        if typ == "STANDARD" and not r["fee"] and re.search(r"free", r["typeName"] or "", re.I):
+            label = "Custo zero"
+        oc = club(other)
+        if direction == "in" and re.match(r"sporting( cp)?( b| u\d+)", zz_norm(oc.get("name") or "")):
+            label = "Promovido"
+        return {
+            "tm_id": str(t.get("id")), "name": nm, "photo": t.get("imageUrl"), "position": t.get("position"), "dateOfBirth": t.get("dateOfBirth"),
+            "nationality": t.get("nationality"), "club": oc, "date": r["date"], "fee": rr.get("fee", r["fee"]), "feeNote": rr.get("fee_note"),
+            "marketValueAtTransfer": r["marketValue"], "percent": rr.get("percent"), "percentNote": rr.get("percent_note"),
+            "rightsSource": rr.get("source"), "type": label, "contractUntil": r["contractUntil"], "pending": r["pending"], "url": r["url"],
+        }
+    in_rows = sorted([move_row(t, r, "in") for t, r in ins], key=lambda x: (x["date"] or ""), reverse=True)
+    out_rows = sorted([move_row(t, r, "out") for t, r in outs], key=lambda x: (x["date"] or ""), reverse=True)
+    for x in manual.get("transfers_extra") or []:
+        (in_rows if x.get("direction") == "in" else out_rows).append({k: v for k, v in x.items() if k != "direction"})
+
+    def total(rows, key):
+        return sum(int(x.get(key) or 0) for x in rows if x.get("type") not in ("Fim de empréstimo", "Promovido"))
+    summary = {"spent": total(in_rows, "fee"), "received": total(out_rows, "fee")}
+    summary["balance"] = summary["received"] - summary["spent"]
+
+    squad_names = [p.get("name") for p in players]
+    rumors = _rumors_from_news(squad_names, previous.get("rumors"))
+    write_json("mercado.json", {
+        "season": "2026/27", "summary": summary, "ins": in_rows, "outs": out_rows, "rumors": rumors, "players": player_rows,
+        "source": "Transfermarkt (transferências, valores de mercado, lesões); imprensa (rumores); percentagens de passe: comunicados e imprensa",
+    })
+    print(f"Mercado: {len(in_rows)} entradas, {len(out_rows)} saídas, {len(rumors)} rumores, {len(player_rows)} jogadores com valor.")
+
+
+def fetch_player_analysis():
+    """Estatísticas por jogo (FotMob playerStats) de todos os jogos oficiais da época,
+    agregadas por jogador: nota média, totais e valores por 90 minutos."""
+    fixtures = (safe_existing("fixtures.json") or {}).get("fixtures") or []
+    prev = safe_existing("player-analysis.json") or {}
+    per_match = prev.get("matches") or {}
+    official = []
+    for f in fixtures:
+        if (f.get("status") or {}).get("short") != "finished":
+            continue
+        comp = ((f.get("competition") or {}).get("name") if isinstance(f.get("competition"), dict) else f.get("competition")) or (f.get("league") or {}).get("name") or ""
+        if not official_comp_key(comp):
+            continue
+        official.append((f, official_comp_key(comp)))
+    fetched = 0
+    for f, ck in official:
+        mid = str(f.get("id"))
+        if mid in per_match and per_match[mid].get("players"):
+            continue
+        try:
+            raw = fotmob_get("/api/data/matchDetails", {"matchId": mid})
+        except Exception as e:
+            print("Analysis matchDetails warning:", mid, e); continue
+        ps = ((raw or {}).get("content") or {}).get("playerStats") or {}
+        rows = {}
+        for pid, v in ps.items():
+            if str(v.get("teamId")) != "9768" or not v.get("stats"):
+                continue
+            stats = {}
+            for g in v["stats"]:
+                for title, s in (g.get("stats") or {}).items():
+                    key = s.get("key") or title
+                    st = s.get("stat") or {}
+                    if st.get("type") in ("boolean",) or st.get("value") is None:
+                        continue
+                    if key not in stats:
+                        stats[key] = [st.get("value"), st.get("total")] if st.get("total") is not None else [st.get("value")]
+            if stats:
+                rows[str(v.get("id") or pid)] = {"gk": bool(v.get("isGoalkeeper")), "s": stats}
+        per_match[mid] = {"comp": ck, "date": f.get("date"), "players": rows}
+        fetched += 1
+    valid = {str(f.get("id")) for f, _ in official}
+    per_match = {k: v for k, v in per_match.items() if k in valid}
+
+    agg = {}
+    for mid, m in per_match.items():
+        for pid, r in (m.get("players") or {}).items():
+            s = r["s"]
+            mins = float((s.get("minutes_played") or [0])[0] or 0)
+            if mins <= 0:
+                continue
+            a = agg.setdefault(pid, {"matches": 0, "minutes": 0, "ratings": [], "gk": r.get("gk"), "t": {}})
+            a["matches"] += 1; a["minutes"] += mins
+            rt = (s.get("rating_title") or [None])[0]
+            if rt:
+                a["ratings"].append(float(rt))
+            for k, val in s.items():
+                if k in ("rating_title", "minutes_played"):
+                    continue
+                try:
+                    cur = a["t"].setdefault(k, [0.0, 0.0])
+                    cur[0] += float(val[0] or 0)
+                    if len(val) > 1 and val[1] is not None:
+                        cur[1] += float(val[1] or 0)
+                except Exception:
+                    pass
+    out = {}
+    for pid, a in agg.items():
+        out[pid] = {"matches": a["matches"], "minutes": int(a["minutes"]), "gk": a["gk"],
+                    "rating": round(sum(a["ratings"]) / len(a["ratings"]), 2) if a["ratings"] else None, "ratedMatches": len(a["ratings"]),
+                    "totals": {k: [round(v[0], 2), round(v[1], 2)] if v[1] else [round(v[0], 2)] for k, v in a["t"].items()}}
+    write_json("player-analysis.json", {"season": "2026/27", "scope": "Jogos oficiais da equipa principal (Liga, Champions, Taça de Portugal, Taça da Liga)",
+                                         "source": "FotMob (estatísticas por jogo)", "players": out, "matches": per_match})
+    print(f"Análise de jogadores: {len(out)} jogadores, {len(per_match)} jogos ({fetched} novos).")
+
+
+def fill_player_trophies():
+    """Troféus conquistados no Sporting (FotMob)."""
+    squad_doc = safe_existing("squad.json") or {}
+    players = squad_doc.get("squad") or squad_doc.get("players") or []
+    changed = 0
+    for p in players:
+        fid = p.get("fotmob_id")
+        if not fid:
+            continue
+        data = _fotmob_player(fid) or {}
+        tro = (data.get("trophies") or {}).get("playerTrophies") or []
+        won = []
+        for team in tro:
+            if str(team.get("teamId")) != "9768":
+                continue
+            for t in team.get("tournaments") or []:
+                if t.get("seasonsWon"):
+                    won.append({"name": t.get("leagueName"), "seasons": t.get("seasonsWon")})
+        info = {x.get("title"): x.get("value") for x in (data.get("playerInformation") or [])}
+        p["sportingTrophies"] = won
+        mv = (info.get("Market value") or {}).get("numberValue") if isinstance(info.get("Market value"), dict) else None
+        if mv and not p.get("marketValueFotmob"):
+            p["marketValueFotmob"] = mv
+        changed += 1
+    if changed:
+        write_json("squad.json", squad_doc)
+    print(f"Troféus: {changed} jogadores verificados.")
+
+
 def main():
     mode = os.environ.get("LIONS_DEN_MODE", "full")
     errors = []
@@ -7901,6 +8282,11 @@ def main():
             finalize_player_stats()
         except Exception as e:
             print(f"Final player stats skipped: {e}")
+        for step in (fill_player_trophies, fetch_player_analysis, fetch_mercado_and_player_extras):
+            try:
+                step()
+            except Exception as e:
+                print(f"{step.__name__} skipped: {e}")
 
         # TV/transmission is deliberately the LAST fixture enrichment step.
         # Several upstream sources rewrite fixtures.json during the pipeline;
