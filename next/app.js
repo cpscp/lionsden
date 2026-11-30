@@ -92,7 +92,7 @@ function render(){
   const [name,...args]=h.split('/');
   const fn=ROUTES[name]||ROUTES.inicio;
   const tab={jogo:'jogos',jogador:'clube',mercado:'clube',treinador:'clube'}[name]||name;
-  $('#dockMore')?.classList.toggle('on',!['inicio','jogos','clube','classificacao','modalidades','stats'].includes(tab));
+  $('#dockMore')?.classList.toggle('on',!['inicio','jogos','clube','classificacao','noticias','stats'].includes(tab));
   $$('.dock a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
   const v=$('#view');
   const same=CUR===h;CUR=h;
@@ -848,10 +848,10 @@ route('fontes',()=>`<div><div class="kick">Transparência</div><div class="h1">F
 /* ===== Parte 7: paridade com a app clássica e mais ===== */
 
 /* ---- menu flutuante (dock "Mais") ---- */
-const FLOAT_ITEMS=[['#/classificacao','tab','Tabelas'],['#/modalidades','mod','Modalidades'],['#/noticias','news','Notícias'],['#/tv','tv','TV'],['#/estadio','st','Estádio'],['#/bilhetes','tk','Bilhetes'],['#/mercado','mk','Mercado'],['#/fan','fan','Fan Zone'],['https://lojaverde.sporting.pt','shop','Loja Verde'],['https://sportingnumminuto.pt/pt','soc','Sócios'],['https://gamebox.sporting.pt/estadio','gb','Gamebox'],['#/fontes','src','Fontes'],['#/definicoes','cfg','Definições'],['../app/','old','App clássica']];
+const FLOAT_ITEMS=[['#/classificacao','tab','Tabelas'],['#/modalidades','mod','Modalidades'],['#/tv','tv','TV'],['#/estadio','st','Estádio'],['#/bilhetes','tk','Bilhetes'],['#/mercado','mk','Mercado'],['#/fan','fan','Fan Zone'],['https://lojaverde.sporting.pt','shop','Loja Verde'],['https://sportingnumminuto.pt/pt','soc','Sócios'],['https://gamebox.sporting.pt/estadio','gb','Gamebox'],['#/fontes','src','Fontes'],['#/definicoes','cfg','Definições'],['../app/','old','App clássica']];
 function toggleFloat(force){
   const m=$('#floatMenu');const open=force!=null?force:!m.classList.contains('open');m.classList.toggle('open',open);$('#dockMore')?.classList.toggle('on-more',open);
-  if(open){m.innerHTML=`<div class="fm-head"><span class="kick">Explorar</span><button class="icon-btn" onclick="toggleFloat(false);openPalette()" aria-label="Pesquisar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></div><div class="fm-grid">${FLOAT_ITEMS.map(([h,ic,l],i)=>`<a href="${h}" ${h.startsWith('http')?'target="_blank" rel="noopener"':''} style="animation-delay:${i*.025}s" onclick="toggleFloat(false)">${MENU_IC[ic]||''}<span>${l}</span></a>`).join('')}</div><div class="fm-foot">${DISCLAIMER}</div>`}
+  if(open){m.innerHTML=`<div class="fm-head"><span class="kick">Explorar</span><button class="icon-btn" onclick="toggleFloat(false);openPalette()" aria-label="Pesquisar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button></div><div class="fm-grid">${FLOAT_ITEMS.map(([h,ic,l],i)=>`<a href="${h}" ${h.startsWith('http')?'target="_blank" rel="noopener"':''} style="animation-delay:${i*.025}s" onclick="toggleFloat(false)">${MENU_IC[ic]||''}<span>${l}</span></a>`).join('')}</div><div class="fm-foot">${DISCLAIMER}</div>`}
 }
 document.addEventListener('click',e=>{const m=$('#floatMenu');if(m?.classList.contains('open')&&!e.target.closest('#floatMenu,#dockMore'))toggleFloat(false)});
 window.addEventListener('hashchange',()=>toggleFloat(false));
