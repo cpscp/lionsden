@@ -270,7 +270,7 @@ function matchRow(f){
    <div style="display:flex;gap:10px;align-items:stretch">${h!=null?`<div class="sc">${sc(h,hs)}${sc(a,!hs)}</div>`:'<div class="sc mut" style="justify-content:center;font-size:12px">vs</div>'}<span class="res" style="background:${col}"></span></div></a>`;
 }
 route('jogos',()=>{
-  const tab=LS.get('jogosTab','prox'),cf=LS.get('jogosComp','all');
+  const tab=LS.get('jogosTab','prox'),cf=LS.get('jogosComp','all'),view=LS.get('jogosView','lista');
   let list=IDX.fx.filter(f=>tab==='prox'?!finished(f)||liveInfo(f).live:finished(f));
   const comps=[...new Set(IDX.fx.map(f=>compKey(f.competition?.name)||'amigaveis'))];
   if(cf!=='all')list=list.filter(f=>(compKey(f.competition?.name)||'amigaveis')===cf);
@@ -281,9 +281,10 @@ route('jogos',()=>{
   const done=officialDone(),W=done.filter(f=>resultOf(f)==='W').length,E=done.filter(f=>resultOf(f)==='D').length,L=done.length-W-E;
   return `<div class="sec-h"><div><div class="kick">Calendário</div><div class="h1">Jogos</div></div><button class="btn sm ghost" onclick="addAllCal()">📅 Adicionar todos</button></div>
   <div class="grid3 sec" style="margin-top:16px"><div class="panel kpi neon"><span>Vitórias</span><b class="num">${W}</b></div><div class="panel kpi"><span>Empates</span><b class="num" style="color:var(--gold)">${E}</b></div><div class="panel kpi"><span>Derrotas</span><b class="num" style="color:#ff8d98">${L}</b></div></div>
-  <div class="seg sec" style="margin-top:16px"><button class="${tab==='prox'?'on':''}" onclick="LS.set('jogosTab','prox');render()">Próximos</button><button class="${tab==='res'?'on':''}" onclick="LS.set('jogosTab','res');render()">Resultados</button></div>
+  <div class="vswitch sec" style="margin-top:16px"><div class="seg">${view==='cal'?`<button class="on">Calendário da época</button>`:`<button class="${tab==='prox'?'on':''}" onclick="LS.set('jogosTab','prox');render()">Próximos</button><button class="${tab==='res'?'on':''}" onclick="LS.set('jogosTab','res');render()">Resultados</button>`}</div>
+   <div class="vtog"><button class="${view!=='cal'?'on':''}" title="Lista" aria-label="Lista" onclick="LS.set('jogosView','lista');render()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></button><button class="${view==='cal'?'on':''}" title="Calendário" aria-label="Calendário" onclick="LS.set('jogosView','cal');render()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></button></div></div>
   <div class="chips" style="margin-top:12px"><button class="chip ${cf==='all'?'on':''}" onclick="LS.set('jogosComp','all');render()">Todas</button>${comps.map(k=>`<button class="chip ${cf===k?'on':''}" onclick="LS.set('jogosComp','${k}');render()">${esc(COMP[k]||'Particulares')}</button>`).join('')}</div>
-  ${out||'<div class="panel empty sec">Sem jogos nesta seleção.</div>'}`;
+  ${view==='cal'?calView(cf):(out||'<div class="panel empty sec">Sem jogos nesta seleção.</div>')}`;
 });
 
 /* ---- Match Center ---- */
@@ -489,7 +490,7 @@ route('jogador',fid=>{
     body=`<div class="grid3">${k('Jogos',st.matches)}${k('Minutos',st.minutes)}${g==='GR'?k('Sem sofrer',st.cleanSheets):k('Golos',st.goals,'neon')}${k('Assistências',st.assists)}${k('Amarelos',st.yellow)}${k('Vermelhos',st.red)}</div>
     <div class="grid2" style="margin-top:10px"><div class="panel kpi neon"><span>Valor de mercado</span><b class="num">${money(mk?.marketValue)}</b>${mk?.marketValuePrevious&&mk.marketValue!==mk.marketValuePrevious?`<small style="color:${mk.marketValue>mk.marketValuePrevious?'var(--neon)':'#ff8d98'}">${mk.marketValue>mk.marketValuePrevious?'▲':'▼'} ${money(Math.abs(mk.marketValue-mk.marketValuePrevious))}</small>`:''}</div><div class="panel kpi"><span>Nota média</span><b class="num" style="color:${a?.rating>=7.5?'var(--neon)':a?.rating>=7?'#8fe0b9':a?.rating>=6.5?'var(--gold)':'#ff8d98'}">${a?.rating?fmt1(a.rating,2):'—'}</b><small>${a?.ratedMatches||0} jogos com nota</small></div></div>
     ${mk?`<div class="panel pad" style="margin-top:10px">${[['Valor mais alto',money(mk.marketValueHighest)],['Contrato até',dayISO(mk.contractUntil)],['No Sporting desde',dayISO(mk.joined)]].map(([l,v])=>`<div class="li"><span class="mut">${l}</span><b>${v}</b></div>`).join('')}</div>`:''}
-    <div class="sec"><div class="kick" style="margin-bottom:10px">Troféus no Sporting</div><div class="panel pad">${tro.length?tro.map(x=>`<div class="li"><span>🏆 ${esc(TROPH[x.name]||x.name)}${x.seasons.length>1?` <b style="color:var(--gold)">×${x.seasons.length}</b>`:''}</span><small>${x.seasons.map(s=>s.replace(/^(\d{4})\/\d{2}(\d{2})$/,'$1/$2')).join(', ')}</small></div>`).join(''):'<div class="mut">Ainda sem troféus pelo Sporting.</div>'}</div></div>
+    ${honoursBlock(tro)}
     ${inj.length?`<div class="sec"><div class="kick" style="margin-bottom:10px">Histórico de lesões</div><div class="panel pad">${inj.slice(0,8).map(i=>`<div class="li"><span>${esc(injPT(i.injury))}</span><small style="text-align:right">${dayISO(i.from)} → ${i.until?dayISO(i.until):'—'}${i.gamesMissed?'<br>'+i.gamesMissed+' jogos falhados':''}</small></div>`).join('')}</div></div>`:''}`;
   }
   if(t==='analise'){
@@ -821,7 +822,7 @@ route('bilhetes',()=>{
 });
 
 /* ---- Fontes ---- */
-const SOURCES=[['Dados de futebol',[['FotMob','Jogos, estatísticas, momentum, mapas de remates, onzes e notas.','https://www.fotmob.com/'],['Transfermarkt','Valores de mercado, transferências e lesões.','https://www.transfermarkt.pt/'],['365Scores e ESPN','Detalhes de jogos quando faltam dados.','https://www.365scores.com/'],['FBref','Estatísticas e informação histórica de competições.','https://fbref.com/'],['ZeroZero','Informação complementar de jogadores e carreiras.','https://www.zerozero.pt/'],['SofaScore','Informação complementar de jogos quando disponível.','https://www.sofascore.com/']]],
+const SOURCES=[['Imagens',[['Wikimedia Commons','Fotografias dos troféus (Threeohsix, CC BY-SA 4.0), recortadas e convertidas a preto e branco.','https://commons.wikimedia.org/wiki/Category:Trophies_of_association_football_of_Portugal']]],['Dados de futebol',[['FotMob','Jogos, estatísticas, momentum, mapas de remates, onzes e notas.','https://www.fotmob.com/'],['Transfermarkt','Valores de mercado, transferências e lesões.','https://www.transfermarkt.pt/'],['365Scores e ESPN','Detalhes de jogos quando faltam dados.','https://www.365scores.com/'],['FBref','Estatísticas e informação histórica de competições.','https://fbref.com/'],['ZeroZero','Informação complementar de jogadores e carreiras.','https://www.zerozero.pt/'],['SofaScore','Informação complementar de jogos quando disponível.','https://www.sofascore.com/']]],
  ['Modalidades',[['Sporting.pt','Calendário oficial das modalidades.','https://www.sporting.pt/'],['Flashscore','Resultados e classificações (futsal, andebol).','https://www.flashscore.pt/'],['Federação de Patinagem de Portugal','Hóquei em patins.','https://hp.fpp.pt/']]],
  ['Notícias e conteúdo',[['Sporting Clube de Portugal','Notícias e conteúdos institucionais do clube.','https://www.sporting.pt/'],['Record, A Bola, O Jogo, Maisfutebol','Notícias e rumores de mercado.','https://news.google.com/'],['YouTube · Sporting CP','Vídeos oficiais e resumos.','https://www.youtube.com/@SportingCP']]],
  ['Estádio e localização',[['Sporting CP · conteúdos oficiais','Mapa de setores e portas.','https://scpconteudos.pt/'],['Google Maps / OpenStreetMap','Mapas, direções e localização dos estádios.','https://www.openstreetmap.org/']]],
@@ -1120,6 +1121,77 @@ function mediaBlock(f){
 function playYT(el,id){
   el.onclick=null;el.classList.remove('vthumb');
   el.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+}
+
+/* ---- Jogos: modo calendário ---- */
+const shortTeam=n=>(n||'').replace(/ Futebol SAD| SAD$/,'');
+const DOW=['S','T','Q','Q','S','S','D'];
+const WD_CAL=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const ymKey=d=>d.getFullYear()+'-'+d.getMonth();
+let CAL_SEL=null;
+function calView(cf){
+  const all=IDX.fx.filter(f=>cf==='all'||(compKey(f.competition?.name)||'amigaveis')===cf);
+  if(!all.length)return '<div class="panel empty sec">Sem jogos nesta seleção.</div>';
+  const first=tsDate(all[0].date),last=tsDate(all[all.length-1].date);
+  const months=[];for(let d=new Date(first.getFullYear(),first.getMonth(),1);d<=last;d=new Date(d.getFullYear(),d.getMonth()+1,1))months.push(new Date(d));
+  const now=new Date();let mk=LS.get('calMonth','');
+  if(!months.some(m=>ymKey(m)===mk)){const nm=nextMatch();const ref=nm?tsDate(nm.date):now;mk=ymKey(months.find(m=>ymKey(m)===ymKey(ref))?ref:months[months.length-1])}
+  const [Y,M]=mk.split('-').map(Number);
+  const inMonth=all.filter(f=>{const d=tsDate(f.date);return d.getFullYear()===Y&&d.getMonth()===M});
+  const byDay={};inMonth.forEach(f=>{const d=tsDate(f.date).getDate();(byDay[d]=byDay[d]||[]).push(f)});
+  if(!CAL_SEL||!inMonth.some(f=>f.id===CAL_SEL)){const nm=inMonth.find(f=>!finished(f))||inMonth[inMonth.length-1];CAL_SEL=nm?.id||null}
+  // faixa de meses com o ano a separar
+  let strip='',py=null;
+  months.forEach(m=>{if(py!==null&&m.getFullYear()!==py)strip+=`<span class="cal-y">${m.getFullYear()}</span>`;py=m.getFullYear();const k=ymKey(m);
+    strip+=`<button class="cal-m ${k===mk?'on':''}" ${k===mk?'id="calMon"':''} onclick="LS.set('calMonth','${k}');CAL_SEL=null;render()">${MONTHS_L[m.getMonth()][0].toUpperCase()+MONTHS_L[m.getMonth()].slice(1)}</button>`});
+  // grelha (semana começa à segunda)
+  const startDow=(new Date(Y,M,1).getDay()+6)%7,days=new Date(Y,M+1,0).getDate();
+  let cells='';for(let i=0;i<startDow;i++)cells+='<div></div>';
+  for(let d=1;d<=days;d++){
+    const fs=byDay[d]||[],f=fs[0],isToday=now.getFullYear()===Y&&now.getMonth()===M&&now.getDate()===d;
+    if(!f){cells+=`<div class="cal-d ${isToday?'today':''}"><span>${d}</span></div>`;continue}
+    const r=resultOf(f),li=liveInfo(f),ck=compKey(f.competition?.name);
+    cells+=`<button class="cal-d has ${f.id===CAL_SEL?'sel':''} ${isToday?'today':''}" onclick="calPick(${f.id})" title="${esc(opp(f)?.name||'')}">
+      ${crest(opp(f),'cal-c')}<i class="cal-ha ${isHome(f)?'h':'a'}">${isHome(f)?'C':'F'}</i>
+      <em class="cal-dot ${li.live?'live':r?'r'+r:'up'} ${ck||'amg'}"></em></button>`;
+  }
+  const cards=inMonth.map(f=>{const d=tsDate(f.date),[h,a]=scoreOf(f),li=liveInfo(f),fin=finished(f),r=resultOf(f);
+    const st=li.live?`<span class="cal-st live">● Ao vivo ${esc(li.min||'')}</span>`:fin?`<span class="cal-st fin ${r?'r'+r:''}">${r==='W'?'Vitória':r==='L'?'Derrota':r==='D'?'Empate':'Terminado'}</span>`:`<span class="cal-st">${f.status?.short==='postponed'?'Adiado':'Agendado'}</span>`;
+    const comp=compLabel(f.competition?.name)||'Particular',rnd=f.competition?.round;
+    return `<article class="panel cal-card ${f.id===CAL_SEL?'sel':''}" data-id="${f.id}">
+      <div class="cal-k">${esc(comp)}${rnd?` · ${esc(/^\d+$/.test(rnd)?'Jornada '+rnd:rnd)}`:''}</div>
+      <div class="cal-when">${WD_CAL[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()].toLowerCase()} · ${hhmm(f.date)}</div>
+      <div class="cal-vs"><div class="cal-t ${isHome(f)?'us':''}">${crest(f.home,'lg')}<b>${esc(shortTeam(f.home?.name))}</b></div>
+        <div class="cal-sc">${h!=null&&(fin||li.live)?`<span>${h}</span><i>–</i><span>${a}</span>`:`<span class="t">${hhmm(f.date)}</span>`}${st}</div>
+        <div class="cal-t ${!isHome(f)?'us':''}">${crest(f.away,'lg')}<b>${esc(shortTeam(f.away?.name))}</b></div></div>
+      <a class="btn ghost cal-go" href="#/jogo/${f.id}">${fin||li.live?'Match Center':'Antevisão do jogo'}</a>
+      <div class="cal-v">${esc(f.venue?.name||'')}${f.transmission?` · 📺 ${esc(f.transmission)}`:''}</div></article>`}).join('');
+  after(()=>{const m=document.getElementById('calMon');m&&m.scrollIntoView({inline:'center',block:'nearest'});
+    const c=document.querySelector('.cal-card.sel');c&&c.parentElement.scrollTo({left:c.offsetLeft-(c.parentElement.clientWidth-c.clientWidth)/2});
+    const rail=document.querySelector('.cal-rail');if(rail&&!rail._b){rail._b=1;let t;rail.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const mid=rail.scrollLeft+rail.clientWidth/2;let best=null,bd=1e9;rail.querySelectorAll('.cal-card').forEach(el=>{const dd=Math.abs(el.offsetLeft+el.clientWidth/2-mid);if(dd<bd){bd=dd;best=el}});
+      if(best&&+best.dataset.id!==CAL_SEL){CAL_SEL=+best.dataset.id;rail.querySelectorAll('.cal-card').forEach(el=>el.classList.toggle('sel',el===best));document.querySelectorAll('.cal-d.has').forEach(el=>el.classList.toggle('sel',el.getAttribute('onclick')===`calPick(${CAL_SEL})`))}},90)})}});
+  return `<div class="cal sec">
+   <div class="cal-strip">${strip}</div>
+   <div class="panel cal-grid-w"><div class="cal-grid cal-h">${DOW.map(x=>`<div>${x}</div>`).join('')}</div><div class="cal-grid">${cells}</div>
+    <div class="cal-leg"><span><i class="cal-ha h">C</i> Casa</span><span><i class="cal-ha a">F</i> Fora</span><span><em class="cal-dot rW"></em>V</span><span><em class="cal-dot rD"></em>E</span><span><em class="cal-dot rL"></em>D</span><span><em class="cal-dot up"></em>Por jogar</span></div></div>
+   ${inMonth.length?`<div class="cal-rail">${cards}</div>`:`<div class="panel empty" style="margin-top:14px">Sem jogos em ${MONTHS_L[M]}.</div>`}
+  </div>`;
+}
+function calPick(id){CAL_SEL=id;document.querySelectorAll('.cal-d.has').forEach(el=>el.classList.toggle('sel',el.getAttribute('onclick')===`calPick(${id})`));
+  const c=document.querySelector(`.cal-card[data-id="${id}"]`);if(c){document.querySelectorAll('.cal-card').forEach(el=>el.classList.toggle('sel',el===c));c.parentElement.scrollTo({left:c.offsetLeft-(c.parentElement.clientWidth-c.clientWidth)/2,behavior:'smooth'})}}
+
+/* ---- Palmarés no Sporting (estilo honours list) ---- */
+const TROPHY_ART={'Liga Portugal':['liga','Campeonatos Nacionais','Campeonato Nacional'],'Taça de Portugal':['taca-portugal','Taças de Portugal','Taça de Portugal'],'League Cup':['taca-liga','Taças da Liga','Taça da Liga'],'Super Cup':['supertaca','Supertaças','Supertaça Cândido de Oliveira']};
+const HON_ORDER=['Liga Portugal','Taça de Portugal','League Cup','Super Cup'];
+function honoursBlock(tro){
+  if(!tro.length)return `<div class="sec"><div class="kick" style="margin-bottom:10px">Palmarés no Sporting</div><div class="panel pad mut">Ainda sem troféus pelo Sporting.</div></div>`;
+  const list=[...tro].sort((x,y)=>(HON_ORDER.indexOf(x.name)+99*(HON_ORDER.indexOf(x.name)<0))-(HON_ORDER.indexOf(y.name)+99*(HON_ORDER.indexOf(y.name)<0)));
+  const total=list.reduce((n,x)=>n+x.seasons.length,0);
+  return `<div class="sec"><div class="sec-h"><span class="kick">Palmarés no Sporting</span><span class="mut" style="font-size:12px">${total} ${total===1?'título':'títulos'}</span></div>
+   <div class="panel hon">${list.map(x=>{const art=TROPHY_ART[x.name],n=x.seasons.length;
+     return `<div class="hon-i"><div class="hon-top"><b class="hon-n">${n}</b>${art?`<img src="../assets/trophies/${art[0]}.webp" alt="" loading="lazy">`:'<span class="hon-ph">🏆</span>'}</div>
+      <div class="hon-l">${esc(art?(n>1?art[1]:art[2]):(TROPH[x.name]||x.name))}</div>
+      <div class="hon-s">${x.seasons.map(s=>s.replace(/^(\d{4})\/\d{2}(\d{2})$/,'$1/$2')).join(' · ')}</div></div>`}).join('')}</div></div>`;
 }
 /* ---- arranque ---- */
 (async function boot(){
