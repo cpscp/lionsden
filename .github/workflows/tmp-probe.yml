@@ -7,15 +7,11 @@ jobs:
       - run: |
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
           B=https://tmapi-alpha.transfermarkt.technology
-          for u in \
-            "$B/club/336/squad" "$B/club/336/squad?seasonId=2026" "$B/clubs/336/squad" "$B/squad/club/336" \
-            "$B/player/234811" "$B/players?ids[]=234811" "$B/player/234811/market-value-history" "$B/player/234811/market-value" \
-            "$B/transfer/history/player/234811" "$B/transfers/player/234811" \
-            "$B/club/336/transfers?seasonId=2026" "$B/transfers/club/336?seasonId=2026" "$B/transfer/club/336?season=2026" \
-            "$B/rumors/club/336" "$B/rumours/club/336" "$B/rumor/club/336" \
-            "https://transfermarkt-api.fly.dev/players/964590/market_value" \
-            "https://transfermarkt-api.fly.dev/players/964590/transfers" \
-            "https://transfermarkt-api.fly.dev/clubs/336/profile" ; do
+          F=https://transfermarkt-api.fly.dev
+          for u in "$B/club/336/squad?seasonId=2025" "$B/transfer/history/player/964590" "$B/player/964590/achievements" "$B/player/964590/successes" "$B/player/964590/titles" "$B/rumor/club/336/rumors" "$B/club/336/rumors" "$B/rumours?clubId=336" \
+            "$F/clubs/336/players?season_id=2025" "$F/players/964590/achievements" "$F/players/964590/transfers" "$F/players/964590/profile" "$F/players/964590/market_value" "$F/openapi.json" \
+            "https://www.fotmob.com/api/data/playerData?id=1096353" ; do
             code=$(curl -s -o /tmp/o -w "%{http_code}" -A "$UA" "$u")
-            echo "=== $code $(wc -c </tmp/o) $u"; head -c 900 /tmp/o; echo
+            echo "=== $code $(wc -c </tmp/o) $u"; head -c 2500 /tmp/o; echo
           done
+          curl -s -A "$UA" "https://www.fotmob.com/api/data/playerData?id=1096353" | python3 -c "import json,sys;d=json.load(sys.stdin);print(list(d.keys()));print(json.dumps(d.get('trophies'))[:1500]);print(json.dumps(d.get('playerInformation'))[:1500]);print(json.dumps(d.get('mainLeague'))[:600])"
