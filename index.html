@@ -1766,7 +1766,8 @@ function renderMercado(){
  if(!allIn.length&&!allOut.length&&!rum.length){el.innerHTML='<div class="card p-6 text-center"><div class="font-semibold">Mercado</div><p class="text-[11px] muted mt-2">Os dados de transferências ainda não estão disponíveis.</p></div>';return;}
  const bal=Number(s.balance||0);
  const counts='<div class="grid grid-cols-3 gap-2">'+
-   mkStat('Entraram',String(ins.length),'mk-pos')+mkStat('Saíram',String(outs.length),'mk-neg')+
+   mkStatSub('Entraram',allIn.length,'mk-pos',loanIn.length?ins.length+' definitivas · '+loanIn.length+' empréstimo'+(loanIn.length>1?'s':''):'')+
+   mkStatSub('Saíram',allOut.length,'mk-neg',loanOut.length?outs.length+' definitivas · '+loanOut.length+' empréstimo'+(loanOut.length>1?'s':''):'')+
    '<div class="statbox p-3"><div class="text-[9px] uppercase tracking-widest muted">Empréstimos</div><div class="text-[17px] font-bold mt-1">'+(loanIn.length+loanOut.length)+'</div><div class="text-[9px] muted mt-1">'+loanOut.length+' cedidos · '+loanIn.length+' recebidos</div></div></div>';
  const money='<div class="grid grid-cols-3 gap-2">'+
    mkStat('Investido',mkMoney(s.spent)||'—','')+mkStat('Encaixe',mkMoney(s.received)||'—','')+
@@ -1784,8 +1785,9 @@ function renderMercado(){
  el.innerHTML='<div class="mk-kicker">Época '+esc(m.season||'2026/27')+' · em destaque</div>'+counts+money+records+tabs+'<div class="mk-list">'+body+'</div>'+
    '<p class="text-[10px] muted leading-relaxed">'+(tab==='rumores'
      ?'Rumores recolhidos automaticamente das notícias do Record, O Jogo e Sporting.pt sobre o mercado. Não são confirmações.'
-     :'Entradas e saídas em definitivo; empréstimos à parte. Valores fixos (Transfermarkt e comunicados à CMVM). Saldo inclui taxas de empréstimo. Percentagem do passe só quando foi divulgada.')+'</p>';
+     :'Os totais de entradas, saídas, investido, encaixe e saldo incluem os empréstimos (número e taxas); as listas de empréstimos estão na aba própria. Valores fixos (Transfermarkt e comunicados à CMVM). Percentagem do passe só quando foi divulgada.')+'</p>';
 }
+function mkStatSub(k,v,cls,sub){return '<div class="statbox p-3"><div class="text-[9px] uppercase tracking-widest muted">'+k+'</div><div class="text-[17px] font-bold mt-1 '+cls+'">'+v+'</div>'+(sub?'<div class="text-[9px] muted mt-1">'+esc(sub)+'</div>':'')+'</div>'}
 function mkStat(k,v,cls){return '<div class="statbox p-3"><div class="text-[9px] uppercase tracking-widest muted">'+k+'</div><div class="text-[17px] font-bold mt-1 '+cls+'">'+esc(v)+'</div></div>'}
 function mkEmpty(t){return '<div class="card p-5 text-center text-[12px] muted">'+esc(t)+'</div>'}
 function mkTransferCard(x,dir){
