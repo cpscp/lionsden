@@ -1,0 +1,22 @@
+name: tmp-probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          pip install -q pillow
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+          curl -s -A "$UA" https://sporting.pt/ -o /tmp/h.html; wc -c /tmp/h.html
+          grep -o 'href="/[^"]*plantel[^"]*"\|"/futebol[^"]*"' /tmp/h.html | sort -u | head -20
+          for u in https://sporting.pt/futebol/plantel https://sporting.pt/plantel https://sporting.pt/futebol/equipa-principal https://sporting.pt/futebol/equipa-principal/plantel https://sporting.pt/futebol/plantel/equipa-principal; do
+            c=$(curl -s -o /tmp/p.html -w "%{http_code}" -A "$UA" "$u"); echo "== $c $(wc -c </tmp/p.html) $u"
+            grep -o 'Su[aá]rez[^"]\{0,80\}' /tmp/p.html | head -3
+            grep -o 'https://[^"]*\.\(png\|webp\)' /tmp/p.html | sort -u | head -12
+          done
+          python3 - <<'PY'
+          import re
+          s=open('/tmp/p.html',errors='ignore').read()
+          i=s.find('Hjulmand');i=s.find('Suárez') if i<0 else i
+          print(s[max(0,i-1500):i+500] if i>0 else 'no player')
+          PY
