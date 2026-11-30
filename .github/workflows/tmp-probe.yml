@@ -6,26 +6,20 @@ jobs:
     steps:
       - run: |
           pip install -q requests pillow
+          mkdir out
           python3 - <<'PY'
-          import requests,io,re,json
+          import requests,io
           from PIL import Image
-          UA={"User-Agent":"Mozilla/5.0","Accept":"application/json"}
-          ids=[]
-          for off in range(0,400,100):
-              L=requests.get(f"https://match.uefa.com/v5/matches?competitionId=1&seasonYear=2027&status=FINISHED&offset={off}&limit=100&order=DESC",headers=UA,timeout=30).json()
-              if not L: break
-              ids+=[m['id'] for m in L if '50149' in (str(m['homeTeam']['id']),str(m['awayTeam']['id']))]
-          print(ids)
-          lu=requests.get(f"https://match.uefa.com/v5/matches/{ids[0]}/lineups",headers=UA,timeout=30).json()
-          side='homeTeam' if str(lu['homeTeam']['team']['id'])=='50149' else 'awayTeam'
-          pl=lu[side]['field']+lu[side].get('bench',[])
-          for x in pl[:30]:
-              P=x['player']; print(P.get('internationalName'),P.get('id'),P.get('imageUrl'))
-          print(json.dumps(pl[0])[:1500])
-          i=pl[0]['player']['imageUrl']
-          for v in [i, re.sub(r'/\d+x\d+/','/cutoff/',i), re.sub(r'/\d+x\d+/','/cutoff/',i).rsplit('.',1)[0]+'.webp', re.sub(r'/\d+x\d+/','/cutoff/',i).rsplit('.',1)[0]+'.png', re.sub(r'/\d+x\d+/','/1000x1000/',i)]:
-              r=requests.get(v,headers={"User-Agent":"Mozilla/5.0"},timeout=30)
-              try:
-                  im=Image.open(io.BytesIO(r.content));print(v,r.status_code,im.size,im.mode,im.getpixel((2,2)))
-              except Exception as e: print(v,r.status_code,'noimg')
+          UA={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Safari/537.36","Referer":"https://www.uefa.com/"}
+          pid='250136464'
+          for sz in ['324x324','1000x1000','2000x2000','cutoff','1920x1080','220x220']:
+              for ext in ['jpg','png','webp']:
+                  u=f"https://img.uefa.com/imgml/TP/players/1/2027/{sz}/{pid}.{ext}"
+                  try:
+                      r=requests.get(u,headers=UA,timeout=20)
+                      im=Image.open(io.BytesIO(r.content));print(u,r.status_code,im.size,im.mode,im.getpixel((2,2)),len(r.content))
+                      open(f"out/{sz}.{ext}",'wb').write(r.content)
+                  except Exception as e: print(u,type(e).__name__)
           PY
+      - uses: actions/upload-artifact@v4
+        with: {name: imgs, path: out}
