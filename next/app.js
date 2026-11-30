@@ -202,7 +202,7 @@ function heroMatch(f,label){
   else if(done)mid=`<div class="score num">${h}<span class="sep">:</span>${a}</div><div class="mut" style="font-size:11px;margin-top:6px">FINAL</div>`;
   else mid=`<div class="mono" style="font-size:26px;font-weight:700">${hhmm(f.date)}</div><div class="mut" style="font-size:11px;margin-top:4px">${dShort(f.date)}</div>`;
   const tv=f.transmission||null;
-  return `<a href="#/jogo/${f.id}" class="panel hero hover has-bg" style="display:block;background:linear-gradient(rgba(10,23,16,.86),rgba(10,16,12,.9)),url('../assets/estadio2.png') center/cover no-repeat">
+  return `<a href="#/jogo/${f.id}" class="panel hero hover nm-hero" style="display:block">
    <div class="hero-top"><span class="kick neon">${esc(label)}</span>${compBadge(f.competition?.name)}</div>
    <div class="vs"><div class="t">${crest(f.home,'xl')}<span>${esc(f.home?.name)}</span></div><div class="mid">${mid}</div><div class="t">${crest(f.away,'xl')}<span>${esc(f.away?.name)}</span></div></div>
    ${!done&&!li.live?`<div class="count" data-count="${f.date}"></div>`:''}

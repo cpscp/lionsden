@@ -385,3 +385,8 @@ kbd{font-family:var(--f-m);font-size:10px;color:var(--mut);border:1px solid var(
 .st-car .nav{position:absolute;top:42%;background:rgba(0,0,0,.45);font-size:22px;z-index:2}.st-car .nav.l{left:10px}.st-car .nav.r{right:10px}
 .st-car .cap{position:absolute;left:18px;right:18px;bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;z-index:2}
 .st-car .dots{display:flex;gap:6px}.st-car .dots i{width:6px;height:6px;border-radius:9px;background:rgba(255,255,255,.5);transition:.3s}.st-car .dots i.on{width:18px;background:var(--neon)}
+
+.nm-hero{background:radial-gradient(100% 130% at 15% 0%,#123d29 0%,#0a1710 48%,#0a100c 100%)}
+.nm-hero::before{content:"";position:absolute;inset:0;padding:0;border-radius:inherit;background:url('../assets/estadio2.png') center/cover no-repeat;opacity:.10;pointer-events:none;z-index:0;-webkit-mask:none;mask:none}
+.nm-hero::after{display:none}
+.nm-hero>*{position:relative;z-index:1}

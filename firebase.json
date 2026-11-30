@@ -45,6 +45,15 @@
             "value": "no-cache"
           }
         ]
+      },
+      {
+        "source": "next/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
       }
     ]
   }
