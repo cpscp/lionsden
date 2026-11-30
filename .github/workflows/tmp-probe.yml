@@ -1,0 +1,31 @@
+name: tmp-probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          pip install -q requests pillow
+          python3 - <<'PY'
+          import requests,io
+          from PIL import Image
+          UA={"User-Agent":"Mozilla/5.0","Accept":"application/json"}
+          urls=["https://comp.uefa.com/v2/teams/50149/squad?competitionId=1&seasonYear=2027&phase=TOURNAMENT",
+                "https://comp.uefa.com/v2/teams/50149/squad?competitionId=1&seasonYear=2027",
+                "https://comp.uefa.com/v2/squads?competitionId=1&seasonYear=2027&teamId=50149",
+                "https://match.uefa.com/v5/matches?competitionId=1&seasonYear=2027&teamIds=50149&limit=3&order=DESC"]
+          for u in urls:
+              r=requests.get(u,headers=UA,timeout=30); print(u,r.status_code,r.text[:1500].replace('\n',' '));print()
+          imgs=[]
+          import re
+          for u in urls[:3]:
+              r=requests.get(u,headers=UA,timeout=30)
+              imgs+=re.findall(r'https://img\.uefa\.com/[^"]+',r.text)
+          print(len(imgs),imgs[:5])
+          for i in imgs[:2]:
+              for v in [i, i.replace('324x324','cutoff'), re.sub(r'/\d+x\d+/','/cutoff/',i).rsplit('.',1)[0]+'.webp', re.sub(r'/\d+x\d+/','/cutoff/',i).rsplit('.',1)[0]+'.png']:
+                  r=requests.get(v,headers={"User-Agent":"Mozilla/5.0"},timeout=30)
+                  try:
+                      im=Image.open(io.BytesIO(r.content));print(v,r.status_code,im.size,im.mode,im.getpixel((2,2)))
+                  except Exception as e: print(v,r.status_code,'noimg')
+          PY
