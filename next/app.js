@@ -1318,22 +1318,22 @@ function wallFabric(ctx,W,H,st,fonts){
     if(name)put(name,fonts.letters,W/2,start+nameH,nameH,.07,W*.86,GOLD);
     if(num)put(num,fonts.digits,W/2,start+(name?nameH+gap:0)+numH,numH,.04,W*.88,GOLD);
   }else{
-    // alternativo: dourado-areia, gola e vivos pretos; número e nome (por baixo) a preto
-    const SAND='#c8a263',BLK='#1c1a18',DARK='#6b5430';
+    // alternativo: dourado-areia, gola e vivos pretos; número por cima do V, nome por baixo, 120 a preto
+    const SAND='#c8a263',BLK='#1a1816';
     ctx.fillStyle=SAND;ctx.fillRect(0,0,W,H);
-    // painel das costas: vivos pretos laterais que terminam em V
-    const lw=Math.max(2,W/230),xl=W*.07,xr=W*.93,yv=H*.74,yc=H*.83;
+    const numTop=st.clock?H*.29:H*.15,numBase=numTop+(num?numH:0),yv=numBase+H*.022,yc=yv+H*.07;
+    // vivos: dos ombros junto à gola, abrem para os lados, descem e fecham em V por baixo do número
+    const lw=Math.max(3,W/120),xl=W*.075,xr=W*.925;
     ctx.save();ctx.strokeStyle=BLK;ctx.lineWidth=lw;ctx.lineJoin='round';ctx.lineCap='round';ctx.beginPath();
-    ctx.moveTo(xl-W*.03,-10);ctx.quadraticCurveTo(xl,H*.35,xl+W*.01,yv);ctx.quadraticCurveTo(W*.3,yc-H*.03,W/2,yc);ctx.quadraticCurveTo(W*.7,yc-H*.03,xr-W*.01,yv);ctx.quadraticCurveTo(xr,H*.35,xr+W*.03,-10);ctx.stroke();ctx.restore();
-    // costura subtil do painel superior (mesma cor, só relevo)
-    ctx.save();ctx.strokeStyle='rgba(90,66,30,.22)';ctx.lineWidth=lw*.8;ctx.beginPath();ctx.moveTo(xl+W*.02,H*.30);ctx.quadraticCurveTo(W/2,H*.21,xr-W*.02,H*.30);ctx.stroke();ctx.restore();
-    // gola preta no topo
-    ctx.fillStyle=BLK;ctx.beginPath();ctx.moveTo(W*.24,0);ctx.quadraticCurveTo(W*.5,H*.05,W*.76,0);ctx.lineTo(W*.68,0);ctx.quadraticCurveTo(W*.5,H*.03,W*.32,0);ctx.closePath();ctx.fill();
-    if(st.ano!==false)put('120',fonts.digits,W/2,H*.06+W*.035,W*.035,.04,W,DARK);
-    // número em cima, nome por baixo (como no equipamento alternativo)
-    const zBot=yv-H*.01,start=zTop+Math.max(0,(zBot-zTop-blockH)/2);
-    if(num)put(num,fonts.digits,W/2,start+numH,numH,.04,W*.84,BLK);
-    if(name)put(name,fonts.letters,W/2,start+(num?numH+gap:0)+nameH,nameH,.05,W*.8,BLK);
+    ctx.moveTo(W*.2,-lw);ctx.quadraticCurveTo(xl-W*.01,H*.12,xl,H*.3);ctx.lineTo(xl+W*.005,yv);ctx.quadraticCurveTo(W*.3,yc-H*.012,W/2,yc);
+    ctx.quadraticCurveTo(W*.7,yc-H*.012,xr-W*.005,yv);ctx.lineTo(xr,H*.3);ctx.quadraticCurveTo(xr+W*.01,H*.12,W*.8,-lw);ctx.stroke();ctx.restore();
+    // costura subtil do painel (mesma cor, só relevo)
+    ctx.save();ctx.strokeStyle='rgba(90,66,30,.2)';ctx.lineWidth=lw*.5;ctx.beginPath();ctx.moveTo(xl+W*.03,numTop-H*.015);ctx.quadraticCurveTo(W/2,numTop-H*.09,xr-W*.03,numTop-H*.015);ctx.stroke();ctx.restore();
+    // gola preta grossa no topo
+    ctx.fillStyle=BLK;ctx.beginPath();ctx.moveTo(W*.2,0);ctx.quadraticCurveTo(W*.5,H*.07,W*.8,0);ctx.lineTo(W*.7,0);ctx.quadraticCurveTo(W*.5,H*.04,W*.3,0);ctx.closePath();ctx.fill();
+    if(st.ano!==false)put('120',fonts.digits,W/2,H*.075+W*.035,W*.035,.04,W,BLK);
+    if(num)put(num,fonts.digits,W/2,numBase,numH,.04,W*.78,BLK);
+    if(name)put(name,fonts.letters,W/2,yc+H*.035+nameH,nameH,.05,W*.8,BLK);
   }
   // ---- relevo do tecido: pregas suaves (campo de alturas) iluminadas de cima à esquerda ----
   const sc=6,w=Math.ceil(W/sc),h=Math.ceil(H/sc),n1=wallNoise(7),n2=wallNoise(19);
