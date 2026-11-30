@@ -1,8 +1,8 @@
 {
-  "_updated_at": "2026-11-30T15:37:09.172338+00:00",
+  "_updated_at": "2026-11-30T15:45:47.337061+00:00",
   "fixtures": {
     "5887698": {
-      "updated_at": "2026-11-30T15:37:09.074821+00:00",
+      "updated_at": "2026-11-30T15:45:47.282830+00:00",
       "source": "SportyTrader public odds comparator",
       "bookmaker_name": "Mercado",
       "bookmakers": {
@@ -21,7 +21,7 @@
       }
     },
     "6106275": {
-      "updated_at": "2026-11-30T15:37:09.077144+00:00",
+      "updated_at": "2026-11-30T15:45:47.284144+00:00",
       "source": "SportyTrader public odds comparator",
       "bookmaker_name": "Mercado",
       "bookmakers": {
@@ -43,5 +43,5 @@
   "source": "SportyTrader public odds comparator",
   "status": "public_fallback",
   "coverage": 2,
-  "error": "400 Client Error: Bad Request for url: https://api.oddspapi.io/v4/odds-by-tournaments?bookmaker=betano&tournamentIds=7%2C238%2C239%2C463%2C668%2C696%2C1054%2C1222%2C2468%2C32303%2C32361%2C34900%2C41488%2C42985%2C49214%2C53328%2C53330%2C53340%2C53386%2C53388%2C53390%2C53652%2C53692&apiKey=c8b1f61d-f0ef-4fa4-9d1f-8adda151b932&oddsFormat=decimal"
+  "error": "429 Client Error: Too Many Requests for url: https://api.oddspapi.io/v4/tournaments?sportId=10&apiKey=c8b1f61d-f0ef-4fa4-9d1f-8adda151b932"
 }
