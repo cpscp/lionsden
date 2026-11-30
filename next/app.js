@@ -1295,7 +1295,7 @@ function wallNoise(seed){let s=seed>>>0;const rnd=()=>(s=(s*1664525+1013904223)>
   const f=t=>t*t*(3-2*t);return (x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=f(x-xi),yf=f(y-yi),i0=((xi%N)+N)%N,j0=((yi%N)+N)%N,i1=(i0+1)%N,j1=(j0+1)%N;
     const a=g[j0*N+i0],b=g[j0*N+i1],c=g[j1*N+i0],d=g[j1*N+i1];return a+(b-a)*xf+(c-a)*yf+(a-b-c+d)*xf*yf}}
 function wallFabric(ctx,W,H,st,fonts){
-  const G='#163d2b',WH='#e9ebe6',GOLD='#a37d27';
+  const G='#12321f',WH='#e6e8e3',GOLD='#94711f';
   ctx.fillStyle=G;ctx.fillRect(0,0,W,H);
   const y1=H*.79,y2=H*.855,y3=H*.925;
   ctx.fillStyle=WH;ctx.fillRect(0,y1,W,y2-y1);ctx.fillStyle=G;ctx.fillRect(0,y2,W,y3-y2);ctx.fillStyle=WH;ctx.fillRect(0,y3,W,H-y3);
@@ -1316,20 +1316,20 @@ function wallFabric(ctx,W,H,st,fonts){
   if(num)put(num,fonts.digits,W/2,top+W*.87,W*.62,.03,W*.86);
   // ---- relevo do tecido: pregas suaves (campo de alturas) iluminadas de cima à esquerda ----
   const sc=6,w=Math.ceil(W/sc),h=Math.ceil(H/sc),n1=wallNoise(7),n2=wallNoise(19);
-  const folds=[[.95,.02,-.62,.10,1],[.05,.58,-.58,.13,-.9],[.62,.30,-.66,.06,.55],[.30,.95,-.40,.09,.7],[.85,.70,-.70,.05,-.45],[.15,.20,.85,.05,.35]];
+  const folds=[[.92,.08,-.6,.22,.55],[.08,.62,-.55,.26,-.45]];
   const hf=new Float32Array(w*h);
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){const x=i/w,y=j*sc/W;let v=0;
     for(const [fx,fy,ang,wid,amp] of folds){const ca=Math.cos(ang),sa=Math.sin(ang);const d=(-(x-fx)*sa+(y-fy*H/W)*ca);const along=(x-fx)*ca+(y-fy*H/W)*sa;
       const ww=wid*(0.75+0.5*n1(along*3+fx*10,fy*7));v+=amp*Math.exp(-(d*d)/(ww*ww))*(0.7+0.6*n2(along*4,amp*5))}
-    v+=0.35*(n1(x*3,y*3)-.5)+0.15*(n2(x*7,y*7)-.5);hf[j*w+i]=v}
+    v+=0.12*(n1(x*2,y*2)-.5);hf[j*w+i]=v}
   const img=ctx.createImageData(w,h),L=[-.55,-.65,.52];
   for(let j=1;j<h-1;j++)for(let i=1;i<w-1;i++){const k=j*w+i;const dx=(hf[k+1]-hf[k-1])*9,dy=(hf[k+w]-hf[k-w])*9;
-    const nl=1/Math.hypot(dx,dy,1),dot=(-dx*L[0]-dy*L[1]+L[2])*nl;let sh=128+(dot-.52)*150+hf[k]*8;sh=Math.max(60,Math.min(200,sh));
+    const nl=1/Math.hypot(dx,dy,1),dot=(-dx*L[0]-dy*L[1]+L[2])*nl;let sh=128+(dot-.52)*90+hf[k]*6;sh=Math.max(95,Math.min(165,sh));
     const o=k*4;img.data[o]=img.data[o+1]=img.data[o+2]=sh;img.data[o+3]=255}
   for(let i=0;i<w;i++){for(const j of [0,h-1]){const o=(j*w+i)*4,o2=((j?h-2:1)*w+i)*4;img.data.set(img.data.slice(o2,o2+4),o)}}
   for(let j=0;j<h;j++){for(const i of [0,w-1]){const o=(j*w+i)*4,o2=(j*w+(i?w-2:1))*4;img.data.set(img.data.slice(o2,o2+4),o)}}
   const hc=document.createElement('canvas');hc.width=w;hc.height=h;hc.getContext('2d').putImageData(img,0,0);
-  ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.globalCompositeOperation='soft-light';ctx.drawImage(hc,0,0,W,H);ctx.globalAlpha=.55;ctx.drawImage(hc,0,0,W,H);ctx.restore();
+  ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.globalCompositeOperation='soft-light';ctx.drawImage(hc,0,0,W,H);ctx.restore();
   // ---- malha desportiva: furos em quincôncio + fio do tecido ----
   const t=Math.max(7,Math.round(W/118)),tile=document.createElement('canvas');tile.width=t;tile.height=Math.round(t*0.866*2);const tc=tile.getContext('2d'),th=tile.height;
   const hole=(x,y)=>{tc.fillStyle='rgba(0,0,0,.42)';tc.beginPath();tc.ellipse(x,y,t*.2,t*.16,0,0,7);tc.fill();tc.fillStyle='rgba(255,255,255,.09)';tc.beginPath();tc.ellipse(x,y+t*.17,t*.16,t*.05,0,0,7);tc.fill()};
@@ -1339,7 +1339,7 @@ function wallFabric(ctx,W,H,st,fonts){
   for(let i=0;i<nd.data.length;i+=4){sd=(sd*1103515245+12345)>>>0;const v=118+((sd>>>16)%22);nd.data[i]=nd.data[i+1]=nd.data[i+2]=v;nd.data[i+3]=255}
   nzc.putImageData(nd,0,0);ctx.save();ctx.globalCompositeOperation='overlay';ctx.globalAlpha=.5;ctx.fillStyle=ctx.createPattern(nz,'repeat');ctx.fillRect(0,0,W,H);ctx.restore();
   // vinheta
-  const v=ctx.createRadialGradient(W/2,H*.48,W*.35,W/2,H*.5,H*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.32)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+  const v=ctx.createRadialGradient(W/2,H*.48,W*.35,W/2,H*.5,H*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.22)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
 }
 /* ---- arranque ---- */
 (async function boot(){
