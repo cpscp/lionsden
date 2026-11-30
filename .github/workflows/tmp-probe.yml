@@ -4,22 +4,23 @@ jobs:
   p:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - run: |
-          pip install -q requests pillow
+          pip install -q "rembg[cpu]" requests pillow
           mkdir out
           python3 - <<'PY'
-          import requests,io
+          import requests,io,json,time
           from PIL import Image
-          UA={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Safari/537.36","Referer":"https://www.uefa.com/"}
-          pid='250136464'
-          for sz in ['324x324','1000x1000','2000x2000','cutoff','1920x1080','220x220']:
-              for ext in ['jpg','png','webp']:
-                  u=f"https://img.uefa.com/imgml/TP/players/1/2027/{sz}/{pid}.{ext}"
-                  try:
-                      r=requests.get(u,headers=UA,timeout=20)
-                      im=Image.open(io.BytesIO(r.content));print(u,r.status_code,im.size,im.mode,im.getpixel((2,2)),len(r.content))
-                      open(f"out/{sz}.{ext}",'wb').write(r.content)
-                  except Exception as e: print(u,type(e).__name__)
+          from rembg import remove,new_session
+          UA={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Safari/537.36"}
+          P=json.load(open('data/mercado.json'))['players'][:4]
+          sess={m:new_session(m) for m in ['birefnet-portrait','isnet-general-use']}
+          for p in P:
+              u=p['portrait'];r=requests.get(u,headers=UA,timeout=30);im=Image.open(io.BytesIO(r.content)).convert('RGB')
+              print(u,im.size);im.save(f"out/{p['tm_id']}_orig.jpg")
+              for m,s in sess.items():
+                  t=time.time();o=remove(im,session=s,post_process_mask=True);print(m,round(time.time()-t,1));o.save(f"out/{p['tm_id']}_{m}.png")
+              f=requests.get(f"https://images.fotmob.com/image_resources/playerimages/{p['fotmob_id']}.png",headers=UA,timeout=30).content;open(f"out/{p['tm_id']}_fotmob.png",'wb').write(f)
           PY
       - uses: actions/upload-artifact@v4
         with: {name: imgs, path: out}
