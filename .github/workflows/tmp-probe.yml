@@ -6,18 +6,16 @@ jobs:
     steps:
       - run: |
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          B=https://tmapi-alpha.transfermarkt.technology
           for u in \
-            "https://www.transfermarkt.pt/sporting-cp/transfers/verein/336/saison_id/2026" \
-            "https://www.transfermarkt.pt/sporting-cp/kader/verein/336/saison_id/2026/plus/1" \
-            "https://www.transfermarkt.pt/sporting-cp/geruechte/verein/336" \
-            "https://www.transfermarkt.com/ceapi/marketValueDevelopment/graph/361717" \
-            "https://tmapi-alpha.transfermarkt.technology/club/336" \
-            "https://transfermarkt-api.fly.dev/clubs/336/players" ; do
-            code=$(curl -s -o /tmp/o -w "%{http_code}" -A "$UA" -H "Accept-Language: pt-PT,pt;q=0.9" "$u")
-            echo "=== $code $(wc -c </tmp/o) $u"
-            python3 - <<'PY'
-          import re
-          s=open('/tmp/o',errors='ignore').read()
-          print(re.sub(r'\s+',' ',re.sub(r'<script.*?</script>|<style.*?</style>','',s,flags=re.S))[:1500])
-          PY
+            "$B/club/336/squad" "$B/club/336/squad?seasonId=2026" "$B/clubs/336/squad" "$B/squad/club/336" \
+            "$B/player/234811" "$B/players?ids[]=234811" "$B/player/234811/market-value-history" "$B/player/234811/market-value" \
+            "$B/transfer/history/player/234811" "$B/transfers/player/234811" \
+            "$B/club/336/transfers?seasonId=2026" "$B/transfers/club/336?seasonId=2026" "$B/transfer/club/336?season=2026" \
+            "$B/rumors/club/336" "$B/rumours/club/336" "$B/rumor/club/336" \
+            "https://transfermarkt-api.fly.dev/players/964590/market_value" \
+            "https://transfermarkt-api.fly.dev/players/964590/transfers" \
+            "https://transfermarkt-api.fly.dev/clubs/336/profile" ; do
+            code=$(curl -s -o /tmp/o -w "%{http_code}" -A "$UA" "$u")
+            echo "=== $code $(wc -c </tmp/o) $u"; head -c 900 /tmp/o; echo
           done
