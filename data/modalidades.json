@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-11-30T15:25:45.865198+00:00",
+  "_updated_at": "2026-11-30T15:35:57.784668+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -1656,7 +1656,7 @@
           }
         ]
       },
-      "news_count": 16
+      "news_count": 17
     },
     {
       "key": "basquetebol",
@@ -3395,6 +3395,16 @@
   ],
   "news": [
     {
+      "title": "3.ª edição do torneio de Natal de hóquei do Sporting CP juntou centenas em Sacavém",
+      "summary": "105 crianças e jovens da formação do hóquei Leoninos apadrinhados pelos craques do plantel principal, em jogos muito animados",
+      "url": "https://sporting.pt/noticias/3-edicao-do-torneio-de-natal-de-hoquei-do-sporting-cp-juntou-centenas-em-sacavem",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796045796434-e7St2iRA.webp",
+      "published": "2026-11-30T12:00:00Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
+      "source": "Sporting.pt"
+    },
+    {
       "title": "Leoas despedem-se do fim-de-semana a vencer",
       "summary": "Triunfo por 71-82 sobre o CDE Francisco Franco",
       "url": "https://sporting.pt/noticias/leoas-despedem-se-do-fim-de-semana-a-vencer",
@@ -4582,16 +4592,6 @@
       "published": "2026-11-04T12:00:00Z",
       "sport": "futsal",
       "sport_label": "Futsal",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Resultado negativo na Turquia",
-      "summary": "Leões do basquetebol superados pelo Esenler Erokspor",
-      "url": "https://sporting.pt/noticias/resultado-negativo-na-turquia",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1793818250549-ISAA1878.webp",
-      "published": "2026-11-04T12:00:00Z",
-      "sport": "basquetebol",
-      "sport_label": "Basquetebol",
       "source": "Sporting.pt"
     }
   ],

@@ -1,10 +1,28 @@
 {
-  "_updated_at": "2026-11-30T15:27:57.027878+00:00",
+  "_updated_at": "2026-11-30T15:38:04.214262+00:00",
   "season": "2026/27",
   "summary": {
     "spent": 123276316,
     "received": 201878000,
     "balance": 78601684
+  },
+  "records": {
+    "in": {
+      "name": "Rodrigo Zalazar",
+      "club": "Sporting de Braga",
+      "year": 2026,
+      "fee": 30000000,
+      "note": "Contratação mais cara de sempre",
+      "source": "RTP/Lusa (15 mai 2026)"
+    },
+    "out": {
+      "name": "Viktor Gyökeres",
+      "club": "Arsenal",
+      "year": 2025,
+      "fee": 65800000,
+      "note": "+10,3 M€ em objetivos",
+      "source": "Flashscore/Lusa (2025)"
+    }
   },
   "ins": [
     {
@@ -140,59 +158,6 @@
       "url": "https://www.transfermarkt.pt/jesse-derry/transfers/spieler/1135611/transfer_id/6420409"
     },
     {
-      "tm_id": "848875",
-      "name": "Diego Callai",
-      "photo": "https://img.a.transfermarkt.technology/portrait/big/848875-1693591996.jpg",
-      "position": "Goalkeeper",
-      "dateOfBirth": "2004-07-18",
-      "nationality": [
-        "Brazil",
-        "Portugal"
-      ],
-      "club": {
-        "id": "10949",
-        "name": "Sporting B",
-        "crest": "https://tmssl.akamaized.net/images/wappen/head/10949.png"
-      },
-      "date": "2026-07-01",
-      "fee": null,
-      "feeNote": null,
-      "marketValueAtTransfer": 1500000,
-      "percent": null,
-      "percentNote": null,
-      "rightsSource": null,
-      "type": "Promovido",
-      "contractUntil": "2030-06-30",
-      "pending": false,
-      "url": "https://www.transfermarkt.pt/diego-callai/transfers/spieler/848875/transfer_id/6501701"
-    },
-    {
-      "tm_id": "1086722",
-      "name": "Rodrigo Dias",
-      "photo": "https://img.a.transfermarkt.technology/portrait/big/1086722-1778681325.jpeg",
-      "position": "Left-Back",
-      "dateOfBirth": "2005-07-12",
-      "nationality": [
-        "Portugal"
-      ],
-      "club": {
-        "id": "10949",
-        "name": "Sporting B",
-        "crest": "https://tmssl.akamaized.net/images/wappen/head/10949.png"
-      },
-      "date": "2026-07-01",
-      "fee": null,
-      "feeNote": null,
-      "marketValueAtTransfer": 1300000,
-      "percent": null,
-      "percentNote": null,
-      "rightsSource": null,
-      "type": "Promovido",
-      "contractUntil": "2028-06-30",
-      "pending": false,
-      "url": "https://www.transfermarkt.pt/rodrigo-dias/transfers/spieler/1086722/transfer_id/6501884"
-    },
-    {
       "tm_id": "466801",
       "name": "Sergi Altimira",
       "photo": "https://img.a.transfermarkt.technology/portrait/big/466801-1744375696.jpg",
@@ -323,33 +288,6 @@
       "contractUntil": "2031-06-30",
       "pending": false,
       "url": "https://www.transfermarkt.pt/rodrigo-zalazar/transfers/spieler/606752/transfer_id/6312429"
-    },
-    {
-      "tm_id": "1294120",
-      "name": "Flávio Gonçalves",
-      "photo": "https://img.a.transfermarkt.technology/portrait/big/1294120-1789031477.jpg",
-      "position": "Left Winger",
-      "dateOfBirth": "2007-05-30",
-      "nationality": [
-        "Portugal",
-        "France"
-      ],
-      "club": {
-        "id": "10949",
-        "name": "Sporting B",
-        "crest": "https://tmssl.akamaized.net/images/wappen/head/10949.png"
-      },
-      "date": "2026-07-01",
-      "fee": null,
-      "feeNote": null,
-      "marketValueAtTransfer": 2200000,
-      "percent": null,
-      "percentNote": null,
-      "rightsSource": null,
-      "type": "Promovido",
-      "contractUntil": "2030-06-30",
-      "pending": false,
-      "url": "https://www.transfermarkt.pt/flavio-goncalves/transfers/spieler/1294120/transfer_id/6502126"
     }
   ],
   "outs": [
