@@ -8112,6 +8112,7 @@ def fetch_mercado_and_player_extras():
                 "contractUntil": ((info.get("attributes") or {}).get("contractUntil") or "")[:10] or None,
                 "joined": next((a.get("start") for a in (info.get("clubAssignments") or []) if str(a.get("clubId")) == TM_CLUB), None),
                 "tm_url": "https://www.transfermarkt.pt" + info["relativeUrl"] if info.get("relativeUrl") else None,
+                "portrait": info.get("portraitUrl"),
             })
         except Exception as e:
             print("TM player warning:", tid, e)

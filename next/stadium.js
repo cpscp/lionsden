@@ -1,6 +1,8 @@
 // Lion's Den Next — Estádio José Alvalade (modelo procedimental, não oficial)
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const PITCH_W = 105, PITCH_H = 68;
 
@@ -78,108 +80,129 @@ export function mount(host) {
 
   const scene = new THREE.Scene();
   const dayBg = new THREE.Color('#9fd0e8'), nightBg = new THREE.Color('#02070a');
-  scene.background = nightBg.clone(); scene.fog = new THREE.Fog(nightBg, 260, 620);
+  scene.background = nightBg.clone(); scene.fog = new THREE.Fog(nightBg, 400, 1100);
   const camera = new THREE.PerspectiveCamera(45, W() / H(), 0.5, 2000);
   camera.position.set(0, 260, 320);
 
   const hemi = new THREE.HemisphereLight(0xcfe9ff, 0x0b2a1e, 0.55); scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xffffff, 0.4); sun.position.set(120, 200, 80); scene.add(sun);
 
-  // chão exterior
-  const ground = new THREE.Mesh(new THREE.CircleGeometry(700, 64), new THREE.MeshStandardMaterial({ color: 0x0b1712, roughness: 1 }));
-  ground.rotation.x = -Math.PI / 2; ground.position.y = -0.2; scene.add(ground);
-  // relvado
-  const pitch = new THREE.Mesh(new THREE.PlaneGeometry(PITCH_W + 10, PITCH_H + 10), new THREE.MeshStandardMaterial({ map: pitchTexture(), roughness: 0.9 }));
-  pitch.rotation.x = -Math.PI / 2; scene.add(pitch);
-  // balizas
-  const postMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x333333 });
-  [-1, 1].forEach(s => {
-    const g = new THREE.Group();
-    const bar = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.25, 7.32), postMat); bar.position.set(0, 2.44, 0); g.add(bar);
-    [-3.66, 3.66].forEach(z => { const p = new THREE.Mesh(new THREE.BoxGeometry(0.25, 2.44, 0.25), postMat); p.position.set(0, 1.22, z); g.add(p); });
-    g.position.x = s * (PITCH_W / 2); scene.add(g);
-  });
-
-  // bancadas: dois anéis com degraus e cadeiras multicolores (instanced)
-  const seatCols = [0x0f9d58, 0x14b866, 0xf2d64b, 0xffffff, 0x0b7a43, 0xc9e86b, 0x22c37a].map(c => new THREE.Color(c));
-  const concrete = new THREE.MeshStandardMaterial({ color: 0x5a6660, roughness: 0.95, side: THREE.DoubleSide });
-  const tiers = [{ base: 0, rows: 16, start: 9, rise: 0.75, depth: 0.85 }, { base: 18, rows: 18, start: 26, rise: 0.95, depth: 0.85 }];
-  const seatGeo = new THREE.BoxGeometry(0.75, 0.55, 0.6);
-  const seatMat = new THREE.MeshStandardMaterial({ roughness: 0.6, metalness: 0.05 });
-  let total = 0; const placements = [];
-  tiers.forEach(t => {
-    for (let r = 0; r < t.rows; r++) {
-      const off = t.start + r * t.depth, y = t.base + 1 + r * t.rise;
-      const w = PITCH_W + off * 2, h = PITCH_H + off * 2, rad = 14 + off * 0.6;
-      const slab = new THREE.Mesh(ring(w, h, rad, t.depth + 0.05), concrete); slab.rotation.x = -Math.PI / 2; slab.position.y = y - 0.3; scene.add(slab);
-      const perim = 2 * (w + h) - (8 - 2 * Math.PI) * rad, n = Math.floor(perim / 1.1);
-      for (let i = 0; i < n; i++) { placements.push([w, h, rad, i / n, y, r, t]); }
-      total += n;
-    }
-  });
-  const seats = new THREE.InstancedMesh(seatGeo, seatMat, total);
-  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1), up = new THREE.Vector3(0, 1, 0);
-  placements.forEach(([w, h, rad, u, y, r], i) => {
-    const p = perimeterPoint(w, h, rad, u);
-    q.setFromAxisAngle(up, p.ang); v.set(p.x, y, p.z); m4.compose(v, q, one); seats.setMatrixAt(i, m4);
-    const k = Math.floor((Math.sin(u * 90 + r * 1.7) + Math.sin(u * 37 - r * 0.6) + 2) * 1.75) % seatCols.length;
-    seats.setColorAt(i, seatCols[k]);
-  });
-  seats.instanceMatrix.needsUpdate = true; seats.instanceColor.needsUpdate = true; scene.add(seats);
-
-  // camarotes entre anéis
-  const boxRing = new THREE.Mesh(ring(PITCH_W + 2 * 23, PITCH_H + 2 * 23, 14 + 23 * 0.6, 3), new THREE.MeshStandardMaterial({ color: 0x0a1c15, emissive: 0x0b3a26, emissiveIntensity: 0.6, side: THREE.DoubleSide }));
-  boxRing.rotation.x = -Math.PI / 2; boxRing.position.y = 16.5; scene.add(boxRing);
-
-  // fachada em azulejo colorido
-  const outer = 26 + 18 * 0.85 + 4;
-  const facShape = roundRect(PITCH_W + outer * 2, PITCH_H + outer * 2, 14 + outer * 0.6);
-  const facPts = facShape.getSpacedPoints(220).map(p => new THREE.Vector2(p.x, p.y));
-  const facGeo = new THREE.BufferGeometry();
-  const pos = [], uv = [], idx = [];
-  facPts.forEach((p, i) => { pos.push(p.x, 0, p.y, p.x, 37, p.y); uv.push(i / facPts.length, 0, i / facPts.length, 1); if (i < facPts.length - 1) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } });
-  facGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); facGeo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); facGeo.setIndex(idx); facGeo.computeVertexNormals();
-  const facade = new THREE.Mesh(facGeo, new THREE.MeshStandardMaterial({ map: facadeTexture(), side: THREE.DoubleSide, roughness: 0.7 }));
-  scene.add(facade);
-
-  // cobertura translúcida + mastros
-  const roof = new THREE.Mesh(ring(PITCH_W + 2 * 14, PITCH_H + 2 * 14, 14 + 14 * 0.6, outer - 14 + 2), new THREE.MeshStandardMaterial({ color: 0xdff5ea, transparent: true, opacity: 0.22, side: THREE.DoubleSide, roughness: 0.3, metalness: 0.2 }));
-  roof.rotation.x = -Math.PI / 2; roof.position.y = 40; scene.add(roof);
-  const rimMat = new THREE.MeshStandardMaterial({ color: 0x1df2a0, emissive: 0x1df2a0, emissiveIntensity: 0.9 });
-  const rim = new THREE.Mesh(ring(PITCH_W + 2 * 14, PITCH_H + 2 * 14, 14 + 14 * 0.6, 0.6), rimMat); rim.rotation.x = -Math.PI / 2; rim.position.y = 40.1; scene.add(rim);
-  const mastMat = new THREE.MeshStandardMaterial({ color: 0xf2d64b, metalness: 0.4, roughness: 0.4 });
-  [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sz]) => {
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.4, 70, 12), mastMat);
-    m.position.set(sx * (PITCH_W / 2 + outer - 8), 35, sz * (PITCH_H / 2 + outer - 8)); scene.add(m);
-  });
-
-  // ecrãs gigantes com o próximo jogo
-  const nx = window.nextMatch?.();
-  const lines = nx ? ['PRÓXIMO JOGO', `${(nx.home?.name || '').toUpperCase().slice(0, 12)} × ${(nx.away?.name || '').toUpperCase().slice(0, 12)}`, new Date(nx.date * 1000).toLocaleString('pt-PT', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })] : ["LION'S DEN", 'SPORTING CP', 'Estádio José Alvalade'];
-  const boardMat = new THREE.MeshBasicMaterial({ map: boardTexture(lines) });
-  [-1, 1].forEach(s => { const b = new THREE.Mesh(new THREE.PlaneGeometry(26, 13), boardMat); b.position.set(s * (PITCH_W / 2 + 30), 30, s * (PITCH_H / 2 + 22)); b.lookAt(0, 12, 0); scene.add(b); });
-
-  // projetores (noite)
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const pmrem = new THREE.PMREMGenerator(renderer); scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -200, right: 200, top: 200, bottom: -200, near: 1, far: 800 }); sun.position.set(160, 260, 120);
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(900, 64), new THREE.MeshStandardMaterial({ color: 0x24302a, roughness: 1 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.y = -0.3; ground.receiveShadow = true; scene.add(ground);
   const lights = new THREE.Group(); scene.add(lights);
+  const rimMat = { emissiveIntensity: 0 };
   const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,240,1)'); g.addColorStop(.3, 'rgba(200,255,230,.5)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
-  for (let i = 0; i < 28; i++) {
-    const p = perimeterPoint(PITCH_W + 30, PITCH_H + 30, 14 + 15 * 0.6, i / 28);
-    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); s.scale.set(9, 9, 1); s.position.set(p.x, 39, p.z); lights.add(s);
-  }
-  const spot = new THREE.PointLight(0xe8fff4, 1.8, 0, 0); spot.position.set(0, 120, 0); lights.add(spot);
-  const spot2 = new THREE.SpotLight(0xffffff, 3, 0, Math.PI / 3, 0.5, 0); spot2.position.set(0, 90, 0); spot2.target = pitch; lights.add(spot2);
+  const addFloodlights = (w, h, y) => {
+    for (let i = 0; i < 32; i++) { const p = perimeterPoint(w, h, 18, i / 32); const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); s.scale.set(10, 10, 1); s.position.set(p.x, y, p.z); lights.add(s); }
+    const pl = new THREE.PointLight(0xe8fff4, 2.2, 0, 0); pl.position.set(0, y + 60, 0); lights.add(pl);
+  };
+  const loader = new GLTFLoader();
+  loader.load('../assets/alvalade.glb', g => {
+    const m = g.scene; const box = new THREE.Box3().setFromObject(m); const size = box.getSize(new THREE.Vector3()); const c = box.getCenter(new THREE.Vector3());
+    const k = 235 / Math.max(size.x, size.z); m.scale.setScalar(k); m.position.set(-c.x * k, -box.min.y * k, -c.z * k);
+    m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; if (o.material) { o.material.envMapIntensity = 0.9; } } });
+    scene.add(m);
+    const b2 = new THREE.Box3().setFromObject(m), s2 = b2.getSize(new THREE.Vector3());
+    addFloodlights(s2.x * 0.78, s2.z * 0.78, s2.y * 0.95);
+    host.querySelector('.ld')?.remove();
+  }, undefined, () => { buildProcedural(); });
+  const buildProcedural = () => {
+  // chão exterior
 
+    // relvado
+    const pitch = new THREE.Mesh(new THREE.PlaneGeometry(PITCH_W + 10, PITCH_H + 10), new THREE.MeshStandardMaterial({ map: pitchTexture(), roughness: 0.9 }));
+    pitch.rotation.x = -Math.PI / 2; scene.add(pitch);
+    // balizas
+    const postMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x333333 });
+    [-1, 1].forEach(s => {
+      const g = new THREE.Group();
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.25, 7.32), postMat); bar.position.set(0, 2.44, 0); g.add(bar);
+      [-3.66, 3.66].forEach(z => { const p = new THREE.Mesh(new THREE.BoxGeometry(0.25, 2.44, 0.25), postMat); p.position.set(0, 1.22, z); g.add(p); });
+      g.position.x = s * (PITCH_W / 2); scene.add(g);
+    });
+
+    // bancadas: dois anéis com degraus e cadeiras multicolores (instanced)
+    const seatCols = [0x0f9d58, 0x14b866, 0xf2d64b, 0xffffff, 0x0b7a43, 0xc9e86b, 0x22c37a].map(c => new THREE.Color(c));
+    const concrete = new THREE.MeshStandardMaterial({ color: 0x5a6660, roughness: 0.95, side: THREE.DoubleSide });
+    const tiers = [{ base: 0, rows: 16, start: 9, rise: 0.75, depth: 0.85 }, { base: 18, rows: 18, start: 26, rise: 0.95, depth: 0.85 }];
+    const seatGeo = new THREE.BoxGeometry(0.75, 0.55, 0.6);
+    const seatMat = new THREE.MeshStandardMaterial({ roughness: 0.6, metalness: 0.05 });
+    let total = 0; const placements = [];
+    tiers.forEach(t => {
+      for (let r = 0; r < t.rows; r++) {
+        const off = t.start + r * t.depth, y = t.base + 1 + r * t.rise;
+        const w = PITCH_W + off * 2, h = PITCH_H + off * 2, rad = 14 + off * 0.6;
+        const slab = new THREE.Mesh(ring(w, h, rad, t.depth + 0.05), concrete); slab.rotation.x = -Math.PI / 2; slab.position.y = y - 0.3; scene.add(slab);
+        const perim = 2 * (w + h) - (8 - 2 * Math.PI) * rad, n = Math.floor(perim / 1.1);
+        for (let i = 0; i < n; i++) { placements.push([w, h, rad, i / n, y, r, t]); }
+        total += n;
+      }
+    });
+    const seats = new THREE.InstancedMesh(seatGeo, seatMat, total);
+    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1), up = new THREE.Vector3(0, 1, 0);
+    placements.forEach(([w, h, rad, u, y, r], i) => {
+      const p = perimeterPoint(w, h, rad, u);
+      q.setFromAxisAngle(up, p.ang); v.set(p.x, y, p.z); m4.compose(v, q, one); seats.setMatrixAt(i, m4);
+      const k = Math.floor((Math.sin(u * 90 + r * 1.7) + Math.sin(u * 37 - r * 0.6) + 2) * 1.75) % seatCols.length;
+      seats.setColorAt(i, seatCols[k]);
+    });
+    seats.instanceMatrix.needsUpdate = true; seats.instanceColor.needsUpdate = true; scene.add(seats);
+
+    // camarotes entre anéis
+    const boxRing = new THREE.Mesh(ring(PITCH_W + 2 * 23, PITCH_H + 2 * 23, 14 + 23 * 0.6, 3), new THREE.MeshStandardMaterial({ color: 0x0a1c15, emissive: 0x0b3a26, emissiveIntensity: 0.6, side: THREE.DoubleSide }));
+    boxRing.rotation.x = -Math.PI / 2; boxRing.position.y = 16.5; scene.add(boxRing);
+
+    // fachada em azulejo colorido
+    const outer = 26 + 18 * 0.85 + 4;
+    const facShape = roundRect(PITCH_W + outer * 2, PITCH_H + outer * 2, 14 + outer * 0.6);
+    const facPts = facShape.getSpacedPoints(220).map(p => new THREE.Vector2(p.x, p.y));
+    const facGeo = new THREE.BufferGeometry();
+    const pos = [], uv = [], idx = [];
+    facPts.forEach((p, i) => { pos.push(p.x, 0, p.y, p.x, 37, p.y); uv.push(i / facPts.length, 0, i / facPts.length, 1); if (i < facPts.length - 1) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } });
+    facGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); facGeo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); facGeo.setIndex(idx); facGeo.computeVertexNormals();
+    const facade = new THREE.Mesh(facGeo, new THREE.MeshStandardMaterial({ map: facadeTexture(), side: THREE.DoubleSide, roughness: 0.7 }));
+    scene.add(facade);
+
+    // cobertura translúcida + mastros
+    const roof = new THREE.Mesh(ring(PITCH_W + 2 * 14, PITCH_H + 2 * 14, 14 + 14 * 0.6, outer - 14 + 2), new THREE.MeshStandardMaterial({ color: 0xdff5ea, transparent: true, opacity: 0.22, side: THREE.DoubleSide, roughness: 0.3, metalness: 0.2 }));
+    roof.rotation.x = -Math.PI / 2; roof.position.y = 40; scene.add(roof);
+    rimMat.ref = new THREE.MeshStandardMaterial({ color: 0x1df2a0, emissive: 0x1df2a0, emissiveIntensity: 0.9 });
+    const rim = new THREE.Mesh(ring(PITCH_W + 2 * 14, PITCH_H + 2 * 14, 14 + 14 * 0.6, 0.6), rimMat.ref); rim.rotation.x = -Math.PI / 2; rim.position.y = 40.1; scene.add(rim);
+    const mastMat = new THREE.MeshStandardMaterial({ color: 0xf2d64b, metalness: 0.4, roughness: 0.4 });
+    [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sz]) => {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.4, 70, 12), mastMat);
+      m.position.set(sx * (PITCH_W / 2 + outer - 8), 35, sz * (PITCH_H / 2 + outer - 8)); scene.add(m);
+    });
+
+    // ecrãs gigantes com o próximo jogo
+    const nx = window.nextMatch?.();
+    const lines = nx ? ['PRÓXIMO JOGO', `${(nx.home?.name || '').toUpperCase().slice(0, 12)} × ${(nx.away?.name || '').toUpperCase().slice(0, 12)}`, new Date(nx.date * 1000).toLocaleString('pt-PT', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })] : ["LION'S DEN", 'SPORTING CP', 'Estádio José Alvalade'];
+    const boardMat = new THREE.MeshBasicMaterial({ map: boardTexture(lines) });
+    [-1, 1].forEach(s => { const b = new THREE.Mesh(new THREE.PlaneGeometry(26, 13), boardMat); b.position.set(s * (PITCH_W / 2 + 30), 30, s * (PITCH_H / 2 + 22)); b.lookAt(0, 12, 0); scene.add(b); });
+
+    // projetores (noite)
+    for (let i = 0; i < 28; i++) {
+      const p = perimeterPoint(PITCH_W + 30, PITCH_H + 30, 14 + 15 * 0.6, i / 28);
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); s.scale.set(9, 9, 1); s.position.set(p.x, 39, p.z); lights.add(s);
+    }
+    const spot = new THREE.PointLight(0xe8fff4, 1.8, 0, 0); spot.position.set(0, 120, 0); lights.add(spot);
+    const spot2 = new THREE.SpotLight(0xffffff, 3, 0, Math.PI / 3, 0.5, 0); spot2.position.set(0, 90, 0); spot2.target = pitch; lights.add(spot2);
+
+  };
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true; controls.target.set(0, 8, 0); controls.maxPolarAngle = Math.PI * 0.47; controls.minDistance = 40; controls.maxDistance = 520;
   controls.autoRotate = true; controls.autoRotateSpeed = 0.6;
 
-  let night = true;
+  let night = false;
   const setNight = n => {
     night = n; scene.background.copy(n ? nightBg : dayBg); scene.fog.color.copy(n ? nightBg : dayBg);
-    lights.visible = n; hemi.intensity = n ? 0.55 : 1.1; sun.intensity = n ? 0.4 : 1.6; rimMat.emissiveIntensity = n ? 0.9 : 0.25;
+    lights.visible = n; hemi.intensity = n ? 0.35 : 0.9; sun.intensity = n ? 0.25 : 2.2; renderer.toneMappingExposure = n ? 0.9 : 1.0; if (rimMat.ref) rimMat.ref.emissiveIntensity = n ? 0.9 : 0.25;
     const b = document.getElementById('stNight'); if (b) b.textContent = n ? '☀️ Dia' : '🌙 Noite';
   };
-  setNight(true);
+  setNight(false);
   document.getElementById('stNight')?.addEventListener('click', () => setNight(!night));
   document.getElementById('stSpin')?.addEventListener('click', () => { controls.autoRotate = !controls.autoRotate; });
   const views = [[0, 260, 320], [0, 14, 60], [-150, 40, 0], [0, 420, 1]]; let vi = 0, fly = null;

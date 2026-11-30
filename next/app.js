@@ -1,11 +1,12 @@
 /* Lion's Den Next — app (núcleo) */
 'use strict';
 const D={};
-const FILES=['fixtures','standings','standings-competitions','squad','team-stats','news','match-details','match-videos','match-context','h2h','manual','modalidades','mercado','player-analysis','match-extra','venues'];
+const FILES=['fixtures','standings','standings-competitions','squad','team-stats','news','match-details','match-videos','match-context','h2h','manual','modalidades','mercado','player-analysis','match-extra','venues','betano-odds','youtube'];
 const SPORTING_ID=9768;
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DISCLAIMER="A Lion's Den é uma app de adeptos, não oficial e sem afiliação ao Sporting Clube de Portugal nem às fontes externas utilizadas. Os dados podem ser atualizados em momentos diferentes e a disponibilidade de cada fonte pode variar.";
 const LS={get(k,d){try{const v=localStorage.getItem('ldn.'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('ldn.'+k,JSON.stringify(v))}catch{}}};
 const MONTHS=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 const MONTHS_L=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -76,7 +77,8 @@ const pAge=dob=>{if(!dob)return null;const d=new Date(dob),n=new Date();let a=n.
 const NAT={Portugal:'Portugal',Brazil:'Brasil',Spain:'Espanha',Uruguay:'Uruguai',Greece:'Grécia',Belgium:'Bélgica',Denmark:'Dinamarca',Sweden:'Suécia',Mozambique:'Moçambique','Ivory Coast':'Costa do Marfim',"Cote d'Ivoire":'Costa do Marfim',Senegal:'Senegal',Australia:'Austrália',Italy:'Itália',Colombia:'Colômbia',England:'Inglaterra',Morocco:'Marrocos',Argentina:'Argentina',Netherlands:'Países Baixos',Germany:'Alemanha',France:'França',Japan:'Japão',Georgia:'Geórgia','Guinea-Bissau':'Guiné-Bissau','Cape Verde':'Cabo Verde',Angola:'Angola',Mali:'Mali',Ghana:'Gana',Nigeria:'Nigéria',Algeria:'Argélia',Poland:'Polónia',Croatia:'Croácia',Serbia:'Sérvia',Norway:'Noruega',Switzerland:'Suíça',Austria:'Áustria',Mexico:'México',USA:'EUA',Canada:'Canadá',Venezuela:'Venezuela',Chile:'Chile',Paraguay:'Paraguai',Peru:'Peru',Ecuador:'Equador'};
 const natPT=v=>NAT[v]||v||'—';
 const playerHref=p=>'#/jogador/'+p.fotmob_id;
-const photo=p=>p?.photo||(p?.fotmob_id?`https://images.fotmob.com/image_resources/playerimages/${p.fotmob_id}.png`:'');
+const photoLo=p=>p?.photo||(p?.fotmob_id?`https://images.fotmob.com/image_resources/playerimages/${p.fotmob_id}.png`:'');
+const photo=p=>(p&&IDX.market?.[String(p.fotmob_id)]?.portrait)||photoLo(p);
 
 /* ---- router ---- */
 const ROUTES={};
@@ -87,7 +89,7 @@ function render(){
   const h=location.hash.replace(/^#\/?/,'')||'inicio';
   const [name,...args]=h.split('/');
   const fn=ROUTES[name]||ROUTES.inicio;
-  const tab={jogo:'jogos',jogador:'clube',mercado:'clube',estadio:'fan',modalidades:'inicio',noticias:'inicio',classificacao:'stats'}[name]||name;
+  const tab={jogo:'jogos',jogador:'clube',mercado:'clube'}[name]||name;
   $$('.dock a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
   const v=$('#view');
   const same=CUR===h;CUR=h;
@@ -139,12 +141,21 @@ const MENU_IC={
  tab:'<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M9 4v16"/></svg>',
  mk:'<svg viewBox="0 0 24 24"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>',
  cfg:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>',
- old:'<svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>'
+ old:'<svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>',
+ tv:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="m10 9.5 5 2.5-5 2.5Z"/></svg>',
+ tk:'<svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4Z"/><path d="M13 6v12" stroke-dasharray="2 2"/></svg>',
+ fan:'<svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z"/></svg>',
+ shop:'<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>',
+ soc:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.6 1.6-2.4 3-2.4s2.5.8 3 2.4M14 10h4M14 13h3"/></svg>',
+ gb:'<svg viewBox="0 0 24 24"><path d="M4 18V9l8-5 8 5v9"/><path d="M8 18v-5h8v5M4 18h16"/></svg>',
+ src:'<svg viewBox="0 0 24 24"><path d="M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3Z"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>'
 };
 $('#menuBtn').addEventListener('click',()=>openSheet(`<div class="kick" style="margin-bottom:12px">Mais</div><div class="menu-grid">
- <a href="#/modalidades">${MENU_IC.mod}Modalidades</a><a href="#/noticias">${MENU_IC.news}Notícias</a><a href="#/estadio">${MENU_IC.st}Estádio 3D</a>
- <a href="#/classificacao">${MENU_IC.tab}Classificações</a><a href="#/mercado">${MENU_IC.mk}Mercado</a><a href="#/definicoes">${MENU_IC.cfg}Definições</a></div>
- <a class="btn ghost" style="width:100%;margin-top:14px" href="../app/">${MENU_IC.old.replace('<svg','<svg style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8"')} Voltar à app clássica</a>`));
+ <a href="#/estadio">${MENU_IC.st}Estádio</a><a href="#/tv">${MENU_IC.tv}TV</a><a href="#/bilhetes">${MENU_IC.tk}Bilhetes</a>
+ <a href="#/noticias">${MENU_IC.news}Notícias</a><a href="#/mercado">${MENU_IC.mk}Mercado</a><a href="#/fan">${MENU_IC.fan}Fan Zone</a>
+ <a href="https://lojaverde.sporting.pt" target="_blank" rel="noopener">${MENU_IC.shop}Loja Verde</a><a href="https://sportingnumminuto.pt/pt" target="_blank" rel="noopener">${MENU_IC.soc}Sócios</a><a href="https://gamebox.sporting.pt/estadio" target="_blank" rel="noopener">${MENU_IC.gb}Gamebox</a>
+ <a href="#/fontes">${MENU_IC.src}Fontes</a><a href="#/definicoes">${MENU_IC.cfg}Definições</a><a href="../app/">${MENU_IC.old}App clássica</a></div>
+ <div class="mut" style="font-size:11px;line-height:1.5;margin-top:16px;text-align:center">${DISCLAIMER}</div>`));
 
 /* ---- paleta de comandos ---- */
 let PAL_SEL=0,PAL_ITEMS=[];
@@ -189,12 +200,12 @@ function heroMatch(f,label){
   if(li.live)mid=`<div class="score num">${h??0}<span class="sep">:</span>${a??0}</div><div class="minute">● ${esc(li.min||'AO VIVO')}</div>`;
   else if(done)mid=`<div class="score num">${h}<span class="sep">:</span>${a}</div><div class="mut" style="font-size:11px;margin-top:6px">FINAL</div>`;
   else mid=`<div class="mono" style="font-size:26px;font-weight:700">${hhmm(f.date)}</div><div class="mut" style="font-size:11px;margin-top:4px">${dShort(f.date)}</div>`;
-  const tv=D.fixtures?.fixtures&&f.tv?f.tv:(f.transmission||f.broadcast||null);
+  const tv=f.transmission||null;
   return `<a href="#/jogo/${f.id}" class="panel hero hover" style="display:block">
    <div class="hero-top"><span class="kick neon">${esc(label)}</span>${compBadge(f.competition?.name)}</div>
    <div class="vs"><div class="t">${crest(f.home,'xl')}<span>${esc(f.home?.name)}</span></div><div class="mid">${mid}</div><div class="t">${crest(f.away,'xl')}<span>${esc(f.away?.name)}</span></div></div>
    ${!done&&!li.live?`<div class="count" data-count="${f.date}"></div>`:''}
-   <div class="hero-meta" style="margin-top:14px">${f.venue?.name?`<span>${IC.pin}${esc(f.venue.name)}</span>`:''}${tv?`<span>${IC.tv}${esc(typeof tv==='string'?tv:(tv.name||tv.channel||''))}</span>`:''}</div>
+   <div class="hero-meta" style="margin-top:14px">${f.venue?.name?`<span>${IC.pin}${esc(f.venue.name)}</span>`:''}${tv?`<span>${IC.tv}${esc(tv)}</span>`:''}</div>
   </a>`;
 }
 function tickCountdowns(){
@@ -263,7 +274,7 @@ route('jogos',()=>{
   list.forEach(f=>{const d=tsDate(f.date),k=MONTHS_L[d.getMonth()]+' '+d.getFullYear();if(k!==m){out+=(m?'</div>':'')+`<div class="month">${k}</div><div class="panel">`;m=k}out+=`<div class="row-line">${matchRow(f)}</div>`});
   if(m)out+='</div>';
   const done=officialDone(),W=done.filter(f=>resultOf(f)==='W').length,E=done.filter(f=>resultOf(f)==='D').length,L=done.length-W-E;
-  return `<div><div class="kick">Calendário</div><div class="h1">Jogos</div></div>
+  return `<div class="sec-h"><div><div class="kick">Calendário</div><div class="h1">Jogos</div></div><button class="btn sm ghost" onclick="addAllCal()">📅 Adicionar todos</button></div>
   <div class="grid3 sec" style="margin-top:16px"><div class="panel kpi neon"><span>Vitórias</span><b class="num">${W}</b></div><div class="panel kpi"><span>Empates</span><b class="num" style="color:var(--gold)">${E}</b></div><div class="panel kpi"><span>Derrotas</span><b class="num" style="color:#ff8d98">${L}</b></div></div>
   <div class="seg sec" style="margin-top:16px"><button class="${tab==='prox'?'on':''}" onclick="LS.set('jogosTab','prox');render()">Próximos</button><button class="${tab==='res'?'on':''}" onclick="LS.set('jogosTab','res');render()">Resultados</button></div>
   <div class="chips" style="margin-top:12px"><button class="chip ${cf==='all'?'on':''}" onclick="LS.set('jogosComp','all');render()">Todas</button>${comps.map(k=>`<button class="chip ${cf===k?'on':''}" onclick="LS.set('jogosComp','${k}');render()">${esc(COMP[k]||'Particulares')}</button>`).join('')}</div>
@@ -358,7 +369,7 @@ route('jogo',id=>{
   const f=IDX.fx.find(x=>String(x.id)===String(id));if(!f)return '<div class="panel empty">Jogo não encontrado.</div>';
   const det=IDX.det[String(id)],x=D['match-extra']?.matches?.[String(id)];
   const li=liveInfo(f),[h,a]=scoreOf(f),done=finished(f)&&!li.live,upcoming=!done&&!li.live;
-  const tabs=upcoming?[['pre','Antevisão'],['h2h','Confrontos']]:[['resumo','Resumo'],['momentum','Momentum'],['remates','Remates'],['onzes','Onzes'],['stats','Estatísticas'],['h2h','Confrontos']];
+  const tabs=upcoming?[['pre','Antevisão'],['h2h','Confrontos'],['info','Local e TV']]:[['resumo','Resumo'],['momentum','Momentum'],['remates','Remates'],['onzes','Onzes'],['stats','Estatísticas'],['h2h','Confrontos'],['info','Local']];
   const t=MC_TAB[id]&&tabs.some(x=>x[0]===MC_TAB[id])?MC_TAB[id]:tabs[0][0];
   const ref=det?.event?.referee?.name||'';const venue=det?.event?.venue?.name||f.venue?.name||'';
   const motm=(D.manual?.man_of_the_match||{})[String(id)];
@@ -372,6 +383,7 @@ route('jogo',id=>{
   if(t==='onzes')body=pitchLineup(det,f);
   if(t==='stats')body=`<div class="panel pad">${statBars(det,f)}</div>`;
   if(t==='h2h')body=h2hBlock(f);
+  if(t==='info')body=venueBlock(f,det);
   if(t==='pre'){const ctx=D['match-context']?.fixtures?.[String(id)];const pred=LS.get('pred.'+id,null);
     const fr=side=>(ctx?.[side]?.form||[]).slice(-5).map(r=>`<i class="${r.result}">${{W:'V',D:'E',L:'D'}[r.result]||r.result}</i>`).join('');
     body=`<div class="panel pad"><div class="count" data-count="${f.date}"></div></div>
@@ -383,10 +395,10 @@ route('jogo',id=>{
   <section class="panel mc-head" style="margin-top:10px">
     <div style="display:flex;justify-content:center;gap:8px;align-items:center">${compBadge(f.competition?.name)}${f.competition?.round?`<span class="mut" style="font-size:11px">${esc(f.competition.round)}</span>`:''}</div>
     <div class="vs"><div class="t">${crest(f.home,'xl')}<span>${esc(f.home?.name)}</span></div><div class="mid">${upcoming?`<div class="mono" style="font-size:28px;font-weight:700">${hhmm(f.date)}</div>`:`<div class="score num">${h??0}<span class="sep">:</span>${a??0}</div>`}${li.live?`<div class="minute">● ${esc(li.min||'AO VIVO')}</div>`:done?'<div class="mut" style="font-size:11px;margin-top:6px">FINAL</div>':''}</div><div class="t">${crest(f.away,'xl')}<span>${esc(f.away?.name)}</span></div></div>
-    <div class="hero-meta"><span>${IC.cal}${dShort(f.date)} · ${hhmm(f.date)}</span>${venue?`<span>${IC.pin}${esc(venue)}</span>`:''}${ref?`<span>${IC.whistle}${esc(shortName(ref))}</span>`:''}</div>
+    <div class="hero-meta"><span>${IC.cal}${dShort(f.date)} · ${hhmm(f.date)}</span>${f.transmission?`<span>${IC.tv}${esc(f.transmission)}</span>`:''}${venue?`<span>${IC.pin}${esc(venue)}</span>`:''}${ref?`<span>${IC.whistle}${esc(shortName(ref))}</span>`:''}</div>
   </section>
   <div class="tabs">${tabs.map(([k,l])=>`<button class="${k===t?'on':''}" onclick="MC_TAB['${id}']='${k}';render()">${l}</button>`).join('')}</div>
-  ${body}`;
+  ${body}${matchInfoExtras(f,upcoming)}`;
 });
 /* ---- Análise por posição (por 90 / %) ---- */
 const MDEF={
@@ -427,12 +439,12 @@ function rxBars(st){return st.map(s=>{const sp=(s.hi-s.lo)||1,w=s.v==null?0:(s.v
 function holoCard(p){
   const a=ana(p),mk=IDX.market[String(p.fotmob_id)];
   return `<a class="holo" href="${playerHref(p)}" data-holo><div class="in"><span class="no">${esc(p.shirtNumber??'')}</span><span class="pos badge b-neon">${posGroup(p.position)}</span>
-   <img src="${esc(photo(p))}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none'"><div class="foil"></div><div class="shine"></div>
+   <img src="${esc(photo(p))}" alt="${esc(p.name)}" loading="lazy" onerror="if(this.dataset.f){this.style.display='none'}else{this.dataset.f=1;this.src='${esc(photoLo(p))}'}"><div class="shine"></div>
    <div class="bot"><b>${esc(shortName(p.name))}</b><div class="meta"><span>${mk?.marketValue?money(mk.marketValue):natPT(p.nationality)}</span>${a?.rating?`<span class="rt">★ ${fmt1(a.rating,1)}</span>`:''}</div></div></div></a>`;
 }
 function bindHolo(root=document){
   $$('[data-holo]',root).forEach(el=>{
-    const move=(cx,cy)=>{const r=el.getBoundingClientRect(),x=(cx-r.left)/r.width,y=(cy-r.top)/r.height;el.style.transform=`perspective(800px) rotateY(${(x-.5)*18}deg) rotateX(${(.5-y)*18}deg) scale(1.03)`;el.style.setProperty('--fx',x*100+'%');el.style.setProperty('--fy',y*100+'%');el.classList.add('tilt')};
+    const move=(cx,cy)=>{const r=el.getBoundingClientRect(),x=(cx-r.left)/r.width,y=(cy-r.top)/r.height;el.style.transform=`perspective(900px) rotateY(${(x-.5)*10}deg) rotateX(${(.5-y)*10}deg)`;el.style.setProperty('--fx',x*100+'%');el.style.setProperty('--fy',y*100+'%');el.classList.add('tilt')};
     el.addEventListener('pointermove',e=>move(e.clientX,e.clientY));
     el.addEventListener('pointerleave',()=>{el.style.transform='';el.classList.remove('tilt')});
   });
@@ -502,7 +514,7 @@ route('jogador',fid=>{
     body=`<div class="panel">${rows.length?`<table class="tbl"><tr><th style="text-align:left;padding-left:16px">Época</th><th style="text-align:left">Clube</th><th>J</th><th>G</th><th>A</th></tr>${rows.map(r=>`<tr><td style="text-align:left;padding-left:16px" class="mono">${esc(r.season)}</td><td style="text-align:left">${esc(r.club)}</td><td>${r.matches??'—'}</td><td>${r.goals??0}</td><td>${r.assists??0}</td></tr>`).join('')}</table>`:'<div class="empty">Percurso indisponível.</div>'}</div>`;
   }
   return `<a href="#/clube" class="link">← Plantel</a>
-  <section class="panel ph" style="margin-top:10px"><div class="art"></div><span class="big-no">${esc(p.shirtNumber??'')}</span><img class="photo" src="${esc(photo(p))}" alt="" onerror="this.remove()">
+  <section class="panel ph" style="margin-top:10px"><div class="art"></div><span class="big-no">${esc(p.shirtNumber??'')}</span><img class="photo" src="${esc(photo(p))}" alt="" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src='${esc(photoLo(p))}'}">
    <div class="info"><span class="badge b-neon">${POS_L[g]}</span><div class="h1" style="margin-top:10px">${esc(p.name)}</div>
     <div class="facts"><div><span>Nacionalidade</span>${esc(natPT(p.nationality))}</div><div><span>Idade</span>${age?age+' anos':'—'}</div>${mk?.marketValue?`<div><span>Valor</span><b style="color:var(--neon)">${money(mk.marketValue)}</b></div>`:''}</div></div></section>
   <div class="tabs">${[['perfil','Perfil'],['analise','Análise'],['comparar','Comparar'],['percurso','Percurso']].map(([k,l])=>`<button class="${k===t?'on':''}" onclick="PL_TAB['${fid}']='${k}';render()">${l}</button>`).join('')}</div>${body}`;
@@ -734,6 +746,85 @@ route('estadio',()=>{
   <div class="grid3" style="margin-top:12px"><div class="panel kpi"><span>Lugares</span><b class="num">50 mil</b></div><div class="panel kpi"><span>Relvado</span><b class="num" style="font-size:20px">105×68</b></div><div class="panel kpi neon"><span>Desde</span><b class="num">2003</b></div></div>`;
 });
 
+/* ---- Calendário, mapas, odds ---- */
+const icsEsc=v=>String(v??'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+const icsZ=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
+function icsEvent(f){const s=tsDate(f.date),e=new Date(s.getTime()+120*60000);
+  return 'BEGIN:VEVENT\r\nUID:lionsden-'+f.id+'@lionsdenscp.web.app\r\nDTSTAMP:'+icsZ(new Date())+'\r\nDTSTART:'+icsZ(s)+'\r\nDTEND:'+icsZ(e)+'\r\nSUMMARY:'+icsEsc(`${f.home?.name} vs ${f.away?.name}`)+'\r\nLOCATION:'+icsEsc([f.venue?.name,f.venue?.city].filter(Boolean).join(', '))+'\r\nDESCRIPTION:'+icsEsc([compLabel(f.competition?.name),f.transmission?('TV: '+f.transmission):''].filter(Boolean).join(' · '))+'\r\nBEGIN:VALARM\r\nTRIGGER:-PT1H\r\nACTION:DISPLAY\r\nDESCRIPTION:Jogo do Sporting daqui a 1 hora\r\nEND:VALARM\r\nEND:VEVENT\r\n'}
+function downloadICS(list,name){const ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Lions Den//PT\r\nCALSCALE:GREGORIAN\r\n'+list.map(icsEvent).join('')+'END:VCALENDAR\r\n';
+  const b=new Blob([ics],{type:'text/calendar;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);toast('<b>📅 Calendário criado</b><span class="sub">Abre o ficheiro para adicionar</span>')}
+function addCal(id){const f=IDX.fx.find(x=>String(x.id)===String(id));if(f)downloadICS([f],'lions-den-'+f.id+'.ics')}
+function addAllCal(){const l=IDX.fx.filter(f=>!finished(f));if(l.length)downloadICS(l,'sporting-proximos-jogos.ics')}
+function gcalUrl(f){const s=tsDate(f.date),e=new Date(s.getTime()+120*60000);return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(`${f.home?.name} vs ${f.away?.name}`)+'&dates='+icsZ(s)+'/'+icsZ(e)+'&location='+encodeURIComponent([f.venue?.name,f.venue?.city].filter(Boolean).join(', '))+'&details='+encodeURIComponent(compLabel(f.competition?.name)+(f.transmission?' · TV: '+f.transmission:''))}
+function mapsQuery(f,det){const v=f.venue||{};return (v.lat!=null&&v.lon!=null)?`${v.lat},${v.lon}`:[det?.event?.venue?.name||v.name,det?.event?.venue?.city||v.city].filter(Boolean).join(', ')}
+function oddsFor(f){const o=D['betano-odds']?.fixtures?.[String(f.id)];const bk=o?.bookmakers&&Object.values(o.bookmakers)[0];const m=bk?.[0]?.odds?.[0];return m?{h:m.home,d:m.draw,a:m.away,src:o.source,name:Object.keys(o.bookmakers)[0]}:null}
+function matchInfoExtras(f,upcoming){
+  if(!upcoming)return '';
+  const o=oddsFor(f);
+  return `<div class="sec"><div class="kick" style="margin-bottom:10px">Adicionar ao calendário</div><div class="grid2"><button class="btn" onclick="addCal('${f.id}')">📅 Calendário (.ics)</button><a class="btn ghost" href="${gcalUrl(f)}" target="_blank" rel="noopener">Google Calendar ↗</a></div></div>
+  ${o?`<div class="sec"><div class="kick" style="margin-bottom:10px">Cotações 1X2</div><div class="grid3">${[[f.home?.name,o.h],['Empate',o.d],[f.away?.name,o.a]].map(([l,v])=>`<div class="panel kpi" style="text-align:center"><span>${esc(shortName(l))}</span><b class="num">${esc(v)}</b></div>`).join('')}</div><div class="mut" style="font-size:10.5px;margin-top:6px">${esc(o.src||'')} · apenas informativo. Joga com responsabilidade (18+).</div></div>`:''}`;
+}
+function venueBlock(f,det){
+  const q=mapsQuery(f,det),name=det?.event?.venue?.name||f.venue?.name||'Por confirmar',city=det?.event?.venue?.city||f.venue?.city||'';
+  return `<div class="panel pad"><div class="li"><span class="mut">Estádio</span><b>${esc(name)}${city?' · '+esc(city):''}</b></div>${f.transmission?`<div class="li"><span class="mut">Transmissão</span><b>${esc(f.transmission)}</b></div>`:''}${det?.event?.referee?.name?`<div class="li"><span class="mut">Árbitro</span><b>${esc(det.event.referee.name)}</b></div>`:''}${det?.event?.attendance?`<div class="li"><span class="mut">Assistência</span><b>${Number(det.event.attendance).toLocaleString('pt-PT')}</b></div>`:''}</div>
+  ${q?`<div class="panel sec" style="margin-top:12px;overflow:hidden"><iframe title="Mapa" src="https://www.google.com/maps?q=${encodeURIComponent(q)}&z=15&output=embed" style="width:100%;height:260px;border:0;display:block;filter:saturate(.8)" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  <div class="grid2" style="margin-top:10px"><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}">🧭 Direções</a><a class="btn ghost" target="_blank" rel="noopener" href="https://waze.com/ul?q=${encodeURIComponent(q)}&navigate=yes">Waze ↗</a></div>`:''}
+  ${!finished(f)?`<div class="grid2" style="margin-top:10px"><button class="btn" onclick="addCal('${f.id}')">📅 Adicionar (.ics)</button><a class="btn ghost" href="${gcalUrl(f)}" target="_blank" rel="noopener">Google Calendar ↗</a></div>`:''}`;
+}
+
+/* ---- Estádio ---- */
+const GATES=[['1','A1 · A3 · A5 · A7'],['2','A9 · A11 · A13'],['3','B21 · B23'],['4','A15 · A17 · A19 · A21'],['5','A23 · A25 · A27 · A28 · B25 · B27 · B29 · B31 · B32'],['6','A22 · A24 · A26 · B24 · B26 · B28 · B30'],['7','B12 · B14 · B16 · B18 · B20 · B22'],['8','B8 · B10'],['9','A8 · A10 · A12 · A14 · A16 · A18 · A20'],['10','A2 · A4 · A6'],['11','B2 · B4']];
+let ST_VIEW='fotos',GATE_Q='',ST_PH=0;
+const ST_PHOTOS=[['../assets/estadio1.png?v=3','Exterior · noite'],['../assets/estadio2.png','Ilustração'],['../assets/estadio3.png','Ilustração verde']];
+route('estadio',()=>{
+  const home=IDX.fx.filter(f=>!finished(f)&&isHome(f)).slice(0,3);
+  if(ST_VIEW==='3d')after(()=>{import('./stadium.js?v=3').then(m=>m.mount($('#stage'))).catch(()=>{const l=$('#stage .ld');if(l)l.textContent='Não foi possível carregar o modo 3D neste dispositivo.'})});
+  const gq=norm(GATE_Q).replace(/\s/g,'');const gates=GATES.filter(([g,s])=>!gq||norm(s).replace(/\s/g,'').includes(gq)||('porta'+g)===gq||g===gq);
+  return `<div><div class="kick">José Alvalade · Alvalade XXI</div><div class="h1">Estádio</div></div>
+  <section class="panel sec" style="margin-top:14px;padding:0"><div style="position:relative;aspect-ratio:16/9;background:#0b1712 url('../assets/estadio1.png?v=3') center/cover"><div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(3,9,7,.92),transparent 55%)"></div><div style="position:absolute;left:18px;right:18px;bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px"><div><div style="font-family:var(--f-d);font-weight:700;font-size:20px">Estádio José Alvalade</div><div class="sub">Lisboa · 52 095 lugares · inaugurado em 2003</div></div><span class="badge b-neon">Alvalade XXI</span></div></div></section>
+  <div class="grid3" style="margin-top:10px"><div class="panel kpi"><span>Lugares</span><b class="num" style="font-size:21px">52 095</b></div><div class="panel kpi"><span>Relvado</span><b class="num" style="font-size:21px">105×68</b></div><div class="panel kpi neon"><span>Desde</span><b class="num">2003</b></div></div>
+  <div class="seg sec" style="margin-top:16px"><button class="${ST_VIEW==='fotos'?'on':''}" onclick="ST_VIEW='fotos';render()">Fotos</button><button class="${ST_VIEW==='3d'?'on':''}" onclick="ST_VIEW='3d';render()">3D</button><button class="${ST_VIEW==='sat'?'on':''}" onclick="ST_VIEW='sat';render()">Satélite</button><button class="${ST_VIEW==='mapa'?'on':''}" onclick="ST_VIEW='mapa';render()">Setores</button></div>
+  ${ST_VIEW==='3d'?`<section class="panel stage" id="stage" style="margin-top:10px"><div class="ld">A carregar o modelo 3D…</div><div class="hud"><button class="btn sm ghost" id="stNight">☀️ Dia</button><button class="btn sm ghost" id="stSpin">⟳ Rodar</button><button class="btn sm ghost" id="stView">🎥 Vista</button></div></section><div class="mut" style="font-size:11px;margin-top:6px">Arrasta para rodar, aperta para aproximar. Modelo 3D aproximado; para o aspeto real vê Fotos ou Satélite.</div>`:''}
+  ${ST_VIEW==='fotos'?`<section class="panel" style="margin-top:10px;padding:0;position:relative"><img src="${ST_PHOTOS[ST_PH][0]}" alt="${esc(ST_PHOTOS[ST_PH][1])}" style="width:100%;aspect-ratio:16/9;object-fit:cover"><button class="icon-btn" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.5)" onclick="ST_PH=(ST_PH+${ST_PHOTOS.length-1})%${ST_PHOTOS.length};render()">‹</button><button class="icon-btn" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.5)" onclick="ST_PH=(ST_PH+1)%${ST_PHOTOS.length};render()">›</button><div style="position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px">${ST_PHOTOS.map((_,i)=>`<i style="width:${i===ST_PH?18:6}px;height:6px;border-radius:9px;background:${i===ST_PH?'var(--neon)':'rgba(255,255,255,.5)'};transition:.3s"></i>`).join('')}</div></section>`:''}
+  ${ST_VIEW==='sat'?`<section class="panel" style="margin-top:10px;overflow:hidden"><iframe title="Vista satélite do Estádio José Alvalade" src="https://maps.google.com/maps?q=Est%C3%A1dio%20Jos%C3%A9%20Alvalade%2C%20Lisboa&t=k&z=17&output=embed" style="width:100%;height:min(70vh,520px);border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></section>`:''}
+  ${ST_VIEW==='mapa'?`<section class="panel pad" style="margin-top:10px;background:#fff"><img src="https://scpconteudos.pt/sites/default/files/mapa_eja_site_scp.jpg" alt="Mapa oficial de setores e portas do Estádio José Alvalade" style="width:100%;border-radius:12px" onerror="this.src='../assets/mapa-estadio-alvalade.svg'"></section>`:''}
+  <section class="sec"><div class="sec-h"><span class="kick">Diagrama do estádio</span><a class="link" href="../assets/mapa-estadio-alvalade.svg" target="_blank" rel="noopener">Ampliar ↗</a></div><div class="panel pad" style="background:#f6f8f7"><img src="../assets/mapa-estadio-alvalade.svg" alt="Diagrama de setores do Estádio José Alvalade" style="width:100%"></div></section>
+  <section class="sec"><div class="sec-h"><span class="kick">Portas e setores</span></div><input class="inp" placeholder="Procura o teu setor (ex.: A15)" value="${esc(GATE_Q)}" oninput="GATE_Q=this.value;clearTimeout(window._gq);window._gq=setTimeout(()=>{render();const i=document.querySelector('.inp');i&&(i.focus(),i.setSelectionRange(99,99))},350)">
+   <div class="panel" style="margin-top:10px">${gates.map(([g,s])=>`<div class="li" style="padding:12px 16px"><b style="color:var(--neon);font-family:var(--f-d)">Porta ${g}</b><span class="mono" style="font-size:12px;text-align:right">${s}</span></div>`).join('')||'<div class="empty">Setor não encontrado.</div>'}</div></section>
+  <section class="sec"><div class="kick" style="margin-bottom:10px">Acessos</div><div class="panel pad">
+   <div class="li"><div><b>🚇 Metro</b><small>Linhas Verde e Amarela · Estação Campo Grande</small></div></div>
+   <div class="li"><div><b>🚌 Autocarro</b><small>Terminal Rodoviário do Campo Grande · ligações urbanas, suburbanas e interurbanas</small></div></div>
+   <div class="li"><div><b>🚗 Automóvel</b><small>2.ª Circular, Eixo Norte-Sul, IC19 e CRIL. Acessos por Campo Grande ou Telheiras.</small></div></div></div></section>
+  <section class="sec"><div class="kick" style="margin-bottom:10px">Localização</div><div class="panel" style="overflow:hidden"><iframe title="Mapa do Estádio José Alvalade" src="https://www.google.com/maps?q=Est%C3%A1dio+Jos%C3%A9+Alvalade,+Lisboa&z=16&output=embed" style="width:100%;height:260px;border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+   <div class="grid2" style="margin-top:10px"><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Est%C3%A1dio%20Jos%C3%A9%20Alvalade%2C%20Lisboa">🧭 Direções</a><a class="btn ghost" target="_blank" rel="noopener" href="https://waze.com/ul?q=Est%C3%A1dio%20Jos%C3%A9%20Alvalade%20Lisboa&navigate=yes">Waze ↗</a></div></section>
+  ${home.length?`<section class="sec"><div class="sec-h"><span class="kick">Próximos jogos em Alvalade</span><a class="link" href="#/bilhetes">Bilhetes</a></div>${home.map(matchRowCard).join('<div style="height:8px"></div>')}</section>`:''}`;
+});
+
+/* ---- TV ---- */
+route('tv',()=>{
+  const items=(D.youtube?.items||[]).slice(0,40);
+  return `<div><div class="kick">Vídeos oficiais do Sporting CP</div><div class="h1">TV</div></div>
+  <div class="cards sec" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:14px">${items.map(v=>`<a class="panel hover news" href="${esc(v.url)}" target="_blank" rel="noopener"><div class="img" style="background-image:url('${esc(v.thumbnail||`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`)}')"><span class="badge b-red src">▶ YouTube</span></div><div class="tt">${esc(v.title)}<small>${esc(v.published_text||v.published||'')}</small></div></a>`).join('')||'<div class="panel empty">Sem vídeos.</div>'}</div>`;
+});
+
+/* ---- Bilhetes ---- */
+route('bilhetes',()=>{
+  after(()=>{const fr=$('#tkFrame');let ok=false;fr?.addEventListener('load',()=>{ok=true});setTimeout(()=>{if(!ok)$('#tkFb')?.classList.remove('hidden')},6000)});
+  return `<div class="sec-h"><div><div class="kick">Bilheteira oficial do Sporting CP</div><div class="h1">Bilhetes</div></div><a class="btn sm" href="https://tickets.sporting.pt/pt" target="_blank" rel="noopener">Abrir fora ↗</a></div>
+  <section class="panel" style="margin-top:12px;overflow:hidden;background:#fff"><iframe id="tkFrame" title="Bilheteira oficial Sporting CP" src="https://tickets.sporting.pt/pt" style="width:100%;height:72vh;border:0;display:block" referrerpolicy="strict-origin-when-cross-origin"></iframe></section>
+  <div id="tkFb" class="panel pad hidden" style="margin-top:10px;text-align:center"><div style="font-size:30px">🎟️</div><b>A bilheteira pode não abrir aqui dentro</b><p class="sub">O site oficial pode impedir a incorporação noutras apps. Podes fazer toda a compra diretamente no site oficial.</p><a class="btn" href="https://tickets.sporting.pt/pt" target="_blank" rel="noopener">Abrir bilheteira oficial ↗</a></div>
+  <div class="mut" style="font-size:11px;margin-top:10px">A Lion's Den apenas apresenta a plataforma oficial. Autenticação, lugares, pagamento e bilhetes continuam a ser tratados pelo Sporting e pelos seus prestadores.</div>`;
+});
+
+/* ---- Fontes ---- */
+const SOURCES=[['Dados de futebol',[['FotMob','Jogos, estatísticas, momentum, mapas de remates, onzes e notas.','https://www.fotmob.com/'],['Transfermarkt','Valores de mercado, transferências e lesões.','https://www.transfermarkt.pt/'],['365Scores e ESPN','Detalhes de jogos quando faltam dados.','https://www.365scores.com/'],['FBref','Estatísticas e informação histórica de competições.','https://fbref.com/'],['ZeroZero','Informação complementar de jogadores e carreiras.','https://www.zerozero.pt/'],['SofaScore','Informação complementar de jogos quando disponível.','https://www.sofascore.com/']]],
+ ['Modalidades',[['Sporting.pt','Calendário oficial das modalidades.','https://www.sporting.pt/'],['Flashscore','Resultados e classificações (futsal, andebol).','https://www.flashscore.pt/'],['Federação de Patinagem de Portugal','Hóquei em patins.','https://hp.fpp.pt/']]],
+ ['Notícias e conteúdo',[['Sporting Clube de Portugal','Notícias e conteúdos institucionais do clube.','https://www.sporting.pt/'],['Record, A Bola, O Jogo, Maisfutebol','Notícias e rumores de mercado.','https://news.google.com/'],['YouTube · Sporting CP','Vídeos oficiais e resumos.','https://www.youtube.com/@SportingCP']]],
+ ['Estádio e localização',[['Sporting CP · conteúdos oficiais','Mapa de setores e portas.','https://scpconteudos.pt/'],['Google Maps / OpenStreetMap','Mapas, direções e localização dos estádios.','https://www.openstreetmap.org/']]],
+ ['Cotações',[['SportyTrader / Betano','Cotações apresentadas quando disponíveis. Apenas informativas.','https://www.betano.pt/']]]];
+route('fontes',()=>`<div><div class="kick">Transparência</div><div class="h1">Fontes</div><div class="sub">Fontes de dados, informação e conteúdos utilizados na Lion's Den.</div></div>
+ ${SOURCES.map(([cat,list])=>`<section class="sec"><div class="kick" style="margin-bottom:10px">${cat}</div><div class="panel pad">${list.map(([n,d,u])=>`<a class="li" href="${u}" target="_blank" rel="noopener"><div><b>${esc(n)}</b><small>${esc(d)}</small></div><span class="link" style="white-space:nowrap">${esc(u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))} ↗</span></a>`).join('')}</div></section>`).join('')}
+ <div class="panel pad sec" style="background:linear-gradient(140deg,rgba(242,201,76,.1),transparent)"><div class="kick" style="color:var(--gold)">Aviso</div><p class="sub" style="margin:8px 0 0;line-height:1.6">${DISCLAIMER} Marcas, nomes e imagens pertencem aos respetivos titulares.</p></div>`);
 /* ---- arranque ---- */
 (async function boot(){
   if(LS.get('calm',false))document.body.classList.add('calm');
