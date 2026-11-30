@@ -1,0 +1,19 @@
+name: tmp-probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          pip install -q requests
+          python3 - <<'PY'
+          import requests
+          UA={"User-Agent":"LionsDen/1.0 (github.com/cpscp/lionsden)"}
+          A="https://commons.wikimedia.org/w/api.php"
+          for cat in ["Category:Trophies_of_association_football_of_Portugal","Category:Taça_da_Liga","Category:Supertaça_Cândido_de_Oliveira","Category:Primeira_Liga_trophies","Category:Taça_de_Portugal","Category:Museu_Sporting","Category:Taça_da_Liga_trophy"]:
+              r=requests.get(A,params={"action":"query","list":"categorymembers","cmtitle":cat,"cmlimit":200,"format":"json"},headers=UA,timeout=30).json()
+              print('==',cat,[m['title'] for m in r.get('query',{}).get('categorymembers',[])])
+          for q in ["Taça da Liga trophy","Primeira Liga trophy","Liga Portugal trophy","Supertaça Cândido de Oliveira trophy","Allianz Cup trophy","Taça de Portugal troféu"]:
+              r=requests.get(A,params={"action":"query","list":"search","srsearch":q,"srnamespace":6,"srlimit":15,"format":"json"},headers=UA,timeout=30).json()
+              print('##',q,[m['title'] for m in r.get('query',{}).get('search',[])])
+          PY
