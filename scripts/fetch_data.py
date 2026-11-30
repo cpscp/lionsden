@@ -7910,6 +7910,15 @@ _NAME_STOP = set("""Sporting Benfica Porto Em Na No Da Do De O A Os As Um Uma Me
  Agora Hoje Ontem Amanhã Já Não Sim Quem Quanto Como Porquê Treinador Presidente Diretor Médio Avançado Defesa Lateral Extremo Central Guarda-redes Jogador Internacional Seleção""".split())
 
 
+_COMMON_WORDS = set("""prepara oferta milionária milionario milionária pérola perola negócio negocio fechado aviso empresário empresario revela revelam admite
+ interesse interessado proposta reforço reforco mercado inverno verão janeiro exclusivo oficial última ultima hora bomba craque jovem promessa joia jóia
+ meio concorrência concorrencia corrida grande grandes nega leva levou quer querem dá passos contratar contratação espreita mira olho alvo
+ clube equipa jogador avançado médio defesa lateral extremo central guarda-redes treinador agente pai irmão""".split())
+RUMOR_PEOPLE_CLUB = {"Amorim": "Manchester United", "Deco": "Barcelona", "Flick": "Barcelona", "Mourinho": "Benfica", "Farioli": "FC Porto",
+                     "Arteta": "Arsenal", "Ancelotti": "Real Madrid", "Simeone": "Atlético de Madrid", "Allegri": "Milan", "Gasperini": "Roma"}
+_RUMOR_COUNTRY_RE = re.compile(r"(?:clube|emblema|equipa|tubarão|gigante)s?\s+(italian[oa]s?|ingl[eê]s(?:es|a)?|espanh[oó]is|espanhol|franc[eê]s|alem[ãa]o|alem[ãa]es|turco|saudita|árabe|brasileiro|mexicano|americano)", re.I)
+
+
 def _rumor_player(text, squad):
     """Nome do jogador: primeiro um do plantel; senão a primeira sequência de nomes próprios que não é clube/palavra comum."""
     tl = text.lower()
@@ -7922,7 +7931,7 @@ def _rumor_player(text, squad):
     for m in re.finditer(r"(?<![\wÀ-ÿ'])([A-ZÀ-Ý][a-zà-ÿ'’\-]+(?:\s+(?:de\s+|da\s+|van\s+|der\s+)?[A-ZÀ-Ý][a-zà-ÿ'’\-]+){0,2})", text):
         cand = m.group(1).strip()
         words = cand.split()
-        if any(w in _NAME_STOP for w in words) or cand.lower() in clubs or any(cand.lower() in c or c in cand.lower() for c in clubs if len(c) > 4):
+        if any(w in _NAME_STOP or w.lower() in _COMMON_WORDS or w in RUMOR_PEOPLE_CLUB for w in words) or cand.lower() in clubs or any(cand.lower() in c or c in cand.lower() for c in clubs if len(c) > 4):
             continue
         if m.start() == 0 and len(words) == 1:
             continue
@@ -7988,8 +7997,10 @@ def _rumors_from_news(squad_names, previous):
         key = re.sub(r"[^a-z0-9]+", "", zz_norm(title))[:80]
         if not title or key in seen:
             continue
-        if not n.get("_kept"):
-            if not RUMOR_RE.search(title) or any(w in tn for w in NOT_RUMOR) or re.search(r"acabou n[oa]|ex-jogador|antigo jogador|modalidades", tn):
+        if True:
+            if not RUMOR_RE.search(title) or any(w in tn for w in NOT_RUMOR) or re.search(r"acabou n[oa]|ex-jogador|antigo jogador|modalidades|meses antes|antes de o contratar|fez \d+ golos no sporting|que já jogou", tn):
+                continue
+            if re.search(r"refor[çc]o (de \w+ )?d[oa] (benfica|fc porto|porto|braga)", tn) and "do sporting" not in tn:
                 continue
             if not re.search(r"sporting|leões|leão|alvalade|leonin", tn + " " + (n.get("description") or "").lower()) and not _rumor_player(title, squad_names)[1]:
                 continue
@@ -8007,6 +8018,12 @@ def _rumors_from_news(squad_names, previous):
             c = m.group(1)
             if c.lower() not in ("sporting",) and c not in clubs:
                 clubs.append(c)
+        for person, pc in RUMOR_PEOPLE_CLUB.items():
+            if re.search(r"(?<![\wÀ-ÿ])" + person + r"(?![\wÀ-ÿ])", text) and pc not in clubs and in_squad:
+                clubs.append(pc)
+        mc = _RUMOR_COUNTRY_RE.search(text)
+        if mc and not clubs:
+            clubs.append("Clube " + mc.group(1).lower())
         direction = "saida" if in_squad else "entrada"
         if direction == "entrada":
             # procedência: clube referido como "do/da/ao/junto do X" (não rivais na corrida)
