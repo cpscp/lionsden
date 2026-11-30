@@ -950,6 +950,8 @@ let NEWS_ALL=[];
 function newsItems(){
   const a=(D.news?.items||[]).map(n=>({...n,_t:Date.parse(n.published||0)/1000||0}));
   const m=(D.modalidades?.news||[]).map(n=>({title:n.title,url:n.url,source:n.source||'Sporting.pt',image:n.image||n.cover,description:n.summary,published:n.published||n.date_iso,_t:Date.parse(n.published||n.date_iso||0)/1000||0,article_text:n.article_text,category:'modalidades',sport:n.sport}));
+  const BADIMG=/\.svg(\?|$)|\/icons?\/|logo|img_80x100/i;
+  [...a,...m].forEach(n=>{if(n.image&&BADIMG.test(n.image))n.image=null;if(n.article_text&&/URL Source:|Google Translate/.test(String(n.article_text).slice(0,3000)))n.article_text=null});
   const seen=new Set();NEWS_ALL=[...a,...m].filter(n=>{const k=norm(n.title).slice(0,70);if(seen.has(k))return false;seen.add(k);return true}).sort((x,y)=>y._t-x._t);
   NEWS_ALL.forEach((n,i)=>n._i=i);return NEWS_ALL;
 }

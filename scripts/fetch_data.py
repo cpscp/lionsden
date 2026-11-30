@@ -5902,6 +5902,17 @@ def fetch_news():
         if item.get("source") == "Zerozero" and not item.get("description"):
             item["description"] = "Consulte a notícia completa no Zerozero através da fonte original."
 
+    for it in final:
+        try:
+            if it.get("article_text"):
+                txt, img = clean_reader_text(it["article_text"], it.get("title") or "")
+                it["article_text"] = txt
+                if img and (not it.get("image") or _BAD_IMG.search(str(it.get("image")))):
+                    it["image"] = img
+            if it.get("image") and _BAD_IMG.search(str(it["image"])):
+                it["image"] = None
+        except Exception as e:
+            print("Limpeza de artigo:", e)
     write_json("news.json", {"items": final})
     print("News feed:", len(final), "items;",
           {source: sum(1 for x in final if x.get("source") == source) for source, _ in SOURCES})
@@ -8408,6 +8419,69 @@ def _rel_to_ts(text, now):
     sec = {"segundo": 1, "minuto": 60, "hora": 3600, "dia": 86400, "semana": 604800, "mes": 2592000, "ano": 31536000}[u]
     return int(now - n * sec)
 
+
+_READER_JUNK = re.compile(r"^(se já é assinante|estatuto editorial|the search is unavailable|your feedback|to protect your safety|assine|adicione como|receba gratuitamente|para poder usar|caso não esteja registado|iniciar sessão|leia também|ler mais|veja também|partilhar|comentários|newsletter|publicidade|copyright|©|todos os direitos|siga-nos|subscrever|saltar para)", re.I)
+_BAD_IMG = re.compile(r"\.svg(\?|$)|/icons?/|logo|pubmatic|doubleclick|/capas?|img_80x100|avatar|placeholder|pixel|1x1", re.I)
+
+
+def clean_reader_text(raw, title=""):
+    """Converte o markdown do leitor (r.jina.ai) no texto do artigo e na imagem principal.
+    Devolve (texto, imagem). Remove cabeçalhos técnicos, menus, links, publicidade e notícias relacionadas."""
+    raw = str(raw or "")
+    if "URL Source:" not in raw[:1500] and "Markdown Content:" not in raw[:3000] and not re.search(r"\]\(https?://", raw[:3000]):
+        return raw, None
+    if "Google Translate" in raw or "translate.goog" in raw[:3000]:
+        return "", None
+    h1 = None
+    if title:
+        m_h1 = re.search(r"(?m)^#\s+" + re.escape(title[:40]), raw)
+        h1 = m_h1.start() if m_h1 else None
+    imgs = []
+    for m_i in re.finditer(r"!\[[^\]]*\]\((https?://[^)\s]+)", raw):
+        u = m_i.group(1)
+        if _BAD_IMG.search(u) or not re.search(r"\.(jpe?g|png|webp)(\?|$)|/images?/", u, re.I):
+            continue
+        if re.search(r"(?:_|%5F)(\d{2,3})x\d{2,3}uu", u, re.I) and int(re.search(r"(?:_|%5F)(\d{2,3})x", u, re.I).group(1)) < 600:
+            continue  # miniaturas de notícias relacionadas
+        imgs.append(u)
+    t = raw
+    for _ in range(3):
+        t = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", t)
+    t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", t)
+    lines = [l.strip() for l in t.split("\n")]
+    tn = zz_norm(title)[:60]
+    start = 0
+    for i, l in enumerate(lines):
+        if l.startswith("#") and tn and zz_norm(l.lstrip("# "))[:60] == tn:
+            start = i + 1
+            break
+    else:
+        for i, l in enumerate(lines):
+            if l.startswith(("Markdown Content:", "Published Time:")):
+                start = i + 1
+    out, began = [], False
+    for l in lines[start:]:
+        if not l:
+            continue
+        if l.startswith("#"):
+            if began and len(" ".join(out)) > 300:
+                break
+            continue
+        if l.startswith(("Title:", "URL Source:", "Published Time:", "Markdown Content:", "*", "-", "|", ">", "[", "!")):
+            continue
+        l = re.sub(r"\*\*|__", "", l).strip()
+        if _READER_JUNK.search(l) or len(l) < 35 or l.count(" ") < 5:
+            continue
+        if tn and zz_norm(l)[:60] == tn:
+            continue
+        if not re.search(r"[.!?…»”\"')]$", l) and len(l) < 140:
+            continue  # legendas de fotos e subtítulos soltos
+        if l in out:
+            continue
+        out.append(l)
+        began = True
+    text = "\n\n".join(out)
+    return text, (imgs[0] if imgs else None)
 
 _YT_MEDIA_BAD = re.compile(r"record|a bola|o jogo|cmtv|tvi|sic |rtp|now canal|noticias|news|fans|adeptos|portistas|benfiquistas|sportinguistas|rapaziada|apogee|vlog|livemode|daizer|pressnet|super |dragao nove|bein|espn|dazn|eleven", re.I)
 
