@@ -164,7 +164,7 @@ function openPalette(){const p=$('#palette');p.classList.add('open');p.setAttrib
 function closePalette(){const p=$('#palette');p.classList.remove('open');p.setAttribute('aria-hidden','true')}
 function palSearch(q){
   const n=norm(q.trim());const res=[];
-  const screens=[['Início','#/inicio'],['Jogos','#/jogos'],['Plantel','#/clube'],['Mercado','#/mercado'],['Estatísticas','#/stats'],['Classificações','#/classificacao'],['Fan Zone','#/fan'],['Estádio 3D','#/estadio'],['Modalidades','#/modalidades'],['Notícias','#/noticias'],['Definições','#/definicoes']];
+  const screens=[['Início','#/inicio'],['Jogos','#/jogos'],['Plantel','#/clube'],['Mercado','#/mercado'],['Estatísticas','#/stats'],['Classificações','#/classificacao'],['Fan Zone','#/fan'],['Estádio','#/estadio'],['Modalidades','#/modalidades'],['Notícias','#/noticias'],['Definições','#/definicoes']];
   screens.filter(s=>!n||norm(s[0]).includes(n)).slice(0,n?4:6).forEach(s=>res.push({g:'Ecrãs',h:s[1],t:s[0]}));
   if(n){
     IDX.squad.filter(p=>norm(p.name).includes(n)).slice(0,6).forEach(p=>res.push({g:'Jogadores',h:playerHref(p),t:p.name,img:photo(p),s:POS_L[posGroup(p.position)]}));
@@ -202,8 +202,7 @@ function heroMatch(f,label){
   else if(done)mid=`<div class="score num">${h}<span class="sep">:</span>${a}</div><div class="mut" style="font-size:11px;margin-top:6px">FINAL</div>`;
   else mid=`<div class="mono" style="font-size:26px;font-weight:700">${hhmm(f.date)}</div><div class="mut" style="font-size:11px;margin-top:4px">${dShort(f.date)}</div>`;
   const tv=f.transmission||null;
-  const bg=venuePhoto(f);
-  return `<a href="#/jogo/${f.id}" class="panel hero hover has-bg" style="display:block;background-image:url('${bg}')">
+  return `<a href="#/jogo/${f.id}" class="panel hero hover has-bg" style="display:block;background:linear-gradient(rgba(10,23,16,.86),rgba(10,16,12,.9)),url('../assets/estadio2.png') center/cover no-repeat">
    <div class="hero-top"><span class="kick neon">${esc(label)}</span>${compBadge(f.competition?.name)}</div>
    <div class="vs"><div class="t">${crest(f.home,'xl')}<span>${esc(f.home?.name)}</span></div><div class="mid">${mid}</div><div class="t">${crest(f.away,'xl')}<span>${esc(f.away?.name)}</span></div></div>
    ${!done&&!li.live?`<div class="count" data-count="${f.date}"></div>`:''}
@@ -254,7 +253,7 @@ route('inicio',()=>{
   ${vid?`<section class="sec"><div class="sec-h"><span class="kick">Resumo do último jogo</span></div><a class="panel hover" href="${esc(vid.url)}" target="_blank" rel="noopener" style="display:block;position:relative;aspect-ratio:16/8;background:#000 url('${esc(vid.thumbnail)}') center/cover"><div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(3,9,7,.9),transparent 60%)"></div><span class="btn" style="position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;padding:0">${IC.play}</span><div style="position:absolute;left:16px;right:16px;bottom:14px;font-weight:600">${esc(vid.title)}</div></a></section>`:''}
   <section class="sec"><div class="sec-h"><span class="kick">Notícias</span><a class="link" href="#/noticias">Ver todas</a></div><div class="rail">${news.map(newsCard).join('')||'<div class="empty">Sem notícias.</div>'}</div></section>
   ${mod.length?`<section class="sec"><div class="sec-h"><span class="kick">Modalidades · próximos jogos</span><a class="link" href="#/modalidades">Ver tudo</a></div><div class="panel">${mod.map(modRow).join('')}</div></section>`:''}
-  <section class="sec"><a href="#/estadio" class="panel hover pad" style="display:flex;gap:14px;align-items:center;background:linear-gradient(120deg,rgba(29,242,160,.15),rgba(97,201,255,.08))"><div style="font-size:34px">🏟️</div><div style="flex:1"><div class="kick neon">Modo imersivo</div><div style="font-weight:700;font-size:16px;margin-top:2px">Explora o Estádio José Alvalade em 3D</div></div><span class="link">Abrir →</span></a></section>`;
+`;
 });
 function greeting(){const h=new Date().getHours();return h<6?'Boa noite, leão':h<13?'Bom dia, leão':h<20?'Boa tarde, leão':'Boa noite, leão'}
 
@@ -725,7 +724,7 @@ route('fan',()=>{
   return `<div><div class="kick">Comunidade</div><div class="h1">Fan Zone</div></div>
   <div class="panel pad sec" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(120deg,rgba(29,242,160,.16),rgba(97,201,255,.06))"><div><span class="badge ${lvl[1]}">${lvl[0]}</span><div class="num" style="font-size:32px;font-weight:700;margin-top:6px">${total} <span class="mut" style="font-size:14px">pontos</span></div><div class="sub">${hist.length} palpites · ${exact} exatos</div></div><div style="font-size:46px;filter:drop-shadow(0 0 20px rgba(29,242,160,.5))">🦁</div></div>
   <div class="tabs">${[['palpite','Palpite'],['onze','Onze ideal'],['voto','Homem do jogo']].map(([k,l])=>`<button class="${FAN_TAB===k?'on':''}" onclick="FAN_TAB='${k}';render()">${l}</button>`).join('')}</div>${body}
-  <a href="#/estadio" class="panel hover pad sec" style="display:flex;gap:14px;align-items:center"><div style="font-size:30px">🏟️</div><div style="flex:1"><div class="kick neon">Modo imersivo</div><div style="font-weight:700">Estádio José Alvalade em 3D</div></div><span class="link">→</span></a>`;
+`;
 });
 function pickXI(i){
   const st=LS.get('xi',{f:'4-3-3',p:[]}),g=SLOT_G(st.f)[i];
@@ -747,13 +746,8 @@ async function exportXI(){
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='onze-ideal.png';a.click();
 }
 
-/* ---- Estádio 3D ---- */
-route('estadio',()=>{
-  after(()=>{import('./stadium.js').then(m=>m.mount($('#stage'))).catch(e=>{$('#stage .ld').textContent='Não foi possível carregar o modo 3D neste dispositivo.'})});
-  return `<div><div class="kick">Modo imersivo</div><div class="h1">Estádio José Alvalade</div><div class="sub">Arrasta para rodar, aperta para aproximar. Inaugurado em 2003 · cerca de 50 000 lugares.</div></div>
-  <section class="panel stage sec" id="stage" style="margin-top:14px"><div class="ld">A construir o estádio…</div><div class="hud"><button class="btn sm ghost" id="stNight">🌙 Noite</button><button class="btn sm ghost" id="stSpin">⟳ Rodar</button><button class="btn sm ghost" id="stView">🎥 Vista</button></div></section>
-  <div class="grid3" style="margin-top:12px"><div class="panel kpi"><span>Lugares</span><b class="num">50 mil</b></div><div class="panel kpi"><span>Relvado</span><b class="num" style="font-size:20px">105×68</b></div><div class="panel kpi neon"><span>Desde</span><b class="num">2003</b></div></div>`;
-});
+
+
 
 /* ---- Calendário, mapas, odds ---- */
 const icsEsc=v=>String(v??'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
@@ -783,21 +777,19 @@ function venueBlock(f,det){
 
 /* ---- Estádio ---- */
 const GATES=[['1','A1 · A3 · A5 · A7'],['2','A9 · A11 · A13'],['3','B21 · B23'],['4','A15 · A17 · A19 · A21'],['5','A23 · A25 · A27 · A28 · B25 · B27 · B29 · B31 · B32'],['6','A22 · A24 · A26 · B24 · B26 · B28 · B30'],['7','B12 · B14 · B16 · B18 · B20 · B22'],['8','B8 · B10'],['9','A8 · A10 · A12 · A14 · A16 · A18 · A20'],['10','A2 · A4 · A6'],['11','B2 · B4']];
-let ST_VIEW='fotos',GATE_Q='',ST_PH=0;
-const ST_PHOTOS=[['../assets/estadio1.png?v=3','Exterior · noite'],['../assets/estadio2.png','Ilustração'],['../assets/estadio3.png','Ilustração verde']];
+let GATE_Q='',ST_PH=0;
+const ST_PHOTOS=[['https://images.pexels.com/photos/34304310/pexels-photo-34304310.jpeg?auto=compress&cs=tinysrgb&w=1400','Vista aérea geral do Estádio José Alvalade'],['https://images.pexels.com/photos/34304314/pexels-photo-34304314.jpeg?auto=compress&cs=tinysrgb&w=1400','Vista aérea do interior do Estádio José Alvalade'],['https://images.pexels.com/photos/34304313/pexels-photo-34304313.jpeg?auto=compress&cs=tinysrgb&w=1400','Vista exterior do Estádio José Alvalade']];
+function stPhoto(d){ST_PH=(ST_PH+d+ST_PHOTOS.length)%ST_PHOTOS.length;$$('#stCar .slide').forEach((x,i)=>x.classList.toggle('on',i===ST_PH));$$('#stCar .dots i').forEach((x,i)=>x.classList.toggle('on',i===ST_PH))}
+setInterval(()=>{if($('#stCar')&&!document.hidden)stPhoto(1)},5000);
 route('estadio',()=>{
   const home=IDX.fx.filter(f=>!finished(f)&&isHome(f)).slice(0,3);
-  if(ST_VIEW==='3d')after(()=>{import('./stadium.js?v=4').then(m=>m.mount($('#stage'))).catch(()=>{const l=$('#stage .ld');if(l)l.textContent='Não foi possível carregar o modo 3D neste dispositivo.'})});
   const gq=norm(GATE_Q).replace(/\s/g,'');const gates=GATES.filter(([g,s])=>!gq||norm(s).replace(/\s/g,'').includes(gq)||('porta'+g)===gq||g===gq);
   return `<div><div class="kick">José Alvalade · Alvalade XXI</div><div class="h1">Estádio</div></div>
-  <section class="panel sec" style="margin-top:14px;padding:0"><div style="position:relative;aspect-ratio:16/9;background:#0b1712 url('../assets/estadio1.png?v=3') center/cover"><div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(3,9,7,.92),transparent 55%)"></div><div style="position:absolute;left:18px;right:18px;bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px"><div><div style="font-family:var(--f-d);font-weight:700;font-size:20px">Estádio José Alvalade</div><div class="sub">Lisboa · 52 095 lugares · inaugurado em 2003</div></div><span class="badge b-neon">Alvalade XXI</span></div></div></section>
+  <section class="panel sec st-car" id="stCar" style="margin-top:14px;padding:0">${ST_PHOTOS.map(([u,a],i)=>`<div class="slide ${i===ST_PH?'on':''}"><img src="${u}" alt="${esc(a)}" loading="${i?'lazy':'eager'}"></div>`).join('')}
+   <div class="shade"></div><button class="icon-btn nav l" onclick="stPhoto(-1)" aria-label="Anterior">‹</button><button class="icon-btn nav r" onclick="stPhoto(1)" aria-label="Seguinte">›</button>
+   <div class="cap"><div><div style="font-weight:800;font-size:20px">Estádio José Alvalade</div><div class="sub">Lisboa · 52 095 lugares · inaugurado em 2003</div></div><div class="dots">${ST_PHOTOS.map((_,i)=>`<i class="${i===ST_PH?'on':''}"></i>`).join('')}</div></div></section>
   <div class="grid3" style="margin-top:10px"><div class="panel kpi"><span>Lugares</span><b class="num" style="font-size:21px">52 095</b></div><div class="panel kpi"><span>Relvado</span><b class="num" style="font-size:21px">105×68</b></div><div class="panel kpi neon"><span>Desde</span><b class="num">2003</b></div></div>
-  <div class="seg sec" style="margin-top:16px"><button class="${ST_VIEW==='fotos'?'on':''}" onclick="ST_VIEW='fotos';render()">Fotos</button><button class="${ST_VIEW==='3d'?'on':''}" onclick="ST_VIEW='3d';render()">3D</button><button class="${ST_VIEW==='sat'?'on':''}" onclick="ST_VIEW='sat';render()">Satélite</button><button class="${ST_VIEW==='mapa'?'on':''}" onclick="ST_VIEW='mapa';render()">Setores</button></div>
-  ${ST_VIEW==='3d'?`<section class="panel stage" id="stage" style="margin-top:10px"><div class="ld">A carregar o modelo 3D…</div><div class="hud"><button class="btn sm ghost" id="stNight">☀️ Dia</button><button class="btn sm ghost" id="stSpin">⟳ Rodar</button><button class="btn sm ghost" id="stView">🎥 Vista</button></div></section><div class="mut" style="font-size:11px;margin-top:6px">Arrasta para rodar, aperta para aproximar. Modelo 3D aproximado; para o aspeto real vê Fotos ou Satélite.</div>`:''}
-  ${ST_VIEW==='fotos'?`<section class="panel" style="margin-top:10px;padding:0;position:relative"><img src="${ST_PHOTOS[ST_PH][0]}" alt="${esc(ST_PHOTOS[ST_PH][1])}" style="width:100%;aspect-ratio:16/9;object-fit:cover"><button class="icon-btn" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.5)" onclick="ST_PH=(ST_PH+${ST_PHOTOS.length-1})%${ST_PHOTOS.length};render()">‹</button><button class="icon-btn" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.5)" onclick="ST_PH=(ST_PH+1)%${ST_PHOTOS.length};render()">›</button><div style="position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px">${ST_PHOTOS.map((_,i)=>`<i style="width:${i===ST_PH?18:6}px;height:6px;border-radius:9px;background:${i===ST_PH?'var(--neon)':'rgba(255,255,255,.5)'};transition:.3s"></i>`).join('')}</div></section>`:''}
-  ${ST_VIEW==='sat'?`<section class="panel" style="margin-top:10px;overflow:hidden"><iframe title="Vista satélite do Estádio José Alvalade" src="https://maps.google.com/maps?q=Est%C3%A1dio%20Jos%C3%A9%20Alvalade%2C%20Lisboa&t=k&z=17&output=embed" style="width:100%;height:min(70vh,520px);border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></section>`:''}
-  ${ST_VIEW==='mapa'?`<section class="panel pad" style="margin-top:10px;background:#fff"><img src="https://scpconteudos.pt/sites/default/files/mapa_eja_site_scp.jpg" alt="Mapa oficial de setores e portas do Estádio José Alvalade" style="width:100%;border-radius:12px" onerror="this.src='../assets/mapa-estadio-alvalade.svg'"></section>`:''}
-  <section class="sec"><div class="sec-h"><span class="kick">Diagrama do estádio</span><a class="link" href="../assets/mapa-estadio-alvalade.svg" target="_blank" rel="noopener">Ampliar ↗</a></div><div class="panel pad" style="background:#f6f8f7"><img src="../assets/mapa-estadio-alvalade.svg" alt="Diagrama de setores do Estádio José Alvalade" style="width:100%"></div></section>
+  <section class="sec"><div class="sec-h"><span class="kick">Diagrama do estádio</span><a class="link" href="../assets/mapa-estadio-alvalade.svg" target="_blank" rel="noopener">Ampliar ↗</a></div><img src="../assets/mapa-estadio-alvalade.svg" alt="Diagrama de setores do Estádio José Alvalade" style="width:100%;display:block;border-radius:var(--r)"></section>
   <section class="sec"><div class="sec-h"><span class="kick">Portas e setores</span></div><input class="inp" placeholder="Procura o teu setor (ex.: A15)" value="${esc(GATE_Q)}" oninput="GATE_Q=this.value;clearTimeout(window._gq);window._gq=setTimeout(()=>{render();const i=document.querySelector('.inp');i&&(i.focus(),i.setSelectionRange(99,99))},350)">
    <div class="panel" style="margin-top:10px">${gates.map(([g,s])=>`<div class="li" style="padding:12px 16px"><b style="color:var(--neon);font-family:var(--f-d)">Porta ${g}</b><span class="mono" style="font-size:12px;text-align:right">${s}</span></div>`).join('')||'<div class="empty">Setor não encontrado.</div>'}</div></section>
   <section class="sec"><div class="kick" style="margin-bottom:10px">Acessos</div><div class="panel pad">
