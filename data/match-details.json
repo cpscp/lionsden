@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-11-30T17:26:40.246102+00:00",
+  "_updated_at": "2026-11-30T18:59:36.376811+00:00",
   "fixtures": [
     {
       "match_id": 5789079,
@@ -3349,7 +3349,7 @@
         },
         "away": {
           "id": 7844,
-          "name": "Vitoria de Guimaraes",
+          "name": "Vitória de Guimarães",
           "formation": "4-2-3-1",
           "coach": "Tiago Margarido",
           "players": [
@@ -3690,8 +3690,8 @@
             },
             {
               "player": {
-                "name": "Matija Mitrovic",
-                "shortName": "Matija Mitrovic",
+                "name": "Matija Mitrović",
+                "shortName": "Matija Mitrović",
                 "id": 1553104
               },
               "shirtNumber": "6",
@@ -5088,20 +5088,6 @@
             },
             {
               "player": {
-                "name": "Diogo Spencer",
-                "shortName": "Diogo Spencer",
-                "id": 1374499
-              },
-              "shirtNumber": "20",
-              "position": "",
-              "substitute": true,
-              "horizontalLayout": null,
-              "statistics": {
-                "rating": null
-              }
-            },
-            {
-              "player": {
                 "name": "Ikker Julian",
                 "shortName": "Ikker Julian",
                 "id": 1597253
@@ -5135,6 +5121,20 @@
                 "id": 1801070
               },
               "shirtNumber": "27",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": null
+              }
+            },
+            {
+              "player": {
+                "name": "Diogo Spencer",
+                "shortName": "Diogo Spencer",
+                "id": 1374499
+              },
+              "shirtNumber": "20",
               "position": "",
               "substitute": true,
               "horizontalLayout": null,
@@ -5965,8 +5965,8 @@
             },
             {
               "player": {
-                "name": "Dario Spikic",
-                "shortName": "Dario Spikic",
+                "name": "Dario Špikić",
+                "shortName": "Dario Špikić",
                 "id": 1067806
               },
               "shirtNumber": "77",
@@ -6101,11 +6101,11 @@
             },
             {
               "player": {
-                "name": "Pedro Amaral",
-                "shortName": "Pedro Amaral",
-                "id": 776584
+                "name": "João Tomé",
+                "shortName": "João Tomé",
+                "id": 1374504
               },
-              "shirtNumber": "24",
+              "shirtNumber": "20",
               "position": "",
               "substitute": true,
               "horizontalLayout": null,
@@ -6115,11 +6115,11 @@
             },
             {
               "player": {
-                "name": "João Tomé",
-                "shortName": "João Tomé",
-                "id": 1374504
+                "name": "Pedro Amaral",
+                "shortName": "Pedro Amaral",
+                "id": 776584
               },
-              "shirtNumber": "20",
+              "shirtNumber": "24",
               "position": "",
               "substitute": true,
               "horizontalLayout": null,
@@ -6768,7 +6768,7 @@
                 "profileUrl": "/players/972080/roland-galcik"
               },
               {
-                "name": "Dario Spikic",
+                "name": "Dario Špikić",
                 "id": "1067806",
                 "profileUrl": "/players/1067806/dario-spikic"
               }
@@ -11729,8 +11729,8 @@
             },
             {
               "player": {
-                "name": "Jose Fontán",
-                "shortName": "Jose Fontán",
+                "name": "José Fontán",
+                "shortName": "José Fontán",
                 "id": 1160390
               },
               "shirtNumber": "3",
@@ -12132,11 +12132,11 @@
             "time": 50,
             "player": {
               "id": 1160390,
-              "name": "Jose Fontán",
+              "name": "José Fontán",
               "profileUrl": "/players/1160390/jose-fontan"
             },
             "isHome": false,
-            "description": "Jose Fontán",
+            "description": "José Fontán",
             "swap": [],
             "cardType": "yellow"
           },
@@ -12289,11 +12289,11 @@
             "time": 81,
             "player": {
               "id": 1160390,
-              "name": "Jose Fontán",
+              "name": "José Fontán",
               "profileUrl": "/players/1160390/jose-fontan"
             },
             "isHome": false,
-            "description": "Jose Fontán",
+            "description": "José Fontán",
             "swap": [],
             "cardType": ""
           },
