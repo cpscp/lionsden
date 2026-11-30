@@ -1,7 +1,7 @@
 /* Lion's Den Next — app (núcleo) */
 'use strict';
 const D={};
-const FILES=['fixtures','standings','standings-competitions','squad','team-stats','news','match-details','match-videos','match-context','h2h','manual','modalidades','mercado','player-analysis','match-extra','venues','betano-odds','youtube','match-media'];
+const FILES=['fixtures','standings','standings-competitions','squad','team-stats','news','match-details','match-videos','match-context','h2h','manual','modalidades','mercado','player-analysis','match-extra','venues','betano-odds','youtube','match-media','player-photos'];
 const SPORTING_ID=9768;
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -77,7 +77,9 @@ const pAge=dob=>{if(!dob)return null;const d=new Date(dob),n=new Date();let a=n.
 const NAT={Portugal:'Portugal',Brazil:'Brasil',Spain:'Espanha',Uruguay:'Uruguai',Greece:'Grécia',Belgium:'Bélgica',Denmark:'Dinamarca',Sweden:'Suécia',Mozambique:'Moçambique','Ivory Coast':'Costa do Marfim',"Cote d'Ivoire":'Costa do Marfim',Senegal:'Senegal',Australia:'Austrália',Italy:'Itália',Colombia:'Colômbia',England:'Inglaterra',Morocco:'Marrocos',Argentina:'Argentina',Netherlands:'Países Baixos',Germany:'Alemanha',France:'França',Japan:'Japão',Georgia:'Geórgia','Guinea-Bissau':'Guiné-Bissau','Cape Verde':'Cabo Verde',Angola:'Angola',Mali:'Mali',Ghana:'Gana',Nigeria:'Nigéria',Algeria:'Argélia',Poland:'Polónia',Croatia:'Croácia',Serbia:'Sérvia',Norway:'Noruega',Switzerland:'Suíça',Austria:'Áustria',Mexico:'México',USA:'EUA',Canada:'Canadá',Venezuela:'Venezuela',Chile:'Chile',Paraguay:'Paraguai',Peru:'Peru',Ecuador:'Equador'};
 const natPT=v=>NAT[v]||v||'—';
 const playerHref=p=>'#/jogador/'+p.fotmob_id;
-const photoLo=p=>p?.photo||(p?.fotmob_id?`https://images.fotmob.com/image_resources/playerimages/${p.fotmob_id}.png`:'');
+const photoHD=fid=>{const h=D['player-photos']?.players?.[String(fid)];return h?`../assets/players-hd/${fid}.webp?v=${h.v}`:`https://images.fotmob.com/image_resources/playerimages/${fid}.png`};
+const photoSm=p=>p?.fotmob_id?`https://images.fotmob.com/image_resources/playerimages/${p.fotmob_id}.png`:(p?.photo||'');
+const photoLo=p=>p?.fotmob_id?photoHD(p.fotmob_id):(p?.photo||'');
 const photo=p=>(p&&IDX.market?.[String(p.fotmob_id)]?.portrait)||photoLo(p);
 
 /* ---- router ---- */
@@ -467,7 +469,7 @@ route('clube',()=>{
   <div class="grid3" style="margin-top:12px"><div class="panel kpi"><span>Jogadores</span><b class="num">${IDX.squad.length}</b></div><div class="panel kpi neon"><span>Valor total</span><b class="num" style="font-size:21px">${money(total)}</b></div><div class="panel kpi"><span>Idade média</span><b class="num">${ages.length?fmt1(ages.reduce((a,b)=>a+b,0)/ages.length):'—'}</b></div></div>
   <div class="chips" style="margin-top:12px">${[['pos','Por posição'],['nota','Nota'],['valor','Valor'],['minutos','Minutos']].map(([k,l])=>`<button class="chip ${sort===k?'on':''}" onclick="LS.set('squadSort','${k}');render()">${l}</button>`).join('')}</div>
   ${body}
-  ${D.squad?.coach?`<div class="month">Treinador</div><div class="panel pad" style="display:flex;gap:14px;align-items:center"><img src="https://images.fotmob.com/image_resources/playerimages/361759.png" alt="" style="width:60px;height:60px;border-radius:18px;object-fit:cover;background:#0b1712" onerror="this.remove()"><div><div style="font-weight:700;font-size:17px">${esc(D.squad.coach)}</div><div class="sub">Treinador principal</div></div></div>`:''}`;
+  ${D.squad?.coach?`<div class="month">Treinador</div><div class="panel pad" style="display:flex;gap:14px;align-items:center"><img src="${photoHD(361759)}" alt="" style="width:60px;height:60px;border-radius:18px;object-fit:cover;background:#0b1712" onerror="this.remove()"><div><div style="font-weight:700;font-size:17px">${esc(D.squad.coach)}</div><div class="sub">Treinador principal</div></div></div>`:''}`;
 });
 
 /* ---- Jogador ---- */
@@ -720,7 +722,7 @@ route('fan',()=>{
     body=!lm||!played.length?'<div class="panel empty">Sem dados do último jogo.</div>':`<div class="panel pad"><div class="kick">Último jogo</div><div style="font-weight:700;font-size:16px;margin-top:4px">${esc(lm.home?.name)} ${scoreOf(lm).join('–')} ${esc(lm.away?.name)}</div>
      <div class="grid2" style="margin-top:12px">${off?`<div class="panel kpi"><span style="color:var(--gold)">Oficial · Sporting</span><b style="font-size:16px">${esc(off.name)}</b></div>`:''}${top?`<div class="panel kpi"><span>Melhor nota FotMob</span><b style="font-size:16px">${esc(shortName(top.player?.name))} <span class="mono" style="color:var(--neon)">${fmt1(+top.statistics?.rating)}</span></b></div>`:''}</div></div>
      <div class="kick" style="margin:18px 0 10px">${my?'O teu voto':'Vota no teu homem do jogo'}</div>
-     <div style="display:grid;gap:8px">${played.map(p=>{const fid=String(p.player?.id),sp=IDX.pByFid[fid];return `<button class="vote ${my===fid?'on':''}" onclick="LS.set('motm.${lm.id}','${fid}');vibrate(20);render()"><img src="https://images.fotmob.com/image_resources/playerimages/${fid}.png" alt="" onerror="this.style.visibility='hidden'"><div style="flex:1;text-align:left"><b>${esc(p.player?.name)}</b><div class="mut" style="font-size:11px">${sp?POS_L[posGroup(sp.position)]:''}${p.statistics?.rating?' · nota '+fmt1(+p.statistics.rating):''}</div></div>${my===fid?'<span class="badge b-neon">O teu voto</span>':''}</button>`}).join('')}</div>`;
+     <div style="display:grid;gap:8px">${played.map(p=>{const fid=String(p.player?.id),sp=IDX.pByFid[fid];return `<button class="vote ${my===fid?'on':''}" onclick="LS.set('motm.${lm.id}','${fid}');vibrate(20);render()"><img src="${photoHD(fid)}" alt="" onerror="this.style.visibility='hidden'"><div style="flex:1;text-align:left"><b>${esc(p.player?.name)}</b><div class="mut" style="font-size:11px">${sp?POS_L[posGroup(sp.position)]:''}${p.statistics?.rating?' · nota '+fmt1(+p.statistics.rating):''}</div></div>${my===fid?'<span class="badge b-neon">O teu voto</span>':''}</button>`}).join('')}</div>`;
   }
   return `<div><div class="kick">Comunidade</div><div class="h1">Fan Zone</div></div>
   <div class="panel pad sec" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(120deg,rgba(29,242,160,.16),rgba(97,201,255,.06))"><div><span class="badge ${lvl[1]}">${lvl[0]}</span><div class="num" style="font-size:32px;font-weight:700;margin-top:6px">${total} <span class="mut" style="font-size:14px">pontos</span></div><div class="sub">${hist.length} palpites · ${exact} exatos</div></div><div style="font-size:46px;filter:drop-shadow(0 0 20px rgba(29,242,160,.5))">🦁</div></div>
@@ -839,7 +841,7 @@ document.addEventListener('click',e=>{const m=$('#floatMenu');if(m?.classList.co
 window.addEventListener('hashchange',()=>toggleFloat(false));
 
 /* ---- rostos ---- */
-const face=(p,size=34,ring=true)=>p?`<img class="face" src="${esc(photoLo(p))}" alt="" style="width:${size}px;height:${size}px${ring?'':';box-shadow:none'}" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${esc(photo(p))}'}else{this.style.visibility='hidden'}">`:'';
+const face=(p,size=34,ring=true)=>p?`<img class="face" src="${esc(size>64?photoLo(p):photoSm(p))}" alt="" style="width:${size}px;height:${size}px${ring?'':';box-shadow:none'}" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${esc(photo(p))}'}else{this.style.visibility='hidden'}">`:'';
 function playerByName(name){const n=norm(name);if(!n)return null;const last=n.split(' ').pop();return IDX.squad.find(p=>norm(p.name)===n)||IDX.squad.find(p=>{const q=norm(p.name).split(' ');return q[q.length-1]===last&&(q[0][0]===n[0])})||null}
 function playerByFid(id){return IDX.pByFid[String(id)]||null}
 const plink=(p,label)=>p?`<a class="plink" href="${playerHref(p)}">${label??esc(shortName(p.name))}</a>`:esc(label||'');
@@ -894,7 +896,7 @@ route('treinador',()=>{
   const ms=IDX.fx.filter(f=>finished(f)&&f.date>=COACH_START&&f.goals?.home!=null);const W=ms.filter(f=>resultOf(f)==='W').length,E=ms.filter(f=>resultOf(f)==='D').length,L=ms.length-W-E;
   const rows=COACH_HISTORY.map(r=>r.cur?{...r,matches:ms.length,wins:W,draws:E,losses:L}:r);
   const tot=rows.reduce((a,r)=>({m:a.m+r.matches,w:a.w+r.wins}),{m:0,w:0});
-  return `<a href="#/clube" class="link">← Plantel</a><section class="panel ph" style="margin-top:10px"><div class="art"></div><img class="photo" src="https://images.fotmob.com/image_resources/playerimages/361759.png" alt="" onerror="this.remove()"><div class="info"><span class="badge b-gold">Treinador</span><div class="h1" style="margin-top:10px">${esc(D.squad?.coach||'Paulo Fonseca')}</div><div class="facts"><div><span>Nacionalidade</span>Portugal</div><div><span>No Sporting desde</span>4 Nov 2026</div><div><span>Carreira</span><b style="color:var(--neon)">${tot.m} jogos · ${Math.round(tot.w/tot.m*100)}% vitórias</b></div></div></div></section>
+  return `<a href="#/clube" class="link">← Plantel</a><section class="panel ph" style="margin-top:10px"><div class="art"></div><img class="photo" src="${photoHD(361759)}" alt="" onerror="this.remove()"><div class="info"><span class="badge b-gold">Treinador</span><div class="h1" style="margin-top:10px">${esc(D.squad?.coach||'Paulo Fonseca')}</div><div class="facts"><div><span>Nacionalidade</span>Portugal</div><div><span>No Sporting desde</span>4 Nov 2026</div><div><span>Carreira</span><b style="color:var(--neon)">${tot.m} jogos · ${Math.round(tot.w/tot.m*100)}% vitórias</b></div></div></div></section>
   <div class="grid3 sec" style="margin-top:12px"><div class="panel kpi neon"><span>Vitórias</span><b class="num">${W}</b></div><div class="panel kpi"><span>Empates</span><b class="num" style="color:var(--gold)">${E}</b></div><div class="panel kpi"><span>Derrotas</span><b class="num" style="color:#ff8d98">${L}</b></div></div>
   <section class="sec"><div class="kick" style="margin-bottom:10px">Jogos no Sporting</div><div class="panel">${ms.slice().reverse().map(f=>`<div class="row-line">${matchRow(f)}</div>`).join('')||'<div class="empty">Ainda sem jogos.</div>'}</div></section>
   <section class="sec"><div class="kick" style="margin-bottom:10px">Carreira</div><div class="panel" style="overflow-x:auto"><table class="tbl"><tr><th style="text-align:left;padding-left:16px">Época</th><th style="text-align:left">Clube</th><th>J</th><th>V</th><th>E</th><th>D</th><th>%V</th></tr>${rows.map(r=>`<tr class="${r.cur?'us':''}"><td style="text-align:left;padding-left:16px" class="mono">${esc(r.season)}</td><td style="text-align:left">${esc(r.club)}</td><td>${r.matches}</td><td>${r.wins}</td><td>${r.draws}</td><td>${r.losses}</td><td>${r.matches?Math.round(r.wins/r.matches*100)+'%':'—'}</td></tr>`).join('')}</table></div></section>`;
@@ -1093,8 +1095,8 @@ function mediaBlock(f){
   const all=m.quotes||[];const nS=all.filter(q=>q.team==='sporting').length;
   if(!all.length&&!vids.length)return `<div class="panel empty">Ainda não há declarações nem vídeos deste jogo. As reações da conferência de imprensa e da flash interview aparecem aqui automaticamente à medida que são publicadas.</div>`;
   const opp=opp=>opp;
-  const qcard=q=>{const p=q.fid?playerByFid(q.fid):(q.team==='sporting'?playerByName(q.speaker):null);const coachImg=q.team==='sporting'&&q.role==='Treinador'?'https://images.fotmob.com/image_resources/playerimages/361759.png':'';
-    const av=p?`<img src="${esc(photoLo(p))}" alt="">`:coachImg?`<img src="${coachImg}" alt="">`:`<span>${esc(initials(q.speaker))}</span>`;
+  const qcard=q=>{const p=q.fid?playerByFid(q.fid):(q.team==='sporting'?playerByName(q.speaker):null);const coachImg=q.team==='sporting'&&q.role==='Treinador'?photoHD(361759):'';
+    const av=p?`<img src="${esc(photoSm(p))}" alt="">`:coachImg?`<img src="${coachImg}" alt="">`:`<span>${esc(initials(q.speaker))}</span>`;
     const art=NEWS_ALL.length?NEWS_ALL:newsItems();const ai=art.findIndex(n=>n.url===q.url);
     return `<article class="panel qcard ${q.team==='sporting'?'us':''}"><div class="qmark">“</div><p>${esc(q.text)}</p>
      <div class="qfoot"><${p?`a href="${playerHref(p)}"`:'div'} class="qwho"><div class="qav">${av}</div><div><b>${esc(q.speaker)}</b><small>${esc(q.role)} · ${q.team==='sporting'?'Sporting CP':esc((isHome(f)?f.away:f.home)?.name||'')}</small></div></${p?'a':'div'}>
