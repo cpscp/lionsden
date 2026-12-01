@@ -4294,11 +4294,13 @@ def fetch_news():
         if rival_led and "sporting" in title_blob:
             return False
 
-        if any(zz_norm(term) in blob for term in sporting_direct_terms):
+        # Palavras inteiras: "alcochete" não pode apanhar "Alcochetense",
+        # nem "leao" apanhar "Leonardo".
+        if any(re.search(r"(?<![a-z0-9])" + re.escape(zz_norm(term)) + r"(?![a-z0-9])", blob) for term in sporting_direct_terms):
             return True
 
         # Player/staff names in the headline are strong Sporting evidence.
-        if any(name and name in title_blob for name in sporting_names if len(name) >= 6):
+        if any(name and re.search(r"(?<![a-z0-9])" + re.escape(name) + r"(?![a-z0-9])", title_blob) for name in sporting_names if len(name) >= 6):
             return True
 
         sporting_section = bool(item.get("_sporting_context"))
