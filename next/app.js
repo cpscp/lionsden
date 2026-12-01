@@ -377,12 +377,33 @@ function pitchLineup(det,f){
    <div class="legend">${[L.away,L.home].map(t=>`<span><i style="background:${(t.id==SPORTING_ID||/sporting/i.test(t.name||''))?'var(--neon)':'#e8efeb'}"></i>${esc(t.name)} ${esc(t.formation||'')}</span>`).join('')}</div>`:'<div class="empty">Disposição tática indisponível; ver listas abaixo.</div>')+
   `<div class="grid2 sec" style="margin-top:16px"><div class="panel pad"><div class="kick">${esc(L.home.name)} · suplentes</div>${subs(L.home)||'<div class="mut">—</div>'}</div><div class="panel pad"><div class="kick">${esc(L.away.name)} · suplentes</div>${subs(L.away)||'<div class="mut">—</div>'}</div></div>`;
 }
+function h2hOppKey(f){
+  const ok=D.h2h?.fixture_opponent?.[String(f.id)];if(ok)return ok;
+  const n=String(opp(f)?.name||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase();
+  const map=[['benfica','benfica'],['porto','porto'],['braga','braga'],['guimar','vitoria-sc'],['vitoria sc','vitoria-sc'],['estoril','estoril'],['santa clara','santa-clara'],['estrela','estrela-amadora'],['casa pia','casa-pia'],['nacional','nacional'],['famalic','famalicao'],['moreirense','moreirense'],['gil vicente','gil-vicente'],['alverca','alverca'],['rio ave','rio-ave'],['arouca','arouca'],['maritimo','maritimo'],['academico','academico-viseu'],['viseu','academico-viseu']];
+  for(const [p,k] of map)if(n.includes(p))return k;return n.replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+}
 function h2hBlock(f){
-  const ctx=D.h2h?.fixtures?.[String(f.id)]?.matches||[];
-  if(!ctx.length)return '<div class="empty">Sem histórico de confrontos disponível.</div>';
-  let W=0,E=0,L=0;ctx.forEach(m=>{const us=/sporting/i.test(m.home)?m.home_score:m.away_score,th=/sporting/i.test(m.home)?m.away_score:m.home_score;if(us>th)W++;else if(us<th)L++;else E++});
-  return `<div class="grid3"><div class="panel kpi neon"><span>Vitórias</span><b>${W}</b></div><div class="panel kpi"><span>Empates</span><b style="color:var(--gold)">${E}</b></div><div class="panel kpi"><span>Derrotas</span><b style="color:#ff8d98">${L}</b></div></div>
-  <div class="panel pad" style="margin-top:12px">${ctx.slice(0,8).map(m=>`<div class="li"><span>${esc(m.home)} <b class="num">${m.home_score}–${m.away_score}</b> ${esc(m.away)}</span><small>${dayISO(m.date)}</small></div>`).join('')}</div>`;
+  const o=D.h2h?.opponents?.[h2hOppKey(f)];
+  const isSp=n=>/^sporting( cp|$| clube)/i.test(String(n||'').trim());
+  let a=o?.alltime,last=o?.last||[];
+  if(!a){ // fallback: dados antigos por jogo
+    const ctx=D.h2h?.fixtures?.[String(f.id)]?.matches||[];
+    if(!ctx.length)return '<div class="empty">Sem histórico de confrontos disponível.</div>';
+    a={j:0,w:0,d:0,l:0,gf:null,ga:null,complete:false};ctx.forEach(m=>{const us=isSp(m.home)?m.home_score:m.away_score,th=isSp(m.home)?m.away_score:m.home_score;a.j++;if(us>th)a.w++;else if(us<th)a.l++;else a.d++});last=ctx;
+  }
+  const pct=v=>a.j?Math.round(v/a.j*100):0;
+  const name=esc(opp(f)?.name||'');
+  const src=a.complete?`Histórico oficial de todas as competições · ${esc(a.source||'')}${a.as_of?` até ${dayISO(a.as_of)}`:''}${a.added?` + ${a.added} jogo${a.added>1?'s':''} seguinte${a.added>1?'s':''}`:''}`:'Registo parcial · jogos oficiais disponíveis nas fontes (FotMob)';
+  const rows=last.slice(0,7).map(m=>{const sh=isSp(m.home),us=sh?m.home_score:m.away_score,th=sh?m.away_score:m.home_score,r=us>th?'V':us<th?'D':'E';
+    return `<div class="h2h-row"><span class="h2h-r ${r}">${r}</span><div class="h2h-m"><span>${esc(m.home)} <b class="num">${m.home_score}–${m.away_score}</b> ${esc(m.away)}</span><small>${dayISO(m.date)}${m.competition?' · '+esc(m.competition):''}</small></div></div>`}).join('');
+  return `<div class="panel pad h2h-all">
+    <div class="h2h-head"><span>Histórico de sempre</span><b class="num">${a.j}</b><small>jogos vs ${name}</small></div>
+    <div class="grid3"><div class="kpi neon"><span>Vitórias</span><b>${a.w}</b><small>${pct(a.w)}%</small></div><div class="kpi"><span>Empates</span><b style="color:var(--gold)">${a.d}</b><small>${pct(a.d)}%</small></div><div class="kpi"><span>Derrotas</span><b style="color:#ff8d98">${a.l}</b><small>${pct(a.l)}%</small></div></div>
+    <div class="h2h-bar"><i style="width:${pct(a.w)}%;background:var(--neon,#00d26a)"></i><i style="width:${pct(a.d)}%;background:var(--gold)"></i><i style="width:${pct(a.l)}%;background:#ff8d98"></i></div>
+    ${a.gf!=null&&a.ga!=null?`<div class="h2h-goals"><span>Golos</span><b class="num">${a.gf} – ${a.ga}</b></div>`:''}
+    <p class="h2h-src">${src}</p></div>
+  ${rows?`<div class="sec-h" style="margin:18px 2px 10px"><span class="kick">Últimos ${Math.min(7,last.length)} confrontos</span></div><div class="panel pad">${rows}</div>`:''}`;
 }
 let MC_TAB={};
 route('jogo',id=>{

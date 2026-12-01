@@ -6501,7 +6501,7 @@ def _zz_xray_for_fixture(f):
             summary = [hw, dw, aw, len(rows)]
     if not rows and summary is None:
         raise RuntimeError(f"ZeroZero H2H page parsed without history data: {home} / {away}")
-    return rows[:4], summary
+    return rows[:12], summary
 
 
 _fotmob_team_matches_cache = None
@@ -6699,7 +6699,7 @@ def fetch_zerozero_h2h(upcoming):
             except Exception as e:
                 print("H2H FotMob failed:", home, "vs", away, e)
 
-        return key, rows[:4], summary[:3] if isinstance(summary, list) else summary, source
+        return key, rows[:12], summary[:3] if isinstance(summary, list) else summary, source
 
     # Four concurrent pairs keeps the collector fast without triggering source rate limits.
     collected = {}
@@ -6716,7 +6716,7 @@ def fetch_zerozero_h2h(upcoming):
         key = tuple(sorted((zz_norm(home), zz_norm(away))))
         rows, summary, source = collected.get(key, ([], None, "unavailable"))
         result[fid] = {
-            "matches": rows[:4],
+            "matches": rows[:12],
             "summary": summary,
             "source": source,
             "source_ok": source != "unavailable",
@@ -6796,7 +6796,7 @@ def _sofa_h2h_from_event(event_id, f):
             else: aw+=1
         summary=[hw,dw,aw]
     rows.sort(key=lambda x:x.get("date") or "",reverse=True)
-    return rows[:4],summary
+    return rows[:12],summary
 
 def _sofa_h2h_for_fixture(f):
     """SofaScore H2H using the event customId when available, with numeric-id fallback."""

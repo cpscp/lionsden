@@ -129,7 +129,7 @@ def build_entry(f, p):
     if s is None:
         return None
     return {
-        "matches": matches[:4],
+        "matches": matches[:12],
         "home_wins": int(s[0]),
         "draws": int(s[1]),
         "away_wins": int(s[2]),
@@ -175,12 +175,145 @@ missing = [fid for fid in required if not out.get(fid, {}).get("history_found")]
 if missing:
     raise RuntimeError(f"Critical H2H missing for fixture IDs: {', '.join(missing)}")
 
+# ---- Histórico de sempre (media kits Liga Portugal / zerozero + Lusa) + jogos posteriores ----
+import re as _re, unicodedata as _ud
+def opp_key(name):
+    n = _ud.normalize("NFKD", str(name or "")).encode("ascii", "ignore").decode().lower()
+    for pat, key in (("benfica", "benfica"), ("porto", "porto"), ("braga", "braga"), ("guimar", "vitoria-sc"),
+                     ("vitoria sc", "vitoria-sc"), ("estoril", "estoril"), ("santa clara", "santa-clara"),
+                     ("estrela", "estrela-amadora"), ("casa pia", "casa-pia"), ("nacional", "nacional"),
+                     ("famalic", "famalicao"), ("moreirense", "moreirense"), ("gil vicente", "gil-vicente"),
+                     ("alverca", "alverca"), ("rio ave", "rio-ave"), ("arouca", "arouca"), ("maritimo", "maritimo"),
+                     ("academico", "academico-viseu"), ("viseu", "academico-viseu"), ("tondela", "tondela"),
+                     ("man city", "manchester-city"), ("manchester city", "manchester-city"), ("man united", "manchester-united"),
+                     ("man utd", "manchester-united"), ("manchester united", "manchester-united"), ("nottm", "nottingham-forest"),
+                     ("nottingham", "nottingham-forest"), ("atletico", "atletico-madrid"), ("shakhtar", "shakhtar-donetsk")):
+        if pat in n:
+            return key
+    return _re.sub(r"[^a-z0-9]+", "-", n).strip("-")
+
+def is_sp(name):
+    n = str(name or "").strip().lower()
+    return n in ("sporting", "sporting cp", "sporting clube de portugal") or n.startswith("sporting cp")
+
+ROUND = r"(J\d+|QF|MF|SF|F|1/8|1/4|1/2|\dE|R\d+)"
+def clean_comp(c):
+    c = str(c or "").strip()
+    if _re.fullmatch(ROUND, c):
+        return ""
+    c = _re.sub(r"^" + ROUND + r"\s+", "", c)
+    c = _re.sub(r"\s+\d{2}/\d{2}$|\s+\d{4}/\d{2,4}$", "", c)
+    return {"Taca de Portugal": "Taça de Portugal", "League Cup": "Taça da Liga", "Allianz Cup": "Taça da Liga",
+            "Taça Portugal": "Taça de Portugal", "Primeira Liga": "Liga Portugal", "Liga Portugal Betclic": "Liga Portugal",
+            "LP Betclic": "Liga Portugal"}.get(c, c)
+
+def row_of(m):
+    d = str(m.get("date") or "")[:10]
+    hs, as_ = m.get("home_score"), m.get("away_score")
+    if not d or hs is None or as_ is None or not (is_sp(m.get("home")) or is_sp(m.get("away"))):
+        return None
+    comp = clean_comp(m.get("competition"))
+    if _re.search(r"friendl|amig", comp, _re.I):
+        return None
+    return {"date": d, "home": m.get("home"), "away": m.get("away"), "home_score": int(hs), "away_score": int(as_), "competition": comp}
+
+manual = safe_existing("manual.json") or {}
+kits = safe_existing("h2h-kits.json") or {}
+bases = {}
+for k, v in kits.items():
+    if isinstance(v, dict) and v.get("as_of") and v.get("j"):
+        bases[k] = dict(v, label="Media kit Liga Portugal (dados zerozero)", url=v.get("source"))
+for k, v in (manual.get("h2h_alltime") or {}).items():
+    if k not in bases or str(v.get("as_of")) > str(bases[k].get("as_of")):
+        bases[k] = dict(v, last=bases.get(k, {}).get("last", []))
+
+pool = {}
+def add_rows(key, rows, prefer=False):
+    for m in rows or []:
+        r = row_of(m)
+        if r:
+            slot = pool.setdefault(key, {})
+            if prefer or r["date"] not in slot:
+                slot[r["date"]] = r  # 1 jogo por dia por adversário
+
+for f in fixtures:
+    h, a = (f.get("home") or {}).get("name"), (f.get("away") or {}).get("name")
+    if not (is_sp(h) or is_sp(a)):
+        continue
+    key = opp_key(a if is_sp(h) else h)
+    add_rows(key, (out.get(str(f.get("id"))) or {}).get("matches"))
+for fid, e in out.items():
+    ms = e.get("matches") or []
+    if ms:
+        other = ms[0].get("away") if is_sp(ms[0].get("home")) else ms[0].get("home")
+        add_rows(opp_key(other), ms)
+for k, b in bases.items():
+    add_rows(k, b.get("last"))
+for f in fixtures:  # resultados oficiais desta época têm prioridade
+    h, a = (f.get("home") or {}).get("name"), (f.get("away") or {}).get("name")
+    g = f.get("goals") or {}
+    if (is_sp(h) or is_sp(a)) and (f.get("status") or {}).get("short") == "finished" and g.get("home") is not None:
+        add_rows(opp_key(a if is_sp(h) else h), [{"date": f.get("kickoff_date"), "home": h, "away": a,
+                 "home_score": g.get("home"), "away_score": g.get("away"),
+                 "competition": (f.get("competition") or {}).get("name")}], prefer=True)
+
+summaries = {}
+for f in fixtures:
+    h, a = (f.get("home") or {}).get("name"), (f.get("away") or {}).get("name")
+    e = out.get(str(f.get("id"))) or {}
+    if not (is_sp(h) or is_sp(a)) or not e.get("total"):
+        continue
+    hw, dw, aw = int(e.get("home_wins") or 0), int(e.get("draws") or 0), int(e.get("away_wins") or 0)
+    trip = (hw, dw, aw) if is_sp(h) else (aw, dw, hw)
+    key = opp_key(a if is_sp(h) else h)
+    if sum(trip) > sum(summaries.get(key, (0, 0, 0))):
+        summaries[key] = trip
+
+def tally(rows):
+    w = d = l = gf = ga = 0
+    for r in rows:
+        us, th = (r["home_score"], r["away_score"]) if is_sp(r["home"]) else (r["away_score"], r["home_score"])
+        gf += us; ga += th
+        if us > th: w += 1
+        elif us < th: l += 1
+        else: d += 1
+    return w, d, l, gf, ga
+
+opponents = {}
+for key in set(pool) | set(bases):
+    rows = sorted(pool.get(key, {}).values(), key=lambda r: r["date"], reverse=True)
+    b = bases.get(key)
+    if b:
+        after = [r for r in rows if r["date"] >= str(b["as_of"])]
+        w, d, l, gf, ga = tally(after)
+        rec = {"j": b["j"] + len(after), "w": b["w"] + w, "d": b["d"] + d, "l": b["l"] + l,
+               "gf": b["gf"] + gf if b.get("gf") is not None else None,
+               "ga": b["ga"] + ga if b.get("ga") is not None else None,
+               "complete": True, "as_of": b["as_of"], "added": len(after),
+               "source": b.get("label"), "source_url": b.get("url")}
+    else:
+        w, d, l, gf, ga = tally(rows)
+        rec = {"j": len(rows), "w": w, "d": d, "l": l, "gf": gf, "ga": ga, "complete": False,
+               "source": "Jogos oficiais registados (FotMob)"}
+        best = summaries.get(key)
+        if best and sum(best) > len(rows):
+            rec.update({"j": sum(best), "w": best[0], "d": best[1], "l": best[2], "gf": None, "ga": None})
+    opponents[key] = {"alltime": rec, "last": rows[:7]}
+
+fixture_opp = {}
+for f in fixtures:
+    h, a = (f.get("home") or {}).get("name"), (f.get("away") or {}).get("name")
+    if is_sp(h) or is_sp(a):
+        fixture_opp[str(f.get("id"))] = opp_key(a if is_sp(h) else h)
+
 history_count = sum(1 for f in upcoming if out.get(str(f["id"]), {}).get("history_found"))
 payload = {
     "_updated_at": datetime.now(timezone.utc).isoformat(),
     "fixtures": out,
     "source": "ZeroZero all-competitions H2H with SofaScore/FotMob fallback + non-destructive cache",
-    "scope": "All upcoming Sporting CP fixtures; latest 4 meetings across all competitions.",
+    "scope": "All upcoming Sporting CP fixtures; latest meetings across all competitions + all-time record per opponent.",
+    "opponents": opponents,
+    "fixture_opponent": fixture_opp,
     "checked_fixtures": len(upcoming),
     "enriched_fixtures": history_count,
 }

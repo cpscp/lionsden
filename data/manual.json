@@ -134,5 +134,51 @@
     "gil-vicente": "Sporting_CP_Gil_Vicente_FC_Jornada_32_c90da021f1.pdf",
     "alverca": "Sporting_CP_FC_Alverca_Jornada_10_0ee9378e7b.pdf",
     "benfica": "SL_Benfica_Sporting_CP_Jornada_33_cccda28b48.pdf"
+  },
+  "h2h_alltime": {
+    "benfica": {
+      "as_of": "2026-04-19",
+      "j": 328,
+      "w": 116,
+      "d": 72,
+      "l": 140,
+      "gf": 499,
+      "ga": 551,
+      "label": "Lusa (dados históricos do dérbi)",
+      "url": "https://www.flashscore.pt/noticias/futebol-liga-portugal-betclic-sporting-benfica-encarnados-somam-mais-24-triunfos-em-328-derbis/UTRwPUD8/"
+    },
+    "porto": {
+      "as_of": "2026-04-22",
+      "j": 256,
+      "w": 87,
+      "d": 75,
+      "l": 94,
+      "gf": 358,
+      "ga": 343,
+      "label": "Lusa (dados históricos do clássico)",
+      "url": "https://www.dnoticias.pt/2026/4/21/489070-fc-porto-com-vantagem-de-sete-vitorias-sobre-o-sporting/"
+    },
+    "rio-ave": {
+      "as_of": "2024-08-09",
+      "j": 68,
+      "w": 42,
+      "d": 17,
+      "l": 9,
+      "gf": 132,
+      "ga": 62,
+      "label": "Media kit Liga Portugal (dados zerozero)",
+      "url": "https://ligaportugal.pt/media/51436/sporting-cp-rio-ave-fc-jornada-1.pdf"
+    },
+    "arouca": {
+      "as_of": "2024-09-13",
+      "j": 17,
+      "w": 15,
+      "d": 1,
+      "l": 1,
+      "gf": 36,
+      "ga": 10,
+      "label": "Media kit Liga Portugal (dados zerozero)",
+      "url": "https://ligaportugal.pt/media/52677/fc-arouca-sporting-cp-jornada-5.pdf"
+    }
   }
 }
