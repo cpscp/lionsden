@@ -1,0 +1,20 @@
+name: tmp-probe
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get -qq install -y librsvg2-bin >/dev/null 2>&1
+          mkdir -p assets/crests/override
+          for lang in en it pt; do
+            curl -sS -A "LionsDen/1.0 (fan app)" "https://$lang.wikipedia.org/w/api.php?action=query&titles=AS_Roma&prop=pageimages&piprop=original&format=json&redirects=1" | python3 -c "import json,sys;d=json.load(sys.stdin);[print(p.get('original',{}).get('source')) for p in d['query']['pages'].values()]"
+          done > urls.txt
+          cat urls.txt
+          i=0; for u in $(sort -u urls.txt | grep http); do i=$((i+1)); ext="${u##*.}"; curl -sSL -A "LionsDen/1.0 (fan app)" "$u" -o "c$i.$ext"; if [ "$ext" = "svg" ]; then rsvg-convert -h 512 "c$i.$ext" -o "assets/crests/override/roma-$i.png"; else cp "c$i.$ext" "assets/crests/override/roma-$i.$ext"; fi; done
+          ls -la assets/crests/override
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add assets/crests/override && git commit -m "tmp: candidatos emblema Roma" && git pull --rebase -q && git push
