@@ -906,7 +906,7 @@ function venueBlock(f,det){
   return `<div class="panel pad"><div class="li"><span class="mut">Estádio</span><b>${esc(name)}${city?' · '+esc(city):''}</b></div>${f.transmission?`<div class="li"><span class="mut">Transmissão</span><b>${esc(f.transmission)}</b></div>`:''}${det?.event?.referee?.name?`<div class="li"><span class="mut">Árbitro</span><b>${esc(det.event.referee.name)}</b></div>`:''}${det?.event?.attendance?`<div class="li"><span class="mut">Assistência</span><b>${Number(det.event.attendance).toLocaleString('pt-PT')}</b></div>`:''}</div>
   ${q?`<div class="panel sec" style="margin-top:12px;overflow:hidden"><iframe title="Mapa" src="https://www.google.com/maps?q=${encodeURIComponent(q)}&z=15&output=embed" style="width:100%;height:260px;border:0;display:block;filter:saturate(.8)" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
   <div class="grid2" style="margin-top:10px"><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}">🧭 Direções</a><a class="btn ghost" target="_blank" rel="noopener" href="https://waze.com/ul?q=${encodeURIComponent(q)}&navigate=yes">Waze ↗</a></div>`:''}
-  ${!finished(f)?`<div class="grid2" style="margin-top:10px"><button class="btn" onclick="addCal('${f.id}')">📅 Adicionar (.ics)</button><a class="btn ghost" href="${gcalUrl(f)}" target="_blank" rel="noopener">Google Calendar ↗</a></div>`:''}`;
+`;
 }
 
 /* ---- Estádio ---- */

@@ -2795,11 +2795,19 @@ def fetch_modalidades():
             rows = [r for r in (_mod_result_row(g, key, label, cid) for g in games) if r and str(r["date"]) >= MOD_SEASON_START]
             rows.sort(key=lambda r: r["date"], reverse=True)
             sp["results"] = rows[:20]
-            if not sp["fixtures"]:
-                fx, _ = _s365_games("/games/fixtures/", cid)
-                for g in fx[:20]:
-                    hc, ac = g.get("homeCompetitor") or {}, g.get("awayCompetitor") or {}
-                    home = hc.get("id") == cid
+            # Junta sempre os jogos da 365scores (inclui competições europeias que o
+            # calendário do Sporting.pt às vezes omite), sem duplicar jogos já listados.
+            fx, _ = _s365_games("/games/fixtures/", cid)
+            for g in fx[:20]:
+                hc, ac = g.get("homeCompetitor") or {}, g.get("awayCompetitor") or {}
+                home = hc.get("id") == cid
+                try:
+                    gts = datetime.fromisoformat(str(g.get("startTime")).replace("Z", "+00:00")).timestamp()
+                except Exception:
+                    continue
+                if any(abs(datetime.fromisoformat(str(f["date"]).replace("Z", "+00:00")).timestamp() - gts) < 20 * 3600 for f in sp["fixtures"] if f.get("date")):
+                    continue
+                if True:
                     sp["fixtures"].append({
                         "sport": key, "sport_label": label, "date": g.get("startTime"),
                         "competition": _mod_comp(g.get("competitionDisplayName")),
