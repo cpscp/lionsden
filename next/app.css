@@ -711,3 +711,7 @@ kbd{font-family:var(--f-m);font-size:10px;color:var(--mut);border:1px solid var(
 .hf-leg{display:flex;gap:16px;margin-top:14px;font-size:10.5px;color:var(--mut)}
 .hf-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .hf-leg i.c{background:var(--neon)}.hf-leg i.f{background:#6f8079}
+
+.src-li{align-items:center;gap:14px}
+.src-li>div{flex:1;min-width:0}
+.src-li .link{flex:none;white-space:nowrap;max-width:45%;overflow:hidden;text-overflow:ellipsis}
