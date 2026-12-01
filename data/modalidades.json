@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-01T20:39:53.288298+00:00",
+  "_updated_at": "2026-12-01T20:44:14.668409+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -1098,6 +1098,7 @@
         {
           "competition": "Liga dos Campeões",
           "stage": "Grupo II · Fase Principal",
+          "note": "Pontos só desta fase, sem os transitados da fase de grupos.",
           "table": {
             "competition": "Liga dos Campeões",
             "rows": [
@@ -1891,6 +1892,7 @@
         {
           "competition": "Liga dos Campeões",
           "stage": "",
+          "note": "",
           "table": null,
           "games": [
             {
@@ -2732,6 +2734,7 @@
         {
           "competition": "FIBA Europe Cup",
           "stage": "Grupo C",
+          "note": "",
           "table": {
             "competition": "FIBA Europe Cup",
             "rows": [
@@ -3404,6 +3407,7 @@
         {
           "competition": "CEV Cup",
           "stage": "1/32 de final",
+          "note": "",
           "table": null,
           "games": [
             {
@@ -3430,6 +3434,7 @@
         {
           "competition": "Liga dos Campeões",
           "stage": "2.ª ronda",
+          "note": "",
           "table": null,
           "games": [
             {
@@ -3458,7 +3463,7 @@
           "last": "2026-11-11T19:30:00+00:00"
         }
       ],
-      "news_count": 19
+      "news_count": 20
     },
     {
       "key": "voleibol-feminino",
@@ -3479,7 +3484,7 @@
         {
           "sport": "voleibol-feminino",
           "sport_label": "Voleibol Feminino",
-          "date": "2026-12-08T16:00:00+00:00",
+          "date": "2026-12-08T17:00:00+00:00",
           "competition": "Liga Solverde.Pt",
           "opponent": "Castelo da Maia GC",
           "home_away": "fora",
@@ -3563,7 +3568,7 @@
         {
           "sport": "voleibol-feminino",
           "sport_label": "Voleibol Feminino",
-          "date": "2027-01-31T16:00:00+00:00",
+          "date": "2027-01-31T17:00:00+00:00",
           "competition": "Liga Solverde.Pt",
           "opponent": "SL Benfica",
           "home_away": "fora",
@@ -3587,7 +3592,7 @@
         {
           "sport": "voleibol-feminino",
           "sport_label": "Voleibol Feminino",
-          "date": "2027-02-14T16:00:00+00:00",
+          "date": "2027-02-14T18:30:00+00:00",
           "competition": "Liga Solverde.Pt",
           "opponent": "Vitoria SC",
           "home_away": "casa",
@@ -3928,591 +3933,8 @@
         {
           "competition": "Taça Challenge",
           "stage": "1/32 de final",
-          "table": {
-            "competition": "CEV Challenge Cup",
-            "rows": [
-              {
-                "pos": 4,
-                "team": "USC Munster",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 5,
-                "team": "Le Cannet",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 6,
-                "team": "Corona Brasov",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 7,
-                "team": "AO Thiras",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 8,
-                "team": "Volley Düdingen",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 9,
-                "team": "Zeleznicar Lajkovac",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 10,
-                "team": "Vallefoglia",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 11,
-                "team": "LKS Lodz",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 12,
-                "team": "Aras Kargo",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 13,
-                "team": "VK Slovan Bratislava",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 14,
-                "team": "OK Budućnost",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 15,
-                "team": "OK Janta Volej",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 16,
-                "team": "VK Lvi Praha",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 17,
-                "team": "Dinamo Zagreb",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 18,
-                "team": "Olympiada Neapolis",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 19,
-                "team": "Apollo 8",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 20,
-                "team": "Levski Sofia",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 21,
-                "team": "SL Benfica",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 22,
-                "team": "Sudosa Assen",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 23,
-                "team": "Selmy Brno",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 24,
-                "team": "VA UNIZA Zilina",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 25,
-                "team": "Maccabi XT Haifa",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 26,
-                "team": "Holte IF",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 27,
-                "team": "Tenerife La Laguna",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 28,
-                "team": "Pfeffingen",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 29,
-                "team": "Ok Marina Kastela",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 30,
-                "team": "Panathinaikos",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 31,
-                "team": "CSM Bucuresti",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 32,
-                "team": "Kanti Schaffhausen",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 33,
-                "team": "UTE Budapest",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 34,
-                "team": "Avarca de Menorca",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 35,
-                "team": "Kaunas",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 36,
-                "team": "Sporting CP",
-                "sporting": true,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 37,
-                "team": "Charleroi Volley",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 38,
-                "team": "Bevo Roeselare",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 39,
-                "team": "OK ORT Novo Sarajevo",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 40,
-                "team": "Pfeifer Kuusamo",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 41,
-                "team": "VF-Montagnes",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 42,
-                "team": "Maccabi Ashdod",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 43,
-                "team": "Zaon Kifisias",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 44,
-                "team": "Rabotnicki Skopje",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 45,
-                "team": "Draisma Dynamo",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 46,
-                "team": "TIF Viking",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 47,
-                "team": "S.C. Braga",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 48,
-                "team": "VK Prostejov",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 49,
-                "team": "Gen-I Volley",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 50,
-                "team": "Sliedrecht",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 51,
-                "team": "AEK Athens",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 52,
-                "team": "Brabo Antwerp",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 53,
-                "team": "Førde",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 54,
-                "team": "ASV Elite",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 55,
-                "team": "DH Volley Baku",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 56,
-                "team": "CS Gym Volley",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 57,
-                "team": "ŽOK Borac",
-                "sporting": false,
-                "played": 0,
-                "won": 0,
-                "drawn": 0,
-                "lost": 0,
-                "points": 0.0
-              },
-              {
-                "pos": 1,
-                "team": "Olympiakos",
-                "sporting": false,
-                "played": 3,
-                "won": 3,
-                "drawn": 0,
-                "lost": 0,
-                "points": 9.0
-              },
-              {
-                "pos": 2,
-                "team": "Cska Sofia",
-                "sporting": false,
-                "played": 3,
-                "won": 2,
-                "drawn": 0,
-                "lost": 1,
-                "points": 6.0
-              },
-              {
-                "pos": 3,
-                "team": "Kv Drita Gjilan",
-                "sporting": false,
-                "played": 3,
-                "won": 1,
-                "drawn": 0,
-                "lost": 2,
-                "points": 3.0
-              },
-              {
-                "pos": 4,
-                "team": "Nakovski Volley",
-                "sporting": false,
-                "played": 3,
-                "won": 0,
-                "drawn": 0,
-                "lost": 3,
-                "points": 0.0
-              }
-            ]
-          },
+          "note": "",
+          "table": null,
           "games": [
             {
               "date": "2026-11-03T19:30:00+00:00",
@@ -4576,6 +3998,16 @@
       "published": "2026-12-01T12:00:00Z",
       "sport": "hoquei-em-patins",
       "sport_label": "Hóquei em Patins",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "De vitória em vitória",
+      "summary": "Leões do voleibol superiores à Ala de Nun'Álvares (3-1)",
+      "url": "https://sporting.pt/noticias/de-vitoria-em-vitoria",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796157447073-IISA0769-2.webp",
+      "published": "2026-12-01T12:00:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
       "source": "Sporting.pt"
     },
     {
@@ -5756,16 +5188,6 @@
       "published": "2026-11-06T12:00:00Z",
       "sport": "basquetebol",
       "sport_label": "Basquetebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Bilhetes para a EHF Champions League disponíveis no dia 11 de Novembro",
-      "summary": "Sporting CP recebe o Dínamo Burucesti no dia 19/11 às 19h45",
-      "url": "https://sporting.pt/noticias/bilhetes-para-a-ehf-champions-league-disponiveis-no-dia-11-de-novembro",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1793984540289-20261015_6.jpg.webp",
-      "published": "2026-11-06T12:00:00Z",
-      "sport": "andebol",
-      "sport_label": "Andebol",
       "source": "Sporting.pt"
     }
   ],
