@@ -1235,7 +1235,7 @@ function honoursBlock(tro){
   const total=list.reduce((n,x)=>n+x.seasons.length,0);
   return `<div class="sec"><div class="sec-h"><span class="kick">Palmarés no Sporting</span><span class="mut" style="font-size:12px">${total} ${total===1?'título':'títulos'}</span></div>
    <div class="panel hon">${list.map(x=>{const art=TROPHY_ART[x.name],n=x.seasons.length;
-     return `<div class="hon-i"><div class="hon-top"><b class="hon-n">${n}</b>${art?`<img src="../assets/trophies/${art[0]}.webp?v=3" alt="" loading="lazy">`:'<span class="hon-ph">🏆</span>'}</div>
+     return `<div class="hon-i"><div class="hon-top"><b class="hon-n">${n}</b>${art?`<img src="../assets/trophies/${art[0]}.webp?v=4" alt="" loading="lazy">`:'<span class="hon-ph">🏆</span>'}</div>
       <div class="hon-l">${esc(art?(n>1?art[1]:art[2]):(TROPH[x.name]||x.name))}</div>
       <div class="hon-s">${x.seasons.map(s=>s.replace(/^(\d{4})\/\d{2}(\d{2})$/,'$1/$2')).join(' · ')}</div></div>`}).join('')}</div></div>`;
 }
