@@ -7,7 +7,21 @@
       "source": "Sporting CP"
     }
   },
-  "modalidades_fixtures": [],
+  "modalidades_fixtures": [
+    {
+      "sport": "andebol",
+      "date": "2026-12-03T19:45:00Z",
+      "competition": "Liga dos Campeões EHF - Grupo II - Fase Principal · Jornada 3",
+      "opponent": "FC Barcelona",
+      "home_away": "casa",
+      "venue": "Pavilhão João Rocha",
+      "labels": [
+        "Sporting TV"
+      ],
+      "tickets": null,
+      "_fonte": "portal.fpa.pt (EHF Champions League: Invencibilidade leonina termina em Magdeburg)"
+    }
+  ],
   "cup_pending": [
     {
       "competition": "taca-portugal",
