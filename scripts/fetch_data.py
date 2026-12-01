@@ -2508,9 +2508,70 @@ def _mod_result_row(g, key, label, cid):
     }
 
 
-def _mod_standings(comp_id, cid):
+EURO_COMPS = [(r"fiba europe cup", "FIBA Europe Cup"), (r"champions league basketball|basketball champions", "Basketball Champions League"),
+              (r"challenge", "Taça Challenge"), (r"cev cup|taca cev", "CEV Cup"), (r"european league|liga europeia", "Liga Europeia"),
+              (r"european cup|taca europeia", "Taça Europeia"), (r"world skate|wse cup|taca wse", "Taça WSE"),
+              (r"uefa futsal|futsal champions", "UEFA Futsal Champions League"), (r"liga dos campeoes|champions", "Liga dos Campeões")]
+
+
+def _euro_comp(name):
+    """Nome canónico de uma competição europeia, ou None (provas nacionais, supertaças, particulares)."""
+    n = zz_norm(name or "")
+    if not n or re.search(r"super ?(cup|copa|taca)|friendl|amigav|particular", n):
+        return None
+    for pat, label in EURO_COMPS:
+        if re.search(pat, n):
+            return label
+    return None
+
+
+def _euro_stage(name):
+    """Fase/jornada a partir do nome da competição (ex.: 'Grupo II - Fase Principal · Jornada 3')."""
+    n = clean(name or "")
+    parts = [x.strip() for x in re.split(r"\s+·\s+|\s+-\s+|,\s+", n)[1:] if x.strip()]
+    return " · ".join(parts)
+
+
+def _build_europe(sp, now):
+    """Agrupa os jogos europeus (resultados + calendário) por competição, com a classificação
+    da fase atual quando a fonte a fornece. Nada é calculado além do que as fontes dão."""
+    comps = {}
+    for r in sp.get("results") or []:
+        cn = _euro_comp(r.get("competition"))
+        if not cn:
+            continue
+        comps.setdefault(cn, []).append({"date": r.get("date"), "stage": _euro_stage(r.get("competition")),
+                                         "home": r.get("home"), "away": r.get("away"), "home_score": r.get("home_score"),
+                                         "away_score": r.get("away_score"), "sporting_home": r.get("sporting_home"),
+                                         "outcome": r.get("outcome"), "played": True})
+    for f in sp.get("fixtures") or []:
+        cn = _euro_comp(f.get("competition"))
+        if not cn:
+            continue
+        home = f.get("home_away") == "casa"
+        comps.setdefault(cn, []).append({"date": f.get("date"), "stage": _euro_stage(f.get("competition")),
+                                         "home": "Sporting CP" if home else f.get("opponent"),
+                                         "away": f.get("opponent") if home else "Sporting CP",
+                                         "sporting_home": home, "venue": f.get("venue") or "", "played": False})
+    tables = sp.pop("_euro_tables", {}) or {}
+    out = []
+    for cn, games in comps.items():
+        games.sort(key=lambda g: str(g.get("date")))
+        stage = next((g["stage"] for g in reversed(games) if g["played"] and g["stage"]), "") or \
+            next((g["stage"] for g in games if g["stage"]), "")
+        stage = re.sub(r"\s*(·\s*)?Jornada\s+\d+", "", stage).strip(" ·")
+        out.append({"competition": cn, "stage": stage, "table": tables.get(cn), "games": games,
+                    "last": max((str(g.get("date")) for g in games), default="")})
+    out.sort(key=lambda c: c["last"], reverse=True)
+    if out:
+        sp["europe"] = out
+
+
+def _mod_standings(comp_id, cid, latest=False):
     data = s365_get("/standings/", {"competitions": comp_id}) or {}
-    st = (data.get("standings") or [{}])[0]
+    stages = data.get("standings") or [{}]
+    mine = [x for x in stages if any((r.get("competitor") or {}).get("id") == cid for r in (x.get("rows") or []))]
+    st = (mine or stages)[-1] if latest else stages[0]
     rows = []
     raw_rows = st.get("rows") or []
     my_group = next((r.get("groupNum") for r in raw_rows if (r.get("competitor") or {}).get("id") == cid), None)
@@ -2814,6 +2875,18 @@ def fetch_modalidades():
                         "opponent": _mod_team((ac if home else hc).get("name")), "home_away": "casa" if home else "fora",
                         "venue": "", "labels": [], "tickets": None, "source": "365scores",
                     })
+            euro_ids = {}
+            for r in rows:
+                cn = _euro_comp(r.get("competition"))
+                if cn and r.get("competition_id") and cn not in euro_ids:
+                    euro_ids[cn] = r["competition_id"]
+            for cn, comp_id in euro_ids.items():
+                try:
+                    tb = _mod_standings(comp_id, cid, latest=True)
+                    if tb and any(x.get("sporting") for x in tb["rows"]) and len(tb["rows"]) > 2:
+                        sp.setdefault("_euro_tables", {})[cn] = tb
+                except Exception as e:
+                    print("Modalidades: classificação europeia indisponível:", key, cn, e)
             domestic = [r for r in rows if not re.search(r"champions|campe|cup|ta[cç]a|ehf|fiba|cev|europe|euro|challenge", r["competition"] or "", re.I)]
             if domestic:
                 try:
@@ -2865,6 +2938,9 @@ def fetch_modalidades():
     news.sort(key=lambda x: str(x.get("published") or ""), reverse=True)
     for n in news:
         sport(n["sport"], n["sport_label"])
+
+    for sp in sports.values():
+        _build_europe(sp, now)
 
     ordered = []
     order = [k for k, _, _ in MOD_SPORTS]
