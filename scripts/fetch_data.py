@@ -2560,7 +2560,8 @@ def _build_europe(sp, now):
         stage = next((g["stage"] for g in reversed(games) if g["played"] and g["stage"]), "") or \
             next((g["stage"] for g in games if g["stage"]), "")
         stage = re.sub(r"\s*(·\s*)?Jornada\s+\d+", "", stage).strip(" ·")
-        out.append({"competition": cn, "stage": stage, "table": tables.get(cn), "games": games,
+        note = "Pontos só desta fase, sem os transitados da fase de grupos." if tables.get(cn) and re.search(r"fase principal|main round", stage, re.I) else ""
+        out.append({"competition": cn, "stage": stage, "note": note, "table": tables.get(cn), "games": games,
                     "last": max((str(g.get("date")) for g in games), default="")})
     out.sort(key=lambda c: c["last"], reverse=True)
     if out:
@@ -2883,7 +2884,9 @@ def fetch_modalidades():
             for cn, comp_id in euro_ids.items():
                 try:
                     tb = _mod_standings(comp_id, cid, latest=True)
-                    if tb and any(x.get("sporting") for x in tb["rows"]) and len(tb["rows"]) > 2:
+                    me = next((x for x in (tb or {}).get("rows") or [] if x.get("sporting")), None)
+                    # Só tabelas de grupo verdadeiras (eliminatórias da 365scores vêm como listas gigantes a zeros)
+                    if tb and me and (me.get("played") or 0) > 0 and 2 < len(tb["rows"]) <= 16:
                         sp.setdefault("_euro_tables", {})[cn] = tb
                 except Exception as e:
                     print("Modalidades: classificação europeia indisponível:", key, cn, e)
