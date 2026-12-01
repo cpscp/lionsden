@@ -432,7 +432,7 @@ route('jogo',id=>{
   const li=liveInfo(f),[h,a]=scoreOf(f),done=finished(f)&&!li.live,upcoming=!done&&!li.live;
   const tabs=upcoming?[['pre','Antevisão'],['h2h','Confrontos'],['info','Local e TV']]:[['resumo','Resumo'],['media','Media'],['passaporte','Passaporte'],['momentum','Momentum'],['remates','Remates'],['onzes','Onzes'],['stats','Estatísticas'],['h2h','Confrontos'],['info','Local']];
   const t=MC_TAB[id]&&tabs.some(x=>x[0]===MC_TAB[id])?MC_TAB[id]:tabs[0][0];
-  const ref=det?.event?.referee?.name||'';const venue=det?.event?.venue?.name||f.venue?.name||'';
+  const _rf=f.referee&&!String(f.referee).startsWith('{')?f.referee:'';const ref=det?.event?.referee?.name||_rf||'';const venue=det?.event?.venue?.name||f.venue?.name||'';
   const motm=(D.manual?.man_of_the_match||{})[String(id)];
   const vid=(D['match-videos']?.videos||[]).find(v=>String(v.match_id)===String(id));
   let body='';
@@ -458,7 +458,7 @@ route('jogo',id=>{
   <section class="panel mc-head" style="margin-top:10px">
     <div style="display:flex;justify-content:center;gap:8px;align-items:center">${compBadge(f.competition?.name)}${roundBadge(f)}</div>
     <div class="vs"><div class="t">${crest(f.home,'xl')}<span>${esc(f.home?.name)}</span></div><div class="mid">${upcoming?`<div class="mono" style="font-size:28px;font-weight:700">${hhmm(f.date)}</div>`:`<div class="score num">${h??0}<span class="sep">:</span>${a??0}</div>`}${li.live?`<div class="minute">● ${esc(li.min||'AO VIVO')}</div>`:done?'<div class="mut" style="font-size:11px;margin-top:6px">FINAL</div>':''}</div><div class="t">${crest(f.away,'xl')}<span>${esc(f.away?.name)}</span></div></div>
-    <div class="hero-meta"><span>${IC.cal}${dShort(f.date)} · ${hhmm(f.date)}</span>${f.transmission?`<span>${IC.tv}${esc(f.transmission)}</span>`:''}${venue?`<span>${IC.pin}${esc(venue)}</span>`:''}${ref?`<span>${IC.whistle}${esc(shortName(ref))}</span>`:''}</div>
+    <div class="hero-meta"><span>${IC.cal}${dShort(f.date)} · ${hhmm(f.date)}</span>${f.transmission?`<span>${IC.tv}${esc(f.transmission)}</span>`:upcoming?`<span class="mut">${IC.tv}Canal por confirmar</span>`:''}${venue?`<span>${IC.pin}${esc(venue)}</span>`:''}${ref?`<span>${IC.whistle}${esc(shortName(ref))}</span>`:upcoming?`<span class="mut">${IC.whistle}Árbitro por nomear</span>`:''}</div>
   </section>
   <div class="tabs">${tabs.map(([k,l])=>`<button class="${k===t?'on':''}" onclick="MC_TAB['${id}']='${k}';render()">${l}</button>`).join('')}</div>
   ${body}${matchInfoExtras(f,upcoming)}`;

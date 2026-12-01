@@ -845,7 +845,9 @@ def fetch_fotmob_core():
             facts = _first_dict(content, "matchFacts")
             info = _first_dict(facts, "infoBox")
             referee = info.get("Referee") or info.get("referee")
-            if referee:
+            if isinstance(referee, dict):  # páginas públicas da FotMob: {"text": nome, ...}
+                referee = referee.get("text") or referee.get("name") or ""
+            if referee and str(referee).strip():
                 f["referee"] = clean(referee)
             venue = f.get("venue") or {}
             for key, value in {
@@ -7404,6 +7406,15 @@ def fetch_live_updates():
             })
 
 
+def _sane_referee(v):
+    if isinstance(v, dict):
+        v = v.get("text") or v.get("name") or ""
+    v = str(v or "").strip()
+    if not v or v.startswith("{"):
+        return None
+    return v
+
+
 def enrich_fixture_transmissions():
     """Fetch exact TV channels for Sporting first-team fixtures.
 
@@ -7460,6 +7471,12 @@ def enrich_fixture_transmissions():
     }
 
     changed = False
+    manual_tv = (safe_existing("manual.json") or {}).get("transmissions") or {}
+    for f in fixtures:
+        ref = _sane_referee(f.get("referee"))
+        if ref != f.get("referee"):
+            f["referee"] = ref
+            changed = True
     for f in fixtures:
         date_key = clean(f.get("kickoff_date"))
         home = (f.get("home") or {}).get("name") or ""
@@ -7468,7 +7485,7 @@ def enrich_fixture_transmissions():
 
         channel = exact_ucl_channel(home, away, date_key) if "champions" in competition or "uefachampionsleague" in competition else ""
         if not channel:
-            channel = confirmed.get(date_key, "")
+            channel = manual_tv.get(str(f.get("id"))) or manual_tv.get(date_key) or confirmed.get(date_key, "")
 
         if channel and f.get("transmission") != channel:
             f["transmission"] = channel
