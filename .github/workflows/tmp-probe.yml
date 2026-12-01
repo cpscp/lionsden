@@ -10,7 +10,10 @@ jobs:
       - run: |
           A="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"
           mkdir -p assets/crests/cand
-          for u in https://www.dezeen.com/2025/06/09/as-roma-logo-rebrand-2025/ https://www.footyheadlines.com/2025/01/roma-to-change-logo.html https://football-italia.net/roma-reveal-new-club-crest-2025-26/; do
-            curl -sSL -A "$A" "$u" -o p.html -w "== $u %{http_code}\n"
-            grep -oiE 'https?://[^"'"'"' ]+\.(png|jpg|jpeg|webp)' p.html | grep -iE 'roma|logo|crest' | sort -u | head -12
-          done
+          B=https://blogger.googleusercontent.com/img/b/R29vZ2xl
+          curl -sSL -A "$A" "$B/AVvXsEgCP3Y_yBnJnrWQUTzq_kI2IRkdR41q6zezNYGAC6NWLpEd8mMZPhgpnwXsmDqKIDu8ccs9U0hjiM5bnP_skDCXj526LasCNLa3BULti29GOYMYOZ3bY4azSbo58AZBuV28hSfGCX1_LRrfLuS4Q0XKt2Pr1QX40EP3dysxTaBqAqhcqdV0KW2xCrZtXOAS/s1600/roma-new-logo%20%281%29.jpg" -o assets/crests/cand/n1.jpg
+          curl -sSL -A "$A" "$B/AVvXsEgyFviOB-r2a34VZ1qpIpsVWiPxEDQzBeSx1wO6PL-WZ1qRQozgOmK0R9QK7KbBn4e2EyRXKQORZrFEUjjWFup4Kg206lYPkoWbxc3-x0PdynI3WMKB_kMGJiypa0uMOu1tCgzimJ8XO58ZtNpdrgGLryIxHk3gCVUs717yTm2vEEYUEsb1I_04fWWQy2NI/s1600/roma-new-logo%20%282%29.jpg" -o assets/crests/cand/n2.jpg
+          curl -sSL -A "$A" "$B/AVvXsEgw_0jJtI6rZ-t6M-AYI9zF8N70_Cmv1yl0zn8GzPd2_3PCdif0Wj8wx3eG2uh4sxOCwdRlP8u6sk26gGRtTvztc5-s7DmyX27vjQ1iwRYzB8YMQvHigpsY2_jicpFlnGYzi6i-4UG-3qWtLVawjWpSOynes8p6awHDoKb4s0nGVVSKq9e3jVPJzmLxDeIV/s1600/roma-new-logo%20%283%29.jpg" -o assets/crests/cand/n3.jpg
+          file assets/crests/cand/*
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A assets/crests && git commit -m "tmp: candidatos" && git pull --rebase -q && git push
