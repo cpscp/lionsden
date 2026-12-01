@@ -21,7 +21,7 @@ const ago=ts=>{const s=Date.now()/1000-ts;if(s<60)return 'agora';if(s<3600)retur
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const shortName=n=>{const p=String(n||'').trim().split(/\s+/);return p.length<=2?p.join(' '):p[0]+' '+p[p.length-1]};
 const initials=n=>String(n||'').split(/\s+/).map(w=>w[0]).join('').slice(0,3).toUpperCase();
-const crestUrl=t=>t?.crest||(t?.id?`https://images.fotmob.com/image_resources/logo/teamlogo/${t.id}.png`:'');
+const crestUrl=t=>{const o=t?.id&&D.manual?.crest_overrides?.[String(t.id)];return o?'../'+o:(t?.crest||(t?.id?`https://images.fotmob.com/image_resources/logo/teamlogo/${t.id}.png`:''))};
 const crest=(t,cls='')=>{const u=crestUrl(t);return u?`<img class="crest ${cls}" src="${esc(u)}" alt="${esc(t?.name||'')}" loading="lazy" onerror="this.outerHTML='<span class=&quot;crest ${cls} crest-fb&quot;>${esc(initials(t?.name))}</span>'">`:`<span class="crest ${cls} crest-fb">${esc(initials(t?.name))}</span>`};
 const vibrate=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch{}};
 
