@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-01T03:02:41.268150+00:00",
+  "_updated_at": "2026-12-01T11:54:48.018384+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -2900,7 +2900,7 @@
           }
         ]
       },
-      "news_count": 18
+      "news_count": 19
     },
     {
       "key": "voleibol-feminino",
@@ -3394,6 +3394,16 @@
     }
   ],
   "news": [
+    {
+      "title": "Benfica vai reforçar o plantel de voleibol ainda este inverno",
+      "summary": "Águias querem dar mais luta a Sporting",
+      "url": "https://www.record.pt/modalidades/voleibol/detalhe/benfica-vao-reforcar-o-plantel-de-voleibol-ainda-este-inverno?ref=Modalidades_DestaquesPrincipais",
+      "image": "https://cdn.record.pt/images/2026-11/img_1200x721uu2026-11-30-17-59-46-2478628.png",
+      "published": "2026-12-01T08:35:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Record"
+    },
     {
       "title": "3.ª edição do torneio de Natal de hóquei do Sporting CP juntou centenas em Sacavém",
       "summary": "105 crianças e jovens da formação do hóquei Leoninos apadrinhados pelos craques do plantel principal, em jogos muito animados",
@@ -4582,16 +4592,6 @@
       "published": "2026-11-05T12:00:00Z",
       "sport": "atletismo",
       "sport_label": "Atletismo",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Garra das Leoas no palco europeu merecia mais",
-      "summary": "Recuperação morreu na ‘negra’ e confirmou adeus à CEV Challenge Cup",
-      "url": "https://sporting.pt/noticias/garra-das-leoas-no-palco-europeu-merecia-mais",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1793821559126-SM2_4721.webp",
-      "published": "2026-11-04T12:00:00Z",
-      "sport": "voleibol-feminino",
-      "sport_label": "Voleibol Feminino",
       "source": "Sporting.pt"
     }
   ],
