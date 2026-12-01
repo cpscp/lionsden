@@ -8,11 +8,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          sudo apt-get -qq install -y librsvg2-bin >/dev/null 2>&1
-          mkdir -p assets/crests/override
-          curl -sSL -A "Mozilla/5.0" "https://assets.asroma.com/prod/assets/romalogo.a3468a14c24c646533aa6388117cbbcd.svg" -o r.svg
-          head -c 300 r.svg; echo
-          rsvg-convert -h 512 -a r.svg -o assets/crests/override/8686.png && file assets/crests/override/8686.png
-          cp r.svg assets/crests/override/8686.svg
-          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add -A assets/crests && git commit -m "tmp: emblema oficial Roma" && git pull --rebase -q && git push
+          A="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"
+          mkdir -p assets/crests/cand
+          for u in https://www.dezeen.com/2025/06/09/as-roma-logo-rebrand-2025/ https://www.footyheadlines.com/2025/01/roma-to-change-logo.html https://football-italia.net/roma-reveal-new-club-crest-2025-26/; do
+            curl -sSL -A "$A" "$u" -o p.html -w "== $u %{http_code}\n"
+            grep -oiE 'https?://[^"'"'"' ]+\.(png|jpg|jpeg|webp)' p.html | grep -iE 'roma|logo|crest' | sort -u | head -12
+          done
