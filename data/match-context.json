@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-11-30T20:53:06.978758+00:00",
+  "_updated_at": "2026-12-01T02:42:08.076813+00:00",
   "fixtures": {
     "5887698": {
       "home": {
@@ -100,7 +100,7 @@
           }
         ],
         "table": {
-          "position": 15,
+          "position": 16,
           "played": 11,
           "points": 8,
           "name": "Marítimo"
@@ -150,7 +150,7 @@
         "away_wins": 6,
         "total": 34
       },
-      "updated_at": "2026-11-30T20:53:06.618615+00:00"
+      "updated_at": "2026-12-01T02:42:03.970308+00:00"
     },
     "6106275": {
       "home": {
@@ -283,7 +283,7 @@
         "away_wins": 2,
         "total": 2
       },
-      "updated_at": "2026-11-30T20:53:06.634422+00:00"
+      "updated_at": "2026-12-01T02:42:03.993584+00:00"
     },
     "5887702": {
       "home": {
@@ -434,7 +434,7 @@
         "away_wins": 19,
         "total": 25
       },
-      "updated_at": "2026-11-30T20:53:06.648447+00:00"
+      "updated_at": "2026-12-01T02:42:04.018771+00:00"
     },
     "6739522": {
       "home": {
@@ -543,7 +543,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-30T20:53:06.662025+00:00"
+      "updated_at": "2026-12-01T02:42:04.040815+00:00"
     },
     "5887716": {
       "home": {
@@ -694,21 +694,13 @@
         "away_wins": 5,
         "total": 24
       },
-      "updated_at": "2026-11-30T20:53:06.675659+00:00"
+      "updated_at": "2026-12-01T02:42:04.064451+00:00"
     },
     "5887724": {
       "home": {
         "id": 9772,
         "name": "Benfica",
         "form": [
-          {
-            "result": "W",
-            "score": "1 - 0",
-            "date": "2026-11-02T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Alverca",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "3 - 1",
@@ -740,12 +732,20 @@
             "competition": "Europa League",
             "opponent": "Viktoria Plzeň",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "4 - 0",
+            "date": "2026-11-30T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Famalicão",
+            "match_id": null
           }
         ],
         "table": {
           "position": 2,
-          "played": 11,
-          "points": 28,
+          "played": 12,
+          "points": 31,
           "name": "Benfica"
         }
       },
@@ -845,7 +845,7 @@
         "away_wins": 13,
         "total": 46
       },
-      "updated_at": "2026-11-30T20:53:06.690481+00:00"
+      "updated_at": "2026-12-01T02:42:04.090091+00:00"
     },
     "5887734": {
       "home": {
@@ -996,7 +996,7 @@
         "away_wins": 2,
         "total": 17
       },
-      "updated_at": "2026-11-30T20:53:06.704221+00:00"
+      "updated_at": "2026-12-01T02:42:04.112318+00:00"
     },
     "5985969": {
       "home": {
@@ -1056,14 +1056,6 @@
         "name": "Famalicão",
         "form": [
           {
-            "result": "L",
-            "score": "1 - 0",
-            "date": "2026-10-18T18:30:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "Paredes",
-            "match_id": null
-          },
-          {
             "result": "W",
             "score": "0 - 4",
             "date": "2026-10-25T18:00:00.000Z",
@@ -1093,6 +1085,14 @@
             "date": "2026-11-06T20:45:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Arouca",
+            "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "4 - 0",
+            "date": "2026-11-30T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Benfica",
             "match_id": null
           }
         ],
@@ -1147,7 +1147,7 @@
         "away_wins": 2,
         "total": 18
       },
-      "updated_at": "2026-11-30T20:53:06.718946+00:00"
+      "updated_at": "2026-12-01T02:42:04.137519+00:00"
     },
     "5887735": {
       "home": {
@@ -1298,7 +1298,7 @@
         "away_wins": 0,
         "total": 7
       },
-      "updated_at": "2026-11-30T20:53:06.733206+00:00"
+      "updated_at": "2026-12-01T02:42:04.317752+00:00"
     },
     "6106278": {
       "home": {
@@ -1431,7 +1431,7 @@
         "away_wins": 2,
         "total": 2
       },
-      "updated_at": "2026-11-30T20:53:06.747227+00:00"
+      "updated_at": "2026-12-01T02:42:04.493450+00:00"
     },
     "5887752": {
       "home": {
@@ -1582,7 +1582,7 @@
         "away_wins": 22,
         "total": 36
       },
-      "updated_at": "2026-11-30T20:53:06.763284+00:00"
+      "updated_at": "2026-12-01T02:42:04.708221+00:00"
     },
     "6106255": {
       "home": {
@@ -1733,7 +1733,7 @@
         "away_wins": 3,
         "total": 6
       },
-      "updated_at": "2026-11-30T20:53:06.776523+00:00"
+      "updated_at": "2026-12-01T02:42:05.502117+00:00"
     },
     "5887760": {
       "home": {
@@ -1847,7 +1847,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-30T20:53:06.790667+00:00"
+      "updated_at": "2026-12-01T02:42:05.687180+00:00"
     },
     "5887769": {
       "home": {
@@ -1961,7 +1961,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-30T20:53:06.805439+00:00"
+      "updated_at": "2026-12-01T02:42:05.866978+00:00"
     },
     "5887778": {
       "home": {
@@ -2075,7 +2075,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-30T20:53:06.818002+00:00"
+      "updated_at": "2026-12-01T02:42:06.233101+00:00"
     },
     "5887784": {
       "home": {
@@ -2135,14 +2135,6 @@
         "name": "Famalicão",
         "form": [
           {
-            "result": "L",
-            "score": "1 - 0",
-            "date": "2026-10-18T18:30:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "Paredes",
-            "match_id": null
-          },
-          {
             "result": "W",
             "score": "0 - 4",
             "date": "2026-10-25T18:00:00.000Z",
@@ -2173,11 +2165,19 @@
             "competition": "Liga Portugal",
             "opponent": "Arouca",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "4 - 0",
+            "date": "2026-11-30T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Benfica",
+            "match_id": null
           }
         ],
         "table": {
           "position": 11,
-          "played": 11,
+          "played": 12,
           "points": 13,
           "name": "Famalicão"
         }
@@ -2189,7 +2189,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-30T20:53:06.831205+00:00"
+      "updated_at": "2026-12-01T02:42:06.431450+00:00"
     },
     "5887796": {
       "home": {
@@ -2303,7 +2303,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-30T20:53:06.844275+00:00"
+      "updated_at": "2026-12-01T02:42:06.622038+00:00"
     },
     "5887800": {
       "home": {
@@ -2363,14 +2363,6 @@
         "name": "Braga",
         "form": [
           {
-            "result": "W",
-            "score": "3 - 0",
-            "date": "2026-11-01T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Famalicão",
-            "match_id": null
-          },
-          {
             "result": "D",
             "score": "0 - 0",
             "date": "2026-11-05T17:45:00.000Z",
@@ -2401,12 +2393,20 @@
             "competition": "Conference League",
             "opponent": "KuPS",
             "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "1 - 1",
+            "date": "2026-11-30T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Casa Pia AC",
+            "match_id": null
           }
         ],
         "table": {
           "position": 8,
-          "played": 11,
-          "points": 17,
+          "played": 12,
+          "points": 18,
           "name": "Braga"
         }
       },
@@ -2417,7 +2417,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-30T20:53:06.858942+00:00"
+      "updated_at": "2026-12-01T02:42:06.812217+00:00"
     },
     "5887814": {
       "home": {
@@ -2531,7 +2531,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-30T20:53:06.871538+00:00"
+      "updated_at": "2026-12-01T02:42:07.008909+00:00"
     },
     "5887819": {
       "home": {
@@ -2592,14 +2592,6 @@
         "form": [
           {
             "result": "W",
-            "score": "0 - 1",
-            "date": "2026-10-18T14:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "Alpendorada",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "0 - 2",
             "date": "2026-10-24T14:30:00.000Z",
             "competition": "Liga Portugal",
@@ -2629,12 +2621,20 @@
             "competition": "Taca de Portugal",
             "opponent": "Atlético",
             "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "1 - 1",
+            "date": "2026-11-30T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Braga",
+            "match_id": null
           }
         ],
         "table": {
-          "position": 16,
-          "played": 11,
-          "points": 8,
+          "position": 15,
+          "played": 12,
+          "points": 9,
           "name": "Casa Pia AC"
         }
       },
@@ -2645,7 +2645,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-30T20:53:06.884988+00:00"
+      "updated_at": "2026-12-01T02:42:07.196961+00:00"
     },
     "5887832": {
       "home": {
@@ -2759,7 +2759,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-30T20:53:06.898832+00:00"
+      "updated_at": "2026-12-01T02:42:07.619119+00:00"
     },
     "5887840": {
       "home": {
@@ -2873,7 +2873,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-30T20:53:06.913351+00:00"
+      "updated_at": "2026-12-01T02:42:07.790740+00:00"
     },
     "5887851": {
       "home": {
@@ -2922,7 +2922,7 @@
           }
         ],
         "table": {
-          "position": 15,
+          "position": 16,
           "played": 11,
           "points": 8,
           "name": "Marítimo"
@@ -2987,7 +2987,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-30T20:53:06.926682+00:00"
+      "updated_at": "2026-12-01T02:42:07.980003+00:00"
     },
     "5887855": {
       "home": {
@@ -3101,7 +3101,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-30T20:53:06.940159+00:00"
+      "updated_at": "2026-12-01T02:42:08.002812+00:00"
     },
     "5887869": {
       "home": {
@@ -3215,7 +3215,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-30T20:53:06.952896+00:00"
+      "updated_at": "2026-12-01T02:42:08.026638+00:00"
     },
     "5887877": {
       "home": {
@@ -3276,14 +3276,6 @@
         "form": [
           {
             "result": "W",
-            "score": "1 - 0",
-            "date": "2026-11-02T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Alverca",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "3 - 1",
             "date": "2026-11-05T20:00:00.000Z",
             "competition": "Europa League",
@@ -3313,12 +3305,20 @@
             "competition": "Europa League",
             "opponent": "Viktoria Plzeň",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "4 - 0",
+            "date": "2026-11-30T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Famalicão",
+            "match_id": null
           }
         ],
         "table": {
           "position": 2,
-          "played": 11,
-          "points": 28,
+          "played": 12,
+          "points": 31,
           "name": "Benfica"
         }
       },
@@ -3329,7 +3329,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-30T20:53:06.965748+00:00"
+      "updated_at": "2026-12-01T02:42:08.055245+00:00"
     },
     "5887887": {
       "home": {
@@ -3443,7 +3443,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-11-30T20:53:06.978747+00:00"
+      "updated_at": "2026-12-01T02:42:08.076797+00:00"
     }
   },
   "source": "FotMob · current standings · team form · match H2H",
