@@ -831,17 +831,48 @@ function pickXI(i){
 }
 function setXI(i,fid){const st=LS.get('xi',{f:'4-3-3',p:[]});st.p=st.p.map(x=>x===fid?null:x);st.p[i]=fid;LS.set('xi',st);closeSheet();vibrate(15);render()}
 async function exportXI(){
+  toast('<b>A preparar a imagem…</b>','',1200);
   const st=LS.get('xi',{f:'4-3-3',p:[]}),fm=FORMS[st.f];const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
-  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#06140e');g.addColorStop(1,'#030907');x.fillStyle=g;x.fillRect(0,0,W,H);
-  const px=60,py=200,pw=W-120,ph=H-300;for(let i=0;i<10;i++){x.fillStyle=i%2?'#0b3322':'#0d3a27';x.fillRect(px,py+i*ph/10,pw,ph/10)}
-  x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=3;x.strokeRect(px,py,pw,ph);x.beginPath();x.moveTo(px,py+ph/2);x.lineTo(px+pw,py+ph/2);x.stroke();x.beginPath();x.arc(W/2,py+ph/2,90,0,7);x.stroke();
-  x.fillStyle='#1df2a0';x.font='700 54px Inter, sans-serif';x.fillText('O MEU ONZE',px,110);x.fillStyle='#b9d4c8';x.font='500 30px Inter, sans-serif';x.fillText("Sporting CP · "+st.f+" · Lion's Den Next",px,160);
-  fm.forEach(([sx,sy],i)=>{const p=IDX.pByFid[st.p[i]];const cx=px+sx/100*pw,cy=py+sy/100*ph;x.beginPath();x.arc(cx,cy,42,0,7);x.fillStyle=p?'#1df2a0':'rgba(0,0,0,.4)';x.fill();
-    x.fillStyle='#03140d';x.font='700 30px Inter, sans-serif';x.textAlign='center';x.fillText(p?String(p.shirtNumber??''):'?',cx,cy+11);
-    x.fillStyle='#fff';x.font='700 26px Inter, sans-serif';x.fillText(p?shortName(p.name).split(' ').pop():'',cx,cy+78);x.textAlign='left'});
-  const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],'onze-ideal.png',{type:'image/png'});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'O meu onze do Sporting'});return}catch{}}
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='onze-ideal.png';a.click();
+  const SANS='Inter, system-ui, sans-serif';
+  try{await Promise.all([document.fonts.load('900 80px Inter'),document.fonts.load('700 26px Inter')])}catch{}
+  const img=src=>new Promise(r=>{if(!src)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+  const localPhoto=p=>{const h=D['player-photos']?.players?.[String(p?.fotmob_id)];return h?`${NB}../assets/players-hd/${p.fotmob_id}.webp?v=${h.v}`:null};
+  const players=fm.map((_,i)=>IDX.pByFid[st.p[i]]||null);
+  const [logo,...faces]=await Promise.all([img(NB+'logo.svg'),...players.map(p=>img(localPhoto(p)))]);
+  // fundo: verde escuro + riscas do Sporting muito suaves + feixes de luz
+  const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#071a12');bg.addColorStop(1,'#020806');x.fillStyle=bg;x.fillRect(0,0,W,H);
+  x.save();x.globalAlpha=.05;x.fillStyle='#fff';for(let y=0;y<H;y+=90)x.fillRect(0,y,W,45);x.restore();
+  x.save();x.globalCompositeOperation='lighter';[[W*.15,-.35],[W*.85,.35]].forEach(([sx,ang])=>{x.save();x.translate(sx,-40);x.rotate(ang);const lg=x.createLinearGradient(0,0,0,H*.9);lg.addColorStop(0,'rgba(29,242,160,.22)');lg.addColorStop(1,'rgba(29,242,160,0)');x.fillStyle=lg;x.beginPath();x.moveTo(-40,0);x.lineTo(40,0);x.lineTo(260,H*.9);x.lineTo(-260,H*.9);x.closePath();x.fill();x.restore()});x.restore();
+  // cabeçalho
+  x.textAlign='left';x.fillStyle='#fff';x.font=`900 84px ${SANS}`;x.fillText('O MEU',60,128);x.fillStyle='#1df2a0';x.shadowColor='rgba(29,242,160,.55)';x.shadowBlur=30;x.fillText('ONZE',60+x.measureText('O MEU ').width,128);x.shadowBlur=0;
+  x.fillStyle='rgba(255,255,255,.7)';x.font=`600 28px ${SANS}`;x.fillText(`Sporting CP  ·  ${st.f}`,62,176);
+  if(logo){x.drawImage(logo,W-60-96,62,96,96)}
+  // relvado em perspetiva
+  const top=230,bot=H-110,tw=.72,P=(sx,sy)=>{const t=sy/100,y=top+(bot-top)*t,k=tw+(1-tw)*t,hw=(W-120)/2*k;return [W/2+(sx/100-.5)*2*hw,y,k]};
+  const quad=(y0,y1,fill)=>{const [l0,a0]=P(0,y0),[r0]=P(100,y0),[l1,a1]=P(0,y1),[r1]=P(100,y1);x.beginPath();x.moveTo(l0,a0);x.lineTo(r0,a0);x.lineTo(r1,a1);x.lineTo(l1,a1);x.closePath();x.fillStyle=fill;x.fill()};
+  for(let i=0;i<10;i++)quad(i*10,(i+1)*10,i%2?'#0d3b27':'#0f442d');
+  const vg=x.createLinearGradient(0,top,0,bot);vg.addColorStop(0,'rgba(2,8,6,.55)');vg.addColorStop(.35,'rgba(2,8,6,0)');vg.addColorStop(1,'rgba(2,8,6,.35)');quad(0,100,vg);
+  x.strokeStyle='rgba(255,255,255,.28)';x.lineWidth=3;const line=pts=>{x.beginPath();pts.forEach(([a,b],i)=>{const [X,Y]=P(a,b);i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke()};
+  line([[0,0],[100,0],[100,100],[0,100],[0,0]]);line([[0,50],[100,50]]);line([[30,100],[30,84],[70,84],[70,100]]);line([[30,0],[30,16],[70,16],[70,0]]);
+  {const [cx,cy,k]=P(50,50);x.beginPath();x.ellipse(cx,cy,95*k,70*k,0,0,7);x.stroke()}
+  // jogadores (de trás para a frente, para as fotos de baixo ficarem por cima)
+  const order=fm.map((v,i)=>i).sort((a,b)=>fm[a][1]-fm[b][1]);
+  for(const i of order){const [sx,sy]=fm[i],p=players[i],[cx,cy,k]=P(sx,sy),R=58*(.86+.14*k);
+    x.save();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=24;x.shadowOffsetY=10;x.beginPath();x.arc(cx,cy,R+5,0,7);x.fillStyle=p?'#1df2a0':'rgba(255,255,255,.2)';x.fill();x.restore();
+    x.save();x.beginPath();x.arc(cx,cy,R,0,7);x.clip();const rg=x.createRadialGradient(cx,cy-R*.3,R*.2,cx,cy,R);rg.addColorStop(0,'#1b5a3e');rg.addColorStop(1,'#0a2418');x.fillStyle=rg;x.fillRect(cx-R,cy-R,2*R,2*R);
+    const f=faces[i];if(f){const s=2.05*R;x.drawImage(f,cx-s/2,cy-R*.92,s,s)}else if(p){x.fillStyle='#1df2a0';x.font=`900 ${R*.8}px ${SANS}`;x.textAlign='center';x.fillText(String(p.shirtNumber??''),cx,cy+R*.28)}x.restore();
+    if(p){// número
+      const bx=cx+R*.72,by=cy+R*.62;x.beginPath();x.arc(bx,by,20,0,7);x.fillStyle='#04140d';x.fill();x.lineWidth=3;x.strokeStyle='#1df2a0';x.stroke();x.fillStyle='#1df2a0';x.font=`800 20px ${SANS}`;x.textAlign='center';x.fillText(String(p.shirtNumber??''),bx,by+7);
+      // nome
+      const nm=shortName(p.name).split(' ').pop().toUpperCase();x.font=`800 22px ${SANS}`;const tw2=x.measureText(nm).width+28,ny=cy+R+16;
+      x.fillStyle='rgba(3,12,8,.82)';x.beginPath();x.roundRect(cx-tw2/2,ny,tw2,36,18);x.fill();x.strokeStyle='rgba(29,242,160,.45)';x.lineWidth=2;x.stroke();
+      x.fillStyle='#fff';x.fillText(nm,cx,ny+25)}
+    x.textAlign='left'}
+  // rodapé
+  x.fillStyle='rgba(255,255,255,.55)';x.font=`600 24px ${SANS}`;x.textAlign='left';x.fillText("Lion's Den",60,H-46);x.textAlign='right';x.fillText('lionsdenscp.web.app',W-60,H-46);x.textAlign='left';
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],'o-meu-onze.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'O meu onze do Sporting'});return}catch(e){if(e&&e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='o-meu-onze.png';a.click();
 }
 
 
