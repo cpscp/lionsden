@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-01T20:10:27.540691+00:00",
+  "_updated_at": "2026-12-01T20:33:07.391457+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -449,6 +449,20 @@
       "key": "andebol",
       "label": "Andebol",
       "fixtures": [
+        {
+          "sport": "andebol",
+          "sport_label": "Andebol",
+          "date": "2026-12-03T19:45:00Z",
+          "competition": "Liga dos Campeões EHF - Grupo II - Fase Principal · Jornada 3",
+          "opponent": "FC Barcelona",
+          "home_away": "casa",
+          "venue": "Pavilhão João Rocha",
+          "labels": [
+            "Sporting TV"
+          ],
+          "tickets": null,
+          "source": "manual"
+        },
         {
           "sport": "andebol",
           "sport_label": "Andebol",
@@ -1666,6 +1680,18 @@
         {
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
+          "date": "2026-12-05T15:00:00+00:00",
+          "competition": "Liga Portuguesa · Fase regular",
+          "opponent": "FC Porto",
+          "home_away": "casa",
+          "venue": "",
+          "labels": [],
+          "tickets": null,
+          "source": "365scores"
+        },
+        {
+          "sport": "basquetebol",
+          "sport_label": "Basquetebol",
           "date": "2026-12-08T18:00:00.000Z",
           "competition": "Campeonato Portugal · Fase regular, Jornada 10",
           "opponent": "BC Barcelos",
@@ -2448,6 +2474,18 @@
         {
           "sport": "voleibol",
           "sport_label": "Voleibol",
+          "date": "2026-12-01T18:30:00+00:00",
+          "competition": "Liga Una Seguros",
+          "opponent": "Gondomar",
+          "home_away": "casa",
+          "venue": "",
+          "labels": [],
+          "tickets": null,
+          "source": "365scores"
+        },
+        {
+          "sport": "voleibol",
+          "sport_label": "Voleibol",
           "date": "2026-12-05T16:00:00.000Z",
           "competition": "Liga · Fase regular, Jornada 9",
           "opponent": "VC Viana",
@@ -2456,6 +2494,18 @@
           "labels": [],
           "tickets": null,
           "source": "Sporting.pt"
+        },
+        {
+          "sport": "voleibol",
+          "sport_label": "Voleibol",
+          "date": "2026-12-09T19:30:00+00:00",
+          "competition": "CEV Cup · 1/32 de final",
+          "opponent": "VFB Friedrichshafen",
+          "home_away": "casa",
+          "venue": "",
+          "labels": [],
+          "tickets": null,
+          "source": "365scores"
         },
         {
           "sport": "voleibol",
@@ -2504,6 +2554,18 @@
           "labels": [],
           "tickets": null,
           "source": "Sporting.pt"
+        },
+        {
+          "sport": "voleibol",
+          "sport_label": "Voleibol",
+          "date": "2027-01-06T18:00:00+00:00",
+          "competition": "CEV Cup · 1/32 de final",
+          "opponent": "VFB Friedrichshafen",
+          "home_away": "fora",
+          "venue": "",
+          "labels": [],
+          "tickets": null,
+          "source": "365scores"
         },
         {
           "sport": "voleibol",
