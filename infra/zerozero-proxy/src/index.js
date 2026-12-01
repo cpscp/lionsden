@@ -2,7 +2,7 @@ const ALLOWED_HOSTS=new Set(["www.zerozero.pt","zerozero.pt","www.zerozero.afric
 const MIRROR_HOSTS=["www.zerozero.pt","www.zerozero.africa","www.zerozero.dk","www.zerozero.football","www.zerozero.gr"];
 const corsHeaders=()=>({"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET, OPTIONS","Access-Control-Allow-Headers":"Content-Type","Cache-Control":"no-store, no-cache, must-revalidate"});
 const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{...corsHeaders(),"Content-Type":"application/json;charset=UTF-8"}});
-const validArticlePath=p=>p.startsWith("/noticias/")&&p.length>12;
+const validArticlePath=p=>(p.startsWith("/noticias/")||p.startsWith("/estatisticas/")||p.startsWith("/equipa/")||p.startsWith("/jogo/"))&&p.length>8;
 
 function decodeEntities(s){
   return String(s||"")

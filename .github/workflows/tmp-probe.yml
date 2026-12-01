@@ -5,15 +5,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          pip install -q requests pypdf
-          python3 - <<'PY'
-          import requests,re,io,collections
-          UA={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36","Accept-Language":"pt-PT,pt;q=0.9"}
-          r=requests.get("https://www.ligaportugal.pt/sitemap.xml",headers=UA,timeout=40)
-          locs=re.findall(r"<loc>([^<]+)</loc>",r.text);print(len(locs))
-          c=collections.Counter("/".join(u.split("/")[3:5]) for u in locs);print(c.most_common(40))
-          print([u for u in locs if re.search(r"kit|jogo|match|gil|sporting",u,re.I)][:30])
-          h=requests.get("https://www.ligaportugal.pt/",headers=UA,timeout=40).text
-          print(sorted(set(re.findall(r"https?://[a-z0-9.-]*api[a-z0-9.-]*[^\"' ]{0,60}",h)))[:20])
-          print(sorted(set(re.findall(r"https?://[a-z0-9.-]+\.[a-z]{2,}/",h)))[:40])
-          PY
+          sleep 60
+          for u in "https://www.zerozero.pt/estatisticas/sporting-gil-vicente/t16-t59" "https://www.zerozero.pt/equipa/gil-vicente"; do
+            curl -sS "https://lions-den-zerozero-proxy.lionsdenscp.workers.dev/?url=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1],safe=''))" "$u")" -o out.html -w "%{http_code} %{size_download}\n"
+            python3 -c "
+          import re;t=open('out.html',encoding='utf-8',errors='ignore').read();x=re.sub(r'<[^>]+>',' ',t);x=re.sub(r'\s+',' ',x)
+          i=x.find('Em todas');print(x[:300]);print('...',x[i-100:i+400] if i>0 else 'NO SUMMARY')"
+          done
