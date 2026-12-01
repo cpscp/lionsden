@@ -7,17 +7,13 @@ jobs:
       - run: |
           pip install -q requests pypdf
           python3 - <<'PY'
-          import requests,re,io
-          from pypdf import PdfReader
+          import requests,re,io,collections
           UA={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36","Accept-Language":"pt-PT,pt;q=0.9"}
-          r=requests.get("https://ligaportugal.pt/media/53705/gil-vicente-fc-sporting-cp-jornada-15.pdf",headers=UA,timeout=40);print('pdf',r.status_code,len(r.content),r.headers.get('content-type'))
-          try:
-              t="\n".join(p.extract_text() for p in PdfReader(io.BytesIO(r.content)).pages)
-              i=t.find('Total');print(t[:200]);print('---');print(t[max(0,i-800):i+1500])
-          except Exception as e: print(e)
-          for u in ["https://www.ligaportugal.pt/pt/liga/jogos/","https://www.ligaportugal.pt/pt/media/","https://www.ligaportugal.pt/pt/comunicacao/media-kits/","https://www.ligaportugal.pt/pt/liga/calendario/","https://ligaportugal.pt/pt/competicoes/liga-portugal-betclic/calendario","https://www.ligaportugal.pt/sitemap.xml"]:
-              try:
-                  r=requests.get(u,headers=UA,timeout=40);L=set(re.findall(r'[^"\' ]*media/\d+/[^"\' ]+\.pdf',r.text))
-                  print(u,r.status_code,len(r.text),list(L)[:5],re.findall(r'href="([^"]*(?:jogo|match|kit)[^"]*)"',r.text)[:8])
-              except Exception as e: print(u,e)
+          r=requests.get("https://www.ligaportugal.pt/sitemap.xml",headers=UA,timeout=40)
+          locs=re.findall(r"<loc>([^<]+)</loc>",r.text);print(len(locs))
+          c=collections.Counter("/".join(u.split("/")[3:5]) for u in locs);print(c.most_common(40))
+          print([u for u in locs if re.search(r"kit|jogo|match|gil|sporting",u,re.I)][:30])
+          h=requests.get("https://www.ligaportugal.pt/",headers=UA,timeout=40).text
+          print(sorted(set(re.findall(r"https?://[a-z0-9.-]*api[a-z0-9.-]*[^\"' ]{0,60}",h)))[:20])
+          print(sorted(set(re.findall(r"https?://[a-z0-9.-]+\.[a-z]{2,}/",h)))[:40])
           PY
