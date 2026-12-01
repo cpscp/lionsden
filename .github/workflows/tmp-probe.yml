@@ -1,0 +1,19 @@
+name: tmp-probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          A="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"
+          for u in https://www.sporttv.pt/programacao https://www.sporttv.pt/api/programacao https://www.ligaportugal.pt/pt/liga/calendario https://www.zerozero.pt/equipa/sporting/16/jogos https://www.maisfutebol.iol.pt/tv; do
+            curl -sSL -A "$A" "$u" -o p.html -w "== $u %{http_code} %{size_download}\n"
+            python3 - <<'P'
+          import re
+          t=open('p.html',encoding='utf-8',errors='ignore').read()
+          for m in re.finditer(r'(?i)mar[ií]timo',t):
+              s=re.sub(r'<[^>]+>',' ',t[max(0,m.start()-300):m.end()+200]);s=re.sub(r'\s+',' ',s)
+              print('  ..',s[:400]);break
+          print('  next_data' if '__NEXT_DATA__' in t else '', 'sporting' in t.lower())
+          P
+          done
