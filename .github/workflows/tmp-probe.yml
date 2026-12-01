@@ -1,12 +1,14 @@
 name: tmp-probe
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
   p:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - run: |
-          S=https://ligaportugalstorage.blob.core.windows.net/backoffice
-          curl -sS "$S?restype=container&comp=list&prefix=assets/Sporting_CP_Mar&maxresults=20" -w "\n%{http_code}\n" | head -c 3000
-          curl -sS "$S?restype=container&comp=list&prefix=assets/Maritimo_Sporting&maxresults=20" -w "\n%{http_code}\n" | head -c 2000
-          curl -sS -o k.pdf -w "%{http_code} %{size_download}\n" "$S/assets/SC_Braga_Sporting_CP_Jornada_8_df3834b971.pdf"
-          sudo apt-get -qq install -y poppler-utils >/dev/null 2>&1; pdftotext -layout k.pdf - | grep -n -A3 -B3 -i "Total " | head -40
+          sudo apt-get -qq install -y poppler-utils >/dev/null 2>&1
+          python3 scripts/h2h_kits.py
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/h2h-kits.json && git commit -m "data: H2H histórico (media kits Liga)" && git pull --rebase -q && git push
