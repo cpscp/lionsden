@@ -1,0 +1,23 @@
+name: tmp-probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          pip install -q requests
+          python3 - <<'PY'
+          import requests,re
+          UA={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36","Accept-Language":"pt-PT,pt;q=0.9,en;q=0.8"}
+          for u in ["https://www.worldfootball.net/teams/sporting-cp/fc-porto/11/",
+                    "https://www.weltfussball.de/vereine/sporting-cp/fc-porto/11/",
+                    "https://r.jina.ai/https://www.zerozero.pt/estatisticas/sporting-fc-porto/t16-t9",
+                    "https://r.jina.ai/https://www.worldfootball.net/teams/sporting-cp/fc-porto/11/",
+                    "https://www.transfermarkt.pt/vergleich/bilanzdetail/verein/336/gegner_id/720",
+                    "https://www.11v11.com/teams/sporting-clube-de-portugal/tab/opposingTeams/opposition/FC%20Porto/"]:
+              try:
+                  r=requests.get(u,headers=UA,timeout=40);t=re.sub(r'<[^>]+>',' ',r.text);t=re.sub(r'\s+',' ',t)
+                  i=max(t.find('Bilanz'),t.find('balance'),t.find('Balance'),t.find('vitórias'),t.find('Total'))
+                  print(u,r.status_code,len(r.text));print('  ',t[max(0,i-300):i+500] if i>0 else t[:400]);print()
+              except Exception as e: print(u,e)
+          PY
