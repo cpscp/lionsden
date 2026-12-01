@@ -4,4 +4,5 @@ jobs:
   p:
     runs-on: ubuntu-latest
     steps:
-      - run: curl -sSI -H "Origin: https://lionsdenscp.web.app" "https://images.fotmob.com/image_resources/logo/teamlogo/9773.png" | grep -i "access-control\|HTTP/"
+      - run: |
+          curl -sSI -H "Origin: https://lionsdenscp.web.app" "https://images.fotmob.com/image_resources/logo/teamlogo/9773.png" | grep -i "access-control\|HTTP/"
