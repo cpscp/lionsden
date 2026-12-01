@@ -1576,7 +1576,7 @@ function passportBlock(f){
     <div class="sec-h" style="margin-top:14px"><span class="kick">Fotos · <span data-ppn="${mid}">…</span></span>
       <label class="btn ghost" style="padding:8px 14px;cursor:pointer">＋ Adicionar<input type="file" accept="image/*" multiple hidden onchange="ppAdd('${mid}',this)"></label></div>
     <div class="pp-grid" data-mid="${mid}"></div>
-    <div class="grid2" style="margin-top:16px">${m?.saved?`<button class="btn ghost" onclick="PP_EDIT['${mid}']=false;render()">Cancelar</button>`:'<span></span>'}<button class="btn" onclick="document.activeElement&&document.activeElement.blur();setTimeout(()=>ppSave('${mid}'),30)">${m?.saved?'Guardar alterações':'Guardar no passaporte'}</button></div>
+    <div class="${m?.saved?'grid2':''} pp-actions" style="margin-top:16px">${m?.saved?`<button class="btn ghost" onclick="PP_EDIT['${mid}']=false;render()">Cancelar</button>`:''}<button class="btn" onclick="document.activeElement&&document.activeElement.blur();setTimeout(()=>ppSave('${mid}'),30)">${m?.saved?'Guardar alterações':'Guardar no passaporte'}</button></div>
     <div class="mut" style="font-size:11px;margin-top:12px;line-height:1.5">O passaporte é pessoal: as fotos e notas ficam só neste dispositivo e não são enviadas para nenhum servidor.${m?` <button class="link" onclick="if(confirm('Remover este jogo do passaporte, incluindo as fotos?'))ppRemove('${mid}')">Remover do passaporte</button>`:''}</div></div>`;
 }
 function passportView(f,m){
@@ -1605,7 +1605,9 @@ function passportView(f,m){
     <div class="ppv-photos" data-mid="${mid}"></div>
     <div class="ppv-mrz">P&lt;SCP&lt;&lt;${esc((f.home?.name||'').toUpperCase().replace(/[^A-Z]/g,''))}&lt;${esc((f.away?.name||'').toUpperCase().replace(/[^A-Z]/g,''))}&lt;&lt;&lt;&lt;<br>${code}&lt;${d.toISOString().slice(2,10).replace(/-/g,'')}&lt;${h??0}${a??0}&lt;&lt;&lt;<span data-ppvn="${mid}">0</span>F&lt;&lt;&lt;&lt;</div>
   </div>
-  <div class="grid2" style="margin-top:12px"><button class="btn ghost" onclick="PP_EDIT['${mid}']=true;render()">✎ Editar</button><label class="btn ghost" style="cursor:pointer;text-align:center">＋ Fotos<input type="file" accept="image/*" multiple hidden onchange="ppAdd('${mid}',this)"></label></div>
+  <button class="btn pp-story" style="width:100%;margin-top:14px" onclick="ppStory('${mid}','share')">${IC.ig||'📸'} Partilhar no Instagram Stories</button>
+  <button class="btn ghost" style="width:100%;margin-top:8px" onclick="ppStory('${mid}','save')">⤓ Guardar imagem no telemóvel</button>
+  <div class="grid2" style="margin-top:8px"><button class="btn ghost" onclick="PP_EDIT['${mid}']=true;render()">✎ Editar</button><label class="btn ghost" style="cursor:pointer;text-align:center">＋ Fotos<input type="file" accept="image/*" multiple hidden onchange="ppAdd('${mid}',this)"></label></div>
   <div class="mut" style="font-size:11px;margin-top:10px;line-height:1.5;text-align:center">Guardado só neste dispositivo.</div>`;
 }
 function passportUI(){
@@ -1628,6 +1630,86 @@ function ppPick(){const past=IDX.fx.filter(f=>f.date*1000<Date.now()).sort((a,b)
   openSheet(`<div class="kick" style="margin-bottom:10px">Escolhe o jogo</div>${past.map(f=>`<button class="vote" style="width:100%;margin-bottom:6px" onclick="closeSheet();MC_TAB['${f.id}']='passaporte';location.hash='#/jogo/${f.id}'">${crest(opp(f),'sm')}<div style="flex:1;text-align:left"><b>${esc(f.home?.name)} ${scoreOf(f).join('–')} ${esc(f.away?.name)}</b><div class="sub">${esc(compLabel(f.competition?.name)||'Particular')} · ${dShort(f.date)}</div></div>${ppMeta(f.id)?'<span class="badge b-neon">✓</span>':''}</button>`).join('')}`)}
 // arranque: só carrega o Firebase se a pessoa já tinha sessão iniciada
 if(LS.get('fb.had',false))setTimeout(()=>fb(),1200);
+
+/* ---- Passaporte → imagem Story 1080×1920 ---- */
+IC.ig='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>';
+function ppImg(src){return new Promise(r=>{if(!src)return r(null);const i=new Image();i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+function ppWrap(x,t,maxW){const words=String(t||'').split(/\s+/),lines=[];let cur='';for(const w of words){const tt=cur?cur+' '+w:w;if(x.measureText(tt).width>maxW&&cur){lines.push(cur);cur=w}else cur=tt}if(cur)lines.push(cur);return lines}
+function ppRR(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
+async function ppStoryCanvas(mid){
+  const f=IDX.fx.find(x=>String(x.id)===String(mid)),m=ppMeta(mid)||{};if(!f)return null;
+  try{await Promise.all([document.fonts.load('44px "Special Elite"'),document.fonts.load('800 40px Inter'),document.fonts.load('600 30px Inter')])}catch{}
+  const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const TY='"Special Elite", "Courier New", monospace',SANS='Inter, system-ui, sans-serif';
+  const r=resultOf(f),[h,a]=scoreOf(f),where=(PP_WHERE.find(z=>z[0]===m.where)||['',''])[1].replace(/^\S+\s/,'');
+  const d=new Date(f.date*1000),dd=d.toLocaleDateString('pt-PT',{day:'2-digit',month:'2-digit',year:'numeric'});
+  const ids=Object.keys(localStorage).filter(k=>k.startsWith('ldn.pass.')).map(k=>k.slice(9)).map(id=>IDX.fx.find(z=>String(z.id)===id)).filter(Boolean).sort((p,q)=>p.date-q.date);
+  const no=String((ids.findIndex(z=>String(z.id)===String(mid))+1)||1).padStart(3,'0');
+  const crestLocal=async t=>t?.id?(await ppImg(`../assets/crests/${t.id}.png`))||(await ppImg(crestUrl(t))):await ppImg(crestUrl(t));
+  const [hImg,aImg]=await Promise.all([crestLocal(f.home),crestLocal(f.away)]);
+  const photos=(await ppPhotos(mid)).slice(-3);const pImgs=await Promise.all(photos.map(p=>ppImg(URL.createObjectURL(p.blob))));
+  // fundo
+  const bg=x.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#0c2419');bg.addColorStop(1,'#061109');x.fillStyle=bg;x.fillRect(0,0,W,H);
+  x.globalAlpha=.06;x.strokeStyle='#1df2a0';x.lineWidth=2;for(let i=-H;i<W;i+=46){x.beginPath();x.moveTo(i,0);x.lineTo(i+H,H);x.stroke()}x.globalAlpha=1;
+  // layout do cartão
+  const CX=70,CW=W-140,P=56;x.font=`italic 500 34px ${SANS}`;const noteLines=m.note?ppWrap(x,m.note,CW-2*P-300).slice(0,6):[];
+  const fields=[['Competição',compLabel(f.competition?.name)||'Particular'],['Data',dd],['Estádio',f.venue?.name||'—',1],['Onde vi',where||'—'],...(m.seat?[['Lugar',m.seat]]:[]),...(m.with?[['Com',m.with,1]]:[])];
+  x.font=`40px ${TY}`;const half=(CW-2*P-40)/2;
+  const rows=[];let row=[];fields.forEach(fd=>{if(fd[2]){if(row.length){rows.push(row);row=[]}rows.push([fd])}else{row.push(fd);if(row.length===2){rows.push(row);row=[]}}});if(row.length)rows.push(row);
+  const rowH=rows.map(rw=>Math.max(...rw.map(fd=>ppWrap(x,fd[1],rw.length===1?CW-2*P:half).length))*50+46);
+  const photoH=pImgs.filter(Boolean).length?330:0;
+  const CH=P+90+40+250+rowH.reduce((s,v)=>s+v,0)+30+Math.max(noteLines.length*48+40,220)+(photoH?photoH+60:0)+P;
+  const CY=Math.max(150,(H-CH)/2+20);
+  x.font=`800 30px ${SANS}`;x.fillStyle='rgba(255,255,255,.85)';x.textAlign='center';x.letterSpacing='10px';x.fillText("LION'S DEN",W/2,CY-50);x.letterSpacing='0px';
+  // papel
+  x.save();x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=60;x.shadowOffsetY=24;ppRR(x,CX,CY,CW,CH,40);const pg=x.createLinearGradient(CX,CY,CX+CW,CY+CH);pg.addColorStop(0,'#f5f0e1');pg.addColorStop(1,'#ebe2cb');x.fillStyle=pg;x.fill();x.restore();
+  x.save();ppRR(x,CX,CY,CW,CH,40);x.clip();x.strokeStyle='rgba(18,80,52,.07)';x.lineWidth=2;for(let rr=8;rr<1400;rr+=14){x.beginPath();x.arc(CX+CW*.85,CY+260,rr,0,7);x.stroke()}
+  x.strokeStyle='rgba(18,80,52,.05)';for(let i=-CH;i<CW;i+=18){x.beginPath();x.moveTo(CX+i,CY);x.lineTo(CX+i+CH*.5,CY+CH);x.stroke()}x.restore();
+  let y=CY+P;x.textAlign='left';
+  x.font=`800 30px ${SANS}`;x.fillStyle='#0f5a3a';x.letterSpacing='8px';x.fillText('PASSAPORTE LEONINO',CX+P,y+30);x.letterSpacing='0px';
+  x.textAlign='right';x.font=`700 32px ui-monospace, Menlo, monospace`;x.fillStyle='#a2342d';x.fillText('Nº '+no,CX+CW-P,y+30);
+  x.textAlign='left';x.font=`500 24px ${SANS}`;x.fillStyle='#6b6a5c';x.letterSpacing='2px';x.fillText('Sporting Clube de Portugal · Desde 1906',CX+P,y+72);x.letterSpacing='0px';
+  y+=100;x.fillStyle='rgba(18,80,52,.4)';x.fillRect(CX+P,y,CW-2*P,3);y+=40;
+  // jogo
+  const colL=CX+P+130,colR=CX+CW-P-130,crestS=140;
+  const drawCrest=(img,cx,t)=>{if(img){const k=Math.min(crestS/img.width,crestS/img.height);x.drawImage(img,cx-img.width*k/2,y+(crestS-img.height*k)/2,img.width*k,img.height*k)}else{x.fillStyle='#d9d1b9';x.beginPath();x.arc(cx,y+crestS/2,crestS/2,0,7);x.fill();x.fillStyle='#1c2a22';x.font=`800 44px ${SANS}`;x.textAlign='center';x.fillText(initials(t?.name),cx,y+crestS/2+16)}
+    x.textAlign='center';x.fillStyle='#1c2a22';x.font=`700 32px ${SANS}`;ppWrap(x,t?.name,260).slice(0,2).forEach((l,i)=>x.fillText(l,cx,y+crestS+46+i*38))};
+  drawCrest(hImg,colL,f.home);drawCrest(aImg,colR,f.away);
+  x.textAlign='center';x.fillStyle='#0f2a1d';x.font=`800 130px ${SANS}`;x.fillText(h!=null?`${h}–${a}`:'vs',W/2,y+112);
+  x.font=`800 24px ${SANS}`;x.fillStyle='#6b6a5c';x.letterSpacing='6px';x.fillText(r==='W'?'VITÓRIA':r==='L'?'DERROTA':r==='D'?'EMPATE':'',W/2,y+160);x.letterSpacing='0px';
+  y+=250;
+  // campos
+  x.textAlign='left';rows.forEach((rw,i)=>{rw.forEach((fd,j)=>{const fx=CX+P+(j?half+40:0),maxW=rw.length===1?CW-2*P:half;
+    x.font=`600 22px ${SANS}`;x.fillStyle='#7d7a66';x.letterSpacing='4px';x.fillText(fd[0].toUpperCase(),fx,y+22);x.letterSpacing='0px';
+    x.font=`40px ${TY}`;x.fillStyle='#1c2a22';ppWrap(x,fd[1],maxW).forEach((l,k)=>x.fillText(l,fx,y+72+k*50))});y+=rowH[i]});
+  y+=30;
+  // nota + carimbo
+  const stR=105,stX=CX+CW-P-stR,stY=y+Math.max(noteLines.length*48+40,220)/2;
+  if(noteLines.length){x.fillStyle='rgba(15,90,58,.07)';x.fillRect(CX+P,y,CW-2*P-250,noteLines.length*48+30);x.fillStyle='#0f5a3a';x.fillRect(CX+P,y,6,noteLines.length*48+30);
+    x.font=`italic 500 34px ${SANS}`;x.fillStyle='#2a3a30';noteLines.forEach((l,k)=>x.fillText(l,CX+P+28,y+50+k*48))}
+  const ink=r==='L'?'rgba(162,52,45,.85)':r==='D'?'rgba(150,115,30,.9)':'rgba(15,90,58,.85)';
+  x.save();x.translate(stX,stY);x.rotate(-.24);x.strokeStyle=ink;x.fillStyle=ink;x.lineWidth=5;x.beginPath();x.arc(0,0,stR,0,7);x.stroke();x.lineWidth=2;x.beginPath();x.arc(0,0,stR-12,0,7);x.stroke();
+  x.textAlign='center';x.font=`21px ${TY}`;x.fillText((where||'').toUpperCase(),0,-30);x.font=`27px ${TY}`;x.fillText(dd,0,10);x.font=`20px ${TY}`;x.fillText("LION'S DEN",0,48);x.restore();
+  y+=Math.max(noteLines.length*48+40,220);
+  // fotos (polaroids)
+  const ok=pImgs.filter(Boolean);if(ok.length){y+=30;const n=ok.length,gap=34,pw=Math.min(300,(CW-2*P-(n-1)*gap)/n),tot=n*pw+(n-1)*gap;let px=W/2-tot/2;const rot=[-.05,.04,-.03];
+    ok.forEach((im,i)=>{x.save();x.translate(px+pw/2,y+pw/2+10);x.rotate(rot[i%3]);x.shadowColor='rgba(0,0,0,.25)';x.shadowBlur=20;x.shadowOffsetY=8;x.fillStyle='#fff';x.fillRect(-pw/2,-pw/2,pw,pw+30);x.shadowColor='transparent';
+      const s=Math.min(im.width,im.height),iw=pw-20;x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,-pw/2+10,-pw/2+10,iw,iw);x.restore();px+=pw+gap});
+    pImgs.forEach(im=>{if(im&&im.src.startsWith('blob:'))URL.revokeObjectURL(im.src)})}
+  x.textAlign='center';x.font=`600 26px ${SANS}`;x.fillStyle='rgba(255,255,255,.55)';x.fillText('lionsdenscp.web.app',W/2,Math.min(H-60,CY+CH+90));
+  return cv;
+}
+async function ppStory(mid,mode){
+  toast('<b>A preparar a imagem…</b>','',1200);
+  const cv=await ppStoryCanvas(mid);if(!cv)return;
+  cv.toBlob(async b=>{const f=IDX.fx.find(z=>String(z.id)===String(mid));const fn=`passaporte-${(f?.home?.name||'')}-${(f?.away?.name||'')}.png`.toLowerCase().replace(/[^a-z0-9.\-]+/g,'-');
+    const file=new File([b],fn,{type:'image/png'});
+    const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    if(mode==='share'||iOS){if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'O meu passaporte leonino'});return}catch(e){if(e&&e.name==='AbortError')return}}
+      if(mode==='share')toast('<b>Este browser não deixa partilhar diretamente</b><div class="sub">A imagem foi guardada — publica-a a partir da galeria.</div>')}
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+    if(mode==='save')toast('<b>Imagem guardada</b> nas Transferências');vibrate(20)},'image/png');
+}
 /* ---- arranque ---- */
 (async function boot(){
   if(LS.get('calm',false))document.body.classList.add('calm');

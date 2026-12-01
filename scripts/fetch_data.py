@@ -8901,6 +8901,25 @@ def _fan_api_key():
         return None
 
 
+def cache_crests():
+    """Guarda localmente os emblemas dos adversários (a FotMob não envia CORS, e o canvas precisa de imagens da mesma origem)."""
+    fx = (safe_existing("fixtures.json") or {}).get("fixtures", [])
+    out = ROOT / "assets" / "crests"
+    out.mkdir(parents=True, exist_ok=True)
+    ids = {str((f.get(s) or {}).get("id")) for f in fx for s in ("home", "away") if (f.get(s) or {}).get("id")}
+    for tid in sorted(ids):
+        dest = out / f"{tid}.png"
+        if dest.exists() and dest.stat().st_size > 500:
+            continue
+        try:
+            r = session.get(f"https://images.fotmob.com/image_resources/logo/teamlogo/{tid}.png", timeout=20,
+                            headers={"User-Agent": USER_AGENT})
+            if r.ok and r.content[:4] == b"\x89PNG":
+                dest.write_bytes(r.content)
+        except Exception as e:
+            print("crest warning:", tid, e)
+
+
 def compute_fan_leaderboard():
     """Classificação dos palpites da Fan Zone (/next).
 
@@ -9105,7 +9124,7 @@ def main():
             finalize_player_stats()
         except Exception as e:
             print(f"Final player stats skipped: {e}")
-        for step in (fill_player_trophies, fetch_player_analysis, fetch_mercado_and_player_extras, fetch_match_extras, fetch_match_media, compute_fan_leaderboard):
+        for step in (fill_player_trophies, fetch_player_analysis, fetch_mercado_and_player_extras, fetch_match_extras, fetch_match_media, compute_fan_leaderboard, cache_crests):
             try:
                 step()
             except Exception as e:
