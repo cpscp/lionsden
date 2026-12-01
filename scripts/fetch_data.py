@@ -8850,6 +8850,88 @@ def fetch_match_media():
     print(f"Media center: {len(store)} jogos com declarações/vídeos.")
 
 
+def _fan_api_key():
+    try:
+        txt = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "next", "app.js"), encoding="utf-8").read()
+        m = re.search(r"FB_CFG=\{apiKey:'([^']+)'", txt)
+        return m.group(1) if m else None
+    except Exception:
+        return None
+
+
+def compute_fan_leaderboard():
+    """Classificação dos palpites da Fan Zone (/next).
+
+    Lê do Firestore (REST, regras de leitura pública) só os palpites dos jogos terminados ainda não
+    pontuados, aplica as regras (3 exato, 1 vencedor/empate, +1 primeiro marcador do Sporting),
+    ignora palpites feitos depois do apito inicial e acumula em data/fan-leaderboard.json.
+    Cada jogo é lido uma única vez, por isso o consumo do plano gratuito é mínimo."""
+    key = _fan_api_key()
+    if not key:
+        print("Fan Zone: Firebase ainda não configurado.")
+        return
+    doc = safe_existing("fan-leaderboard.json") or {}
+    doc.setdefault("scored", {}); doc.setdefault("users", {})
+    fixtures = (safe_existing("fixtures.json") or {}).get("fixtures") or []
+    det = {str(x.get("match_id")): x for x in (safe_existing("match-details.json") or {}).get("fixtures") or []}
+    squad = {str(p.get("fotmob_id")): p for p in (safe_existing("squad.json") or {}).get("squad") or []}
+    now = time.time()
+    todo = [f for f in fixtures if (f.get("status") or {}).get("short") == "finished" and str(f["id"]) not in doc["scored"]
+            and (f.get("goals") or {}).get("home") is not None and now - f["date"] > 3 * 3600 and now - f["date"] < 30 * 86400]
+    if not todo:
+        return
+    url = f"https://firestore.googleapis.com/v1/projects/lionsdenscp/databases/(default)/documents:runQuery?key={key}"
+    changed = False
+    for f in todo:
+        mid = str(f["id"])
+        body = {"structuredQuery": {"from": [{"collectionId": "picks"}],
+                                    "where": {"fieldFilter": {"field": {"fieldPath": "mid"}, "op": "EQUAL", "value": {"stringValue": mid}}}}}
+        try:
+            r = session.post(url, json=body, timeout=40)
+            if r.status_code != 200:
+                print("Fan Zone: leitura falhou", r.status_code, r.text[:200]); continue
+            rows = [x["document"] for x in r.json() if "document" in x]
+        except Exception as e:
+            print("Fan Zone:", e); continue
+        home = int(f["goals"]["home"]); away = int(f["goals"]["away"])
+        sp_home = int((f.get("home") or {}).get("id") or 0) == 9768 or "sporting" in ((f.get("home") or {}).get("name") or "").lower()
+        goals = [i for i in ((det.get(mid) or {}).get("incidents") or {}).get("incidents") or []
+                 if i.get("incidentType") == "goal" and bool(i.get("isHome")) == sp_home]
+        goals.sort(key=lambda i: float(i.get("time") or 0))
+        first = zz_norm(((goals[0].get("player") or {}).get("name")) or "") if goals else ""
+        month = datetime.fromtimestamp(f["date"], timezone.utc).strftime("%Y-%m")
+        n = 0
+        for d in rows:
+            F = d.get("fields") or {}
+            g = lambda k: list((F.get(k) or {}).values())[0] if F.get(k) else None
+            uid, nick = g("uid"), g("nick")
+            try:
+                h, a = int(g("h")), int(g("a"))
+                ts = datetime.fromisoformat(str(g("ts")).replace("Z", "+00:00")).timestamp()
+            except Exception:
+                continue
+            if not uid or ts >= f["date"]:
+                continue  # palpite feito depois do início do jogo
+            pts = 3 if (h, a) == (home, away) else (1 if (h > a) - (h < a) == (home > away) - (home < away) else 0)
+            sc = squad.get(str(g("scorer") or ""))
+            if sc and first:
+                last = zz_norm(sc.get("name") or "").split()
+                if last and last[-1] in first:
+                    pts += 1
+            u = doc["users"].setdefault(uid, {"nick": nick, "pts": 0, "exact": 0, "played": 0, "months": {}, "monthsPlayed": {}})
+            u["nick"] = nick or u.get("nick")
+            u["pts"] += pts; u["played"] += 1; u["exact"] += 1 if (h, a) == (home, away) else 0
+            u["months"][month] = u["months"].get(month, 0) + pts
+            u["monthsPlayed"][month] = u["monthsPlayed"].get(month, 0) + 1
+            n += 1
+        doc["scored"][mid] = {"picks": n, "at": int(now)}
+        changed = True
+        print(f"Fan Zone: {n} palpites pontuados em {mid}.")
+    if changed:
+        doc["updated"] = datetime.now(timezone.utc).isoformat()
+        write_json("fan-leaderboard.json", doc)
+
+
 def main():
     mode = os.environ.get("LIONS_DEN_MODE", "full")
     errors = []
@@ -8981,7 +9063,7 @@ def main():
             finalize_player_stats()
         except Exception as e:
             print(f"Final player stats skipped: {e}")
-        for step in (fill_player_trophies, fetch_player_analysis, fetch_mercado_and_player_extras, fetch_match_extras, fetch_match_media):
+        for step in (fill_player_trophies, fetch_player_analysis, fetch_mercado_and_player_extras, fetch_match_extras, fetch_match_media, compute_fan_leaderboard):
             try:
                 step()
             except Exception as e:

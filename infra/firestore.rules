@@ -1,0 +1,46 @@
+rules_version = '2';
+// Regras do Firestore da Lion's Den (Fan Zone).
+// Contas: nick único (coleção nicks) + perfil público (users).
+// Palpites: só o próprio utilizador escreve; a hora é sempre a do servidor (ts == request.time),
+// por isso o cálculo da classificação ignora palpites feitos depois do apito inicial.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+
+    match /nicks/{nick} {
+      allow read: if true;
+      allow create: if signedIn()
+        && nick.matches('^[a-z0-9_.]{3,16}$')
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /users/{uid} {
+      allow read: if true;
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['nick', 'createdAt'])
+        && request.resource.data.nick is string
+        && request.resource.data.createdAt == request.time
+        && getAfter(/databases/$(db)/documents/nicks/$(request.resource.data.nick.lower())).data.uid == uid;
+      allow update, delete: if false;
+    }
+
+    match /picks/{pid} {
+      allow read: if true;
+      allow create, update: if signedIn()
+        && pid == request.resource.data.mid + '_' + request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'mid', 'nick', 'h', 'a', 'scorer', 'ts'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.mid is string && request.resource.data.mid.size() <= 20
+        && request.resource.data.h is int && request.resource.data.h >= 0 && request.resource.data.h <= 20
+        && request.resource.data.a is int && request.resource.data.a >= 0 && request.resource.data.a <= 20
+        && request.resource.data.scorer is string && request.resource.data.scorer.size() <= 12
+        && request.resource.data.ts == request.time
+        && request.resource.data.nick == get(/databases/$(db)/documents/users/$(request.auth.uid)).data.nick;
+      allow delete: if false;
+    }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}

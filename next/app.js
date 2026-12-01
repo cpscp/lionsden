@@ -1,7 +1,7 @@
 /* Lion's Den Next — app (núcleo) */
 'use strict';
 const D={};
-const FILES=['fixtures','standings','standings-competitions','squad','team-stats','news','match-details','match-videos','match-context','h2h','manual','modalidades','mercado','player-analysis','match-extra','venues','betano-odds','youtube','match-media','player-photos'];
+const FILES=['fixtures','standings','standings-competitions','squad','team-stats','news','match-details','match-videos','match-context','h2h','manual','modalidades','mercado','player-analysis','match-extra','venues','betano-odds','youtube','match-media','player-photos','fan-leaderboard'];
 const SPORTING_ID=9768;
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -389,7 +389,7 @@ route('jogo',id=>{
   const f=IDX.fx.find(x=>String(x.id)===String(id));if(!f)return '<div class="panel empty">Jogo não encontrado.</div>';
   const det=IDX.det[String(id)],x=D['match-extra']?.matches?.[String(id)];
   const li=liveInfo(f),[h,a]=scoreOf(f),done=finished(f)&&!li.live,upcoming=!done&&!li.live;
-  const tabs=upcoming?[['pre','Antevisão'],['h2h','Confrontos'],['info','Local e TV']]:[['resumo','Resumo'],['media','Media'],['momentum','Momentum'],['remates','Remates'],['onzes','Onzes'],['stats','Estatísticas'],['h2h','Confrontos'],['info','Local']];
+  const tabs=upcoming?[['pre','Antevisão'],['h2h','Confrontos'],['info','Local e TV']]:[['resumo','Resumo'],['media','Media'],['passaporte','Passaporte'],['momentum','Momentum'],['remates','Remates'],['onzes','Onzes'],['stats','Estatísticas'],['h2h','Confrontos'],['info','Local']];
   const t=MC_TAB[id]&&tabs.some(x=>x[0]===MC_TAB[id])?MC_TAB[id]:tabs[0][0];
   const ref=det?.event?.referee?.name||'';const venue=det?.event?.venue?.name||f.venue?.name||'';
   const motm=(D.manual?.man_of_the_match||{})[String(id)];
@@ -405,6 +405,7 @@ route('jogo',id=>{
   if(t==='h2h')body=h2hBlock(f);
   if(t==='info')body=venueBlock(f,det);
   if(t==='media')body=mediaBlock(f);
+  if(t==='passaporte')body=passportBlock(f);
   if(t==='pre'){const ctx=D['match-context']?.fixtures?.[String(id)];const pred=LS.get('pred.'+id,null);
     const fr=side=>(ctx?.[side]?.form||[]).slice(-5).map(r=>`<i class="${r.result}">${{W:'V',D:'E',L:'D'}[r.result]||r.result}</i>`).join('');
     body=`<div class="panel pad"><div class="count" data-count="${f.date}"></div></div>
@@ -730,6 +731,8 @@ route('fan',()=>{
      <div class="mut" style="font-size:11px;margin-top:10px;text-align:center">Toca numa posição para escolher o jogador. Fica guardado neste dispositivo.</div>`;
   }
   if(FAN_TAB==='wall'){body=wallUI()}
+  if(FAN_TAB==='ranking'){body=rankingUI()}
+  if(FAN_TAB==='passaporte'){body=passportUI()}
   if(FAN_TAB==='voto'){
     const lm=lastMatch(),det=lm&&IDX.det[String(lm.id)];const us=det?.lineups&&(isHome(lm)?det.lineups.home:det.lineups.away);
     const played=(us?.players||[]).filter(p=>!p.substitute||(det.incidents?.incidents||[]).some(i=>i.incidentType==='substitution'&&(i.swap||[]).some(s=>String(s.id)===String(p.player?.id))&&String(i.swap[0]?.id)===String(p.player?.id)));
@@ -742,7 +745,8 @@ route('fan',()=>{
   }
   return `<div><div class="kick">Comunidade</div><div class="h1">Fan Zone</div></div>
   <div class="panel pad sec" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(120deg,rgba(29,242,160,.16),rgba(97,201,255,.06))"><div><span class="badge ${lvl[1]}">${lvl[0]}</span><div class="num" style="font-size:32px;font-weight:700;margin-top:6px">${total} <span class="mut" style="font-size:14px">pontos</span></div><div class="sub">${hist.length} palpites · ${exact} exatos</div></div><div style="font-size:46px;filter:drop-shadow(0 0 20px rgba(29,242,160,.5))">🦁</div></div>
-  <div class="tabs">${[['palpite','Palpite'],['onze','Onze ideal'],['voto','Homem do jogo'],['wall','Wallpaper']].map(([k,l])=>`<button class="${FAN_TAB===k?'on':''}" onclick="FAN_TAB='${k}';render()">${l}</button>`).join('')}</div>${body}
+  ${accountCard()}
+  <div class="tabs">${[['palpite','Palpite'],['ranking','Classificação'],['passaporte','Passaporte'],['onze','Onze ideal'],['voto','Homem do jogo'],['wall','Wallpaper']].map(([k,l])=>`<button class="${FAN_TAB===k?'on':''}" onclick="FAN_TAB='${k}';render()">${l}</button>`).join('')}</div>${body}
 `;
 });
 function pickXI(i){
@@ -1390,6 +1394,164 @@ async function wallFabric(ctx,W,H,st,fonts){
 }
 
 const WALL_IMGS={};function wallImg(src){if(WALL_IMGS[src])return Promise.resolve(WALL_IMGS[src]);return new Promise(r=>{const i=new Image();i.onload=()=>{WALL_IMGS[src]=i;r(i)};i.onerror=()=>r(null);i.src=src})}
+/* ---- Contas (Firebase Auth) + palpites online + classificação + passaporte ---- */
+// Configuração pública da app web do Firebase (não é segredo; a segurança está nas regras do Firestore).
+const FB_CFG={apiKey:'',authDomain:'',projectId:'lionsdenscp',appId:''};
+const FB_V='10.12.2';
+let FB=null,FB_LOADING=null,USER=null,PROFILE=null;
+const fbReady=()=>!!FB_CFG.apiKey;
+async function fb(){
+  if(FB)return FB;if(!fbReady())return null;if(FB_LOADING)return FB_LOADING;
+  FB_LOADING=(async()=>{
+    const base=`https://www.gstatic.com/firebasejs/${FB_V}/`;
+    const [A,U,S]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
+    const host=location.hostname,authDomain=/\.(web\.app|firebaseapp\.com)$/.test(host)?host:(FB_CFG.authDomain||'lionsdenscp.firebaseapp.com');
+    const app=A.initializeApp({...FB_CFG,authDomain});const auth=U.getAuth(app);auth.languageCode='pt';const db=S.getFirestore(app);
+    FB={A,U,S,app,auth,db};
+    try{await U.getRedirectResult(auth)}catch(e){}
+    U.onAuthStateChanged(auth,async u=>{USER=u;PROFILE=null;LS.set('fb.had',!!u);
+      if(u){try{const d=await S.getDoc(S.doc(db,'users',u.uid));PROFILE=d.exists()?d.data():null}catch{}
+        if(!PROFILE)askNick();else{syncPicksDown();closeSheet()}}
+      render()});
+    return FB})();
+  return FB_LOADING;
+}
+const fbErr=e=>{const c=String(e?.code||e?.message||e);return c.includes('popup-closed')||c.includes('cancelled-popup')?'Janela fechada antes de terminar.':c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found')?'Email ou palavra-passe incorretos.':c.includes('email-already')?'Já existe uma conta com este email. Entra com ela.':c.includes('weak-password')?'A palavra-passe precisa de pelo menos 6 caracteres.':c.includes('invalid-email')?'Email inválido.':c.includes('too-many')?'Demasiadas tentativas. Tenta daqui a pouco.':c.includes('network')?'Sem ligação à internet.':'Não foi possível concluir. Tenta outra vez.'};
+function authSheet(mode='entrar'){
+  if(!fbReady()){openSheet(`<div class="kick">Contas</div><div class="h2" style="margin:6px 0 10px">Brevemente</div><p class="mut" style="line-height:1.5">As contas estão a ser ativadas. Até lá, os palpites ficam guardados neste dispositivo e continuam a contar pontos aqui.</p>`);return}
+  fb();
+  openSheet(`<div class="auth">
+   <div class="kick">Fan Zone</div><div class="h2" style="margin:4px 0 4px">${mode==='criar'?'Criar conta':'Entrar'}</div>
+   <p class="mut" style="margin:0 0 16px;font-size:13px;line-height:1.5">Compete com outros sportinguistas na classificação de palpites. Só aparece o teu nick.</p>
+   <button class="btn g-btn" onclick="fbGoogle()"><svg viewBox="0 0 48 48" width="20" height="20"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continuar com Google</button>
+   <div class="or"><span>ou com email</span></div>
+   <input id="auEmail" class="inp" type="email" autocomplete="email" placeholder="Email">
+   <input id="auPass" class="inp" type="password" autocomplete="${mode==='criar'?'new-password':'current-password'}" placeholder="Palavra-passe" style="margin-top:8px">
+   ${mode==='criar'?`<input id="auNick" class="inp" maxlength="16" autocomplete="nickname" placeholder="Nick (3 a 16 letras ou números)" style="margin-top:8px">`:''}
+   <div id="auErr" class="au-err"></div>
+   <button class="btn" style="width:100%;margin-top:12px" onclick="fbEmail('${mode}')">${mode==='criar'?'Criar conta':'Entrar'}</button>
+   <div style="display:flex;justify-content:space-between;margin-top:14px;font-size:13px">${mode==='criar'?`<button class="link" onclick="authSheet('entrar')">Já tenho conta</button>`:`<button class="link" onclick="authSheet('criar')">Criar conta nova</button><button class="link" onclick="fbReset()">Esqueci-me da palavra-passe</button>`}</div>
+  </div>`);
+}
+const auErr=m=>{const e=$('#auErr');if(e)e.textContent=m||''};
+async function fbGoogle(){const F=await fb();if(!F)return;const p=new F.U.GoogleAuthProvider();
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  try{if(standalone&&/iP(hone|ad|od)/.test(navigator.userAgent))await F.U.signInWithRedirect(F.auth,p);else await F.U.signInWithPopup(F.auth,p)}
+  catch(e){if(String(e?.code).includes('popup-blocked'))return F.U.signInWithRedirect(F.auth,p);auErr(fbErr(e))}}
+async function fbEmail(mode){const F=await fb();if(!F)return;const em=$('#auEmail').value.trim(),pw=$('#auPass').value;
+  if(mode==='criar'){const nk=($('#auNick')?.value||'').trim();const v=nickErr(nk);if(v)return auErr(v);
+    if(await nickTaken(nk))return auErr('Esse nick já está a ser usado.');
+    try{const c=await F.U.createUserWithEmailAndPassword(F.auth,em,pw);await saveNick(c.user,nk)}catch(e){auErr(fbErr(e))}}
+  else{try{await F.U.signInWithEmailAndPassword(F.auth,em,pw)}catch(e){auErr(fbErr(e))}}}
+async function fbReset(){const F=await fb();const em=$('#auEmail')?.value.trim();if(!em)return auErr('Escreve o teu email primeiro.');
+  try{await F.U.sendPasswordResetEmail(F.auth,em);auErr('');toast('<b>Email enviado</b><div class="sub">Segue o link para criares uma nova palavra-passe.</div>')}catch(e){auErr(fbErr(e))}}
+async function fbSignOut(){const F=await fb();if(F)await F.U.signOut(F.auth);USER=null;PROFILE=null;toast('<b>Sessão terminada</b>');render()}
+const nickErr=n=>!/^[A-Za-z0-9_.]{3,16}$/.test(n)?'O nick tem de ter 3 a 16 caracteres: letras, números, _ ou .':null;
+async function nickTaken(n){const F=await fb();try{const d=await F.S.getDoc(F.S.doc(F.db,'nicks',n.toLowerCase()));return d.exists()}catch{return false}}
+async function saveNick(user,nk){const F=await fb();const b=F.S.writeBatch(F.db);
+  b.set(F.S.doc(F.db,'nicks',nk.toLowerCase()),{uid:user.uid});
+  b.set(F.S.doc(F.db,'users',user.uid),{nick:nk,createdAt:F.S.serverTimestamp()});
+  await b.commit();PROFILE={nick:nk};pushLocalPicks();closeSheet();toast(`<span style="font-size:22px">🦁</span><div><b>Bem-vindo, ${esc(nk)}</b><div class="sub">Os teus palpites já contam para a classificação.</div></div>`);render()}
+function askNick(){openSheet(`<div class="kick">Último passo</div><div class="h2" style="margin:4px 0 6px">Escolhe o teu nick</div>
+  <p class="mut" style="font-size:13px;line-height:1.5;margin:0 0 12px">É o nome que aparece na classificação. Não pode ser mudado depois.</p>
+  <input id="auNick" class="inp" maxlength="16" placeholder="ex.: LeaoDeAlvalade"><div id="auErr" class="au-err"></div>
+  <button class="btn" style="width:100%;margin-top:12px" onclick="confirmNick()">Confirmar</button>
+  <button class="link" style="margin-top:12px" onclick="fbSignOut();closeSheet()">Cancelar e sair</button>`)}
+async function confirmNick(){const nk=($('#auNick').value||'').trim();const v=nickErr(nk);if(v)return auErr(v);
+  if(await nickTaken(nk))return auErr('Esse nick já está a ser usado.');
+  try{await saveNick(USER,nk)}catch(e){auErr('Não foi possível guardar o nick. Tenta outro.')}}
+/* palpites na nuvem */
+async function pushPick(mid,p){if(!USER||!PROFILE)return false;const F=await fb();if(!F)return false;
+  const f=IDX.fxById?.[mid]||IDX.fx.find(x=>String(x.id)===String(mid));if(f&&f.date*1000<=Date.now())return false;
+  try{await F.S.setDoc(F.S.doc(F.db,'picks',`${mid}_${USER.uid}`),{uid:USER.uid,mid:String(mid),nick:PROFILE.nick,h:+p.h,a:+p.a,scorer:String(p.scorer||''),ts:F.S.serverTimestamp()});return true}catch(e){console.warn(e);return false}}
+function pushLocalPicks(){IDX.fx.filter(f=>f.date*1000>Date.now()).forEach(f=>{const p=LS.get('pred.'+f.id,null);if(p)pushPick(f.id,p)})}
+async function syncPicksDown(){if(!USER)return;const F=await fb();try{const q=await F.S.getDocs(F.S.query(F.S.collection(F.db,'picks'),F.S.where('uid','==',USER.uid)));
+  q.forEach(d=>{const x=d.data();const cur=LS.get('pred.'+x.mid,null);if(!cur)LS.set('pred.'+x.mid,{h:x.h,a:x.a,scorer:x.scorer,at:x.ts?.toMillis?.()||Date.now(),cloud:true})});render()}catch{}}
+const _savePredLocal=savePred;
+savePred=async function(id){_savePredLocal(id);const p=LS.get('pred.'+id,null);if(p&&USER&&PROFILE){const ok=await pushPick(id,p);if(ok){p.cloud=true;LS.set('pred.'+id,p)}}};
+/* conta no topo da Fan Zone */
+function accountCard(){
+  if(USER&&PROFILE){const lb=D['fan-leaderboard'],me=lb?.users?.[USER.uid];const rk=me?rankOf(USER.uid,'geral'):null;
+    return `<div class="panel pad acct"><div class="acct-av">${esc(PROFILE.nick.slice(0,1).toUpperCase())}</div><div style="flex:1;min-width:0"><b>${esc(PROFILE.nick)}</b><div class="sub">${me?`${rk}.º lugar · ${me.pts} pts · ${me.exact} exatos`:'Ainda sem jogos pontuados'}</div></div><button class="link" onclick="fbSignOut()">Sair</button></div>`}
+  if(USER&&!PROFILE)return `<div class="panel pad acct"><div style="flex:1">Falta escolher o teu nick.</div><button class="btn" onclick="askNick()">Escolher</button></div>`;
+  return `<div class="panel pad acct"><div style="flex:1;min-width:0"><b>Compete na classificação</b><div class="sub">Entra ou cria conta para os teus palpites contarem contra outros sportinguistas.</div></div><button class="btn" onclick="authSheet()">Entrar</button></div>`;
+}
+/* classificação (calculada pelo servidor a partir dos palpites e publicada em data/fan-leaderboard.json) */
+let RK_TAB='geral';
+function rankList(kind){const lb=D['fan-leaderboard'];if(!lb?.users)return [];const mk=new Date().toISOString().slice(0,7);
+  return Object.entries(lb.users).map(([uid,u])=>({uid,nick:u.nick,pts:kind==='mes'?(u.months?.[mk]||0):u.pts,exact:u.exact||0,played:u.played||0})).filter(x=>kind!=='mes'||x.pts>0||(lb.users[x.uid].monthsPlayed?.[mk]))
+    .sort((a,b)=>b.pts-a.pts||b.exact-a.exact||a.nick.localeCompare(b.nick))}
+function rankOf(uid,kind){const l=rankList(kind);let pos=0,prev=null;for(let i=0;i<l.length;i++){if(!prev||l[i].pts!==prev.pts||l[i].exact!==prev.exact)pos=i+1;prev=l[i];if(l[i].uid===uid)return pos}return null}
+function rankingUI(){
+  const l=rankList(RK_TAB),lb=D['fan-leaderboard'];
+  const row=(x,i)=>`<div class="rk-row ${USER&&x.uid===USER.uid?'me':''}"><span class="rk-pos ${i<3?'p'+(i+1):''}">${i+1}</span><b class="rk-nick">${esc(x.nick)}</b><span class="mut rk-ex">${x.exact} ${x.exact===1?'exato':'exatos'} · ${x.played} ${x.played===1?'jogo':'jogos'}</span><span class="rk-pts num">${x.pts}</span></div>`;
+  const meIdx=USER?l.findIndex(x=>x.uid===USER.uid):-1;
+  return `<div class="chips" style="margin-bottom:12px">${[['geral','Geral'],['mes','Este mês']].map(([k,t])=>`<button class="chip ${RK_TAB===k?'on':''}" onclick="RK_TAB='${k}';render()">${t}</button>`).join('')}</div>
+   ${l.length?`<div class="panel rk">${l.slice(0,50).map(row).join('')}${meIdx>=50?`<div class="rk-gap">⋯</div>${row(l[meIdx],meIdx)}`:''}</div>`:`<div class="panel empty">A classificação começa no primeiro jogo terminado com palpites de contas registadas.</div>`}
+   <div class="mut" style="font-size:11px;margin-top:10px;line-height:1.5">3 pontos pelo resultado exato · 1 pelo vencedor ou empate · +1 pelo primeiro marcador do Sporting. Só contam palpites feitos antes do apito inicial. ${lb?.updated?`Atualizada ${new Date(lb.updated).toLocaleString('pt-PT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}.`:''}</div>
+   ${!USER?`<button class="btn" style="width:100%;margin-top:12px" onclick="authSheet()">Entrar para competir</button>`:''}`;
+}
+/* ---- Passaporte (pessoal, só neste dispositivo) ---- */
+const PP_DB=new Promise(r=>{try{const q=indexedDB.open('ld-passaporte',1);q.onupgradeneeded=()=>{const s=q.result.createObjectStore('fotos',{keyPath:'id',autoIncrement:true});s.createIndex('mid','mid')};q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch{r(null)}});
+async function ppTx(mode,fn){const db=await PP_DB;if(!db)return null;return new Promise((res,rej)=>{const t=db.transaction('fotos',mode),s=t.objectStore('fotos');let out;const q=fn(s);if(q)q.onsuccess=()=>out=q.result;t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error)})}
+const ppPhotos=mid=>ppTx('readonly',s=>s.index('mid').getAll(String(mid))).then(x=>x||[]);
+const ppAll=()=>ppTx('readonly',s=>s.getAll()).then(x=>x||[]);
+const ppMeta=mid=>LS.get('pass.'+mid,null);
+function ppSet(mid,k,v){const m=ppMeta(mid)||{where:'estadio',ts:Date.now()};m[k]=v;LS.set('pass.'+mid,m)}
+async function ppCompress(file){const img=await createImageBitmap(file).catch(()=>null);if(!img)return null;const M=2048,k=Math.min(1,M/Math.max(img.width,img.height));
+  const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.86));return {blob,w:c.width,h:c.height}}
+async function ppAdd(mid,input){const files=[...(input.files||[])].slice(0,20);if(!files.length)return;if(!ppMeta(mid))ppSet(mid,'where','estadio');
+  toast('<b>A guardar fotos…</b>','',1500);
+  for(const f of files){const c=await ppCompress(f);if(c)await ppTx('readwrite',s=>s.add({mid:String(mid),blob:c.blob,w:c.w,h:c.h,ts:Date.now()}))}
+  input.value='';vibrate(20);toast(`<b>${files.length} ${files.length>1?'fotos guardadas':'foto guardada'}</b><div class="sub">No passaporte deste jogo, só neste telemóvel.</div>`);render()}
+const PP_URLS=[];function ppURL(b){const u=URL.createObjectURL(b);PP_URLS.push(u);return u}
+function ppRevoke(){while(PP_URLS.length)URL.revokeObjectURL(PP_URLS.pop())}
+async function ppFill(mid){const g=document.querySelector(`.pp-grid[data-mid="${mid}"]`);if(!g)return;const ph=await ppPhotos(mid);
+  g.innerHTML=ph.length?ph.map(p=>`<button class="pp-ph" onclick="ppView(${p.id})"><img src="${ppURL(p.blob)}" alt=""></button>`).join(''):`<div class="mut" style="grid-column:1/-1;font-size:13px;padding:6px 2px">Ainda sem fotos deste jogo.</div>`;
+  const n=document.querySelector(`[data-ppn="${mid}"]`);if(n)n.textContent=ph.length}
+async function ppView(id){const p=await ppTx('readonly',s=>s.get(id));if(!p)return;
+  openSheet(`<img src="${ppURL(p.blob)}" alt="" style="width:100%;border-radius:16px;display:block">
+   <div class="grid2" style="margin-top:12px"><button class="btn ghost" onclick="ppShare(${id})">Partilhar</button><button class="btn ghost danger" onclick="ppDel(${id},'${p.mid}')">Apagar</button></div>`)}
+async function ppShare(id){const p=await ppTx('readonly',s=>s.get(id));const file=new File([p.blob],`passaporte-${p.mid}-${id}.jpg`,{type:'image/jpeg'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch{}}else{const a=document.createElement('a');a.href=ppURL(p.blob);a.download=file.name;a.click()}}
+async function ppDel(id,mid){await ppTx('readwrite',s=>s.delete(id));closeSheet();toast('<b>Foto apagada</b>');render()}
+function ppRemove(mid){localStorage.removeItem('ldn.pass.'+mid);ppPhotos(mid).then(ph=>Promise.all(ph.map(p=>ppTx('readwrite',s=>s.delete(p.id))))).then(()=>render())}
+const PP_WHERE=[['estadio','🏟️ No estádio'],['casa','📺 Em casa'],['cafe','🍻 Café / tasca'],['fora','✈️ Deslocação']];
+function passportBlock(f){
+  const mid=String(f.id),m=ppMeta(mid);after(()=>{ppRevoke();ppFill(mid)});
+  return `<div class="panel pad pp-card"><div class="pp-stamp ${m?'on':''}"><span>${m?'✓':'+'}</span></div>
+    <div class="kick neon">O meu passaporte</div><div style="font-weight:800;font-size:17px;margin-top:4px">${esc(f.home?.name)} ${finished(f)?scoreOf(f).join('–'):'vs'} ${esc(f.away?.name)}</div>
+    <div class="sub">${dShort(f.date)} · ${esc(f.venue?.name||'')}</div>
+    <div class="kick" style="margin:16px 0 8px">Onde viste o jogo</div>
+    <div class="chips">${PP_WHERE.map(([k,l])=>`<button class="chip ${m?.where===k?'on':''}" onclick="ppSet('${mid}','where','${k}');render()">${l}</button>`).join('')}</div>
+    ${m?.where==='estadio'||m?.where==='fora'?`<input class="inp" style="margin-top:10px" placeholder="Bancada, porta, lugar (opcional)" value="${esc(m?.seat||'')}" onchange="ppSet('${mid}','seat',this.value)">`:''}
+    <textarea class="inp" rows="3" style="margin-top:10px;resize:vertical" placeholder="Uma nota sobre o jogo (com quem foste, o que sentiste…)" onchange="ppSet('${mid}','note',this.value)">${esc(m?.note||'')}</textarea>
+    <div class="sec-h" style="margin-top:14px"><span class="kick">Fotos · <span data-ppn="${mid}">…</span></span>
+      <label class="btn ghost" style="padding:8px 14px;cursor:pointer">＋ Adicionar<input type="file" accept="image/*" multiple hidden onchange="ppAdd('${mid}',this)"></label></div>
+    <div class="pp-grid" data-mid="${mid}"></div>
+    <div class="mut" style="font-size:11px;margin-top:12px;line-height:1.5">O passaporte é pessoal: as fotos e notas ficam só neste dispositivo e não são enviadas para nenhum servidor.${m?` <button class="link" onclick="if(confirm('Remover este jogo do passaporte, incluindo as fotos?'))ppRemove('${mid}')">Remover do passaporte</button>`:''}</div></div>`;
+}
+function passportUI(){
+  const ks=Object.keys(localStorage).filter(k=>k.startsWith('ldn.pass.')).map(k=>k.slice(9));
+  const list=[...new Set(ks)].map(mid=>IDX.fx.find(f=>String(f.id)===mid)).filter(Boolean).sort((a,b)=>b.date-a.date);
+  let W=0,Dr=0,Lo=0,gs=0,st=0;list.forEach(f=>{const r=resultOf(f);if(r==='W')W++;else if(r==='D')Dr++;else if(r==='L')Lo++;const [h,a]=scoreOf(f);if(h!=null)gs+=isHome(f)?h:a;if(ppMeta(f.id)?.where==='estadio')st++});
+  after(async()=>{ppRevoke();const all=await ppAll();const by={};all.forEach(p=>{(by[p.mid]=by[p.mid]||[]).push(p)});
+    document.querySelectorAll('.pp-thumb[data-mid]').forEach(el=>{const ph=by[el.dataset.mid];if(ph&&ph.length){el.style.backgroundImage=`url(${ppURL(ph[ph.length-1].blob)})`;el.classList.add('has');const n=el.querySelector('.pp-n');if(n)n.textContent=ph.length}});
+    const t=document.getElementById('ppTot');if(t)t.textContent=all.length});
+  return `<div class="panel pad pp-head"><div class="kick neon">O meu passaporte leonino</div>
+    <div class="pp-stats"><div><b class="num">${list.length}</b><span>jogos</span></div><div><b class="num">${st}</b><span>no estádio</span></div><div><b class="num">${W}/${Dr}/${Lo}</b><span>V/E/D</span></div><div><b class="num">${gs}</b><span>golos vistos</span></div><div><b class="num" id="ppTot">…</b><span>fotos</span></div></div></div>
+   <button class="btn" style="width:100%;margin:12px 0" onclick="ppPick()">＋ Adicionar jogo ao passaporte</button>
+   ${list.length?`<div class="pp-list">${list.map(f=>{const r=resultOf(f),m=ppMeta(f.id);return `<a class="panel pp-item" href="#/jogo/${f.id}" onclick="MC_TAB['${f.id}']='passaporte'"><div class="pp-thumb" data-mid="${f.id}"><span class="pp-n">0</span></div>
+      <div class="pp-info"><div class="pp-comp">${esc(compLabel(f.competition?.name)||'Particular')} · ${dShort(f.date)}</div><div class="pp-vs">${crest(f.home,'sm')}<b>${scoreOf(f).join('–')}</b>${crest(f.away,'sm')}</div>
+      <div class="pp-meta"><span class="cal-st fin ${r?'r'+r:''}" style="margin:0">${r==='W'?'Vitória':r==='L'?'Derrota':r==='D'?'Empate':'—'}</span><span class="mut">${(PP_WHERE.find(x=>x[0]===m?.where)||['',''])[1]}</span></div></div></a>`}).join('')}</div>`
+   :`<div class="panel empty">Ainda não tens jogos no passaporte. Abre um jogo e vai ao separador "Passaporte", ou usa o botão acima.</div>`}
+   <div class="mut" style="font-size:11px;margin-top:10px;line-height:1.5">O passaporte é pessoal e fica guardado só neste dispositivo (fotos incluídas).</div>`;
+}
+function ppPick(){const past=IDX.fx.filter(f=>f.date*1000<Date.now()).sort((a,b)=>b.date-a.date);
+  openSheet(`<div class="kick" style="margin-bottom:10px">Escolhe o jogo</div>${past.map(f=>`<button class="vote" style="width:100%;margin-bottom:6px" onclick="closeSheet();MC_TAB['${f.id}']='passaporte';location.hash='#/jogo/${f.id}'">${crest(opp(f),'sm')}<div style="flex:1;text-align:left"><b>${esc(f.home?.name)} ${scoreOf(f).join('–')} ${esc(f.away?.name)}</b><div class="sub">${esc(compLabel(f.competition?.name)||'Particular')} · ${dShort(f.date)}</div></div>${ppMeta(f.id)?'<span class="badge b-neon">✓</span>':''}</button>`).join('')}`)}
+// arranque: só carrega o Firebase se a pessoa já tinha sessão iniciada
+if(LS.get('fb.had',false))setTimeout(()=>fb(),1200);
 /* ---- arranque ---- */
 (async function boot(){
   if(LS.get('calm',false))document.body.classList.add('calm');
