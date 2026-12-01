@@ -675,8 +675,50 @@ def fotmob_get(path, params=None):
         "Referer": "https://www.fotmob.com/"
     }
     r = session.get(url, params=params or {}, headers=headers, timeout=25)
+    if r.status_code == 401:
+        # Desde dez/2026 a API da FotMob exige o cabeçalho assinado x-mas.
+        # As páginas públicas trazem o mesmo JSON em __NEXT_DATA__.
+        page = _fotmob_page_data(path, params or {})
+        if page is not None:
+            return page
     r.raise_for_status()
     return r.json()
+
+_FOTMOB_PAGE_CACHE = {}
+def _fotmob_page_data(path, params):
+    p = dict(params)
+    if path == "/api/data/matchDetails" and p.get("matchId"):
+        page, key = f"/match/{p['matchId']}", None
+    elif path == "/api/data/teams" and p.get("id"):
+        page, key = f"/teams/{p['id']}/overview/x", f"team-{p['id']}"
+    elif path == "/api/data/playerData" and p.get("id"):
+        page, key = f"/players/{p['id']}/x", f"player:{p['id']}"
+    elif path == "/api/data/leagues" and p.get("id"):
+        page, key = f"/leagues/{p['id']}/overview/x", None
+        if p.get("season"):
+            page += "?season=" + str(p["season"])
+    else:
+        return None
+    if page in _FOTMOB_PAGE_CACHE:
+        return _FOTMOB_PAGE_CACHE[page]
+    try:
+        r = session.get("https://www.fotmob.com" + page, timeout=30,
+                        headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml"})
+        r.raise_for_status()
+        m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', r.text, re.S)
+        if not m:
+            return None
+        pp = (json.loads(m.group(1)).get("props") or {}).get("pageProps") or {}
+        if key:
+            data = (pp.get("fallback") or {}).get(key)
+        else:
+            data = pp if ("general" in pp or "details" in pp) else None
+        if isinstance(data, dict) and data:
+            _FOTMOB_PAGE_CACHE[page] = data
+            return data
+    except Exception as e:
+        print("FotMob page fallback failed:", page, e)
+    return None
 
 def _first_dict(obj, *keys):
     if not isinstance(obj, dict):
