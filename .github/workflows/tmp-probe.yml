@@ -8,15 +8,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          sudo apt-get -qq install -y librsvg2-bin >/dev/null 2>&1
           A="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"
           rm -rf assets/crests/cand; mkdir -p assets/crests/cand
-          curl -sSL -A "$A" "https://tmssl.akamaized.net/images/wappen/big/12.png" -o assets/crests/cand/tm.png
-          curl -sSL -A "$A" -H "Referer: https://www.sofascore.com/" "https://img.sofascore.com/api/v1/team/2702/image" -o assets/crests/cand/sofa2.png
-          curl -sSL -A "$A" "https://crests.football-data.org/100.png" -o assets/crests/cand/fd.png
-          curl -sSL -A "$A" "https://resources.premierleague.com/x" -o /dev/null
-          curl -sS -A "LionsDen/1.0" "https://commons.wikimedia.org/w/api.php?action=query&list=search&srnamespace=6&srsearch=AS%20Roma%20logo%202025&format=json" | python3 -c "import json,sys;[print('COMMONS',x['title']) for x in json.load(sys.stdin)['query']['search'][:10]]"
-          curl -sS -A "LionsDen/1.0" "https://en.wikipedia.org/w/api.php?action=query&list=search&srnamespace=6&srsearch=AS%20Roma%20logo&format=json" | python3 -c "import json,sys;[print('ENFILE',x['title']) for x in json.load(sys.stdin)['query']['search'][:10]]"
-          file assets/crests/cand/*
-          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add -A assets/crests && git commit -m "tmp: candidatos emblema Roma 3" && git pull --rebase -q && git push
+          for u in https://www.asroma.com/it https://www.asroma.com/en https://store.asroma.com/; do
+            curl -sSL -A "$A" "$u" -o p.html -w "$u %{http_code} %{size_download}\n"
+            grep -oiE '(https?:)?//[^"'"'"' ]+\.(svg|png|webp)[^"'"'"' ]{0,60}' p.html | grep -iE 'logo|crest|stemma|badge|brand' | sort -u | head -15
+            grep -oiE '<svg[^>]*(logo|crest)[^>]*>' p.html | head -3
+          done
