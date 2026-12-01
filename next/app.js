@@ -31,6 +31,12 @@ const COMP={'primeira-liga':'Liga Portugal','champions':'Champions League','taca
 const compLabel=name=>COMP[compKey(name)]||(/friendl/i.test(name||'')?'Particular':name||'');
 const compBadge=name=>{const k=compKey(name);const c={'champions':'b-blue','taca-portugal':'b-gold','taca-liga':'b-gold'}[k]||(k?'b-neon':'b-mut');return `<span class="badge ${c}">${esc(compLabel(name))}</span>`};
 
+/* jornada / eliminatória legível a partir do código do jogo (ppCode) */
+function roundName(f){if(typeof ppCode!=='function')return '';const c=ppCode(f),t=c.split('.')[1]||'';if(!t||/^PART/.test(c))return '';
+  const j=t.match(/^J(\d+)$/);if(j)return 'Jornada '+j[1];const e=t.match(/^(\d+)E$/);if(e)return e[1]+'.ª eliminatória';
+  return {OF:'Oitavos de final',QF:'Quartos de final',MF:'Meias-finais',F:'Final',PO:'Play-off'}[t]||''}
+const roundBadge=f=>{const r=roundName(f);return r?`<span class="badge b-mut rnd">${esc(r)}</span>`:''};
+
 /* ---- dados ---- */
 async function loadAll(list=FILES){
   await Promise.all(list.map(async f=>{
@@ -231,7 +237,7 @@ function heroMatch(f,label){
   else mid=`<div class="mono" style="font-size:26px;font-weight:700">${hhmm(f.date)}</div><div class="mut" style="font-size:11px;margin-top:4px">${dShort(f.date)}</div>`;
   const tv=f.transmission||null;
   return `<a href="#/jogo/${f.id}" class="panel hero hover nm-hero" style="display:block">
-   <div class="hero-top"><span class="kick neon">${esc(label)}</span>${compBadge(f.competition?.name)}</div>
+   <div class="hero-top"><span class="kick neon">${esc(label)}</span><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${compBadge(f.competition?.name)}${roundBadge(f)}</span></div>
    <div class="vs"><div class="t">${crest(f.home,'xl')}<span>${esc(f.home?.name)}</span></div><div class="mid">${mid}</div><div class="t">${crest(f.away,'xl')}<span>${esc(f.away?.name)}</span></div></div>
    ${!done&&!li.live?`<div class="count" data-count="${f.date}"></div>`:''}
    <div class="hero-meta" style="margin-top:14px">${f.venue?.name?`<span>${IC.pin}${esc(f.venue.name)}</span>`:''}${tv?`<span>${IC.tv}${esc(tv)}</span>`:''}</div>
@@ -292,7 +298,7 @@ function matchRow(f){
   const col={W:'var(--neon)',D:'var(--gold)',L:'var(--red)'}[r]||'transparent';
   const hs=isHome(f),sc=(v,us)=>`<span style="${us&&r==='W'?'color:var(--neon)':''}">${v??''}</span>`;
   return `<a class="mrow" href="#/jogo/${f.id}"><div class="d"><b>${d.getDate()}</b>${MONTHS[d.getMonth()]} · ${li.live?'<span style="color:#ff8d98">LIVE</span>':hhmm(f.date)}</div>
-   <div class="tms"><div class="tm ${hs?'us':''}">${crest(f.home,'xs')}${esc(f.home?.name)}</div><div class="tm ${!hs?'us':''}">${crest(f.away,'xs')}${esc(f.away?.name)}</div><div style="margin-top:2px">${compBadge(f.competition?.name)}</div></div>
+   <div class="tms"><div class="tm ${hs?'us':''}">${crest(f.home,'xs')}${esc(f.home?.name)}</div><div class="tm ${!hs?'us':''}">${crest(f.away,'xs')}${esc(f.away?.name)}</div><div style="margin-top:2px;display:flex;gap:6px;flex-wrap:wrap">${compBadge(f.competition?.name)}${roundBadge(f)}</div></div>
    <div style="display:flex;gap:10px;align-items:stretch">${h!=null?`<div class="sc">${sc(h,hs)}${sc(a,!hs)}</div>`:'<div class="sc mut" style="justify-content:center;font-size:12px">vs</div>'}<span class="res" style="background:${col}"></span></div></a>`;
 }
 route('jogos',()=>{
@@ -448,7 +454,7 @@ route('jogo',id=>{
     after(tickCountdowns);}
   return `${backLink('#/jogos')}
   <section class="panel mc-head" style="margin-top:10px">
-    <div style="display:flex;justify-content:center;gap:8px;align-items:center">${compBadge(f.competition?.name)}${f.competition?.round?`<span class="mut" style="font-size:11px">${esc(f.competition.round)}</span>`:''}</div>
+    <div style="display:flex;justify-content:center;gap:8px;align-items:center">${compBadge(f.competition?.name)}${roundBadge(f)}</div>
     <div class="vs"><div class="t">${crest(f.home,'xl')}<span>${esc(f.home?.name)}</span></div><div class="mid">${upcoming?`<div class="mono" style="font-size:28px;font-weight:700">${hhmm(f.date)}</div>`:`<div class="score num">${h??0}<span class="sep">:</span>${a??0}</div>`}${li.live?`<div class="minute">● ${esc(li.min||'AO VIVO')}</div>`:done?'<div class="mut" style="font-size:11px;margin-top:6px">FINAL</div>':''}</div><div class="t">${crest(f.away,'xl')}<span>${esc(f.away?.name)}</span></div></div>
     <div class="hero-meta"><span>${IC.cal}${dShort(f.date)} · ${hhmm(f.date)}</span>${f.transmission?`<span>${IC.tv}${esc(f.transmission)}</span>`:''}${venue?`<span>${IC.pin}${esc(venue)}</span>`:''}${ref?`<span>${IC.whistle}${esc(shortName(ref))}</span>`:''}</div>
   </section>

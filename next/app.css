@@ -809,3 +809,4 @@ kbd{font-family:var(--f-m);font-size:10px;color:var(--mut);border:1px solid var(
 
 .st-main .crest{flex:none}
 .st-gaps .eq b{color:var(--gold)}
+.badge.rnd{font-weight:600;letter-spacing:.06em}
