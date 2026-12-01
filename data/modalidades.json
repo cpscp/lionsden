@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-01T13:48:33.831046+00:00",
+  "_updated_at": "2026-12-01T18:21:09.460284+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -1089,19 +1089,6 @@
         {
           "sport": "hoquei-em-patins",
           "sport_label": "Hóquei em Patins",
-          "date": "2026-12-01T14:30:00.000Z",
-          "competition": "Campeonato Nacional · Jornada 5",
-          "opponent": "AD Oeiras",
-          "home_away": "casa",
-          "venue": "Pavilhão João Rocha",
-          "labels": [],
-          "tickets": null,
-          "source": "Sporting.pt",
-          "tv": "https://tv.fpp.pt/live?l=9960895B07BD4723826AA36AD712C8E6023007"
-        },
-        {
-          "sport": "hoquei-em-patins",
-          "sport_label": "Hóquei em Patins",
           "date": "2026-12-05T21:30:00.000Z",
           "competition": "Campeonato Nacional · Jornada 6",
           "opponent": "OC Barcelos",
@@ -1429,6 +1416,20 @@
         {
           "sport": "hoquei-em-patins",
           "sport_label": "Hóquei em Patins",
+          "date": "2026-12-01T15:00:00Z",
+          "competition": "Campeonato Placard · Jornada 5",
+          "home": "Sporting CP",
+          "away": "AD Oeiras",
+          "home_score": 7,
+          "away_score": 2,
+          "sporting_home": true,
+          "outcome": "V",
+          "source": "FPP",
+          "tv": "https://tv.fpp.pt/live?l=9960895B07BD4723826AA36AD712C8E6023007"
+        },
+        {
+          "sport": "hoquei-em-patins",
+          "sport_label": "Hóquei em Patins",
           "date": "2026-11-22T19:30:00Z",
           "competition": "Campeonato Placard · Jornada 3",
           "home": "Sporting CP",
@@ -1500,6 +1501,19 @@
           },
           {
             "pos": 3,
+            "team": "Sporting CP",
+            "sporting": true,
+            "points": 10,
+            "played": 4,
+            "won": 3,
+            "drawn": 1,
+            "lost": 0,
+            "gf": 21,
+            "ga": 9,
+            "gd": 12
+          },
+          {
+            "pos": 4,
             "team": "UD Oliveirense / Simoldes",
             "sporting": false,
             "points": 10,
@@ -1510,19 +1524,6 @@
             "gf": 19,
             "ga": 11,
             "gd": 8
-          },
-          {
-            "pos": 4,
-            "team": "Sporting CP",
-            "sporting": true,
-            "points": 7,
-            "played": 3,
-            "won": 2,
-            "drawn": 1,
-            "lost": 0,
-            "gf": 14,
-            "ga": 7,
-            "gd": 7
           },
           {
             "pos": 5,
@@ -1646,17 +1647,17 @@
             "team": "AD Oeiras",
             "sporting": false,
             "points": 0,
-            "played": 4,
+            "played": 5,
             "won": 0,
             "drawn": 0,
-            "lost": 4,
-            "gf": 9,
-            "ga": 23,
-            "gd": -14
+            "lost": 5,
+            "gf": 11,
+            "ga": 30,
+            "gd": -19
           }
         ]
       },
-      "news_count": 18
+      "news_count": 19
     },
     {
       "key": "basquetebol",
@@ -1690,10 +1691,10 @@
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
           "date": "2026-12-12T16:00:00.000Z",
-          "competition": "Campeonato Portugal · Fase regular, Jornada 10",
-          "opponent": "UD Oliveirense",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 11",
+          "opponent": "AD Sanjoanense",
           "home_away": "fora",
-          "venue": "Simoldes Arena",
+          "venue": "Pavilhão Municipal Paulo Pinto",
           "labels": [],
           "tickets": null,
           "source": "Sporting.pt"
@@ -2780,6 +2781,16 @@
         "rows": [
           {
             "pos": 1,
+            "team": "SL Benfica",
+            "sporting": false,
+            "played": 8,
+            "won": 8,
+            "drawn": 0,
+            "lost": 0,
+            "points": 23.0
+          },
+          {
+            "pos": 2,
             "team": "Sporting CP",
             "sporting": true,
             "played": 7,
@@ -2789,47 +2800,47 @@
             "points": 21.0
           },
           {
-            "pos": 2,
-            "team": "SL Benfica",
-            "sporting": false,
-            "played": 7,
-            "won": 7,
-            "drawn": 0,
-            "lost": 0,
-            "points": 20.0
-          },
-          {
             "pos": 3,
-            "team": "Leixões SC",
+            "team": "Vitoria SC",
             "sporting": false,
-            "played": 7,
+            "played": 8,
             "won": 6,
             "drawn": 0,
-            "lost": 1,
-            "points": 16.0
+            "lost": 2,
+            "points": 17.0
           },
           {
             "pos": 4,
-            "team": "Vitoria SC",
+            "team": "Leixões SC",
             "sporting": false,
-            "played": 7,
-            "won": 5,
+            "played": 8,
+            "won": 6,
             "drawn": 0,
             "lost": 2,
-            "points": 14.0
+            "points": 16.0
           },
           {
             "pos": 5,
             "team": "SC Espinho",
             "sporting": false,
-            "played": 7,
+            "played": 8,
             "won": 5,
             "drawn": 0,
-            "lost": 2,
+            "lost": 3,
             "points": 14.0
           },
           {
             "pos": 6,
+            "team": "AA São Mamede",
+            "sporting": false,
+            "played": 8,
+            "won": 3,
+            "drawn": 0,
+            "lost": 5,
+            "points": 10.0
+          },
+          {
+            "pos": 7,
             "team": "Gondomar",
             "sporting": false,
             "played": 7,
@@ -2839,51 +2850,41 @@
             "points": 9.0
           },
           {
-            "pos": 7,
-            "team": "Clube Kairós",
-            "sporting": false,
-            "played": 7,
-            "won": 2,
-            "drawn": 0,
-            "lost": 5,
-            "points": 7.0
-          },
-          {
             "pos": 8,
-            "team": "AA São Mamede",
+            "team": "AA Espinho",
             "sporting": false,
-            "played": 7,
-            "won": 2,
+            "played": 8,
+            "won": 3,
             "drawn": 0,
             "lost": 5,
-            "points": 7.0
+            "points": 9.0
           },
           {
             "pos": 9,
-            "team": "AA Espinho",
+            "team": "VC Viana/Casa Peixoto",
             "sporting": false,
-            "played": 7,
+            "played": 8,
             "won": 2,
             "drawn": 0,
-            "lost": 5,
-            "points": 6.0
+            "lost": 6,
+            "points": 9.0
           },
           {
             "pos": 10,
-            "team": "Castelo da Maia GC",
+            "team": "Clube Kairós",
             "sporting": false,
-            "played": 7,
+            "played": 8,
             "won": 2,
             "drawn": 0,
-            "lost": 5,
-            "points": 6.0
+            "lost": 6,
+            "points": 7.0
           },
           {
             "pos": 11,
-            "team": "VC Viana/Casa Peixoto",
+            "team": "Castelo da Maia GC",
             "sporting": false,
-            "played": 7,
-            "won": 1,
+            "played": 8,
+            "won": 2,
             "drawn": 0,
             "lost": 6,
             "points": 6.0
@@ -2892,10 +2893,10 @@
             "pos": 12,
             "team": "CA Madalena",
             "sporting": false,
-            "played": 7,
+            "played": 8,
             "won": 0,
             "drawn": 0,
-            "lost": 7,
+            "lost": 8,
             "points": 0.0
           }
         ]
@@ -2909,7 +2910,7 @@
         {
           "sport": "voleibol-feminino",
           "sport_label": "Voleibol Feminino",
-          "date": "2026-12-06T16:00:00+00:00",
+          "date": "2026-12-06T15:00:00+00:00",
           "competition": "Liga Solverde.Pt",
           "opponent": "Fc Porto",
           "home_away": "casa",
@@ -3394,6 +3395,16 @@
     }
   ],
   "news": [
+    {
+      "title": "A lei do mais forte",
+      "summary": "Hóquei venceu a AD Oeiras por 7-2",
+      "url": "https://sporting.pt/noticias/a-lei-do-mais-forte",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796144173043-ISAA1181-2.webp",
+      "published": "2026-12-01T12:00:00Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
+      "source": "Sporting.pt"
+    },
     {
       "title": "Benfica vai reforçar o plantel de voleibol ainda este inverno",
       "summary": "Águias querem dar mais luta a Sporting",
@@ -4582,16 +4593,6 @@
       "published": "2026-11-06T12:00:00Z",
       "sport": "andebol",
       "sport_label": "Andebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Sporting CP renova com Sofia Lavreshina",
-      "summary": "Especialista de 400 metros feliz por prolongar ligação ao Clube até 2028",
-      "url": "https://sporting.pt/noticias/sporting-cp-renova-com-sofia-lavreshina",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1793884799796-JN__0899.webp",
-      "published": "2026-11-05T12:00:00Z",
-      "sport": "atletismo",
-      "sport_label": "Atletismo",
       "source": "Sporting.pt"
     }
   ],
