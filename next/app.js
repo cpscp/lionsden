@@ -1,3 +1,5 @@
+/* base dos ficheiros da app (funciona em / e em /next/) */
+const NB=(()=>{try{return new URL('.',document.currentScript.src).href}catch{return 'next/'}})();
 /* Lion's Den Next — app (núcleo) */
 'use strict';
 const D={};
@@ -133,7 +135,7 @@ function notifyGoal(f,scorerSide,h,a){
   const t=`${f.home?.name} ${h}–${a} ${f.away?.name}`;const ours=(scorerSide==='home')===isHome(f);
   toast(`<span style="font-size:26px">${ours?'🦁':'⚽'}</span><div><b>${ours?'GOLO DO SPORTING!':'Golo'}</b><div class="sub">${esc(t)}</div></div>`,'goal',8000);
   if(ours)vibrate([120,60,120,60,300]);
-  if(LS.get('alerts',false)&&Notification.permission==='granted'){try{new Notification(ours?'GOLO DO SPORTING! 🦁':'Golo',{body:t,icon:'logo.svg',tag:'goal-'+f.id})}catch{}}
+  if(LS.get('alerts',false)&&Notification.permission==='granted'){try{new Notification(ours?'GOLO DO SPORTING! 🦁':'Golo',{body:t,icon:NB+'logo.svg',tag:'goal-'+f.id})}catch{}}
 }
 
 /* ---- polling ao vivo ---- */
@@ -757,10 +759,11 @@ route('definicoes',()=>`<div><div class="kick">App</div><div class="h1">Definiç
   <div class="li"><div><b>Alertas de golo</b><small>Notificação e vibração com a app aberta</small></div><button class="btn sm ${LS.get('alerts',false)?'ghost':''}" onclick="enableAlerts()">${LS.get('alerts',false)?'Ativos':'Ativar'}</button></div>
   <div class="li"><div><b>Modo calmo</b><small>Desliga o fundo animado e as transições</small></div><button class="btn sm ghost" onclick="LS.set('calm',!LS.get('calm',false));document.body.classList.toggle('calm',LS.get('calm',false));render()">${LS.get('calm',false)?'Ligado':'Desligado'}</button></div>
   <div class="li"><div><b>Dados da Fan Zone</b><small>Palpites, onze ideal e votos ficam só neste dispositivo</small></div><button class="btn sm ghost" onclick="if(confirm('Apagar palpites, onze ideal e votos deste dispositivo?')){Object.keys(localStorage).filter(k=>k.startsWith('ldn.')).forEach(k=>localStorage.removeItem(k));render()}">Apagar</button></div>
+  <div class="li"><div><b>Versão clássica</b><small>A app original fica disponível como cópia de segurança</small></div><a class="btn sm ghost" href="/classico.html">Abrir</a></div>
   <div class="li"><div><b>Atalho de pesquisa</b><small>Ctrl/⌘ + K em qualquer ecrã</small></div><kbd>⌘K</kbd></div>
  </div>
  <div class="panel pad sec"><div class="kick">Fontes</div><p class="sub" style="margin:8px 0 0;line-height:1.6">FotMob (jogos, estatísticas, momentum, remates), Transfermarkt (valores e transferências), Sporting.pt, Record, A Bola, O Jogo, Federação de Patinagem, 365Scores e Flashscore (modalidades). Dados atualizados automaticamente a cada 10 minutos.</p></div>
- <div class="mut" style="text-align:center;font-size:11px;margin-top:20px">Lion's Den Next · versão experimental · app de adeptos, não oficial</div>`);
+ <div class="mut" style="text-align:center;font-size:11px;margin-top:20px">Lion's Den · app de adeptos, não oficial</div>`);
 /* ---- Fan Zone ---- */
 const FORMS={'4-3-3':[[50,92],[15,72],[38,75],[62,75],[85,72],[30,50],[50,55],[70,50],[18,24],[50,18],[82,24]],
  '4-4-2':[[50,92],[15,72],[38,75],[62,75],[85,72],[15,46],[38,50],[62,50],[85,46],[38,20],[62,20]],
@@ -1367,9 +1370,9 @@ function wallUI(){
 function kitName(n){const w=(n||'').trim().split(/\s+/);return (w.length>1?w[w.length-1]:w[0]||'').toUpperCase()}
 let WALL_FONT=null;
 async function wallFont(){if(WALL_FONT)return WALL_FONT;const r={letters:'Georgia',digits:'Georgia'};
-  try{const f=new FontFace('LDKitL','url(fonts/kit-letters.ttf)');await f.load();document.fonts.add(f);r.letters='LDKitL';r.kit=true}catch{try{const f=new FontFace('LDKitF','url(fonts/Federant-Regular.ttf)');await f.load();document.fonts.add(f);r.letters='LDKitF'}catch{}}
+  try{const f=new FontFace('LDKitL','url('+NB+'fonts/kit-letters.ttf)');await f.load();document.fonts.add(f);r.letters='LDKitL';r.kit=true}catch{try{const f=new FontFace('LDKitF','url('+NB+'fonts/Federant-Regular.ttf)');await f.load();document.fonts.add(f);r.letters='LDKitF'}catch{}}
   if(r.kit)r.digits='LDKitL';else{try{const f=new FontFace('LDKitD','url(../assets/CustomDigits.ttf)');await f.load();document.fonts.add(f);r.digits='LDKitD'}catch{}}
-  try{const f=new FontFace('LDStromp','url(fonts/kit-stromp.ttf)');await f.load();document.fonts.add(f);r.stromp='LDStromp'}catch{r.stromp=r.letters}
+  try{const f=new FontFace('LDStromp','url('+NB+'fonts/kit-stromp.ttf)');await f.load();document.fonts.add(f);r.stromp='LDStromp'}catch{r.stromp=r.letters}
   WALL_FONT=r;return r}
 let WALL_KIT=null;
 function wallKitImg(){if(WALL_KIT)return Promise.resolve(WALL_KIT);return new Promise(r=>{const i=new Image();i.onload=()=>{WALL_KIT=i;r(i)};i.onerror=()=>r(null);i.src='../assets/kit/costas-120.webp'})}

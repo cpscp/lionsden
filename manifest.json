@@ -2,29 +2,30 @@
   "name": "Lion's Den",
   "short_name": "Lion's Den",
   "id": "./",
-  "description": "A companion app para acompanhar o Sporting CP.",
-  "lang": "pt-PT",
-  "start_url": "./?v=6",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#00B67A",
-  "theme_color": "#07100b",
+  "lang": "pt-PT",
+  "background_color": "#030907",
+  "theme_color": "#030907",
+  "description": "App de adeptos do Sporting CP.",
+  "orientation": "portrait",
   "icons": [
     {
-      "src": "./icons/lions-den-final.svg",
+      "src": "next/icon-192.png",
       "sizes": "192x192",
-      "type": "image/svg+xml",
+      "type": "image/png"
+    },
+    {
+      "src": "next/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "./icons/lions-den-final.svg",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "next/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
-  ],
-  "orientation": "portrait",
-  "display_override": [
-    "standalone"
   ]
 }

@@ -55,6 +55,23 @@
           }
         ]
       }
+    ],
+    "redirects": [
+      {
+        "source": "/next",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/next/",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/next/index.html",
+        "destination": "/",
+        "type": 301
+      }
     ]
   }
 }
