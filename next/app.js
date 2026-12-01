@@ -891,10 +891,33 @@ route('estadio',()=>{
 });
 
 /* ---- TV ---- */
+/* ---- TV ---- */
+let TV_CAT='todos';
+function tvAge(t){t=String(t||'').toLowerCase();const m=t.match(/(\d+)\s*(segundo|minuto|hora|dia|semana|m[eê]s|mese|ano)/);if(!m)return /agora|ao vivo|live/.test(t)?0:1e9;
+  const n=+m[1],u=m[2];return n*(u.startsWith('seg')?1/60:u.startsWith('min')?1:u.startsWith('hora')?60:u.startsWith('dia')?1440:u.startsWith('sem')?10080:u.startsWith('m')?43200:525600)}
+const TV_CATS=[['todos','Todos'],['jogo','Resumos & golos',/resumo|golo|highlights|melhores momentos/i],['pos','Pós-jogo',/p[óo]s-?jogo|flash|reac/i],['ante','Antevisão',/antevis|pr[ée]-?jogo|confer[êe]ncia/i],['bast','Bastidores',/backstage|bastidor|treino|balne|dentro|behind/i],['outros','Outros']];
+function tvCat(v){for(const [k,,re] of TV_CATS.slice(1,-1))if(re.test(v.title||''))return k;return 'outros'}
+function tvPlay(el,id){el.closest('.tvh-media,.tv-card-media')&&playYT(el,id)}
 route('tv',()=>{
-  const items=(D.youtube?.items||[]).slice(0,40);
-  return `<div><div class="kick">Vídeos oficiais do Sporting CP</div><div class="h1">TV</div></div>
-  <div class="cards sec" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:14px">${items.map(v=>`<a class="panel hover news" href="${esc(v.url)}" target="_blank" rel="noopener"><div class="img" style="background-image:url('${esc(v.thumbnail||`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`)}')"><span class="badge b-red src">▶ YouTube</span></div><div class="tt">${esc(v.title)}<small>${esc(v.published_text||v.published||'')}</small></div></a>`).join('')||'<div class="panel empty">Sem vídeos.</div>'}</div>`;
+  const all=(D.youtube?.items||[]).map((v,i)=>({...v,age:tvAge(v.published_text||v.published),i,cat:tvCat(v)})).sort((a,b)=>a.age-b.age||a.i-b.i);
+  if(!all.length)return '<div><div class="kick">Vídeos oficiais do Sporting CP</div><div class="h1">TV</div></div><div class="panel empty sec">Sem vídeos de momento.</div>';
+  const cnt=k=>k==='todos'?all.length:all.filter(v=>v.cat===k).length;
+  const list=TV_CAT==='todos'?all:all.filter(v=>v.cat===TV_CAT);
+  const hero=list[0],rest=list.slice(1);
+  const th=v=>`https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg`,mx=v=>`https://i.ytimg.com/vi/${esc(v.id)}/maxresdefault.jpg`;
+  const isNew=v=>v.age<=2880,live=v=>/a transmitir|ao vivo|em direto/i.test(v.published_text||'');
+  const catLbl=k=>(TV_CATS.find(c=>c[0]===k)||['',''])[1];
+  const card=v=>`<article class="tv-card"><div class="tv-card-media vthumb" onclick="playYT(this,'${esc(v.id)}')"><img src="${th(v)}" alt="" loading="lazy"><span class="tv-pl">${IC.play}</span>${isNew(v)?'<span class="tv-new">Novo</span>':''}</div>
+     <div class="tv-card-b"><div class="tv-meta"><span class="tv-cat c-${v.cat}">${esc(catLbl(v.cat))}</span><span>${esc(v.published_text||'')}</span></div><div class="tv-t">${esc(v.title)}</div>
+     <a class="tv-yt" href="${esc(v.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">YouTube ↗</a></div></article>`;
+  return `<div class="sec-h"><div><div class="kick">Vídeos oficiais do Sporting CP</div><div class="h1">TV</div></div><a class="btn sm ghost" href="https://www.youtube.com/@SportingCP" target="_blank" rel="noopener">Canal ↗</a></div>
+  <div class="chips tv-chips" style="margin-top:12px">${TV_CATS.filter(([k])=>cnt(k)).map(([k,l])=>`<button class="chip ${TV_CAT===k?'on':''}" onclick="TV_CAT='${k}';render()">${l} <span class="mut">${cnt(k)}</span></button>`).join('')}</div>
+  ${hero?`<section class="panel tvh sec" style="margin-top:12px">
+     <div class="tvh-media vthumb" onclick="playYT(this,'${esc(hero.id)}')"><img src="${mx(hero)}" alt="" onload="if(this.naturalWidth<200)this.src='${th(hero)}'" onerror="this.onerror=null;this.src='${th(hero)}'"><span class="tv-pl big">${IC.play}</span>
+       <div class="tvh-tag">${live(hero)?'<span class="tv-live">● Direto</span>':''}<span class="tv-new">Mais recente</span></div></div>
+     <div class="tvh-b"><div class="tv-meta"><span class="tv-cat c-${hero.cat}">${esc(catLbl(hero.cat))}</span><span>${esc(hero.published_text||'')}</span></div><div class="tvh-t">${esc(hero.title)}</div>
+       <div class="tvh-act"><button class="btn sm" onclick="playYT(this.closest('.tvh').querySelector('.tvh-media'),'${esc(hero.id)}')">${IC.play} Ver agora</button><a class="btn sm ghost" href="${esc(hero.url)}" target="_blank" rel="noopener">Abrir no YouTube ↗</a></div></div></section>`:''}
+  ${rest.length?`<div class="sec-h" style="margin-top:20px"><span class="kick">Mais vídeos</span><span class="mut" style="font-size:11px">do mais recente para o mais antigo</span></div><div class="tv-grid">${rest.map(card).join('')}</div>`:''}`;
 });
 
 /* ---- Bilhetes ---- */
