@@ -560,7 +560,7 @@ route('jogador',fid=>{
        ${good.length?`<p style="margin:8px 0 0"><span class="badge b-neon">Pontos fortes</span> ${good.map(x=>MDEF[x.s.id][0].toLowerCase()+` <b>${mfmt(x.s.id,x.s.v)}</b>`).join(' · ')}</p>`:''}
        ${bad.length?`<p style="margin:8px 0 0"><span class="badge b-red">A melhorar</span> ${bad.map(x=>MDEF[x.s.id][0].toLowerCase()+` <b>${mfmt(x.s.id,x.s.v)}</b>`).join(' · ')}</p>`:''}</div>
       <div class="sec"><div class="kick" style="margin-bottom:10px">Perfil · contra a média dos ${POS_PL[g].toLowerCase()}</div><div class="panel pad">${radarSVG(rs)}<div class="legend"><span><i style="background:var(--neon)"></i>${esc(shortName(p.name))}</span><span><i style="background:#fff"></i>Média da posição</span><span class="mut">Ponta do eixo = melhor da posição</span></div></div></div>
-      <div class="sec"><div class="kick" style="margin-bottom:10px">RX · por 90 minutos</div><div class="panel pad">${rxBars(rx)}<div class="legend"><span class="mut">Traço branco: média dos ${POS_PL[g].toLowerCase()} com ≥25% dos minutos · jogos oficiais (FotMob)</span></div></div></div>`;}
+      <div class="sec"><div class="kick" style="margin-bottom:10px">Análise · por 90 minutos</div><div class="panel pad">${rxBars(rx)}<div class="legend"><span class="mut">Traço branco: média dos ${POS_PL[g].toLowerCase()} com ≥25% dos minutos · jogos oficiais (FotMob)</span></div></div></div>`;}
   }
   if(t==='comparar'){
     const others=IDX.squad.filter(q=>q!==p&&ana(q));const sel=CMP_WITH[fid];const B=sel&&IDX.pByFid[sel];
