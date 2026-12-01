@@ -1,0 +1,11 @@
+name: tmp-probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -s https://lionsdenscp.web.app/ | grep -o 'next/app.js?v=[a-f0-9]*'
+          curl -sI https://lionsdenscp.web.app/next/ | grep -iE "^HTTP|^location"
+          curl -s -o /dev/null -w "classico %{http_code}\n" https://lionsdenscp.web.app/classico.html
+          curl -s -o /dev/null -w "appjs %{http_code}\n" https://lionsdenscp.web.app/next/app.js
