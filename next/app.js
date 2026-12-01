@@ -609,12 +609,12 @@ route('mercado',()=>{
 let ST_COMP='geral',ST_PERIOD=null,ST_LEAD=null;
 function stCompute(key){
   const fx=officialDone(key);
-  const side={home:{m:0,pts:0,gf:0,ga:0,cs:0},away:{m:0,pts:0,gf:0,ga:0,cs:0}};
+  const side={home:{m:0,pts:0,gf:0,ga:0,cs:0,w:0,d:0,l:0},away:{m:0,pts:0,gf:0,ga:0,cs:0,w:0,d:0,l:0}};
   const per=[0,0,0,0,0,0].map(()=>({f:0,a:0,goals:[]}));
   const T={n:0,gf:0,ga:0,xg:0,xga:0,xgN:0,sh:0,sha:0,sot:0,sota:0,cor:0,cora:0,pos:0,posN:0,pass:0,passN:0,cs:0,W:0,D:0,L:0};
   fx.forEach(f=>{
     const h=isHome(f),gf=+(h?f.goals.home:f.goals.away),ga=+(h?f.goals.away:f.goals.home),s=side[h?'home':'away'];
-    s.m++;s.gf+=gf;s.ga+=ga;s.pts+=gf>ga?3:gf===ga?1:0;if(!ga)s.cs++;T.gf+=gf;T.ga+=ga;if(!ga)T.cs++;T[gf>ga?'W':gf<ga?'L':'D']++;
+    s.m++;s[gf>ga?'w':gf<ga?'l':'d']++;s.gf+=gf;s.ga+=ga;s.pts+=gf>ga?3:gf===ga?1:0;if(!ga)s.cs++;T.gf+=gf;T.ga+=ga;if(!ga)T.cs++;T[gf>ga?'W':gf<ga?'L':'D']++;
     const det=IDX.det[String(f.id)];
     (det?.incidents?.incidents||[]).filter(i=>i.incidentType==='goal').forEach(i=>{const t=+i.time||0,b=Math.min(5,Math.max(0,Math.floor((Math.min(t,90)-1)/15))),ours=!!i.isHome===h;per[b][ours?'f':'a']++;per[b].goals.push({ours,t:i.time,who:i.player?.name||i.description,opp:opp(f)?.name,date:f.date})});
     const st=n=>{const it=statItem(det,n);return it?{us:numOf(h?it.home:it.away),th:numOf(h?it.away:it.home),raw:h?it.home:it.away}:null};
@@ -661,10 +661,19 @@ route('stats',()=>{
   <div class="chips sec" style="margin-top:14px">${keys.map(([k,l])=>`<button class="chip ${ST_COMP===k?'on':''}" onclick="ST_COMP='${k}';ST_PERIOD=null;render()">${l}</button>`).join('')}</div>
   <div class="grid3" style="margin-top:12px"><div class="panel kpi"><span>Jogos</span><b class="num">${fx.length}</b><small>${T.W}V · ${T.D}E · ${T.L}D</small></div><div class="panel kpi neon"><span>Vitórias</span><b class="num">${fx.length?Math.round(T.W/N*100)+'%':'—'}</b><small>${pts} pts (3/1/0)</small></div><div class="panel kpi"><span>Saldo</span><b class="num">${T.gf-T.ga>0?'+':''}${T.gf-T.ga}</b><small>${T.gf} marcados · ${T.ga} sofridos</small></div></div>
   <div class="cols">
-   <section class="sec"><div class="kick" style="margin-bottom:10px">Total · Casa · Fora</div><div class="panel" style="padding:4px 18px 12px">${(()=>{const tt={m:hs.m+as.m,pts:(hs.pts||0)+(as.pts||0),gf:hs.gf+as.gf,ga:hs.ga+as.ga,cs:hs.cs+as.cs};
-     const r3=(l,t,a,b,hd)=>`<div class="tcf${hd?' hd':''}"><span>${l}</span><b class="num tot">${t}</b><b class="num">${a}</b><b class="num">${b}</b></div>`;
-     const ppg=x=>x.m?fmt1(x.pts/x.m):'—';
-     return r3('','Total','Casa','Fora',1)+r3('Jogos',tt.m,hs.m,as.m)+r3('Pontos por jogo',ppg(tt),ppg(hs),ppg(as))+r3('Golos marcados',tt.gf,hs.gf,as.gf)+r3('Golos sofridos',tt.ga,hs.ga,as.ga)+r3('Jogos sem sofrer',tt.cs,hs.cs,as.cs)})()}</div></section>
+   <section class="sec"><div class="kick" style="margin-bottom:10px">Total · Casa · Fora</div>${(()=>{
+     const tt={m:hs.m+as.m,pts:hs.pts+as.pts,gf:hs.gf+as.gf,ga:hs.ga+as.ga,cs:hs.cs+as.cs,w:hs.w+as.w,d:hs.d+as.d,l:hs.l+as.l};
+     const f1=v=>v.toFixed(1).replace('.',','),ppg=x=>x.m?f1(x.pts/x.m):'—',pct=(v,t)=>t?v/t*100:0;
+     const pill=(k,cls,x)=>`<div class="hf-p ${cls}"><span class="hf-k">${k}</span><b class="num">${ppg(x)}</b><small>pts/jogo · ${x.m} jogos</small>
+       <div class="hf-wdl"><i class="w" style="flex:${x.w||0.0001}"></i><i class="d" style="flex:${x.d||0.0001}"></i><i class="l" style="flex:${x.l||0.0001}"></i></div>
+       <div class="hf-rec"><span>${x.w}V</span><span>${x.d}E</span><span>${x.l}D</span></div></div>`;
+     const split=(lab,a,b,unit,rate)=>{const t=a+b;return `<div class="hf-r"><div class="hf-rh"><span>${lab}</span><b class="num">${t}</b></div>
+       <div class="hf-bar">${t?`<i class="c" style="width:${pct(a,t)}%"><em>${a}</em></i><i class="f" style="width:${pct(b,t)}%"><em>${b}</em></i>`:'<i class="z"></i>'}</div>
+       ${rate?`<div class="hf-rt"><span>${rate(hs)} casa</span><span>${rate(as)} fora</span></div>`:''}</div>`};
+     const pg=k=>x=>x.m?f1(x[k]/x.m)+'/jogo':'—';
+     return `<div class="panel hf"><div class="hf-pills">${pill('Total','t',tt)}${pill('Casa','c',hs)}${pill('Fora','f',as)}</div>
+       <div class="hf-rows">${split('Golos marcados',hs.gf,as.gf,'',pg('gf'))}${split('Golos sofridos',hs.ga,as.ga,'',pg('ga'))}${split('Jogos sem sofrer',hs.cs,as.cs,'',x=>x.m?Math.round(x.cs/x.m*100)+'%':'—')}</div>
+       <div class="hf-leg"><span><i class="c"></i>Casa</span><span><i class="f"></i>Fora</span></div></div>`})()}</section>
    <section class="sec"><div class="kick" style="margin-bottom:10px">Golos por período</div><div class="panel pad"><div class="bars6">${per.map((p,i)=>`<button class="${ST_PERIOD===i?'on':''}" onclick="ST_PERIOD=ST_PERIOD===${i}?null:${i};render()"><div class="pair"><div class="b f" style="height:${p.f/mx*100}%"><em>${p.f}</em></div><div class="b a" style="height:${p.a/mx*100}%"><em>${p.a}</em></div></div><label>${lab[i]}</label></button>`).join('')}</div>
     ${ST_PERIOD!=null?`<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.7">${per[ST_PERIOD].goals.sort((a,b)=>a.date-b.date).map(g=>`<div class="${g.ours?'':'mut'}"><b class="mono">${esc(g.t)}'</b> ${esc(shortName(g.who))} · ${g.ours?'vs':'pelo'} ${esc(g.opp||'')}</div>`).join('')||'<span class="mut">Sem golos neste período.</span>'}</div>`:''}
     <div class="legend"><span><i style="background:var(--neon)"></i>Marcados</span><span><i style="background:#6f8079"></i>Sofridos</span><span class="mut">Toca num período para ver os golos</span></div></div></section>
