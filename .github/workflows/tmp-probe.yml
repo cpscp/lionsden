@@ -1,0 +1,10 @@
+name: tmp-probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in "https://www.fotmob.com/api/data/matchDetails?matchId=5887796" "https://www.fotmob.com/api/data/teams?id=9768&ccode3=PRT" "https://www.fotmob.com/api/teams?id=9768" "https://www.fotmob.com/api/matchDetails?matchId=5887796"; do
+            curl -sS -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36" -H "Referer: https://www.fotmob.com/" "$u" -o o -w "$u %{http_code} %{size_download}\n" -D h; grep -i "x-\|www-auth\|cf-" h | head -5; head -c 300 o; echo
+          done
