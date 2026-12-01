@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-01T18:21:09.460284+00:00",
+  "_updated_at": "2026-12-01T20:10:27.540691+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -2781,6 +2781,16 @@
         "rows": [
           {
             "pos": 1,
+            "team": "Sporting CP",
+            "sporting": true,
+            "played": 8,
+            "won": 8,
+            "drawn": 0,
+            "lost": 0,
+            "points": 24.0
+          },
+          {
+            "pos": 2,
             "team": "SL Benfica",
             "sporting": false,
             "played": 8,
@@ -2788,16 +2798,6 @@
             "drawn": 0,
             "lost": 0,
             "points": 23.0
-          },
-          {
-            "pos": 2,
-            "team": "Sporting CP",
-            "sporting": true,
-            "played": 7,
-            "won": 7,
-            "drawn": 0,
-            "lost": 0,
-            "points": 21.0
           },
           {
             "pos": 3,
@@ -2843,10 +2843,10 @@
             "pos": 7,
             "team": "Gondomar",
             "sporting": false,
-            "played": 7,
+            "played": 8,
             "won": 3,
             "drawn": 0,
-            "lost": 4,
+            "lost": 5,
             "points": 9.0
           },
           {
