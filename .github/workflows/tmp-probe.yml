@@ -5,12 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          A="Mozilla/5.0"
-          for p in /pt/liga/calendario /pt/liga/calendario/ligaportugalbetclic /pt/competicoes/liga-portugal-betclic/calendario /pt/clube/sporting-cp; do
-            curl -sSL -A "$A" "https://www.ligaportugal.pt$p" -o c -w "== $p %{http_code} %{size_download} %{url_effective}\n"
-            grep -oE '"/[a-z]{2}/[^"]*(jogo|match|partida)[^"]{0,80}"' c | sort -u | head -8
-            grep -oE 'https://[a-z.]*ligaportugal\.pt/[a-z0-9_/\-]*api[a-z0-9_/\-]*' c | sort -u | head -10
-            grep -oE '"(apiBase|apiUrl|baseURL|API_URL|backofficeUrl)[^,]{0,120}' c | head -5
-          done
-          grep -oE '_nuxt/[A-Za-z0-9_\-]+\.js' c | sort -u | head -3 > js
-          for f in $(cat js); do curl -sS -A "$A" "https://www.ligaportugal.pt/$f" | grep -oE 'https?://[a-z0-9.\-]+(/[a-z0-9_\-]+){0,3}' | sort -u | head -20; done
+          S=https://ligaportugalstorage.blob.core.windows.net/backoffice
+          curl -sS "$S?restype=container&comp=list&prefix=assets/Sporting_CP_Mar&maxresults=20" -w "\n%{http_code}\n" | head -c 3000
+          curl -sS "$S?restype=container&comp=list&prefix=assets/Maritimo_Sporting&maxresults=20" -w "\n%{http_code}\n" | head -c 2000
+          curl -sS -o k.pdf -w "%{http_code} %{size_download}\n" "$S/assets/SC_Braga_Sporting_CP_Jornada_8_df3834b971.pdf"
+          sudo apt-get -qq install -y poppler-utils >/dev/null 2>&1; pdftotext -layout k.pdf - | grep -n -A3 -B3 -i "Total " | head -40
