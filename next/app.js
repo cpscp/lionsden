@@ -802,7 +802,8 @@ route('fan',()=>{
     body=`<div class="chips" style="margin-bottom:12px">${Object.keys(FORMS).map(f=>`<button class="chip ${st.f===f?'on':''}" onclick="LS.set('xi',{...LS.get('xi',{p:[]}),f:'${f}'});render()">${f}</button>`).join('')}</div>
      <div class="pitch" id="xiPitch"><svg class="lines" viewBox="0 0 68 105" preserveAspectRatio="none" fill="none" stroke="rgba(255,255,255,.3)" stroke-width=".4"><rect x=".5" y=".5" width="67" height="104"/><path d="M0 52.5h68"/><circle cx="34" cy="52.5" r="9.15"/><rect x="13.84" y=".5" width="40.32" height="16.5"/><rect x="13.84" y="88" width="40.32" height="16.5"/></svg>
       ${fm.map(([x,y],i)=>{const p=IDX.pByFid[st.p[i]];return `<button class="slot ${p?'full':''}" style="left:${x}%;top:${y}%" onclick="pickXI(${i})"><span class="c">${p?`<img src="${esc(photo(p))}" alt="" onerror="this.remove()">`:'+'}</span><span class="nm">${p?esc(shortName(p.name).split(' ').pop()):SLOT_G(st.f)[i]}</span></button>`}).join('')}</div>
-     <div class="grid2" style="margin-top:12px"><button class="btn ghost" onclick="LS.set('xi',{f:LS.get('xi',{f:'4-3-3'}).f,p:[]});render()">Limpar</button><button class="btn" onclick="exportXI()">Partilhar imagem</button></div>
+     <div class="grid2" style="margin-top:12px"><button class="btn" onclick="exportXI('share')">Partilhar imagem</button><button class="btn ghost" onclick="exportXI('save')">⤓ Guardar imagem</button></div>
+     <button class="btn ghost" style="width:100%;margin-top:8px" onclick="LS.set('xi',{f:LS.get('xi',{f:'4-3-3'}).f,p:[]});render()">Limpar onze</button>
      <div class="mut" style="font-size:11px;margin-top:10px;text-align:center">Toca numa posição para escolher o jogador. Fica guardado neste dispositivo.</div>`;
   }
   if(FAN_TAB==='wall'){body=wallUI()}
@@ -830,7 +831,7 @@ function pickXI(i){
   openSheet(`<div class="kick" style="margin-bottom:10px">Escolher · ${POS_L[g]}</div>${list.map(p=>`<button class="vote" style="width:100%;margin-bottom:6px;${st.p.includes(String(p.fotmob_id))?'opacity:.4':''}" onclick="setXI(${i},'${p.fotmob_id}')"><img src="${esc(photo(p))}" alt=""><div style="flex:1;text-align:left"><b>${esc(p.name)}</b><div class="mut" style="font-size:11px">${POS_L[posGroup(p.position)]}${ana(p)?.rating?' · ★ '+fmt1(ana(p).rating):''}</div></div><span class="mono mut">${esc(p.shirtNumber??'')}</span></button>`).join('')}`);
 }
 function setXI(i,fid){const st=LS.get('xi',{f:'4-3-3',p:[]});st.p=st.p.map(x=>x===fid?null:x);st.p[i]=fid;LS.set('xi',st);closeSheet();vibrate(15);render()}
-async function exportXI(){
+async function exportXI(mode='share'){
   toast('<b>A preparar a imagem…</b>','',1200);
   const st=LS.get('xi',{f:'4-3-3',p:[]}),fm=FORMS[st.f];const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   const SANS='Inter, system-ui, sans-serif';
@@ -871,8 +872,10 @@ async function exportXI(){
   // rodapé
   x.fillStyle='rgba(255,255,255,.55)';x.font=`600 24px ${SANS}`;x.textAlign='left';x.fillText("Lion's Den",60,H-46);x.textAlign='right';x.fillText('lionsdenscp.web.app',W-60,H-46);x.textAlign='left';
   const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],'o-meu-onze.png',{type:'image/png'});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'O meu onze do Sporting'});return}catch(e){if(e&&e.name==='AbortError')return}}
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='o-meu-onze.png';a.click();
+  const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if((mode==='share'||iOS)&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'O meu onze do Sporting'});return}catch(e){if(e&&e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='o-meu-onze.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+  vibrate(20);toast(mode==='save'?'<b>Imagem guardada</b> nas Transferências':'<b>Imagem guardada</b><div class="sub">Este browser não deixa partilhar diretamente.</div>');
 }
 
 
