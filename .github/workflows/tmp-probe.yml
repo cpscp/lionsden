@@ -8,10 +8,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          A="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"
-          rm -rf assets/crests/cand; mkdir -p assets/crests/cand
-          for u in https://www.asroma.com/it https://www.asroma.com/en https://store.asroma.com/; do
-            curl -sSL -A "$A" "$u" -o p.html -w "$u %{http_code} %{size_download}\n"
-            grep -oiE '(https?:)?//[^"'"'"' ]+\.(svg|png|webp)[^"'"'"' ]{0,60}' p.html | grep -iE 'logo|crest|stemma|badge|brand' | sort -u | head -15
-            grep -oiE '<svg[^>]*(logo|crest)[^>]*>' p.html | head -3
-          done
+          sudo apt-get -qq install -y librsvg2-bin >/dev/null 2>&1
+          mkdir -p assets/crests/override
+          curl -sSL -A "Mozilla/5.0" "https://assets.asroma.com/prod/assets/romalogo.a3468a14c24c646533aa6388117cbbcd.svg" -o r.svg
+          head -c 300 r.svg; echo
+          rsvg-convert -h 512 -a r.svg -o assets/crests/override/8686.png && file assets/crests/override/8686.png
+          cp r.svg assets/crests/override/8686.svg
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A assets/crests && git commit -m "tmp: emblema oficial Roma" && git pull --rebase -q && git push
