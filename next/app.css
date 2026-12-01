@@ -636,7 +636,7 @@ kbd{font-family:var(--f-m);font-size:10px;color:var(--mut);border:1px solid var(
 .ppv-nophoto{grid-column:1/-1;font-size:12px;color:#7d7a66;text-align:center;padding:8px;border:1px dashed rgba(18,80,52,.3);border-radius:12px}
 .ppv-mrz{margin-top:18px;padding-top:10px;border-top:1px dashed rgba(18,80,52,.35);font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.12em;color:#4a4a3c;word-break:break-all;line-height:1.5}
 
-.ppv-fields b{font-family:"Special Elite","Courier New",monospace;font-weight:400;font-size:16px;letter-spacing:.01em}
+.ppv-fields b{font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:0}
 .ppv-stamp small,.ppv-stamp b{font-family:"Special Elite","Courier New",monospace;font-weight:400}
 .ppv-stamp small{font-size:8.5px;letter-spacing:.08em}
 .ppv-stamp b{font-size:12px}

@@ -1654,7 +1654,7 @@ async function ppStoryCanvas(mid){
   // layout do cartão
   const CX=70,CW=W-140,P=56;x.font=`italic 500 34px ${SANS}`;const noteLines=m.note?ppWrap(x,m.note,CW-2*P-300).slice(0,6):[];
   const fields=[['Competição',compLabel(f.competition?.name)||'Particular'],['Data',dd],['Estádio',f.venue?.name||'—',1],['Onde vi',where||'—'],...(m.seat?[['Lugar',m.seat]]:[]),...(m.with?[['Com',m.with,1]]:[])];
-  x.font=`40px ${TY}`;const half=(CW-2*P-40)/2;
+  x.font=`600 38px ${SANS}`;const half=(CW-2*P-40)/2;
   const rows=[];let row=[];fields.forEach(fd=>{if(fd[2]){if(row.length){rows.push(row);row=[]}rows.push([fd])}else{row.push(fd);if(row.length===2){rows.push(row);row=[]}}});if(row.length)rows.push(row);
   const rowH=rows.map(rw=>Math.max(...rw.map(fd=>ppWrap(x,fd[1],rw.length===1?CW-2*P:half).length))*50+46);
   const photoH=pImgs.filter(Boolean).length?330:0;
@@ -1681,7 +1681,7 @@ async function ppStoryCanvas(mid){
   // campos
   x.textAlign='left';rows.forEach((rw,i)=>{rw.forEach((fd,j)=>{const fx=CX+P+(j?half+40:0),maxW=rw.length===1?CW-2*P:half;
     x.font=`600 22px ${SANS}`;x.fillStyle='#7d7a66';x.letterSpacing='4px';x.fillText(fd[0].toUpperCase(),fx,y+22);x.letterSpacing='0px';
-    x.font=`40px ${TY}`;x.fillStyle='#1c2a22';ppWrap(x,fd[1],maxW).forEach((l,k)=>x.fillText(l,fx,y+72+k*50))});y+=rowH[i]});
+    x.font=`600 38px ${SANS}`;x.fillStyle='#1c2a22';ppWrap(x,fd[1],maxW).forEach((l,k)=>x.fillText(l,fx,y+72+k*50))});y+=rowH[i]});
   y+=30;
   // nota + carimbo
   const stR=105,stX=CX+CW-P-stR,stY=y+Math.max(noteLines.length*48+40,220)/2;
