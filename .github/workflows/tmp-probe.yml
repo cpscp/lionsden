@@ -1,0 +1,16 @@
+name: tmp-probe
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSL -A "Mozilla/5.0" -o /tmp/t.jpg "https://www.wikisporting.com/images/b/b0/Sporting_7.26.jpg"
+          file /tmp/t.jpg; python3 -c "from PIL import Image;im=Image.open('/tmp/t.jpg');print(im.size);im.convert('RGB').thumbnail((1600,1600));im=im.convert('RGB');im.thumbnail((1600,1600));im.save('assets/plantel-equipa.webp','WEBP',quality=84)"
+          ls -la assets/plantel-equipa.webp
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/tmp-probe.yml
+          git add assets/plantel-equipa.webp && git commit -m "assets: foto da equipa para o plantel" && git pull --rebase -q && git push
