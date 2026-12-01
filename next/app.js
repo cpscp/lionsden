@@ -1555,6 +1555,20 @@ async function ppShare(id){const p=await ppTx('readonly',s=>s.get(id));const fil
 async function ppDel(id,mid){await ppTx('readwrite',s=>s.delete(id));closeSheet();toast('<b>Foto apagada</b>');render()}
 function ppRemove(mid){localStorage.removeItem('ldn.pass.'+mid);ppPhotos(mid).then(ph=>Promise.all(ph.map(p=>ppTx('readwrite',s=>s.delete(p.id))))).then(()=>render())}
 const PP_WHERE=[['estadio','🏟️ No estádio'],['casa','📺 Em casa'],['cafe','🍻 Café / tasca'],['fora','✈️ Deslocação']];
+/* código do jogo no passaporte: competição + jornada/eliminatória (ex.: LP.J12) */
+function ppCode(f){
+  const cn=String(f.competition?.name||''),rd=String(f.competition?.round||'').trim();
+  const same=IDX.fx.filter(x=>x.competition?.name===cn).sort((a,b)=>a.date-b.date),i=same.findIndex(x=>String(x.id)===String(f.id))+1;
+  const rmap=r=>{const t=r.toLowerCase();if(/final/.test(t)&&!/semi|meia|quart|oitav|1\/2|1\/4|1\/8/.test(t))return 'F';if(/semi|meia|1\/2/.test(t))return 'MF';if(/quart|1\/4/.test(t))return 'QF';if(/oitav|1\/8|round of 16/.test(t))return 'OF';if(/play.?off/.test(t))return 'PO';const e=t.match(/(\d+)\s*(ª|a)?\s*(elim|round)/);if(e)return e[1]+'E';const j=t.match(/\d+/);return j?'J'+j[0]:''};
+  if(/liga portugal|primeira/i.test(cn))return 'LP.J'+(rd.match(/\d+/)?.[0]||i);
+  if(/champions/i.test(cn))return 'UCL.'+(rd?rmap(rd):(i<=8?'J'+i:['PO','PO','OF','OF','QF','QF','MF','MF','F'][i-9]||String(i)));
+  if(/europa league/i.test(cn))return 'UEL.'+(rd?rmap(rd):(i<=8?'J'+i:String(i)));
+  if(/ta[cç]a de portugal/i.test(cn)){if(rd)return 'TP.'+rmap(rd);const seq=['3E','4E','OF','QF','MF','MF','F'],mo=same[0]?new Date(same[0].date*1000).getMonth():9;const off=mo>=8&&mo<=9?0:mo===10?1:mo===11?2:3;return 'TP.'+(seq[off+i-1]||i)}
+  if(/league cup|ta[cç]a da liga/i.test(cn))return 'TL.'+(rd?rmap(rd):(['QF','MF','F'][i-1]||i));
+  if(/super ?cup|superta[cç]a/i.test(cn))return 'ST.F';
+  if(/friend|amig/i.test(cn))return 'PART.'+String(i).padStart(2,'0');
+  return (cn.replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase()||'JG')+'.'+i;
+}
 let PP_EDIT={};
 function ppSave(mid){const m=ppMeta(mid)||{where:'estadio',ts:Date.now()};m.saved=true;m.savedAt=Date.now();LS.set('pass.'+mid,m);PP_EDIT[mid]=false;vibrate([20,40,20]);toast('<b>Passaporte carimbado ✓</b><div class="sub">Guardado neste telemóvel.</div>');render()}
 async function ppFillView(mid){const g=document.querySelector(`.ppv-photos[data-mid="${mid}"]`);if(!g)return;const ph=await ppPhotos(mid);
@@ -1586,7 +1600,7 @@ function passportView(f,m){
   const d=new Date(f.date*1000),dd=d.toLocaleDateString('pt-PT',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase().replace(/\./g,'');
   const code='SCP'+String(mid).slice(-6);
   return `<div class="ppv">
-    <div class="ppv-top"><div><div class="ppv-k">Passaporte Leonino</div><div class="ppv-sub">Sporting Clube de Portugal · Desde 1906</div></div><div class="ppv-no">Nº ${String(n||1).padStart(3,'0')}</div></div>
+    <div class="ppv-top"><div><div class="ppv-k">Passaporte Leonino</div><div class="ppv-sub">Sporting Clube de Portugal · Desde 1906</div></div><div class="ppv-no">${esc(ppCode(f))}</div></div>
     <div class="ppv-match">
       <div class="ppv-team">${crest(f.home)}<span>${esc(f.home?.name)}</span></div>
       <div class="ppv-score">${h!=null?`${h}<i>–</i>${a}`:'vs'}<small>${r==='W'?'Vitória':r==='L'?'Derrota':r==='D'?'Empate':''}</small></div>
@@ -1667,7 +1681,7 @@ async function ppStoryCanvas(mid){
   x.strokeStyle='rgba(18,80,52,.05)';for(let i=-CH;i<CW;i+=18){x.beginPath();x.moveTo(CX+i,CY);x.lineTo(CX+i+CH*.5,CY+CH);x.stroke()}x.restore();
   let y=CY+P;x.textAlign='left';
   x.font=`800 30px ${SANS}`;x.fillStyle='#0f5a3a';x.letterSpacing='8px';x.fillText('PASSAPORTE LEONINO',CX+P,y+30);x.letterSpacing='0px';
-  x.textAlign='right';x.font=`700 32px ui-monospace, Menlo, monospace`;x.fillStyle='#a2342d';x.fillText('Nº '+no,CX+CW-P,y+30);
+  x.textAlign='right';x.font=`700 32px ui-monospace, Menlo, monospace`;x.fillStyle='#0f4a2f';x.fillText(ppCode(f),CX+CW-P,y+30);
   x.textAlign='left';x.font=`500 24px ${SANS}`;x.fillStyle='#6b6a5c';x.letterSpacing='2px';x.fillText('Sporting Clube de Portugal · Desde 1906',CX+P,y+72);x.letterSpacing='0px';
   y+=100;x.fillStyle='rgba(18,80,52,.4)';x.fillRect(CX+P,y,CW-2*P,3);y+=40;
   // jogo
@@ -1687,7 +1701,7 @@ async function ppStoryCanvas(mid){
   const stR=105,stX=CX+CW-P-stR,stY=y+Math.max(noteLines.length*48+40,220)/2;
   if(noteLines.length){x.fillStyle='rgba(15,90,58,.07)';x.fillRect(CX+P,y,CW-2*P-250,noteLines.length*48+30);x.fillStyle='#0f5a3a';x.fillRect(CX+P,y,6,noteLines.length*48+30);
     x.font=`italic 500 34px ${SANS}`;x.fillStyle='#2a3a30';noteLines.forEach((l,k)=>x.fillText(l,CX+P+28,y+50+k*48))}
-  const ink=r==='L'?'rgba(162,52,45,.85)':r==='D'?'rgba(150,115,30,.9)':'rgba(15,90,58,.85)';
+  const ink='rgba(15,74,47,.88)';
   x.save();x.translate(stX,stY);x.rotate(-.24);x.strokeStyle=ink;x.fillStyle=ink;x.lineWidth=5;x.beginPath();x.arc(0,0,stR,0,7);x.stroke();x.lineWidth=2;x.beginPath();x.arc(0,0,stR-12,0,7);x.stroke();
   x.textAlign='center';x.font=`21px ${TY}`;x.fillText((where||'').toUpperCase(),0,-30);x.font=`27px ${TY}`;x.fillText(dd,0,10);x.font=`20px ${TY}`;x.fillText("LION'S DEN",0,48);x.restore();
   y+=Math.max(noteLines.length*48+40,220);
