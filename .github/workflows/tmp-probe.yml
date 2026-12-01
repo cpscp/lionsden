@@ -5,9 +5,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          B=https://www.ligaportugal.pt/backoffice
-          for u in "$B/api/upload/files?filters%5Bname%5D%5B%24containsi%5D=Sporting_CP&pagination%5BpageSize%5D=5&sort=createdAt:desc" "$B/api/upload/files?_limit=3" "$B/api/media-kits" "https://www.ligaportugal.pt/api/v1/mediakits" ; do
-            echo "== $u"; curl -sS -A "Mozilla/5.0" "$u" -o o -w "%{http_code} %{size_download} %{content_type}\n"; head -c 1500 o; echo
+          A="Mozilla/5.0"
+          for p in /pt/liga/calendario /pt/liga/calendario/ligaportugalbetclic /pt/competicoes/liga-portugal-betclic/calendario /pt/clube/sporting-cp; do
+            curl -sSL -A "$A" "https://www.ligaportugal.pt$p" -o c -w "== $p %{http_code} %{size_download} %{url_effective}\n"
+            grep -oE '"/[a-z]{2}/[^"]*(jogo|match|partida)[^"]{0,80}"' c | sort -u | head -8
+            grep -oE 'https://[a-z.]*ligaportugal\.pt/[a-z0-9_/\-]*api[a-z0-9_/\-]*' c | sort -u | head -10
+            grep -oE '"(apiBase|apiUrl|baseURL|API_URL|backofficeUrl)[^,]{0,120}' c | head -5
           done
-          curl -sS -A "Mozilla/5.0" "https://www.ligaportugal.pt/pt/liga/jogo/20262027/ligaportugalbetclic/11/10908" -o j -w "%{http_code} %{size_download}\n"; grep -o 'backoffice/assets/[^"]*\.pdf' j | head; grep -o '[a-zA-Z_/]*api[a-zA-Z_/\-]*' j | sort -u | head -30
-          curl -sS -A "Mozilla/5.0" "https://www.ligaportugal.pt/pt/liga" -o h -w "%{http_code} %{size_download}\n"; grep -oE 'https?://[a-z0-9.\-]+/(api|backoffice)[^"'"'"' ]{0,80}' h | sort -u | head -30
+          grep -oE '_nuxt/[A-Za-z0-9_\-]+\.js' c | sort -u | head -3 > js
+          for f in $(cat js); do curl -sS -A "$A" "https://www.ligaportugal.pt/$f" | grep -oE 'https?://[a-z0-9.\-]+(/[a-z0-9_\-]+){0,3}' | sort -u | head -20; done
