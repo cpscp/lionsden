@@ -1017,15 +1017,40 @@ route('clube',()=>_clubRoute().replace(/<div class="month">Treinador<\/div><div 
 const ZONES={
  'primeira-liga':[[1,1,'z-cl','Liga dos Campeões'],[2,2,'z-clq','Pré-eliminatórias da Champions'],[3,3,'z-el','Liga Europa'],[4,4,'z-ecl','Liga Conferência'],[16,16,'z-po','Play-off de manutenção'],[17,18,'z-rel','Descida de divisão']],
  'champions':[[1,8,'z-cl','Oitavos de final'],[9,24,'z-clq','Play-off de acesso aos oitavos'],[25,36,'z-rel','Eliminados']]};
+let CL_OPEN=null;
 route('classificacao',()=>{
   const sc=D['standings-competitions']||{};const opts=[['primeira-liga','Liga Portugal'],['champions','Champions'],['taca-portugal','Taça de Portugal'],['taca-liga','Taça da Liga']];
   const c=sc[CL_COMP]||(CL_COMP==='primeira-liga'?D.standings:null)||{};let body='';
   const zones=ZONES[CL_COMP]||[];const zOf=pos=>zones.find(z=>pos>=z[0]&&pos<=z[1]);
   const tm=t=>IDX.fx.filter(f=>opp(f)?.id==t?.id);
   if((c.table||[]).length){
-    body=`<div class="panel" style="overflow-x:auto"><table class="tbl zt"><tr><th></th><th>#</th><th style="text-align:left">Equipa</th><th>J</th><th>V</th><th>E</th><th>D</th><th class="hide-sm">GM</th><th class="hide-sm">GS</th><th>DG</th><th>Pts</th></tr>${c.table.map(r=>{const z=zOf(r.position),games=tm(r.team),g=games.find(f=>!finished(f))||games[games.length-1];
-      return `<tr class="${r.team?.id==SPORTING_ID?'us':''} ${g?'click':''}" ${g?`onclick="go('#/jogo/${g.id}')"`:''}><td class="zbar ${z?z[2]:''}"></td><td class="mono">${r.position}</td><td class="tm">${crest(r.team,'xs')}${esc(r.team?.shortName||r.team?.name)}</td><td>${r.playedGames}</td><td>${r.won}</td><td>${r.draw}</td><td>${r.lost}</td><td class="hide-sm">${r.goalsFor??''}</td><td class="hide-sm">${r.goalsAgainst??''}</td><td>${r.goalDifference>0?'+':''}${r.goalDifference}</td><td><b>${r.points}</b></td></tr>`}).join('')}</table></div>
-     ${zones.length?`<div class="zlegend">${zones.map(z=>`<span><i class="${z[2]}"></i>${z[3]}</span>`).join('')}</div>`:''}<div class="mut" style="font-size:11px;margin-top:8px">Toca numa equipa para abrir o jogo do Sporting contra ela.</div>`;
+    const T=c.table,lead=T[0],me=T.find(r=>r.team?.id==SPORTING_ID),maxP=Math.max(1,...T.map(r=>r.points));
+    const tot=CL_COMP==='primeira-liga'?34:CL_COMP==='champions'?8:null;
+    const zc=z=>z?z[2]:'';const sg=v=>(v>0?'+':'')+v;
+    let hero='';
+    if(me){const i=T.indexOf(me),above=T[i-1],below=T[i+1],z=zOf(me.position),ppg=me.playedGames?(me.points/me.playedGames).toFixed(2).replace('.',','):'—';
+      hero=`<section class="panel st-hero"><div class="st-pos"><span>Sporting</span><b class="num">${me.position}º</b><small>${z?esc(z[3]):'&nbsp;'}</small></div>
+        <div class="st-hk"><div><b class="num">${me.points}</b><span>pontos</span></div><div><b class="num">${ppg}</b><span>pts/jogo</span></div><div><b class="num">${sg(me.goalDifference)}</b><span>dif. golos</span></div></div>
+        <div class="st-gaps">${me.position>1?`<div class="up"><span>Para o líder</span><b class="num">−${lead.points-me.points}</b><em>${esc(lead.team?.shortName||lead.team?.name)}</em></div>`:`<div class="up"><span>Líder</span><b class="num">1º</b><em>${below?'+'+(me.points-below.points)+' pts':''}</em></div>`}
+          ${above&&me.position>2?`<div><span>Para o ${above.position}º</span><b class="num">−${above.points-me.points}</b><em>${esc(above.team?.shortName||above.team?.name)}</em></div>`:''}
+          ${below?`<div class="${me.points===below.points?'eq':'dn'}"><span>Sobre o ${below.position}º</span><b class="num">${me.points===below.points?'=':'+'+(me.points-below.points)}</b><em>${esc(below.team?.shortName||below.team?.name)}</em></div>`:''}</div>
+        ${tot?`<div class="st-prog"><div><i style="width:${Math.min(100,me.playedGames/tot*100)}%"></i></div><span>${me.playedGames}/${tot} jornadas · ${Math.max(0,tot-me.playedGames)*3} pontos em jogo</span></div>`:''}</section>`}
+    const row=(r,idx)=>{const z=zOf(r.position),us=r.team?.id==SPORTING_ID,open=CL_OPEN===String(r.team?.id),games=tm(r.team),g=games.find(f=>!finished(f))||games[games.length-1];
+      const nm=esc(r.team?.shortName||r.team?.name),pg=r.playedGames||1;
+      return `<div class="st-row ${us?'us':''} ${open?'open':''} ${zc(z)}" style="--d:${Math.min(idx,20)*22}ms">
+        <button class="st-main" onclick="CL_OPEN=CL_OPEN==='${r.team?.id}'?null:'${r.team?.id}';render()">
+          <span class="st-z"></span><span class="st-n num">${r.position}</span>${crest(r.team,'xs')}<span class="st-tm">${nm}</span>
+          <span class="st-bar"><i style="width:${r.points/maxP*100}%"></i></span>
+          <span class="st-c num">${r.playedGames}</span><span class="st-c num ${r.goalDifference>0?'pos':r.goalDifference<0?'neg':''}">${sg(r.goalDifference)}</span><b class="st-pts num">${r.points}</b></button>
+        ${open?`<div class="st-x"><div class="st-wdl"><i class="w" style="flex:${r.won||.001}"></i><i class="d" style="flex:${r.draw||.001}"></i><i class="l" style="flex:${r.lost||.001}"></i></div>
+          <div class="st-xg"><div><b class="num">${r.won}</b><span>V</span></div><div><b class="num">${r.draw}</b><span>E</span></div><div><b class="num">${r.lost}</b><span>D</span></div><div><b class="num">${r.goalsFor??'—'}</b><span>GM</span></div><div><b class="num">${r.goalsAgainst??'—'}</b><span>GS</span></div><div><b class="num">${(r.points/pg).toFixed(1).replace('.',',')}</b><span>pts/j</span></div></div>
+          ${me&&!us?`<div class="st-vs">${r.points>me.points?`${nm} está <b>${r.points-me.points}</b> pts à frente do Sporting`:r.points<me.points?`Sporting está <b>${me.points-r.points}</b> pts à frente`:'Igualados em pontos com o Sporting'}</div>`:''}
+          ${g&&!us?`<a class="btn sm ghost" href="#/jogo/${g.id}" style="margin-top:10px">${finished(g)?'Ver último jogo':'Ver próximo jogo'} vs Sporting →</a>`:''}</div>`:''}</div>`};
+    body=`${hero}<div class="st-head"><span>#</span><span>Equipa</span><span></span><span>J</span><span>DG</span><span>Pts</span></div>
+      <div class="st-list">${T.map(row).join('')}</div>
+      ${zones.length?`<div class="zlegend">${zones.map(z=>`<span><i class="${z[2]}"></i>${z[3]}</span>`).join('')}</div>`:''}
+      <div class="mut" style="font-size:11px;margin-top:8px">Toca numa equipa para ver o detalhe.</div>`;
+    if(me)after(()=>{const b=$('#stJump');if(b)b.onclick=()=>document.querySelector('.st-row.us')?.scrollIntoView({behavior:'smooth',block:'center'})});
   }else if((c.rounds||[]).length)body=c.rounds.map(r=>`<div class="month">${esc(r.label||r.stage)}</div>${(r.matchups||[]).map(m=>{const g=IDX.fx.find(f=>compKey(f.competition?.name)===CL_COMP&&(opp(f)?.id==m.home?.id||opp(f)?.id==m.away?.id));return `<${g?`a href="#/jogo/${g.id}"`:'div'} class="panel ${g?'hover':''} pad" style="margin-bottom:10px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px"><div style="display:flex;gap:8px;align-items:center">${crest(m.home,'sm')}<b style="font-size:13px">${esc(m.home?.name)}</b></div><div class="num" style="font-size:20px;font-weight:700;text-align:center">${m.homeScore!=null?m.homeScore+' – '+m.awayScore:'<span class="mut" style="font-size:12px">'+esc(m.date_label||'por jogar')+'</span>'}</div><div style="display:flex;gap:8px;align-items:center;justify-content:flex-end"><b style="font-size:13px;text-align:right">${esc(m.away?.name)}</b>${crest(m.away,'sm')}</div></${g?'a':'div'}>`}).join('')}`).join('');
   else body='<div class="panel empty">Sem dados para esta competição.</div>';
   return `<div><div class="kick">Época 2026/27</div><div class="h1">Classificações</div></div><div class="chips sec" style="margin:14px 0">${opts.map(([k,l])=>`<button class="chip ${CL_COMP===k?'on':''}" onclick="CL_COMP='${k}';render()">${l}</button>`).join('')}</div>${body}`;
