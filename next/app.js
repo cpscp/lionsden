@@ -1337,13 +1337,13 @@ async function wallFabric(ctx,W,H,st,fonts){
   const nameH=W*.08,gap=W*.085,numH=W*.58,blockH=(name?nameH+gap:0)+(num?numH:0);
   const zTop=st.clock?H*.27:H*.12;
   if(!alt){
-    const G='#12321f',WH='#e6e8e3',GOLD='#94711f';
+    const G='#12321f',WH='#e6e8e3',GOLD='#bf9a4c',GOLD120='#c9b67c';
     ctx.fillStyle=G;ctx.fillRect(0,0,W,H);
     const y1=H*.79,y2=H*.855,y3=H*.925;
     ctx.fillStyle=WH;ctx.fillRect(0,y1,W,y2-y1);ctx.fillStyle=G;ctx.fillRect(0,y2,W,y3-y2);ctx.fillStyle=WH;ctx.fillRect(0,y3,W,H-y3);
     ctx.save();ctx.strokeStyle='rgba(0,0,0,.25)';ctx.lineWidth=Math.max(1,W/650);ctx.setLineDash([W/170,W/260]);
     for(const y of [y1,y3]){ctx.beginPath();ctx.moveTo(0,y-W*.005);ctx.lineTo(W,y-W*.005);ctx.stroke()}ctx.restore();
-    if(st.ano!==false)put('120',fonts.digits,W/2,H*.045+W*.035,W*.035,.04,W,GOLD);
+    if(st.ano!==false)put('120',fonts.digits,W/2,H*.045+W*.035,W*.035,.04,W,GOLD120);
     const zBot=y1-H*.045,start=zTop+Math.max(0,(zBot-zTop-blockH)/2);
     if(name)put(name,fonts.letters,W/2,start+nameH,nameH,.07,W*.86,GOLD);
     if(num)put(num,fonts.digits,W/2,start+(name?nameH+gap:0)+numH,numH,.04,W*.88,GOLD);
