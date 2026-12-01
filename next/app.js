@@ -188,7 +188,7 @@ const MENU_IC={
  src:'<svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>'
 };
 $('#menuBtn')?.addEventListener('click',()=>openSheet(`<div class="kick" style="margin-bottom:12px">Mais</div><div class="menu-grid">
- <a href="#/estadio">${MENU_IC.st}Estádio</a><a href="#/tv">${MENU_IC.tv}TV</a><a href="#/bilhetes">${MENU_IC.tk}Bilhetes</a>
+ <a href="#/estadio">${MENU_IC.st}Estádio</a><a href="#/tv">${MENU_IC.tv}TV</a><a href="https://tickets.sporting.pt/pt" target="_blank" rel="noopener">${MENU_IC.tk}Bilhetes</a>
  <a href="#/noticias">${MENU_IC.news}Notícias</a><a href="#/mercado">${MENU_IC.mk}Mercado</a><a href="#/fan">${MENU_IC.fan}Fan Zone</a>
  <a href="https://lojaverde.sporting.pt" target="_blank" rel="noopener">${MENU_IC.shop}Loja Verde</a><a href="https://sportingnumminuto.pt/pt" target="_blank" rel="noopener">${MENU_IC.soc}Sócios</a><a href="https://gamebox.sporting.pt/estadio" target="_blank" rel="noopener">${MENU_IC.gb}Gamebox</a>
  <a href="#/fontes">${MENU_IC.src}Fontes</a><a href="#/definicoes">${MENU_IC.cfg}Definições</a><a href="../app/">${MENU_IC.old}App clássica</a></div>
@@ -896,7 +896,7 @@ route('estadio',()=>{
    <div class="li"><div><b>🚗 Automóvel</b><small>2.ª Circular, Eixo Norte-Sul, IC19 e CRIL. Acessos por Campo Grande ou Telheiras.</small></div></div></div></section>
   <section class="sec"><div class="kick" style="margin-bottom:10px">Localização</div><div class="panel" style="overflow:hidden"><iframe title="Mapa do Estádio José Alvalade" src="https://www.google.com/maps?q=Est%C3%A1dio+Jos%C3%A9+Alvalade,+Lisboa&z=16&output=embed" style="width:100%;height:260px;border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
    <div class="grid2" style="margin-top:10px"><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Est%C3%A1dio%20Jos%C3%A9%20Alvalade%2C%20Lisboa">🧭 Direções</a><a class="btn ghost" target="_blank" rel="noopener" href="https://waze.com/ul?q=Est%C3%A1dio%20Jos%C3%A9%20Alvalade%20Lisboa&navigate=yes">Waze ↗</a></div></section>
-  ${home.length?`<section class="sec"><div class="sec-h"><span class="kick">Próximos jogos em Alvalade</span><a class="link" href="#/bilhetes">Bilhetes</a></div>${home.map(matchRowCard).join('<div style="height:8px"></div>')}</section>`:''}`;
+  ${home.length?`<section class="sec"><div class="sec-h"><span class="kick">Próximos jogos em Alvalade</span><a class="link" href="https://tickets.sporting.pt/pt" target="_blank" rel="noopener">Bilhetes ↗</a></div>${home.map(matchRowCard).join('<div style="height:8px"></div>')}</section>`:''}`;
 });
 
 /* ---- TV ---- */
@@ -930,13 +930,9 @@ route('tv',()=>{
 });
 
 /* ---- Bilhetes ---- */
-route('bilhetes',()=>{
-  after(()=>{const fr=$('#tkFrame');let ok=false;fr?.addEventListener('load',()=>{ok=true});setTimeout(()=>{if(!ok)$('#tkFb')?.classList.remove('hidden')},6000)});
-  return `<div class="sec-h"><div><div class="kick">Bilheteira oficial do Sporting CP</div><div class="h1">Bilhetes</div></div><a class="btn sm" href="https://tickets.sporting.pt/pt" target="_blank" rel="noopener">Abrir fora ↗</a></div>
-  <section class="panel" style="margin-top:12px;overflow:hidden;background:#fff"><iframe id="tkFrame" title="Bilheteira oficial Sporting CP" src="https://tickets.sporting.pt/pt" style="width:100%;height:72vh;border:0;display:block" referrerpolicy="strict-origin-when-cross-origin"></iframe></section>
-  <div id="tkFb" class="panel pad hidden" style="margin-top:10px;text-align:center"><div style="font-size:30px">🎟️</div><b>A bilheteira pode não abrir aqui dentro</b><p class="sub">O site oficial pode impedir a incorporação noutras apps. Podes fazer toda a compra diretamente no site oficial.</p><a class="btn" href="https://tickets.sporting.pt/pt" target="_blank" rel="noopener">Abrir bilheteira oficial ↗</a></div>
-  <div class="mut" style="font-size:11px;margin-top:10px">A Lion's Den apenas apresenta a plataforma oficial. Autenticação, lugares, pagamento e bilhetes continuam a ser tratados pelo Sporting e pelos seus prestadores.</div>`;
-});
+route('bilhetes',()=>`<div><div class="kick">Bilheteira oficial do Sporting CP</div><div class="h1">Bilhetes</div></div>
+  <div class="panel pad sec" style="margin-top:12px;text-align:center"><p class="sub" style="margin:0 0 14px;line-height:1.5">A bilheteira do Sporting não pode ser aberta dentro da app, por isso abre no browser.</p>
+  <a class="btn" href="https://tickets.sporting.pt/pt" target="_blank" rel="noopener">Abrir bilheteira ↗</a></div>`);
 
 /* ---- Fontes ---- */
 const SOURCES=[['Tipografia',[['Sporting CP 120 Years 2026','Letra e números da camisola no gerador de wallpaper (fonte de MazuFontLocker).','https://www.mazufontlocker.com/'],['Special Elite','Carimbo do passaporte (Google Fonts, Apache 2.0).','https://fonts.google.com/specimen/Special+Elite']]],['Imagens',[['Troféus','Fotografias dos troféus oficiais (Liga, Taça de Portugal, Taça da Liga e Supertaça), recortadas e convertidas a preto e branco.',''],['Wikisporting','Fotografia do plantel na página Plantel.','https://www.wikisporting.com/'],['Footy Headlines','Novo emblema da AS Roma (as fontes de dados ainda mostram o antigo).','https://www.footyheadlines.com/'],['FotMob','Emblemas dos clubes e fotografias dos jogadores.','https://www.fotmob.com/']]],['Dados de futebol',[['FotMob','Jogos, estatísticas, momentum, mapas de remates, onzes e notas.','https://www.fotmob.com/'],['Liga Portugal · media kits','Histórico de confrontos de sempre (dados zerozero), somado com os jogos seguintes.','https://www.ligaportugal.pt/'],['Transfermarkt','Valores de mercado, transferências e lesões.','https://www.transfermarkt.pt/'],['365Scores e ESPN','Detalhes de jogos quando faltam dados.','https://www.365scores.com/'],['FBref','Estatísticas e informação histórica de competições.','https://fbref.com/'],['ZeroZero','Informação complementar de jogadores e carreiras.','https://www.zerozero.pt/'],['SofaScore','Informação complementar de jogos quando disponível.','https://www.sofascore.com/']]],
@@ -950,7 +946,7 @@ route('fontes',()=>`<div><div class="kick">Transparência</div><div class="h1">F
 /* ===== Parte 7: paridade com a app clássica e mais ===== */
 
 /* ---- menu flutuante (dock "Mais") ---- */
-const FLOAT_ITEMS=[['#/modalidades','mod','Modalidades'],['#/tv','tv','TV'],['#/estadio','st','Estádio'],['#/bilhetes','tk','Bilhetes'],['#/mercado','mk','Mercado'],['#/fan','fan','Fan Zone'],['https://lojaverde.sporting.pt','shop','Loja Verde'],['https://sportingnumminuto.pt/pt','soc','Sócios'],['https://gamebox.sporting.pt/estadio','gb','Gamebox'],['#/fontes','src','Fontes'],['#/definicoes','cfg','Definições'],['../app/','old','App clássica']];
+const FLOAT_ITEMS=[['#/modalidades','mod','Modalidades'],['#/tv','tv','TV'],['#/estadio','st','Estádio'],['https://tickets.sporting.pt/pt','tk','Bilhetes'],['#/mercado','mk','Mercado'],['#/fan','fan','Fan Zone'],['https://lojaverde.sporting.pt','shop','Loja Verde'],['https://sportingnumminuto.pt/pt','soc','Sócios'],['https://gamebox.sporting.pt/estadio','gb','Gamebox'],['#/fontes','src','Fontes'],['#/definicoes','cfg','Definições'],['../app/','old','App clássica']];
 function toggleFloat(force){
   const m=$('#floatMenu');const open=force!=null?force:!m.classList.contains('open');m.classList.toggle('open',open);$('#dockMore')?.classList.toggle('on-more',open);
   if(open){m.innerHTML=`<div class="fm-head"><span class="kick">Explorar</span><button class="icon-btn" onclick="toggleFloat(false);openPalette()" aria-label="Pesquisar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button></div><div class="fm-grid">${FLOAT_ITEMS.map(([h,ic,l],i)=>`<a href="${h}" ${h.startsWith('http')?'target="_blank" rel="noopener"':''} style="animation-delay:${i*.025}s" onclick="toggleFloat(false)">${MENU_IC[ic]||''}<span>${l}</span></a>`).join('')}</div><div class="fm-foot">${DISCLAIMER}</div>`}
