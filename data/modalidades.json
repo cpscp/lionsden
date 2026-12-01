@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-01T20:33:07.391457+00:00",
+  "_updated_at": "2026-12-01T20:39:53.288298+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -1094,6 +1094,222 @@
         ],
         "computed": true
       },
+      "europe": [
+        {
+          "competition": "Liga dos Campeões",
+          "stage": "Grupo II · Fase Principal",
+          "table": {
+            "competition": "Liga dos Campeões",
+            "rows": [
+              {
+                "pos": 1,
+                "team": "Barcelona",
+                "sporting": false,
+                "played": 2,
+                "won": 2,
+                "drawn": 0,
+                "lost": 0,
+                "points": 4.0
+              },
+              {
+                "pos": 2,
+                "team": "SC Magdeburg",
+                "sporting": false,
+                "played": 2,
+                "won": 2,
+                "drawn": 0,
+                "lost": 0,
+                "points": 4.0
+              },
+              {
+                "pos": 3,
+                "team": "Sporting CP",
+                "sporting": true,
+                "played": 2,
+                "won": 1,
+                "drawn": 0,
+                "lost": 1,
+                "points": 2.0
+              },
+              {
+                "pos": 4,
+                "team": "Kielce",
+                "sporting": false,
+                "played": 2,
+                "won": 1,
+                "drawn": 0,
+                "lost": 1,
+                "points": 2.0
+              },
+              {
+                "pos": 5,
+                "team": "GOG",
+                "sporting": false,
+                "played": 2,
+                "won": 0,
+                "drawn": 0,
+                "lost": 2,
+                "points": 0.0
+              },
+              {
+                "pos": 6,
+                "team": "Dinamo Bucuresti",
+                "sporting": false,
+                "played": 2,
+                "won": 0,
+                "drawn": 0,
+                "lost": 2,
+                "points": 0.0
+              }
+            ]
+          },
+          "games": [
+            {
+              "date": "2026-09-10T19:45:00+01:00",
+              "stage": "",
+              "home": "Sporting CP",
+              "away": "GOG",
+              "home_score": 43,
+              "away_score": 33,
+              "sporting_home": true,
+              "outcome": "V",
+              "played": true
+            },
+            {
+              "date": "2026-09-16T17:45:00+01:00",
+              "stage": "",
+              "home": "IFK Kristianstad",
+              "away": "Sporting CP",
+              "home_score": 29,
+              "away_score": 37,
+              "sporting_home": false,
+              "outcome": "V",
+              "played": true
+            },
+            {
+              "date": "2026-10-10T19:00:00+01:00",
+              "stage": "",
+              "home": "Pick Szeged",
+              "away": "Sporting CP",
+              "home_score": 35,
+              "away_score": 35,
+              "sporting_home": false,
+              "outcome": "E",
+              "played": true
+            },
+            {
+              "date": "2026-10-15T19:45:00+01:00",
+              "stage": "",
+              "home": "Sporting CP",
+              "away": "Pick Szeged",
+              "home_score": 34,
+              "away_score": 28,
+              "sporting_home": true,
+              "outcome": "V",
+              "played": true
+            },
+            {
+              "date": "2026-10-22T19:45:00+01:00",
+              "stage": "",
+              "home": "Sporting CP",
+              "away": "IFK Kristianstad",
+              "home_score": 42,
+              "away_score": 40,
+              "sporting_home": true,
+              "outcome": "V",
+              "played": true
+            },
+            {
+              "date": "2026-10-29T17:45:00+00:00",
+              "stage": "",
+              "home": "GOG",
+              "away": "Sporting CP",
+              "home_score": 35,
+              "away_score": 37,
+              "sporting_home": false,
+              "outcome": "V",
+              "played": true
+            },
+            {
+              "date": "2026-11-19T19:45:00+00:00",
+              "stage": "",
+              "home": "Sporting CP",
+              "away": "Dinamo Bucuresti",
+              "home_score": 36,
+              "away_score": 27,
+              "sporting_home": true,
+              "outcome": "V",
+              "played": true
+            },
+            {
+              "date": "2026-11-25T19:45:00+00:00",
+              "stage": "",
+              "home": "SC Magdeburg",
+              "away": "Sporting CP",
+              "home_score": 37,
+              "away_score": 31,
+              "sporting_home": false,
+              "outcome": "D",
+              "played": true
+            },
+            {
+              "date": "2026-12-03T19:45:00Z",
+              "stage": "Grupo II · Fase Principal · Jornada 3",
+              "home": "Sporting CP",
+              "away": "FC Barcelona",
+              "sporting_home": true,
+              "venue": "Pavilhão João Rocha",
+              "played": false
+            },
+            {
+              "date": "2026-12-10T19:45:00.000Z",
+              "stage": "Grupo II · Fase Principal · Jornada 4",
+              "home": "Kielce",
+              "away": "Sporting CP",
+              "sporting_home": false,
+              "venue": "Hala Legionow",
+              "played": false
+            },
+            {
+              "date": "2027-02-11T19:45:00.000Z",
+              "stage": "Grupo II · Fase Principal · Jornada 5",
+              "home": "FC Barcelona",
+              "away": "Sporting CP",
+              "sporting_home": false,
+              "venue": "Palau Blaugrana",
+              "played": false
+            },
+            {
+              "date": "2027-02-18T19:45:00.000Z",
+              "stage": "Grupo II · Fase Principal · Jornada 6",
+              "home": "Sporting CP",
+              "away": "Kielce",
+              "sporting_home": true,
+              "venue": "Pavilhão João Rocha",
+              "played": false
+            },
+            {
+              "date": "2027-02-25T17:45:00.000Z",
+              "stage": "Grupo II · Fase Principal · Jornada 7",
+              "home": "CS Dinamo București",
+              "away": "Sporting CP",
+              "sporting_home": false,
+              "venue": "Polyvalent Hall - Ioan Kunst Ghermanescu",
+              "played": false
+            },
+            {
+              "date": "2027-03-03T17:45:00.000Z",
+              "stage": "Grupo II · Fase Principal · Jornada 8",
+              "home": "Sporting CP",
+              "away": "SC Magdeburg",
+              "sporting_home": true,
+              "venue": "Pavilhão João Rocha",
+              "played": false
+            }
+          ],
+          "last": "2027-03-03T17:45:00.000Z"
+        }
+      ],
       "news_count": 21
     },
     {
@@ -1671,6 +1887,61 @@
           }
         ]
       },
+      "europe": [
+        {
+          "competition": "Liga dos Campeões",
+          "stage": "",
+          "table": null,
+          "games": [
+            {
+              "date": "2026-12-09T21:00:00.000Z",
+              "stage": "Jornada 2",
+              "home": "HC Braga",
+              "away": "Sporting CP",
+              "sporting_home": false,
+              "venue": "Pavilhão das Goladas",
+              "played": false
+            },
+            {
+              "date": "2027-01-07T20:00:00.000Z",
+              "stage": "Jornada 3",
+              "home": "FC Porto",
+              "away": "Sporting CP",
+              "sporting_home": false,
+              "venue": "Dragão Arena",
+              "played": false
+            },
+            {
+              "date": "2027-01-21T20:00:00.000Z",
+              "stage": "Jornada 4",
+              "home": "Sporting CP",
+              "away": "Igualada HC",
+              "sporting_home": true,
+              "venue": "Pavilhão João Rocha",
+              "played": false
+            },
+            {
+              "date": "2027-02-11T20:00:00.000Z",
+              "stage": "Jornada 5",
+              "home": "Sporting CP",
+              "away": "HC Liceo",
+              "sporting_home": true,
+              "venue": "Pavilhão João Rocha",
+              "played": false
+            },
+            {
+              "date": "2027-02-25T20:00:00.000Z",
+              "stage": "Jornada 6",
+              "home": "SL Benfica",
+              "away": "Sporting CP",
+              "sporting_home": false,
+              "venue": "Pavilhão Fidelidade",
+              "played": false
+            }
+          ],
+          "last": "2027-02-25T20:00:00.000Z"
+        }
+      ],
       "news_count": 19
     },
     {
@@ -1717,10 +1988,10 @@
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
           "date": "2026-12-12T16:00:00.000Z",
-          "competition": "Campeonato Portugal · Fase regular, Jornada 11",
-          "opponent": "AD Sanjoanense",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 10",
+          "opponent": "UD Oliveirense",
           "home_away": "fora",
-          "venue": "Pavilhão Municipal Paulo Pinto",
+          "venue": "Simoldes Arena",
           "labels": [],
           "tickets": null,
           "source": "Sporting.pt"
@@ -2457,6 +2728,184 @@
           }
         ]
       },
+      "europe": [
+        {
+          "competition": "FIBA Europe Cup",
+          "stage": "Grupo C",
+          "table": {
+            "competition": "FIBA Europe Cup",
+            "rows": [
+              {
+                "pos": 1,
+                "team": "Esenler Erokspor",
+                "sporting": false,
+                "played": 7,
+                "won": 7,
+                "drawn": 0,
+                "lost": 0,
+                "points": 14.0
+              },
+              {
+                "pos": 2,
+                "team": "Kolossos Rhodes",
+                "sporting": false,
+                "played": 7,
+                "won": 5,
+                "drawn": 0,
+                "lost": 2,
+                "points": 12.0
+              },
+              {
+                "pos": 3,
+                "team": "CSU Craiova",
+                "sporting": false,
+                "played": 7,
+                "won": 3,
+                "drawn": 0,
+                "lost": 4,
+                "points": 10.0
+              },
+              {
+                "pos": 4,
+                "team": "Sporting CP",
+                "sporting": true,
+                "played": 7,
+                "won": 3,
+                "drawn": 0,
+                "lost": 4,
+                "points": 10.0
+              },
+              {
+                "pos": 5,
+                "team": "Rilski Sportist",
+                "sporting": false,
+                "played": 7,
+                "won": 2,
+                "drawn": 0,
+                "lost": 5,
+                "points": 9.0
+              },
+              {
+                "pos": 6,
+                "team": "Gence BC",
+                "sporting": false,
+                "played": 7,
+                "won": 1,
+                "drawn": 0,
+                "lost": 6,
+                "points": 8.0
+              }
+            ]
+          },
+          "games": [
+            {
+              "date": "2026-10-07T19:30:00+01:00",
+              "stage": "Grupo C",
+              "home": "Sporting CP",
+              "away": "Rilski Sportist",
+              "home_score": 79,
+              "away_score": 75,
+              "sporting_home": true,
+              "outcome": "V",
+              "played": true
+            },
+            {
+              "date": "2026-10-14T17:00:00+01:00",
+              "stage": "Grupo C",
+              "home": "CSU Craiova",
+              "away": "Sporting CP",
+              "home_score": 77,
+              "away_score": 97,
+              "sporting_home": false,
+              "outcome": "V",
+              "played": true
+            },
+            {
+              "date": "2026-10-21T17:00:00+01:00",
+              "stage": "Grupo C",
+              "home": "Sporting CP",
+              "away": "Kolossos Rhodes",
+              "home_score": 71,
+              "away_score": 69,
+              "sporting_home": true,
+              "outcome": "V",
+              "played": true
+            },
+            {
+              "date": "2026-10-29T15:00:00+00:00",
+              "stage": "Grupo C",
+              "home": "Gence BC",
+              "away": "Sporting CP",
+              "home_score": 69,
+              "away_score": 67,
+              "sporting_home": false,
+              "outcome": "D",
+              "played": true
+            },
+            {
+              "date": "2026-11-04T16:00:00+00:00",
+              "stage": "Grupo C",
+              "home": "Esenler Erokspor",
+              "away": "Sporting CP",
+              "home_score": 106,
+              "away_score": 70,
+              "sporting_home": false,
+              "outcome": "D",
+              "played": true
+            },
+            {
+              "date": "2026-11-11T18:00:00+00:00",
+              "stage": "Grupo C",
+              "home": "Rilski Sportist",
+              "away": "Sporting CP",
+              "home_score": 86,
+              "away_score": 76,
+              "sporting_home": false,
+              "outcome": "D",
+              "played": true
+            },
+            {
+              "date": "2026-11-18T19:30:00+00:00",
+              "stage": "Grupo C",
+              "home": "Sporting CP",
+              "away": "CSU Craiova",
+              "home_score": 89,
+              "away_score": 95,
+              "sporting_home": true,
+              "outcome": "D",
+              "played": true
+            },
+            {
+              "date": "2026-12-09T16:00:00.000Z",
+              "stage": "Fase regular · Grupo C · Jornada 8",
+              "home": "Kolossos RBC",
+              "away": "Sporting CP",
+              "sporting_home": false,
+              "venue": "Kallithea Indoor Hall",
+              "played": false
+            },
+            {
+              "date": "2026-12-16T19:30:00.000Z",
+              "stage": "Fase regular · Grupo C · Jornada 9",
+              "home": "Sporting CP",
+              "away": "Ganja BC",
+              "sporting_home": true,
+              "venue": "Pavilhão João Rocha",
+              "played": false
+            },
+            {
+              "date": "2026-12-23T19:30:00.000Z",
+              "stage": "Fase regular · Grupo C · Jornada 10",
+              "home": "Sporting CP",
+              "away": "E. Erokspor FK",
+              "sporting_home": true,
+              "venue": "Pavilhão João Rocha",
+              "played": false
+            }
+          ],
+          "last": "2026-12-23T19:30:00.000Z"
+        }
+      ],
       "news_count": 21
     },
     {
@@ -2471,18 +2920,6 @@
       "key": "voleibol",
       "label": "Voleibol",
       "fixtures": [
-        {
-          "sport": "voleibol",
-          "sport_label": "Voleibol",
-          "date": "2026-12-01T18:30:00+00:00",
-          "competition": "Liga Una Seguros",
-          "opponent": "Gondomar",
-          "home_away": "casa",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "365scores"
-        },
         {
           "sport": "voleibol",
           "sport_label": "Voleibol",
@@ -2963,6 +3400,64 @@
           }
         ]
       },
+      "europe": [
+        {
+          "competition": "CEV Cup",
+          "stage": "1/32 de final",
+          "table": null,
+          "games": [
+            {
+              "date": "2026-12-09T19:30:00+00:00",
+              "stage": "1/32 de final",
+              "home": "Sporting CP",
+              "away": "VFB Friedrichshafen",
+              "sporting_home": true,
+              "venue": "",
+              "played": false
+            },
+            {
+              "date": "2027-01-06T18:00:00+00:00",
+              "stage": "1/32 de final",
+              "home": "VFB Friedrichshafen",
+              "away": "Sporting CP",
+              "sporting_home": false,
+              "venue": "",
+              "played": false
+            }
+          ],
+          "last": "2027-01-06T18:00:00+00:00"
+        },
+        {
+          "competition": "Liga dos Campeões",
+          "stage": "2.ª ronda",
+          "table": null,
+          "games": [
+            {
+              "date": "2026-11-03T14:00:00+00:00",
+              "stage": "2.ª ronda",
+              "home": "Khilasedichi Baku",
+              "away": "Sporting CP",
+              "home_score": 2,
+              "away_score": 3,
+              "sporting_home": false,
+              "outcome": "V",
+              "played": true
+            },
+            {
+              "date": "2026-11-11T19:30:00+00:00",
+              "stage": "2.ª ronda",
+              "home": "Sporting CP",
+              "away": "Khilasedichi Baku",
+              "home_score": 2,
+              "away_score": 3,
+              "sporting_home": true,
+              "outcome": "D",
+              "played": true
+            }
+          ],
+          "last": "2026-11-11T19:30:00+00:00"
+        }
+      ],
       "news_count": 19
     },
     {
@@ -3429,6 +3924,622 @@
           }
         ]
       },
+      "europe": [
+        {
+          "competition": "Taça Challenge",
+          "stage": "1/32 de final",
+          "table": {
+            "competition": "CEV Challenge Cup",
+            "rows": [
+              {
+                "pos": 4,
+                "team": "USC Munster",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 5,
+                "team": "Le Cannet",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 6,
+                "team": "Corona Brasov",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 7,
+                "team": "AO Thiras",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 8,
+                "team": "Volley Düdingen",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 9,
+                "team": "Zeleznicar Lajkovac",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 10,
+                "team": "Vallefoglia",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 11,
+                "team": "LKS Lodz",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 12,
+                "team": "Aras Kargo",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 13,
+                "team": "VK Slovan Bratislava",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 14,
+                "team": "OK Budućnost",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 15,
+                "team": "OK Janta Volej",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 16,
+                "team": "VK Lvi Praha",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 17,
+                "team": "Dinamo Zagreb",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 18,
+                "team": "Olympiada Neapolis",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 19,
+                "team": "Apollo 8",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 20,
+                "team": "Levski Sofia",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 21,
+                "team": "SL Benfica",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 22,
+                "team": "Sudosa Assen",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 23,
+                "team": "Selmy Brno",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 24,
+                "team": "VA UNIZA Zilina",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 25,
+                "team": "Maccabi XT Haifa",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 26,
+                "team": "Holte IF",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 27,
+                "team": "Tenerife La Laguna",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 28,
+                "team": "Pfeffingen",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 29,
+                "team": "Ok Marina Kastela",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 30,
+                "team": "Panathinaikos",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 31,
+                "team": "CSM Bucuresti",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 32,
+                "team": "Kanti Schaffhausen",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 33,
+                "team": "UTE Budapest",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 34,
+                "team": "Avarca de Menorca",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 35,
+                "team": "Kaunas",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 36,
+                "team": "Sporting CP",
+                "sporting": true,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 37,
+                "team": "Charleroi Volley",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 38,
+                "team": "Bevo Roeselare",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 39,
+                "team": "OK ORT Novo Sarajevo",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 40,
+                "team": "Pfeifer Kuusamo",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 41,
+                "team": "VF-Montagnes",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 42,
+                "team": "Maccabi Ashdod",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 43,
+                "team": "Zaon Kifisias",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 44,
+                "team": "Rabotnicki Skopje",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 45,
+                "team": "Draisma Dynamo",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 46,
+                "team": "TIF Viking",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 47,
+                "team": "S.C. Braga",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 48,
+                "team": "VK Prostejov",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 49,
+                "team": "Gen-I Volley",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 50,
+                "team": "Sliedrecht",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 51,
+                "team": "AEK Athens",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 52,
+                "team": "Brabo Antwerp",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 53,
+                "team": "Førde",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 54,
+                "team": "ASV Elite",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 55,
+                "team": "DH Volley Baku",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 56,
+                "team": "CS Gym Volley",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 57,
+                "team": "ŽOK Borac",
+                "sporting": false,
+                "played": 0,
+                "won": 0,
+                "drawn": 0,
+                "lost": 0,
+                "points": 0.0
+              },
+              {
+                "pos": 1,
+                "team": "Olympiakos",
+                "sporting": false,
+                "played": 3,
+                "won": 3,
+                "drawn": 0,
+                "lost": 0,
+                "points": 9.0
+              },
+              {
+                "pos": 2,
+                "team": "Cska Sofia",
+                "sporting": false,
+                "played": 3,
+                "won": 2,
+                "drawn": 0,
+                "lost": 1,
+                "points": 6.0
+              },
+              {
+                "pos": 3,
+                "team": "Kv Drita Gjilan",
+                "sporting": false,
+                "played": 3,
+                "won": 1,
+                "drawn": 0,
+                "lost": 2,
+                "points": 3.0
+              },
+              {
+                "pos": 4,
+                "team": "Nakovski Volley",
+                "sporting": false,
+                "played": 3,
+                "won": 0,
+                "drawn": 0,
+                "lost": 3,
+                "points": 0.0
+              }
+            ]
+          },
+          "games": [
+            {
+              "date": "2026-11-03T19:30:00+00:00",
+              "stage": "1/32 de final",
+              "home": "Sporting CP",
+              "away": "Maccabi Ashdod",
+              "home_score": 1,
+              "away_score": 3,
+              "sporting_home": true,
+              "outcome": "D",
+              "played": true
+            },
+            {
+              "date": "2026-11-04T19:30:00+00:00",
+              "stage": "1/32 de final",
+              "home": "Maccabi Ashdod",
+              "away": "Sporting CP",
+              "home_score": 3,
+              "away_score": 2,
+              "sporting_home": false,
+              "outcome": "D",
+              "played": true
+            }
+          ],
+          "last": "2026-11-04T19:30:00+00:00"
+        }
+      ],
       "news_count": 18
     },
     {
