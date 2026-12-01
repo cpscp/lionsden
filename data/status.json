@@ -1,11 +1,9 @@
 {
-  "_updated_at": "2026-12-01T13:03:10.576643+00:00",
-  "mode": "football",
-  "errors": [
-    "fotmob-core: 401 Client Error: Unauthorized for url: https://www.fotmob.com/api/data/teams?id=9768&ccode3=PRT"
-  ],
+  "_updated_at": "2026-12-01T13:10:18.525043+00:00",
+  "mode": "news",
+  "errors": [],
   "sources": {
-    "football_api": true,
+    "football_api": false,
     "fbref": true,
     "news": true,
     "maps": true
