@@ -9,12 +9,15 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           sudo apt-get -qq install -y librsvg2-bin >/dev/null 2>&1
-          mkdir -p assets/crests/override
-          for lang in en it pt; do
-            curl -sS -A "LionsDen/1.0 (fan app)" "https://$lang.wikipedia.org/w/api.php?action=query&titles=AS_Roma&prop=pageimages&piprop=original&format=json&redirects=1" | python3 -c "import json,sys;d=json.load(sys.stdin);[print(p.get('original',{}).get('source')) for p in d['query']['pages'].values()]"
-          done > urls.txt
-          cat urls.txt
-          i=0; for u in $(sort -u urls.txt | grep http); do i=$((i+1)); ext="${u##*.}"; curl -sSL -A "LionsDen/1.0 (fan app)" "$u" -o "c$i.$ext"; if [ "$ext" = "svg" ]; then rsvg-convert -h 512 "c$i.$ext" -o "assets/crests/override/roma-$i.png"; else cp "c$i.$ext" "assets/crests/override/roma-$i.$ext"; fi; done
-          ls -la assets/crests/override
+          mkdir -p assets/crests/cand
+          A="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"
+          img=$(curl -sS -A "LionsDen/1.0" "https://en.wikipedia.org/w/api.php?action=parse&page=A.S._Roma&prop=wikitext&section=0&format=json&redirects=1" | python3 -c "import json,sys,re;t=json.load(sys.stdin)['parse']['wikitext']['*'];m=re.search(r'\|\s*image\s*=\s*([^\n|]+)',t);print(m.group(1).strip() if m else '')")
+          echo "EN IMG: $img"
+          u=$(curl -sS -A "LionsDen/1.0" "https://en.wikipedia.org/w/api.php?action=query&titles=File:${img// /_}&prop=imageinfo&iiprop=url&format=json" | python3 -c "import json,sys;d=json.load(sys.stdin);print([p['imageinfo'][0]['url'] for p in d['query']['pages'].values() if 'imageinfo' in p][0])")
+          echo "EN URL: $u"; curl -sSL -A "LionsDen/1.0" "$u" -o w.svg; if [[ "$u" == *.svg ]]; then rsvg-convert -h 512 w.svg -o assets/crests/cand/wiki.png; else cp w.svg assets/crests/cand/wiki.png; fi
+          curl -sSL -A "$A" "https://a.espncdn.com/i/teamlogos/soccer/500/104.png" -o assets/crests/cand/espn.png
+          curl -sSL -A "$A" "https://api.sofascore.app/api/v1/team/2702/image" -o assets/crests/cand/sofa.png
+          curl -sSL -A "$A" "https://images.fotmob.com/image_resources/logo/teamlogo/8686.png" -o assets/crests/cand/fotmob.png
+          file assets/crests/cand/*
           git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add assets/crests/override && git commit -m "tmp: candidatos emblema Roma" && git pull --rebase -q && git push
+          git add -A assets/crests/cand && git commit -m "tmp: candidatos emblema Roma" && git pull --rebase -q && git push
