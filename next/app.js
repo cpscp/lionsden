@@ -611,7 +611,7 @@ function stCompute(key){
   const fx=officialDone(key);
   const side={home:{m:0,pts:0,gf:0,ga:0,cs:0},away:{m:0,pts:0,gf:0,ga:0,cs:0}};
   const per=[0,0,0,0,0,0].map(()=>({f:0,a:0,goals:[]}));
-  const T={n:0,gf:0,ga:0,xg:0,xga:0,xgN:0,sh:0,sha:0,sot:0,sota:0,cor:0,pos:0,posN:0,pass:0,passN:0,cs:0,W:0,D:0,L:0};
+  const T={n:0,gf:0,ga:0,xg:0,xga:0,xgN:0,sh:0,sha:0,sot:0,sota:0,cor:0,cora:0,pos:0,posN:0,pass:0,passN:0,cs:0,W:0,D:0,L:0};
   fx.forEach(f=>{
     const h=isHome(f),gf=+(h?f.goals.home:f.goals.away),ga=+(h?f.goals.away:f.goals.home),s=side[h?'home':'away'];
     s.m++;s.gf+=gf;s.ga+=ga;s.pts+=gf>ga?3:gf===ga?1:0;if(!ga)s.cs++;T.gf+=gf;T.ga+=ga;if(!ga)T.cs++;T[gf>ga?'W':gf<ga?'L':'D']++;
@@ -621,7 +621,7 @@ function stCompute(key){
     const sh=st('Total shots');if(!sh)return;T.n++;
     const xg=st('Expected goals (xG)');if(xg&&xg.us!=null){T.xg+=xg.us;T.xga+=xg.th||0;T.xgN++}
     T.sh+=sh.us||0;T.sha+=sh.th||0;const so=st('Shots on target');if(so){T.sot+=so.us||0;T.sota+=so.th||0}
-    const co=st('Corners');if(co)T.cor+=co.us||0;const po=st('Ball possession');if(po?.us!=null){T.pos+=po.us;T.posN++}
+    const co=st('Corners');if(co){T.cor+=co.us||0;T.cora+=co.them||0}const po=st('Ball possession');if(po?.us!=null){T.pos+=po.us;T.posN++}
     const ap=st('Accurate passes');const pp=ap&&String(ap.raw).match(/\((\d+)%\)/);if(pp){T.pass+=+pp[1];T.passN++}
   });
   return {fx,side,per,T};
@@ -648,6 +648,7 @@ function leadCard(id,title,list,f,max){
    ${list.length>3?`<div class="link" style="font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-top:6px">${open?'Mostrar menos':'Top '+Math.min(10,list.length)}</div>`:''}</div>`;
 }
 function donut(v,l){const p=v==null?0:Math.max(0,Math.min(100,v)),r=42,c=2*Math.PI*r;return `<div class="donut"><svg viewBox="0 0 100 100"><defs><linearGradient id="dg"><stop offset="0" stop-color="#00c27a"/><stop offset="1" stop-color="#7dffd0"/></linearGradient></defs><circle class="bg" cx="50" cy="50" r="${r}"/><circle class="fg" cx="50" cy="50" r="${r}" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle">${v==null?'—':Math.round(v)+'%'}</text></svg><div>${l}</div></div>`}
+const AXI={goal:"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m12 7 4 3-1.5 4.5h-5L8 10z\"/></svg>",xg:"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/></svg>",shot:"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20 20 4\"/><path d=\"M14 4h6v6\"/></svg>",def:"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z\"/></svg>",flag:"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4\"/><path d=\"M5 4h11l-2 4 2 4H5\"/></svg>",glove:"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"12\" rx=\"1\"/><path d=\"M3 10h18M3 14h18M8 6v12M16 6v12\"/></svg>"};
 route('stats',()=>{
   const keys=[['geral','Todas'],['primeira-liga','Liga'],['champions','Champions'],['taca-portugal','Taça de Portugal'],['taca-liga','Taça da Liga']].filter(([k])=>k==='geral'||officialDone(k).length);
   if(!keys.some(k=>k[0]===ST_COMP))ST_COMP='geral';
@@ -672,7 +673,26 @@ route('stats',()=>{
    ${ST_LEAD==='goals'?`<div style="margin-bottom:10px">${leadCard('goals','Marcadores',L.goals,v=>v)}</div>`:''}
    <div class="grid2">${leadCard('goals2','Golos',L.goals,v=>v)}${leadCard('assists','Assistências',L.assists,v=>v)}${leadCard('rating','Nota média',L.rating,v=>fmt1(v),10)}${leadCard('kp','Passes-chave',L.kp,v=>v)}${leadCard('dr','Dribles certos',L.dr,v=>v)}${leadCard('duel','Duelos ganhos',L.duel,v=>Math.round(v)+'%',100)}${leadCard('xg','Golos esperados (xG)',L.xg,v=>fmt1(v))}</div></section>
   <div class="cols">
-   <section class="sec"><div class="kick" style="margin-bottom:10px">RX da equipa · por jogo</div><div class="panel"><div class="grid3" style="gap:0">${[[fmt1(T.gf/N),'Golos'],[T.xgN?fmt1(T.xg/T.xgN):'—','xG'],[T.n?fmt1(T.sh/n,0):'—','Remates'],[fmt1(T.ga/N),'Sofridos'],[T.n?fmt1(T.cor/n):'—','Cantos'],[T.cs,'Sem sofrer']].map(([v,l],i)=>`<div style="text-align:center;padding:16px 4px;${i<3?'border-bottom:1px solid var(--line);':''}${i%3<2?'border-right:1px solid var(--line)':''}"><b class="num" style="display:block;font-size:26px">${v}</b><span class="kick" style="font-size:9.5px">${l}</span></div>`).join('')}</div></div>
+   <section class="sec"><div class="kick" style="margin-bottom:10px">Análise da equipa · por jogo</div>${(()=>{
+      const f1=(v,d=1)=>v==null||!isFinite(v)?'—':v.toFixed(d).replace('.',',');
+      const gf=T.gf/N,ga=T.ga/N,xg=T.xgN?T.xg/T.xgN:null,xga=T.xgN?T.xga/T.xgN:null,sh=T.n?T.sh/n:null,sha=T.n?T.sha/n:null,co=T.n?T.cor/n:null,coa=T.n&&T.cora?T.cora/n:null,csp=N?T.cs/N*100:0;
+      const seg=(v,o,max,inv)=>{const k=12,on=Math.round(Math.min(1,(v||0)/max)*k),oo=o==null?-1:Math.round(Math.min(1,o/max)*k);
+        return `<div class="ax-seg">${Array.from({length:k},(_,i)=>`<i class="${i<on?(inv?'on-r':'on'):''}${i===oo-1?' mk':''}"></i>`).join('')}</div>`};
+      const delta=(d,goodUp,txt)=>{if(d==null||!isFinite(d))return '';if(Math.abs(d)<0.05)return `<span class="ax-d">≈</span> ${txt.replace(/^(acima|abaixo) d[oa]s? ?/,'em linha com o ').replace(/^que o adversário/,'igual ao adversário').replace(/golos (acima|abaixo) do esperado/,'em linha com o esperado')}`;const up=d>=0,good=goodUp?up:!up;return `<span class="ax-d ${good?'g':'b'}">${up?'▲':'▼'} ${f1(Math.abs(d))}</span> ${txt}`};
+      const tile=(ic,lab,val,unit,bar,note)=>`<div class="ax-t"><div class="ax-h"><span class="ax-ic">${ic}</span><span>${lab}</span></div><div class="ax-v"><b class="num">${val}</b><small>${unit}</small></div>${bar}<div class="ax-n">${note}</div></div>`;
+      const eff=xg!=null?gf-xg:null,conv=T.gf&&T.sh?T.sh/T.gf:null,ontar=T.sh?T.sot/T.sh*100:null;
+      return `<div class="panel ax">
+        <div class="ax-top"><div><span class="ax-k">Balanço por jogo</span><b class="num">${gf-ga>=0?'+':''}${f1(gf-ga)}</b><small>saldo de golos</small></div>
+          <div class="ax-dual"><div><span>Ataque</span><i style="width:${Math.min(100,gf/4*100)}%"></i><b class="num">${f1(gf)}</b></div><div><span>Defesa</span><i class="r" style="width:${Math.min(100,ga/4*100)}%"></i><b class="num">${f1(ga)}</b></div></div></div>
+        <div class="ax-g">
+        ${tile(AXI.goal,'Golos marcados',f1(gf),'/jogo',seg(gf,ga,4),delta(gf-ga,true,'que o adversário'))}
+        ${tile(AXI.xg,'Golos esperados (xG)',f1(xg),'/jogo',seg(xg,xga,4),eff!=null?delta(eff,true,eff>=0?'golos acima do esperado':'golos abaixo do esperado'):'Sem dados de xG')}
+        ${tile(AXI.shot,'Remates',f1(sh,0),'/jogo',seg(sh,sha,25),conv?`1 golo a cada <b>${f1(conv)}</b> remates · ${Math.round(ontar)}% à baliza`:'')}
+        ${tile(AXI.def,'Golos sofridos',f1(ga),'/jogo',seg(ga,xga,4,1),xga!=null?delta(ga-xga,false,ga<=xga?'abaixo do xG contra':'acima do xG contra'):'')}
+        ${tile(AXI.flag,'Cantos',f1(co),'/jogo',seg(co,coa,10),coa!=null?delta(co-coa,true,'que o adversário'):`${T.cor} cantos em ${n} jogos`)}
+        ${tile(AXI.glove,'Jogos sem sofrer',T.cs,`de ${N}`,`<div class="ax-bar"><i style="width:${csp}%"></i></div>`,`<b>${Math.round(csp)}%</b> dos jogos com a baliza a zero`)}
+        </div>
+        <div class="ax-leg"><span><i class="on"></i>Sporting</span><span><i class="mk"></i>Média do adversário (xG contra nos sofridos)</span></div></div>`})()}
     <div class="mut" style="font-size:11px;margin:8px 2px">Médias de ${T.n} dos ${fx.length} jogos com estatísticas.</div>
     <div class="panel pad grid3">${donut(T.posN?T.pos/T.posN:null,'Posse')}${donut(T.passN?T.pass/T.passN:null,'Passe certo')}${donut(T.sh?T.sot/T.sh*100:null,'Remates à baliza')}</div></section>
    <section class="sec"><div class="kick" style="margin-bottom:10px">Sporting vs adversários · total</div><div class="panel pad">${vs(T.gf,'Golos',T.ga)}${T.xgN?vs(T.xg,'Golos esperados (xG)',T.xga,1):''}${T.n?vs(T.sh,'Remates',T.sha)+vs(T.sot,'Remates à baliza',T.sota):''}</div></section>
