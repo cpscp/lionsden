@@ -86,17 +86,29 @@ const photo=p=>(p&&IDX.market?.[String(p.fotmob_id)]?.portrait)||photoLo(p);
 const ROUTES={};
 function route(name,fn){ROUTES[name]=fn}
 function go(h){if(location.hash!==h)location.hash=h;else render()}
+/* histórico interno: voltar regressa sempre ao ecrã de onde se veio */
+const curHash=()=>'#/'+(location.hash.replace(/^#\/?/,'')||'inicio');
+const NAV=[curHash()],NAV_SCROLL={};let NAV_BACK=false;
+const TOP_TABS=['inicio','jogos','clube','classificacao','noticias','stats','fan','modalidades','tv','estadio','bilhetes','definicoes','fontes','mercado'];
+const NAV_LBL={inicio:'Início',jogos:'Jogos',clube:'Plantel',classificacao:'Tabelas',noticias:'Notícias',stats:'Estatísticas',fan:'Fan Zone',modalidades:'Modalidades',tv:'TV',estadio:'Estádio',bilhetes:'Bilhetes',mercado:'Mercado',treinador:'Treinador',jogo:'Jogo',jogador:'Jogador',definicoes:'Definições',fontes:'Fontes'};
+window.addEventListener('hashchange',e=>{const h=curHash();
+  const old='#/'+((e.oldURL||'').split('#')[1]||'/inicio').replace(/^\/?/,'');
+  if(NAV.length>1&&NAV[NAV.length-2]===h){NAV.pop();NAV_BACK=true}else{NAV_SCROLL[old]=window.scrollY;NAV.push(h);NAV_BACK=false}},true);
+function goBack(fb){if(NAV.length>1){history.back()}else{NAV.length=0;NAV.push(fb);location.hash=fb}return false}
+function backLink(fb){const prev=NAV.length>1?NAV[NAV.length-2]:fb;const n=prev.replace(/^#\/?/,'').split('/')[0]||'inicio';
+  return `<a href="${fb}" class="link" onclick="return goBack('${fb}')">← ${NAV_LBL[n]||'Voltar'}</a>`}
+function originTab(){for(let i=NAV.length-1;i>=0;i--){const n=NAV[i].replace(/^#\/?/,'').split('/')[0]||'inicio';if(TOP_TABS.includes(n))return n}return null}
 let CUR='';
 function render(){
   const h=location.hash.replace(/^#\/?/,'')||'inicio';
   const [name,...args]=h.split('/');
   const fn=ROUTES[name]||ROUTES.inicio;
-  const tab={jogo:'jogos',jogador:'clube',mercado:'clube',treinador:'clube'}[name]||name;
+  const tab=TOP_TABS.includes(name)?name:(originTab()||{jogo:'jogos',jogador:'clube',mercado:'clube',treinador:'clube'}[name]||name);
   $('#dockMore')?.classList.toggle('on',!['inicio','jogos','clube','classificacao','noticias','stats'].includes(tab));
   $$('.dock a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
   const v=$('#view');
   const same=CUR===h;CUR=h;
-  const doIt=()=>{v.innerHTML=fn(...args.map(decodeURIComponent))||'';afterRender(v);if(!same)window.scrollTo({top:0,behavior:'instant'})};
+  const back=NAV_BACK;NAV_BACK=false;const doIt=()=>{v.innerHTML=fn(...args.map(decodeURIComponent))||'';afterRender(v);if(!same){const y=back?(NAV_SCROLL['#/'+h]||0):0;window.scrollTo({top:y,behavior:'instant'});if(back&&y)setTimeout(()=>window.scrollTo({top:y,behavior:'instant'}),80)}};
   if(!same&&document.startViewTransition&&!document.body.classList.contains('calm'))document.startViewTransition(doIt);else doIt();
 }
 const AFTER=[];
@@ -434,7 +446,7 @@ route('jogo',id=>{
     <a href="#/fan" class="panel hover pad" style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><div><div class="kick neon">O teu palpite</div><div class="num" style="font-size:20px;font-weight:700;margin-top:3px">${pred?`${pred.h} – ${pred.a}`:'Ainda não fizeste'}</div></div><span class="btn sm">${pred?'Editar':'Prever'}</span></a>
     <div class="panel pad" style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px"><div><div class="kick">Alertas de golo</div><div class="sub" style="margin-top:3px">Notificação e vibração a cada golo, com a app aberta.</div></div><button class="btn sm ${LS.get('alerts',false)?'ghost':''}" onclick="enableAlerts()">${LS.get('alerts',false)?'Ativos':'Ativar'}</button></div>`;
     after(tickCountdowns);}
-  return `<a href="#/jogos" class="link">← Jogos</a>
+  return `${backLink('#/jogos')}
   <section class="panel mc-head" style="margin-top:10px">
     <div style="display:flex;justify-content:center;gap:8px;align-items:center">${compBadge(f.competition?.name)}${f.competition?.round?`<span class="mut" style="font-size:11px">${esc(f.competition.round)}</span>`:''}</div>
     <div class="vs"><div class="t">${crest(f.home,'xl')}<span>${esc(f.home?.name)}</span></div><div class="mid">${upcoming?`<div class="mono" style="font-size:28px;font-weight:700">${hhmm(f.date)}</div>`:`<div class="score num">${h??0}<span class="sep">:</span>${a??0}</div>`}${li.live?`<div class="minute">● ${esc(li.min||'AO VIVO')}</div>`:done?'<div class="mut" style="font-size:11px;margin-top:6px">FINAL</div>':''}</div><div class="t">${crest(f.away,'xl')}<span>${esc(f.away?.name)}</span></div></div>
@@ -557,7 +569,7 @@ route('jogador',fid=>{
     const rows=p.careerStats||[];
     body=`<div class="panel">${rows.length?`<table class="tbl"><tr><th style="text-align:left;padding-left:16px">Época</th><th style="text-align:left">Clube</th><th>J</th><th>G</th><th>A</th></tr>${rows.map(r=>`<tr><td style="text-align:left;padding-left:16px" class="mono">${esc(r.season)}</td><td style="text-align:left">${esc(r.club)}</td><td>${r.matches??'—'}</td><td>${r.goals??0}</td><td>${r.assists??0}</td></tr>`).join('')}</table>`:'<div class="empty">Percurso indisponível.</div>'}</div>`;
   }
-  return `<a href="#/clube" class="link">← Plantel</a>
+  return `${backLink('#/clube')}
   <section class="panel ph" style="margin-top:10px"><div class="art"></div>${bigNo(p.shirtNumber)}<img class="photo cut" src="${esc(photoLo(p))}" alt="" onerror="this.remove()">
    <div class="info"><span class="badge b-neon">${POS_L[g]}</span><div class="h1" style="margin-top:10px">${esc(p.name)}</div>
     <div class="facts"><div><span>Nacionalidade</span>${esc(natPT(p.nationality))}</div><div><span>Idade</span>${age?age+' anos':'—'}</div>${p.height||p.weight?`<div><span>${p.height&&p.weight?'Altura · Peso':p.height?'Altura':'Peso'}</span>${[p.height?(p.height/100).toFixed(2).replace('.',',')+' m':'',p.weight?p.weight+' kg':''].filter(Boolean).join(' · ')}</div>`:''}${mk?.marketValue?`<div><span>Valor</span><b style="color:var(--neon)">${money(mk.marketValue)}</b></div>`:''}</div></div></section>
@@ -941,7 +953,7 @@ route('treinador',()=>{
   const ms=IDX.fx.filter(f=>finished(f)&&f.date>=COACH_START&&f.goals?.home!=null);const W=ms.filter(f=>resultOf(f)==='W').length,E=ms.filter(f=>resultOf(f)==='D').length,L=ms.length-W-E;
   const rows=COACH_HISTORY.map(r=>r.cur?{...r,matches:ms.length,wins:W,draws:E,losses:L}:r);
   const tot=rows.reduce((a,r)=>({m:a.m+r.matches,w:a.w+r.wins}),{m:0,w:0});
-  return `<a href="#/clube" class="link">← Plantel</a><section class="panel ph" style="margin-top:10px"><div class="art"></div><img class="photo" src="${photoHD(361759)}" alt="" onerror="this.remove()"><div class="info"><span class="badge b-gold">Treinador</span><div class="h1" style="margin-top:10px">${esc(D.squad?.coach||'Paulo Fonseca')}</div><div class="facts"><div><span>Nacionalidade</span>Portugal</div><div><span>No Sporting desde</span>4 Nov 2026</div><div><span>Carreira</span><b style="color:var(--neon)">${tot.m} jogos · ${Math.round(tot.w/tot.m*100)}% vitórias</b></div></div></div></section>
+  return `${backLink('#/clube')}<section class="panel ph" style="margin-top:10px"><div class="art"></div><img class="photo" src="${photoHD(361759)}" alt="" onerror="this.remove()"><div class="info"><span class="badge b-gold">Treinador</span><div class="h1" style="margin-top:10px">${esc(D.squad?.coach||'Paulo Fonseca')}</div><div class="facts"><div><span>Nacionalidade</span>Portugal</div><div><span>No Sporting desde</span>4 Nov 2026</div><div><span>Carreira</span><b style="color:var(--neon)">${tot.m} jogos · ${Math.round(tot.w/tot.m*100)}% vitórias</b></div></div></div></section>
   <div class="grid3 sec" style="margin-top:12px"><div class="panel kpi neon"><span>Vitórias</span><b class="num">${W}</b></div><div class="panel kpi"><span>Empates</span><b class="num" style="color:var(--gold)">${E}</b></div><div class="panel kpi"><span>Derrotas</span><b class="num" style="color:#ff8d98">${L}</b></div></div>
   <section class="sec"><div class="kick" style="margin-bottom:10px">Jogos no Sporting</div><div class="panel">${ms.slice().reverse().map(f=>`<div class="row-line">${matchRow(f)}</div>`).join('')||'<div class="empty">Ainda sem jogos.</div>'}</div></section>
   <section class="sec"><div class="kick" style="margin-bottom:10px">Carreira</div><div class="panel" style="overflow-x:auto"><table class="tbl"><tr><th style="text-align:left;padding-left:16px">Época</th><th style="text-align:left">Clube</th><th>J</th><th>V</th><th>E</th><th>D</th><th>%V</th></tr>${rows.map(r=>`<tr class="${r.cur?'us':''}"><td style="text-align:left;padding-left:16px" class="mono">${esc(r.season)}</td><td style="text-align:left">${esc(r.club)}</td><td>${r.matches}</td><td>${r.wins}</td><td>${r.draws}</td><td>${r.losses}</td><td>${r.matches?Math.round(r.wins/r.matches*100)+'%':'—'}</td></tr>`).join('')}</table></div></section>`;
@@ -1235,7 +1247,7 @@ function honoursBlock(tro){
   const total=list.reduce((n,x)=>n+x.seasons.length,0);
   return `<div class="sec"><div class="sec-h"><span class="kick">Palmarés no Sporting</span><span class="mut" style="font-size:12px">${total} ${total===1?'título':'títulos'}</span></div>
    <div class="panel hon">${list.map(x=>{const art=TROPHY_ART[x.name],n=x.seasons.length;
-     return `<div class="hon-i"><div class="hon-top"><b class="hon-n">${n}</b>${art?`<img src="../assets/trophies/${art[0]}.webp?v=4" alt="" loading="lazy">`:'<span class="hon-ph">🏆</span>'}</div>
+     return `<div class="hon-i"><div class="hon-top"><b class="hon-n">${n}</b>${art?`<img src="../assets/trophies/${art[0]}.webp?v=5" alt="" loading="lazy">`:'<span class="hon-ph">🏆</span>'}</div>
       <div class="hon-l">${esc(art?(n>1?art[1]:art[2]):(TROPH[x.name]||x.name))}</div>
       <div class="hon-s">${x.seasons.map(s=>s.replace(/^(\d{4})\/\d{2}(\d{2})$/,'$1/$2')).join(' · ')}</div></div>`}).join('')}</div></div>`;
 }
@@ -1543,19 +1555,58 @@ async function ppShare(id){const p=await ppTx('readonly',s=>s.get(id));const fil
 async function ppDel(id,mid){await ppTx('readwrite',s=>s.delete(id));closeSheet();toast('<b>Foto apagada</b>');render()}
 function ppRemove(mid){localStorage.removeItem('ldn.pass.'+mid);ppPhotos(mid).then(ph=>Promise.all(ph.map(p=>ppTx('readwrite',s=>s.delete(p.id))))).then(()=>render())}
 const PP_WHERE=[['estadio','🏟️ No estádio'],['casa','📺 Em casa'],['cafe','🍻 Café / tasca'],['fora','✈️ Deslocação']];
+let PP_EDIT={};
+function ppSave(mid){const m=ppMeta(mid)||{where:'estadio',ts:Date.now()};m.saved=true;m.savedAt=Date.now();LS.set('pass.'+mid,m);PP_EDIT[mid]=false;vibrate([20,40,20]);toast('<b>Passaporte carimbado ✓</b><div class="sub">Guardado neste telemóvel.</div>');render()}
+async function ppFillView(mid){const g=document.querySelector(`.ppv-photos[data-mid="${mid}"]`);if(!g)return;const ph=await ppPhotos(mid);
+  g.innerHTML=ph.length?ph.map((p,i)=>`<button class="ppv-pol" style="--r:${[-3,2.5,-1.5,3,-2.5,1.5][i%6]}deg" onclick="ppView(${p.id})"><img src="${ppURL(p.blob)}" alt=""></button>`).join(''):'<div class="ppv-nophoto">Sem fotos — toca em Editar para juntar as tuas.</div>';
+  const n=document.querySelector(`[data-ppvn="${mid}"]`);if(n)n.textContent=ph.length}
 function passportBlock(f){
-  const mid=String(f.id),m=ppMeta(mid);after(()=>{ppRevoke();ppFill(mid)});
+  const mid=String(f.id),m=ppMeta(mid);
+  const editing=!m||!m.saved||PP_EDIT[mid];
+  if(!editing)return passportView(f,m);
+  after(()=>{ppRevoke();ppFill(mid)});
   return `<div class="panel pad pp-card"><div class="pp-stamp ${m?'on':''}"><span>${m?'✓':'+'}</span></div>
-    <div class="kick neon">O meu passaporte</div><div style="font-weight:800;font-size:17px;margin-top:4px">${esc(f.home?.name)} ${finished(f)?scoreOf(f).join('–'):'vs'} ${esc(f.away?.name)}</div>
+    <div class="kick neon">${m?.saved?'Editar passaporte':'O meu passaporte'}</div><div style="font-weight:800;font-size:17px;margin-top:4px">${esc(f.home?.name)} ${finished(f)?scoreOf(f).join('–'):'vs'} ${esc(f.away?.name)}</div>
     <div class="sub">${dShort(f.date)} · ${esc(f.venue?.name||'')}</div>
     <div class="kick" style="margin:16px 0 8px">Onde viste o jogo</div>
     <div class="chips">${PP_WHERE.map(([k,l])=>`<button class="chip ${m?.where===k?'on':''}" onclick="ppSet('${mid}','where','${k}');render()">${l}</button>`).join('')}</div>
     ${m?.where==='estadio'||m?.where==='fora'?`<input class="inp" style="margin-top:10px" placeholder="Bancada, porta, lugar (opcional)" value="${esc(m?.seat||'')}" onchange="ppSet('${mid}','seat',this.value)">`:''}
-    <textarea class="inp" rows="3" style="margin-top:10px;resize:vertical" placeholder="Uma nota sobre o jogo (com quem foste, o que sentiste…)" onchange="ppSet('${mid}','note',this.value)">${esc(m?.note||'')}</textarea>
+    <input class="inp" style="margin-top:10px" placeholder="Com quem foste (opcional)" value="${esc(m?.with||'')}" onchange="ppSet('${mid}','with',this.value)">
+    <textarea class="inp" rows="3" style="margin-top:10px;resize:vertical" placeholder="Uma nota sobre o jogo (o que sentiste, o momento do jogo…)" onchange="ppSet('${mid}','note',this.value)">${esc(m?.note||'')}</textarea>
     <div class="sec-h" style="margin-top:14px"><span class="kick">Fotos · <span data-ppn="${mid}">…</span></span>
       <label class="btn ghost" style="padding:8px 14px;cursor:pointer">＋ Adicionar<input type="file" accept="image/*" multiple hidden onchange="ppAdd('${mid}',this)"></label></div>
     <div class="pp-grid" data-mid="${mid}"></div>
+    <div class="grid2" style="margin-top:16px">${m?.saved?`<button class="btn ghost" onclick="PP_EDIT['${mid}']=false;render()">Cancelar</button>`:'<span></span>'}<button class="btn" onclick="document.activeElement&&document.activeElement.blur();setTimeout(()=>ppSave('${mid}'),30)">${m?.saved?'Guardar alterações':'Guardar no passaporte'}</button></div>
     <div class="mut" style="font-size:11px;margin-top:12px;line-height:1.5">O passaporte é pessoal: as fotos e notas ficam só neste dispositivo e não são enviadas para nenhum servidor.${m?` <button class="link" onclick="if(confirm('Remover este jogo do passaporte, incluindo as fotos?'))ppRemove('${mid}')">Remover do passaporte</button>`:''}</div></div>`;
+}
+function passportView(f,m){
+  const mid=String(f.id);after(()=>{ppRevoke();ppFillView(mid)});
+  const r=resultOf(f),[h,a]=scoreOf(f),where=(PP_WHERE.find(x=>x[0]===m.where)||['',''])[1];
+  const n=Object.keys(localStorage).filter(k=>k.startsWith('ldn.pass.')).map(k=>k.slice(9)).map(id=>IDX.fx.find(x=>String(x.id)===id)).filter(Boolean).sort((x,y)=>x.date-y.date).findIndex(x=>String(x.id)===mid)+1;
+  const d=new Date(f.date*1000),dd=d.toLocaleDateString('pt-PT',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase().replace(/\./g,'');
+  const code='SCP'+String(mid).slice(-6);
+  return `<div class="ppv">
+    <div class="ppv-top"><div><div class="ppv-k">Passaporte Leonino</div><div class="ppv-sub">Sporting Clube de Portugal · Desde 1906</div></div><div class="ppv-no">Nº ${String(n||1).padStart(3,'0')}</div></div>
+    <div class="ppv-match">
+      <div class="ppv-team">${crest(f.home)}<span>${esc(f.home?.name)}</span></div>
+      <div class="ppv-score">${h!=null?`${h}<i>–</i>${a}`:'vs'}<small>${r==='W'?'Vitória':r==='L'?'Derrota':r==='D'?'Empate':''}</small></div>
+      <div class="ppv-team">${crest(f.away)}<span>${esc(f.away?.name)}</span></div>
+    </div>
+    <div class="ppv-fields">
+      <div><span>Competição</span><b>${esc(compLabel(f.competition?.name)||'Particular')}</b></div>
+      <div><span>Data</span><b>${dd}</b></div>
+      <div class="w"><span>Estádio</span><b>${esc(f.venue?.name||'—')}</b></div>
+      <div><span>Onde vi</span><b>${esc(where.replace(/^\S+\s/,''))}</b></div>
+      ${m.seat?`<div><span>Lugar</span><b>${esc(m.seat)}</b></div>`:''}
+      ${m.with?`<div class="w"><span>Com</span><b>${esc(m.with)}</b></div>`:''}
+    </div>
+    <div class="ppv-row">${m.note?`<blockquote class="ppv-note">${esc(m.note)}</blockquote>`:'<span style="flex:1"></span>'}
+    <div class="ppv-stamp ${r?'r'+r:''}"><div><small>${esc(where.replace(/^\S+\s/,'').toUpperCase())}</small><b>${dd}</b><small>LION'S DEN</small></div></div></div>
+    <div class="ppv-photos" data-mid="${mid}"></div>
+    <div class="ppv-mrz">P&lt;SCP&lt;&lt;${esc((f.home?.name||'').toUpperCase().replace(/[^A-Z]/g,''))}&lt;${esc((f.away?.name||'').toUpperCase().replace(/[^A-Z]/g,''))}&lt;&lt;&lt;&lt;<br>${code}&lt;${d.toISOString().slice(2,10).replace(/-/g,'')}&lt;${h??0}${a??0}&lt;&lt;&lt;<span data-ppvn="${mid}">0</span>F&lt;&lt;&lt;&lt;</div>
+  </div>
+  <div class="grid2" style="margin-top:12px"><button class="btn ghost" onclick="PP_EDIT['${mid}']=true;render()">✎ Editar</button><label class="btn ghost" style="cursor:pointer;text-align:center">＋ Fotos<input type="file" accept="image/*" multiple hidden onchange="ppAdd('${mid}',this)"></label></div>
+  <div class="mut" style="font-size:11px;margin-top:10px;line-height:1.5;text-align:center">Guardado só neste dispositivo.</div>`;
 }
 function passportUI(){
   const ks=Object.keys(localStorage).filter(k=>k.startsWith('ldn.pass.')).map(k=>k.slice(9));
