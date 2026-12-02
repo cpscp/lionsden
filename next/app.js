@@ -1862,5 +1862,5 @@ async function ppStory(mid,mode){
   $('#view').innerHTML='<div class="skel" style="height:34px;width:60%"></div><div class="skel" style="height:250px;margin-top:20px;border-radius:22px"></div><div class="grid2" style="margin-top:12px"><div class="skel" style="height:90px"></div><div class="skel" style="height:90px"></div></div>';
   await loadAll();
   LAST_SCORES=snapshotScores();updateLivePill();render();
-  setTimeout(poll,liveMatch()?45000:300000);
+  POLL_T=setTimeout(poll,liveMatch()?45000:300000);
 })();
