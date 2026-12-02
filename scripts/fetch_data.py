@@ -4376,7 +4376,7 @@ def fetch_news():
         # keyword check, otherwise "FC Porto ... iguala Sporting" is admitted.
         rival_terms = (
             "fc porto", "porto", "benfica", "sc braga", "braga", "boavista",
-            "vitoria", "vitoria guimaraes", "gil vicente", "moreirense",
+            "vitoria sc", "vitoria de guimaraes", "vitoria guimaraes", "gil vicente", "moreirense",
             "famalicao", "rio ave", "torrense", "torreense"
         )
         rival_led = any(title_blob.startswith(x + " ") or title_blob.startswith(x + ":") for x in rival_terms)
@@ -4385,8 +4385,24 @@ def fetch_news():
 
         # Palavras inteiras: "alcochete" não pode apanhar "Alcochetense",
         # nem "leao" apanhar "Leonardo".
-        if any(re.search(r"(?<![a-z0-9])" + re.escape(zz_norm(term)) + r"(?![a-z0-9])", blob) for term in sporting_direct_terms):
+        def has_term(text):
+            return any(re.search(r"(?<![a-z0-9])" + re.escape(zz_norm(term)) + r"(?![a-z0-9])", text) for term in sporting_direct_terms)
+
+        # 1) O Sporting no título é prova suficiente.
+        if has_term(title_blob):
             return True
+
+        # 2) Sem o Sporting no título, uma menção no lead só conta se o Sporting for
+        #    o assunto: título sem outro clube, menção logo na 1.ª frase e não uma
+        #    referência de passagem ("rival Sporting", "passou pelas escolas do Sporting").
+        if not any(re.search(r"(?<![a-z0-9])" + re.escape(x) + r"(?![a-z0-9])", title_blob) for x in rival_terms):
+            desc = zz_norm(description)
+            first = re.split(r"(?<=[.!?])\s+", desc, maxsplit=1)[0] if desc else ""
+            passing = re.search(r"rival sporting|escolas d[eo]s? sporting|escolas de sporting|formad[oa] n[oa] sporting|"
+                                r"passou pel[oa]s?.{0,30}sporting|ex-sporting|antigo (jogador|atleta|treinador) do sporting|"
+                                r"sporting e (o )?benfica|benfica e (o )?sporting|porto e (o )?sporting|sporting e (o )?porto", desc)
+            if first and has_term(first) and not passing:
+                return True
 
         # Player/staff names in the headline are strong Sporting evidence.
         if any(name and re.search(r"(?<![a-z0-9])" + re.escape(name) + r"(?![a-z0-9])", title_blob) for name in sporting_names if len(name) >= 6):
