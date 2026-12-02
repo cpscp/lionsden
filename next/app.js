@@ -39,6 +39,9 @@ function roundName(f){if(typeof ppCode!=='function')return '';const c=ppCode(f),
   return {OF:'Oitavos de final',QF:'Quartos de final',MF:'Meias-finais',F:'Final',PO:'Play-off'}[t]||''}
 const roundBadge=f=>{const r=roundName(f);return r?`<span class="badge b-mut rnd">${esc(r)}</span>`:''};
 
+/* ícones Flaticon UIcons (ver Fontes) */
+const fi=(n,st)=>`<i class="fi fi-${n}${st===1?' s':''}"${st&&st!==1?` style="${st}"`:''} aria-hidden="true"></i>`;
+const EXT=' '+`<i class="fi fi-arrow-up-right-from-square" style="font-size:.85em" aria-hidden="true"></i>`;
 /* ---- dados ---- */
 async function loadAll(list=FILES){
   await Promise.all(list.map(async f=>{
@@ -134,9 +137,9 @@ async function enableAlerts(){
 }
 function notifyGoal(f,scorerSide,h,a){
   const t=`${f.home?.name} ${h}–${a} ${f.away?.name}`;const ours=(scorerSide==='home')===isHome(f);
-  toast(`<span style="font-size:26px">${ours?'🦁':'⚽'}</span><div><b>${ours?'GOLO DO SPORTING!':'Golo'}</b><div class="sub">${esc(t)}</div></div>`,'goal',8000);
+  toast(`<span style="font-size:26px">${fi(ours?'lion-head':'football')}</span><div><b>${ours?'GOLO DO SPORTING!':'Golo'}</b><div class="sub">${esc(t)}</div></div>`,'goal',8000);
   if(ours)vibrate([120,60,120,60,300]);
-  if(LS.get('alerts',false)&&Notification.permission==='granted'){try{new Notification(ours?'GOLO DO SPORTING! 🦁':'Golo',{body:t,icon:NB+'logo.svg',tag:'goal-'+f.id})}catch{}}
+  if(LS.get('alerts',false)&&Notification.permission==='granted'){try{new Notification(ours?'GOLO DO SPORTING!':'Golo',{body:t,icon:NB+'logo.svg',tag:'goal-'+f.id})}catch{}}
 }
 
 /* ---- polling ao vivo ---- */
@@ -317,7 +320,7 @@ route('jogos',()=>{
   list.forEach(f=>{const d=tsDate(f.date),k=MONTHS_L[d.getMonth()]+' '+d.getFullYear();if(k!==m){out+=(m?'</div>':'')+`<div class="month">${k}</div><div class="panel">`;m=k}out+=`<div class="row-line">${matchRow(f)}</div>`});
   if(m)out+='</div>';
   const done=officialDone(),W=done.filter(f=>resultOf(f)==='W').length,E=done.filter(f=>resultOf(f)==='D').length,L=done.length-W-E;
-  return `<div class="sec-h"><div><div class="kick">Calendário</div><div class="h1">Jogos</div></div><button class="btn sm ghost" onclick="addAllCal()">📅 Adicionar todos</button></div>
+  return `<div class="sec-h"><div><div class="kick">Calendário</div><div class="h1">Jogos</div></div><button class="btn sm ghost" onclick="addAllCal()">${fi('calendar')} Adicionar todos</button></div>
   <div class="grid3 sec" style="margin-top:16px"><div class="panel kpi neon"><span>Vitórias</span><b class="num">${W}</b></div><div class="panel kpi"><span>Empates</span><b class="num" style="color:var(--gold)">${E}</b></div><div class="panel kpi"><span>Derrotas</span><b class="num" style="color:#ff8d98">${L}</b></div></div>
   <div class="vswitch sec" style="margin-top:16px"><div class="seg">${view==='cal'?`<button class="on">Calendário da época</button>`:`<button class="${tab==='prox'?'on':''}" onclick="LS.set('jogosTab','prox');render()">Próximos</button><button class="${tab==='res'?'on':''}" onclick="LS.set('jogosTab','res');render()">Resultados</button>`}</div>
    <div class="vtog"><button class="${view!=='cal'?'on':''}" title="Lista" aria-label="Lista" onclick="LS.set('jogosView','lista');render()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></button><button class="${view==='cal'?'on':''}" title="Calendário" aria-label="Calendário" onclick="LS.set('jogosView','cal');render()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></button></div></div>
@@ -348,7 +351,7 @@ function timeline(det,f){
   if(!inc.length)return '<div class="empty">Sem eventos registados.</div>';
   return '<div class="tl">'+inc.map((i,n)=>{
     const t=i.incidentType,side=i.isHome?'l':'r';let who='',cls='';
-    if(t==='goal'){cls='goal';who=`⚽ <b>${esc(shortName(i.player?.name||i.description))}</b>${i.assist?`<small>assist. ${esc(shortName(i.assist.name||i.assist))}</small>`:''}`}
+    if(t==='goal'){cls='goal';who=`${fi('football')} <b>${esc(shortName(i.player?.name||i.description))}</b>${i.assist?`<small>assist. ${esc(shortName(i.assist.name||i.assist))}</small>`:''}`}
     else if(t==='card'){who=`<span class="card-${i.cardType==='red'?'r':'y'}"></span> ${esc(shortName(i.player?.name||i.description))}`}
     else if(t==='substitution'){const s=i.swap||[];who=`<span style="color:var(--neon)">▲</span> ${esc(shortName(s[0]?.name))}<small><span style="color:#ff8d98">▼</span> ${esc(shortName(s[1]?.name))}</small>`}
     else return '';
@@ -364,7 +367,7 @@ function momentumChart(x,f,det){
   data.forEach(d=>{const y=Y(d.v);ptsH+=` L${X(d.m)},${Math.min(mid,y)}`;ptsA+=` L${X(d.m)},${Math.max(mid,y)}`});
   ptsH+=` L${W},${mid} Z`;ptsA+=` L${W},${mid} Z`;
   const hs=isHome(f),cH=hs?'url(#mg1)':'url(#mg2)',cA=hs?'url(#mg2)':'url(#mg1)';
-  const goals=(det?.incidents?.incidents||[]).filter(i=>i.incidentType==='goal').map(i=>`<g transform="translate(${X(Math.min(+i.time||0,maxM))},${i.isHome?14:H-14})"><circle r="9" fill="#03140d" stroke="${(i.isHome===hs)?'#1df2a0':'#e8efeb'}" stroke-width="2"/><text y="4" text-anchor="middle" font-size="10">⚽</text></g>`).join('');
+  const goals=(det?.incidents?.incidents||[]).filter(i=>i.incidentType==='goal').map(i=>`<g transform="translate(${X(Math.min(+i.time||0,maxM))},${i.isHome?14:H-14})"><circle r="9" fill="#03140d" stroke="${(i.isHome===hs)?'#1df2a0':'#e8efeb'}" stroke-width="2"/><text y="4" text-anchor="middle" font-size="9" font-family="uicons-ld" fill="currentColor">&#xf6c0;</text></g>`).join('');
   return `<svg viewBox="0 0 ${W} ${H}" class="chart"><defs><linearGradient id="mg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1df2a0" stop-opacity=".9"/><stop offset="1" stop-color="#1df2a0" stop-opacity=".15"/></linearGradient><linearGradient id="mg2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#c9d4cd" stop-opacity=".8"/><stop offset="1" stop-color="#c9d4cd" stop-opacity=".12"/></linearGradient></defs>
    ${[15,30,45,60,75,90].map(m=>`<line x1="${X(m)}" x2="${X(m)}" y1="0" y2="${H}" stroke="rgba(255,255,255,.06)"/><text x="${X(m)}" y="${mid-4}" fill="rgba(255,255,255,.25)" font-size="10" text-anchor="middle">${m}'</text>`).join('')}
    <line x1="0" x2="${W}" y1="${mid}" y2="${mid}" stroke="rgba(255,255,255,.18)"/>
@@ -440,7 +443,7 @@ route('jogo',id=>{
   const motm=(D.manual?.man_of_the_match||{})[String(id)];
   const vid=(D['match-videos']?.videos||[]).find(v=>String(v.match_id)===String(id));
   let body='';
-  if(t==='resumo')body=`${motm?`<div class="panel pad" style="display:flex;gap:12px;align-items:center;margin-bottom:12px;background:linear-gradient(120deg,rgba(242,201,76,.16),transparent)"><div style="font-size:28px">🏅</div><div><div class="kick" style="color:var(--gold)">Homem do jogo</div><div style="font-weight:700;font-size:16px">${esc(motm.name)}</div></div></div>`:''}
+  if(t==='resumo')body=`${motm?`<div class="panel pad" style="display:flex;gap:12px;align-items:center;margin-bottom:12px;background:linear-gradient(120deg,rgba(242,201,76,.16),transparent)"><div style="font-size:28px;color:var(--gold)">${fi('medal')}</div><div><div class="kick" style="color:var(--gold)">Homem do jogo</div><div style="font-weight:700;font-size:16px">${esc(motm.name)}</div></div></div>`:''}
     ${vid?`<a class="panel hover pad" href="${esc(vid.url)}" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:center;margin-bottom:12px"><img src="${esc(vid.thumbnail)}" alt="" style="width:110px;border-radius:12px;aspect-ratio:16/9;object-fit:cover"><div><div class="kick neon">Resumo em vídeo</div><div style="font-size:13px;font-weight:600;margin-top:3px">${esc(vid.title)}</div></div></a>`:''}
     <div class="panel pad">${timeline(det,f)}</div>`;
   if(t==='momentum')body=`<div class="panel pad">${momentumChart(x,f,det)}</div>`;
@@ -507,7 +510,7 @@ function holoCard(p){
   const a=ana(p),mk=IDX.market[String(p.fotmob_id)];
   return `<a class="holo" href="${playerHref(p)}" data-holo><div class="in"><span class="no">${esc(p.shirtNumber??'')}</span><span class="pos badge b-neon">${posGroup(p.position)}</span>
    <img src="${esc(photo(p))}" alt="${esc(p.name)}" loading="lazy" onerror="if(this.dataset.f){this.style.display='none'}else{this.dataset.f=1;this.src='${esc(photoLo(p))}'}"><div class="shine"></div>
-   <div class="bot"><b>${esc(shortName(p.name))}</b><div class="meta"><span>${mk?.marketValue?money(mk.marketValue):natPT(p.nationality)}</span>${a?.rating?`<span class="rt">★ ${fmt1(a.rating,1)}</span>`:''}</div></div></div></a>`;
+   <div class="bot"><b>${esc(shortName(p.name))}</b><div class="meta"><span>${mk?.marketValue?money(mk.marketValue):natPT(p.nationality)}</span>${a?.rating?`<span class="rt">${fi('star',1)} ${fmt1(a.rating,1)}</span>`:''}</div></div></div></a>`;
 }
 function bindHolo(root=document){
   $$('[data-holo]',root).forEach(el=>{
@@ -732,9 +735,9 @@ route('classificacao',()=>{
 });
 
 /* ---- Modalidades ---- */
-const SPORT_IC={futsal:'⚽','hoquei-em-patins':'🏑',judo:'🥋',ginastica:'🤸',hoquei:'🏑',andebol:'🤾',basquetebol:'🏀',voleibol:'🏐','voleibol-feminino':'🏐','basquetebol-feminino':'🏀',atletismo:'🏃'};
+const SPORT_IC=Object.fromEntries(Object.entries({futsal:'football','hoquei-em-patins':'ball',judo:'uniform-martial-arts',ginastica:'gym',hoquei:'ball',andebol:'goal-net',basquetebol:'basketball',voleibol:'volleyball','voleibol-feminino':'volleyball','basquetebol-feminino':'basketball',atletismo:'running'}).map(([k,v])=>[k,fi(v)]));
 function modUpcoming(n){const now=Date.now();return (D.modalidades?.sports||[]).flatMap(s=>(s.fixtures||[]).map(x=>({...x,label:s.label,key:s.key}))).filter(x=>Date.parse(x.date)>now-2*3600e3&&!x.score&&x.home_score==null).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date)).slice(0,n)}
-function modRow(x){const d=new Date(x.date);return `<div class="li" style="padding:12px 16px"><div style="display:flex;gap:12px;align-items:center"><span style="font-size:22px">${SPORT_IC[x.key||x.sport]||'🏟️'}</span><div><b>${esc(x.label||x.sport_label)} · ${x.home_away==='casa'?'Sporting vs ':'vs '}${esc(x.opponent)}${x.home_away==='fora'?' (fora)':''}</b><small>${esc(x.competition||'')}</small></div></div><small style="text-align:right;white-space:nowrap">${WD[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}<br><b class="mono" style="color:var(--txt)">${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</b></small></div>`}
+function modRow(x){const d=new Date(x.date);return `<div class="li" style="padding:12px 16px"><div style="display:flex;gap:12px;align-items:center"><span style="font-size:22px">${SPORT_IC[x.key||x.sport]||fi('court-sport')}</span><div><b>${esc(x.label||x.sport_label)} · ${x.home_away==='casa'?'Sporting vs ':'vs '}${esc(x.opponent)}${x.home_away==='fora'?' (fora)':''}</b><small>${esc(x.competition||'')}</small></div></div><small style="text-align:right;white-space:nowrap">${WD[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}<br><b class="mono" style="color:var(--txt)">${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</b></small></div>`}
 let MOD_SP=null;
 route('modalidades',()=>{
   const sp=D.modalidades?.sports||[];if(!MOD_SP&&sp[0])MOD_SP=sp[0].key;const s=sp.find(x=>x.key===MOD_SP)||sp[0];
@@ -782,7 +785,7 @@ function predPoints(f,pr){
   if(pr.scorer&&first&&norm(first.player?.name||'').includes(norm(shortName(IDX.pByFid[pr.scorer]?.name||'')).split(' ').pop()))pts+=1;
   return pts;
 }
-function savePred(id){const h=+$('#pH').textContent,a=+$('#pA').textContent,sc=$('#pS')?.value||'';LS.set('pred.'+id,{h,a,scorer:sc,at:Date.now()});vibrate(30);toast('<span style="font-size:22px">✅</span><div><b>Palpite guardado</b><div class="sub">Boa sorte, leão!</div></div>');render()}
+function savePred(id){const h=+$('#pH').textContent,a=+$('#pA').textContent,sc=$('#pS')?.value||'';LS.set('pred.'+id,{h,a,scorer:sc,at:Date.now()});vibrate(30);toast('<span style="font-size:22px;color:var(--neon)">'+fi('check')+'</span><div><b>Palpite guardado</b><div class="sub">Boa sorte, leão!</div></div>');render()}
 function stepPred(el,d){const b=$(el);b.textContent=Math.max(0,Math.min(15,+b.textContent+d))}
 let FAN_TAB='palpite';
 route('fan',()=>{
@@ -824,7 +827,7 @@ route('fan',()=>{
      <div style="display:grid;gap:8px">${played.map(p=>{const fid=String(p.player?.id),sp=IDX.pByFid[fid];return `<button class="vote ${my===fid?'on':''}" onclick="LS.set('motm.${lm.id}','${fid}');vibrate(20);render()"><img src="${photoHD(fid)}" alt="" onerror="this.style.visibility='hidden'"><div style="flex:1;text-align:left"><b>${esc(p.player?.name)}</b><div class="mut" style="font-size:11px">${sp?POS_L[posGroup(sp.position)]:''}${p.statistics?.rating?' · nota '+fmt1(+p.statistics.rating):''}</div></div>${my===fid?'<span class="badge b-neon">O teu voto</span>':''}</button>`}).join('')}</div>`;
   }
   return `<div><div class="kick">Comunidade</div><div class="h1">Fan Zone</div></div>
-  <div class="panel pad sec" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(120deg,rgba(29,242,160,.16),rgba(97,201,255,.06))"><div><span class="badge ${lvl[1]}">${lvl[0]}</span><div class="num" style="font-size:32px;font-weight:700;margin-top:6px">${total} <span class="mut" style="font-size:14px">pontos</span></div><div class="sub">${hist.length} palpites · ${exact} exatos</div></div><div style="font-size:46px;filter:drop-shadow(0 0 20px rgba(29,242,160,.5))">🦁</div></div>
+  <div class="panel pad sec" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(120deg,rgba(29,242,160,.16),rgba(97,201,255,.06))"><div><span class="badge ${lvl[1]}">${lvl[0]}</span><div class="num" style="font-size:32px;font-weight:700;margin-top:6px">${total} <span class="mut" style="font-size:14px">pontos</span></div><div class="sub">${hist.length} palpites · ${exact} exatos</div></div><div style="font-size:46px;filter:drop-shadow(0 0 20px rgba(29,242,160,.5))">${fi('lion-head')}</div></div>
   ${accountCard()}
   <div class="tabs">${[['palpite','Palpite'],['ranking','Classificação'],['passaporte','Passaporte'],['onze','Onze ideal'],['voto','Homem do jogo'],['wall','Wallpaper']].map(([k,l])=>`<button class="${FAN_TAB===k?'on':''}" onclick="FAN_TAB='${k}';render()">${l}</button>`).join('')}</div>${body}
 `;
@@ -832,7 +835,7 @@ route('fan',()=>{
 function pickXI(i){
   const st=LS.get('xi',{f:'4-3-3',p:[]}),g=SLOT_G(st.f)[i];
   const list=IDX.squad.slice().sort((a,b)=>(posGroup(a.position)===g?0:1)-(posGroup(b.position)===g?0:1)||(ana(b)?.rating||0)-(ana(a)?.rating||0));
-  openSheet(`<div class="kick" style="margin-bottom:10px">Escolher · ${POS_L[g]}</div>${list.map(p=>`<button class="vote" style="width:100%;margin-bottom:6px;${st.p.includes(String(p.fotmob_id))?'opacity:.4':''}" onclick="setXI(${i},'${p.fotmob_id}')"><img src="${esc(photo(p))}" alt=""><div style="flex:1;text-align:left"><b>${esc(p.name)}</b><div class="mut" style="font-size:11px">${POS_L[posGroup(p.position)]}${ana(p)?.rating?' · ★ '+fmt1(ana(p).rating):''}</div></div><span class="mono mut">${esc(p.shirtNumber??'')}</span></button>`).join('')}`);
+  openSheet(`<div class="kick" style="margin-bottom:10px">Escolher · ${POS_L[g]}</div>${list.map(p=>`<button class="vote" style="width:100%;margin-bottom:6px;${st.p.includes(String(p.fotmob_id))?'opacity:.4':''}" onclick="setXI(${i},'${p.fotmob_id}')"><img src="${esc(photo(p))}" alt=""><div style="flex:1;text-align:left"><b>${esc(p.name)}</b><div class="mut" style="font-size:11px">${POS_L[posGroup(p.position)]}${ana(p)?.rating?' · '+fi('star',1)+' '+fmt1(ana(p).rating):''}</div></div><span class="mono mut">${esc(p.shirtNumber??'')}</span></button>`).join('')}`);
 }
 function setXI(i,fid){const st=LS.get('xi',{f:'4-3-3',p:[]});st.p=st.p.map(x=>x===fid?null:x);st.p[i]=fid;LS.set('xi',st);closeSheet();vibrate(15);render()}
 async function exportXI(mode='share'){
@@ -893,7 +896,7 @@ const icsZ=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
 function icsEvent(f){const s=tsDate(f.date),e=new Date(s.getTime()+120*60000);
   return 'BEGIN:VEVENT\r\nUID:lionsden-'+f.id+'@lionsdenscp.web.app\r\nDTSTAMP:'+icsZ(new Date())+'\r\nDTSTART:'+icsZ(s)+'\r\nDTEND:'+icsZ(e)+'\r\nSUMMARY:'+icsEsc(`${f.home?.name} vs ${f.away?.name}`)+'\r\nLOCATION:'+icsEsc([f.venue?.name,f.venue?.city].filter(Boolean).join(', '))+'\r\nDESCRIPTION:'+icsEsc([compLabel(f.competition?.name),f.transmission?('TV: '+f.transmission):''].filter(Boolean).join(' · '))+'\r\nBEGIN:VALARM\r\nTRIGGER:-PT1H\r\nACTION:DISPLAY\r\nDESCRIPTION:Jogo do Sporting daqui a 1 hora\r\nEND:VALARM\r\nEND:VEVENT\r\n'}
 function downloadICS(list,name){const ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Lions Den//PT\r\nCALSCALE:GREGORIAN\r\n'+list.map(icsEvent).join('')+'END:VCALENDAR\r\n';
-  const b=new Blob([ics],{type:'text/calendar;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);toast('<b>📅 Calendário criado</b><span class="sub">Abre o ficheiro para adicionar</span>')}
+  const b=new Blob([ics],{type:'text/calendar;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);toast('<b>'+fi('calendar')+' Calendário criado</b><span class="sub">Abre o ficheiro para adicionar</span>')}
 function addCal(id){const f=IDX.fx.find(x=>String(x.id)===String(id));if(f)downloadICS([f],'lions-den-'+f.id+'.ics')}
 function addAllCal(){const l=IDX.fx.filter(f=>!finished(f));if(l.length)downloadICS(l,'sporting-proximos-jogos.ics')}
 function gcalUrl(f){const s=tsDate(f.date),e=new Date(s.getTime()+120*60000);return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(`${f.home?.name} vs ${f.away?.name}`)+'&dates='+icsZ(s)+'/'+icsZ(e)+'&location='+encodeURIComponent([f.venue?.name,f.venue?.city].filter(Boolean).join(', '))+'&details='+encodeURIComponent(compLabel(f.competition?.name)+(f.transmission?' · TV: '+f.transmission:''))}
@@ -902,14 +905,14 @@ function oddsFor(f){const o=D['betano-odds']?.fixtures?.[String(f.id)];const bk=
 function matchInfoExtras(f,upcoming){
   if(!upcoming)return '';
   const o=oddsFor(f);
-  return `<div class="sec"><div class="kick" style="margin-bottom:10px">Adicionar ao calendário</div><div class="grid2"><button class="btn" onclick="addCal('${f.id}')">📅 Calendário (.ics)</button><a class="btn ghost" href="${gcalUrl(f)}" target="_blank" rel="noopener">Google Calendar ↗</a></div></div>
+  return `<div class="sec"><div class="kick" style="margin-bottom:10px">Adicionar ao calendário</div><div class="grid2"><button class="btn" onclick="addCal('${f.id}')">${fi('calendar')} Calendário (.ics)</button><a class="btn ghost" href="${gcalUrl(f)}" target="_blank" rel="noopener">Google Calendar${EXT}</a></div></div>
   ${o?`<div class="sec"><div class="kick" style="margin-bottom:10px">Cotações 1X2</div><div class="grid3">${[[f.home?.name,o.h],['Empate',o.d],[f.away?.name,o.a]].map(([l,v])=>`<div class="panel kpi" style="text-align:center"><span>${esc(shortName(l))}</span><b class="num">${esc(v)}</b></div>`).join('')}</div><div class="mut" style="font-size:10.5px;margin-top:6px">${esc(o.src||'')} · apenas informativo. Joga com responsabilidade (18+).</div></div>`:''}`;
 }
 function venueBlock(f,det){
   const q=mapsQuery(f,det),name=det?.event?.venue?.name||f.venue?.name||'Por confirmar',city=det?.event?.venue?.city||f.venue?.city||'';
   return `<div class="panel pad"><div class="li"><span class="mut">Estádio</span><b>${esc(name)}${city?' · '+esc(city):''}</b></div>${f.transmission?`<div class="li"><span class="mut">Transmissão</span><b>${esc(f.transmission)}</b></div>`:''}${det?.event?.referee?.name?`<div class="li"><span class="mut">Árbitro</span><b>${esc(det.event.referee.name)}</b></div>`:''}${det?.event?.attendance?`<div class="li"><span class="mut">Assistência</span><b>${Number(det.event.attendance).toLocaleString('pt-PT')}</b></div>`:''}</div>
   ${q?`<div class="panel sec" style="margin-top:12px;overflow:hidden"><iframe title="Mapa" src="https://www.google.com/maps?q=${encodeURIComponent(q)}&z=15&output=embed" style="width:100%;height:260px;border:0;display:block;filter:saturate(.8)" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-  <div class="grid2" style="margin-top:10px"><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}">🧭 Direções</a><a class="btn ghost" target="_blank" rel="noopener" href="https://waze.com/ul?q=${encodeURIComponent(q)}&navigate=yes">Waze ↗</a></div>`:''}
+  <div class="grid2" style="margin-top:10px"><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}">${fi('compass-alt')} Direções</a><a class="btn ghost" target="_blank" rel="noopener" href="https://waze.com/ul?q=${encodeURIComponent(q)}&navigate=yes">Waze${EXT}</a></div>`:''}
 `;
 }
 
@@ -931,12 +934,12 @@ route('estadio',()=>{
   <section class="sec"><div class="sec-h"><span class="kick">Portas e setores</span></div><input class="inp" placeholder="Procura o teu setor (ex.: A15)" value="${esc(GATE_Q)}" oninput="GATE_Q=this.value;clearTimeout(window._gq);window._gq=setTimeout(()=>{render();const i=document.querySelector('.inp');i&&(i.focus(),i.setSelectionRange(99,99))},350)">
    <div class="panel" style="margin-top:10px">${gates.map(([g,s])=>`<div class="li" style="padding:12px 16px"><b style="color:var(--neon);font-family:var(--f-d)">Porta ${g}</b><span class="mono" style="font-size:12px;text-align:right">${s}</span></div>`).join('')||'<div class="empty">Setor não encontrado.</div>'}</div></section>
   <section class="sec"><div class="kick" style="margin-bottom:10px">Acessos</div><div class="panel pad">
-   <div class="li"><div><b>🚇 Metro</b><small>Linhas Verde e Amarela · Estação Campo Grande</small></div></div>
-   <div class="li"><div><b>🚌 Autocarro</b><small>Terminal Rodoviário do Campo Grande · ligações urbanas, suburbanas e interurbanas</small></div></div>
-   <div class="li"><div><b>🚗 Automóvel</b><small>2.ª Circular, Eixo Norte-Sul, IC19 e CRIL. Acessos por Campo Grande ou Telheiras.</small></div></div></div></section>
+   <div class="li"><div><b>${fi('subway')} Metro</b><small>Linhas Verde e Amarela · Estação Campo Grande</small></div></div>
+   <div class="li"><div><b>${fi('bus')} Autocarro</b><small>Terminal Rodoviário do Campo Grande · ligações urbanas, suburbanas e interurbanas</small></div></div>
+   <div class="li"><div><b>${fi('car-side')} Automóvel</b><small>2.ª Circular, Eixo Norte-Sul, IC19 e CRIL. Acessos por Campo Grande ou Telheiras.</small></div></div></div></section>
   <section class="sec"><div class="kick" style="margin-bottom:10px">Localização</div><div class="panel" style="overflow:hidden"><iframe title="Mapa do Estádio José Alvalade" src="https://www.google.com/maps?q=Est%C3%A1dio+Jos%C3%A9+Alvalade,+Lisboa&z=16&output=embed" style="width:100%;height:260px;border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-   <div class="grid2" style="margin-top:10px"><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Est%C3%A1dio%20Jos%C3%A9%20Alvalade%2C%20Lisboa">🧭 Direções</a><a class="btn ghost" target="_blank" rel="noopener" href="https://waze.com/ul?q=Est%C3%A1dio%20Jos%C3%A9%20Alvalade%20Lisboa&navigate=yes">Waze ↗</a></div></section>
-  ${home.length?`<section class="sec"><div class="sec-h"><span class="kick">Próximos jogos em Alvalade</span><a class="link" href="https://tickets.sporting.pt/pt" target="_blank" rel="noopener">Bilhetes ↗</a></div>${home.map(matchRowCard).join('<div style="height:8px"></div>')}</section>`:''}`;
+   <div class="grid2" style="margin-top:10px"><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Est%C3%A1dio%20Jos%C3%A9%20Alvalade%2C%20Lisboa">${fi('compass-alt')} Direções</a><a class="btn ghost" target="_blank" rel="noopener" href="https://waze.com/ul?q=Est%C3%A1dio%20Jos%C3%A9%20Alvalade%20Lisboa&navigate=yes">Waze${EXT}</a></div></section>
+  ${home.length?`<section class="sec"><div class="sec-h"><span class="kick">Próximos jogos em Alvalade</span><a class="link" href="https://tickets.sporting.pt/pt" target="_blank" rel="noopener">Bilhetes${EXT}</a></div>${home.map(matchRowCard).join('<div style="height:8px"></div>')}</section>`:''}`;
 });
 
 /* ---- TV ---- */
@@ -958,30 +961,30 @@ route('tv',()=>{
   const catLbl=k=>(TV_CATS.find(c=>c[0]===k)||['',''])[1];
   const card=v=>`<article class="tv-card"><div class="tv-card-media vthumb" onclick="playYT(this,'${esc(v.id)}')"><img src="${th(v)}" alt="" loading="lazy"><span class="tv-pl">${IC.play}</span>${isNew(v)?'<span class="tv-new">Novo</span>':''}</div>
      <div class="tv-card-b"><div class="tv-meta"><span class="tv-cat c-${v.cat}">${esc(catLbl(v.cat))}</span><span>${esc(v.published_text||'')}</span></div><div class="tv-t">${esc(v.title)}</div>
-     <a class="tv-yt" href="${esc(v.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">YouTube ↗</a></div></article>`;
-  return `<div class="sec-h"><div><div class="kick">Vídeos oficiais do Sporting CP</div><div class="h1">TV</div></div><a class="btn sm ghost" href="https://www.youtube.com/@SportingCP" target="_blank" rel="noopener">Canal ↗</a></div>
+     <a class="tv-yt" href="${esc(v.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">YouTube${EXT}</a></div></article>`;
+  return `<div class="sec-h"><div><div class="kick">Vídeos oficiais do Sporting CP</div><div class="h1">TV</div></div><a class="btn sm ghost" href="https://www.youtube.com/@SportingCP" target="_blank" rel="noopener">Canal${EXT}</a></div>
   <div class="chips tv-chips" style="margin-top:12px">${TV_CATS.filter(([k])=>cnt(k)).map(([k,l])=>`<button class="chip ${TV_CAT===k?'on':''}" onclick="TV_CAT='${k}';render()">${l} <span class="mut">${cnt(k)}</span></button>`).join('')}</div>
   ${hero?`<section class="panel tvh sec" style="margin-top:12px">
      <div class="tvh-media vthumb" onclick="playYT(this,'${esc(hero.id)}')"><img src="${mx(hero)}" alt="" onload="if(this.naturalWidth<200)this.src='${th(hero)}'" onerror="this.onerror=null;this.src='${th(hero)}'"><span class="tv-pl big">${IC.play}</span>
        <div class="tvh-tag">${live(hero)?'<span class="tv-live">● Direto</span>':''}<span class="tv-new">Mais recente</span></div></div>
      <div class="tvh-b"><div class="tv-meta"><span class="tv-cat c-${hero.cat}">${esc(catLbl(hero.cat))}</span><span>${esc(hero.published_text||'')}</span></div><div class="tvh-t">${esc(hero.title)}</div>
-       <div class="tvh-act"><button class="btn sm" onclick="playYT(this.closest('.tvh').querySelector('.tvh-media'),'${esc(hero.id)}')">${IC.play} Ver agora</button><a class="btn sm ghost" href="${esc(hero.url)}" target="_blank" rel="noopener">Abrir no YouTube ↗</a></div></div></section>`:''}
+       <div class="tvh-act"><button class="btn sm" onclick="playYT(this.closest('.tvh').querySelector('.tvh-media'),'${esc(hero.id)}')">${IC.play} Ver agora</button><a class="btn sm ghost" href="${esc(hero.url)}" target="_blank" rel="noopener">Abrir no YouTube${EXT}</a></div></div></section>`:''}
   ${rest.length?`<div class="sec-h" style="margin-top:20px"><span class="kick">Mais vídeos</span><span class="mut" style="font-size:11px">do mais recente para o mais antigo</span></div><div class="tv-grid">${rest.map(card).join('')}</div>`:''}`;
 });
 
 /* ---- Bilhetes ---- */
 route('bilhetes',()=>`<div><div class="kick">Bilheteira oficial do Sporting CP</div><div class="h1">Bilhetes</div></div>
   <div class="panel pad sec" style="margin-top:12px;text-align:center"><p class="sub" style="margin:0 0 14px;line-height:1.5">A bilheteira do Sporting não pode ser aberta dentro da app, por isso abre no browser.</p>
-  <a class="btn" href="https://tickets.sporting.pt/pt" target="_blank" rel="noopener">Abrir bilheteira ↗</a></div>`);
+  <a class="btn" href="https://tickets.sporting.pt/pt" target="_blank" rel="noopener">Abrir bilheteira${EXT}</a></div>`);
 
 /* ---- Fontes ---- */
-const SOURCES=[['Tipografia',[['Sporting CP 120 Years 2026','Letra e números da camisola no gerador de wallpaper (fonte de MazuFontLocker).','https://www.mazufontlocker.com/'],['Special Elite','Carimbo do passaporte (Google Fonts, Apache 2.0).','https://fonts.google.com/specimen/Special+Elite']]],['Imagens',[['Troféus','Fotografias dos troféus oficiais (Liga, Taça de Portugal, Taça da Liga e Supertaça), recortadas e convertidas a preto e branco.',''],['Wikisporting','Fotografia do plantel na página Plantel.','https://www.wikisporting.com/'],['Footy Headlines','Novo emblema da AS Roma (as fontes de dados ainda mostram o antigo).','https://www.footyheadlines.com/'],['FotMob','Emblemas dos clubes e fotografias dos jogadores.','https://www.fotmob.com/']]],['Dados de futebol',[['FotMob','Jogos, estatísticas, momentum, mapas de remates, onzes e notas.','https://www.fotmob.com/'],['Liga Portugal · media kits','Histórico de confrontos de sempre (dados zerozero), somado com os jogos seguintes.','https://www.ligaportugal.pt/'],['Transfermarkt','Valores de mercado, transferências e lesões.','https://www.transfermarkt.pt/'],['365Scores e ESPN','Detalhes de jogos quando faltam dados.','https://www.365scores.com/'],['FBref','Estatísticas e informação histórica de competições.','https://fbref.com/'],['ZeroZero','Informação complementar de jogadores e carreiras.','https://www.zerozero.pt/'],['SofaScore','Informação complementar de jogos quando disponível.','https://www.sofascore.com/']]],
+const SOURCES=[['Tipografia',[['Sporting CP 120 Years 2026','Letra e números da camisola no gerador de wallpaper (fonte de MazuFontLocker).','https://www.mazufontlocker.com/'],['Special Elite','Carimbo do passaporte (Google Fonts, Apache 2.0).','https://fonts.google.com/specimen/Special+Elite']]],['Imagens',[['Flaticon · UIcons','Ícones da app (modalidades, calendário, direções, estrelas, troféus, passaporte…). Uicons by Flaticon.','https://www.flaticon.com/uicons'],['Troféus','Fotografias dos troféus oficiais (Liga, Taça de Portugal, Taça da Liga e Supertaça), recortadas e convertidas a preto e branco.',''],['Wikisporting','Fotografia do plantel na página Plantel.','https://www.wikisporting.com/'],['Footy Headlines','Novo emblema da AS Roma (as fontes de dados ainda mostram o antigo).','https://www.footyheadlines.com/'],['FotMob','Emblemas dos clubes e fotografias dos jogadores.','https://www.fotmob.com/']]],['Dados de futebol',[['FotMob','Jogos, estatísticas, momentum, mapas de remates, onzes e notas.','https://www.fotmob.com/'],['Liga Portugal · media kits','Histórico de confrontos de sempre (dados zerozero), somado com os jogos seguintes.','https://www.ligaportugal.pt/'],['Transfermarkt','Valores de mercado, transferências e lesões.','https://www.transfermarkt.pt/'],['365Scores e ESPN','Detalhes de jogos quando faltam dados.','https://www.365scores.com/'],['FBref','Estatísticas e informação histórica de competições.','https://fbref.com/'],['ZeroZero','Informação complementar de jogadores e carreiras.','https://www.zerozero.pt/'],['SofaScore','Informação complementar de jogos quando disponível.','https://www.sofascore.com/']]],
  ['Modalidades',[['Sporting.pt','Calendário oficial das modalidades.','https://www.sporting.pt/'],['Flashscore','Resultados e classificações (futsal, andebol).','https://www.flashscore.pt/'],['Federação de Patinagem de Portugal','Hóquei em patins.','https://hp.fpp.pt/']]],
  ['Notícias e conteúdo',[['Sporting Clube de Portugal','Notícias e conteúdos institucionais do clube.','https://www.sporting.pt/'],['Record, A Bola, O Jogo, Maisfutebol','Notícias e rumores de mercado.','https://news.google.com/'],['YouTube · Sporting CP','Vídeos oficiais e resumos.','https://www.youtube.com/@SportingCP']]],
  ['Estádio e localização',[['Sporting CP · conteúdos oficiais','Mapa de setores e portas.','https://scpconteudos.pt/'],['Google Maps / OpenStreetMap','Mapas, direções e localização dos estádios.','https://www.openstreetmap.org/']]],
  ['Cotações',[['SportyTrader / Betano','Cotações apresentadas quando disponíveis. Apenas informativas.','https://www.betano.pt/']]]];
 route('fontes',()=>`<div><div class="kick">Transparência</div><div class="h1">Fontes</div><div class="sub">Fontes de dados, informação e conteúdos utilizados na Lion's Den.</div></div>
- ${SOURCES.map(([cat,list])=>`<section class="sec"><div class="kick" style="margin-bottom:10px">${cat}</div><div class="panel pad">${list.map(([n,d,u])=>u?`<a class="li src-li" href="${u}" target="_blank" rel="noopener"><div><b>${esc(n)}</b><small>${esc(d)}</small></div><span class="link">${esc(u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])} ↗</span></a>`:`<div class="li src-li"><div><b>${esc(n)}</b><small>${esc(d)}</small></div></div>`).join('')}</div></section>`).join('')}
+ ${SOURCES.map(([cat,list])=>`<section class="sec"><div class="kick" style="margin-bottom:10px">${cat}</div><div class="panel pad">${list.map(([n,d,u])=>u?`<a class="li src-li" href="${u}" target="_blank" rel="noopener"><div><b>${esc(n)}</b><small>${esc(d)}</small></div><span class="link">${esc(u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])}${EXT}</span></a>`:`<div class="li src-li"><div><b>${esc(n)}</b><small>${esc(d)}</small></div></div>`).join('')}</div></section>`).join('')}
  <div class="panel pad sec" style="background:linear-gradient(140deg,rgba(242,201,76,.1),transparent)"><div class="kick" style="color:var(--gold)">Aviso</div><p class="sub" style="margin:8px 0 0;line-height:1.6">${DISCLAIMER} Marcas, nomes e imagens pertencem aos respetivos titulares.</p></div>`);
 /* ===== Parte 7: paridade com a app clássica e mais ===== */
 
@@ -1005,7 +1008,7 @@ const _homeRoute=ROUTES.inicio;
 route('inicio',()=>{
   let html=_homeRoute();
   const L=stLeaders('geral');
-  const top=[['Melhor marcador',L.goals[0],v=>v+' golos'],['Mais assistências',L.assists[0],v=>v+' assist.'],['Melhor nota',L.rating[0],v=>'★ '+fmt1(v,2)]].filter(x=>x[1]);
+  const top=[['Melhor marcador',L.goals[0],v=>v+' golos'],['Mais assistências',L.assists[0],v=>v+' assist.'],['Melhor nota',L.rating[0],v=>fi('star',1)+' '+fmt1(v,2)]].filter(x=>x[1]);
   const t=(D.standings?.table||[]);const us=t.findIndex(r=>r.team?.id==SPORTING_ID);
   const mini=t.length?t.slice(0,Math.max(5,us+2)).slice(-6):[];
   const form=officialDone().slice(-6);
@@ -1024,7 +1027,7 @@ function modBrief(){
     const last=(s.results||[]).slice().sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))[0];
     const tb=Array.isArray(s.standings)?s.standings[0]:s.standings;const me=(tb?.rows||[]).find(r=>r.sporting);
     const d=nx?new Date(nx.date):null;
-    return `<a class="panel hover mb-card" href="#/modalidades" onclick="MOD_SP='${s.key}'" style="--sc:${SPORT_COL[s.key]||'var(--neon)'}"><div class="top"><span class="lbl"><span style="font-size:20px">${SPORT_IC[s.key]||'🏟️'}</span>${esc(s.label)}</span>${me?`<span class="pos">${me.pos}.º</span>`:''}</div>
+    return `<a class="panel hover mb-card" href="#/modalidades" onclick="MOD_SP='${s.key}'" style="--sc:${SPORT_COL[s.key]||'var(--neon)'}"><div class="top"><span class="lbl"><span style="font-size:20px">${SPORT_IC[s.key]||fi('court-sport')}</span>${esc(s.label)}</span>${me?`<span class="pos">${me.pos}.º</span>`:''}</div>
      ${last?`<div class="row"><div><small>Último</small>${esc(last.sporting_home?last.away:last.home)}</div><span class="res" style="color:${last.outcome==='V'?'var(--neon)':last.outcome==='D'?'#ff8d98':'var(--gold)'}">${last.outcome||''} ${last.home_score}–${last.away_score}</span></div>`:''}
      ${nx?`<div class="row"><div><small>Próximo</small>${nx.home_away==='casa'?'vs ':'@ '}${esc(nx.opponent)}</div><span class="mono" style="text-align:right;font-weight:700">${WD[d.getDay()]} ${d.getDate()}<br><span class="mut" style="font-weight:500">${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</span></span></div>`:'<div class="row mut">Sem jogos agendados</div>'}
      ${me?`<div class="row mut" style="font-size:11px">${esc(tb.competition||'')} · ${me.points} pts</div>`:''}</a>`}).join('');
@@ -1039,7 +1042,7 @@ holoCard=function(p){
   const a=ana(p),mk=IDX.market[String(p.fotmob_id)];
   return `<a class="holo cut" href="${playerHref(p)}" data-holo><div class="in"><img src="${esc(photoLo(p))}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none'"><div class="shine"></div>
    <span class="no">${esc(p.shirtNumber??'')}</span><span class="pos badge b-neon">${posGroup(p.position)}</span>
-   <div class="bot"><b>${esc(shortName(p.name))}</b><div class="meta"><span>${mk?.marketValue?money(mk.marketValue):natPT(p.nationality)}</span>${a?.rating?`<span class="rt">★ ${fmt1(a.rating,1)}</span>`:''}</div>
+   <div class="bot"><b>${esc(shortName(p.name))}</b><div class="meta"><span>${mk?.marketValue?money(mk.marketValue):natPT(p.nationality)}</span>${a?.rating?`<span class="rt">${fi('star',1)} ${fmt1(a.rating,1)}</span>`:''}</div>
    <div class="mini">${[['J',p.stats?.matches],['G',p.stats?.goals],['A',p.stats?.assists]].map(([k,v])=>`<span><i>${k}</i>${v??0}</span>`).join('')}</div></div></div></a>`;
 };
 
@@ -1106,7 +1109,7 @@ matchRow=function(f){
   let h=_matchRow(f);if(!finished(f))return h;
   const g=(IDX.det[String(f.id)]?.incidents?.incidents||[]).filter(i=>i.incidentType==='goal').sort((a,b)=>(+a.time||0)-(+b.time||0));
   if(!g.length)return h;
-  const line=`<div class="row-sc">${g.map(x=>`<span class="${(!!x.isHome===isHome(f))?'us':''}">⚽ ${esc(shortName(x.player?.name||x.description).split(' ').pop())} ${esc(x.time)}'</span>`).join('')}</div>`;
+  const line=`<div class="row-sc">${g.map(x=>`<span class="${(!!x.isHome===isHome(f))?'us':''}">${fi('football')} ${esc(shortName(x.player?.name||x.description).split(' ').pop())} ${esc(x.time)}'</span>`).join('')}</div>`;
   return h.replace(/(<div style="margin-top:2px">[\s\S]*?<\/div>)(<\/div>)/,`$1${line}$2`);
 };
 /* ---- Leitor de notícias ---- */
@@ -1130,13 +1133,13 @@ function openArticle(i){
    <h2 class="h2" style="margin:10px 0 12px;font-size:22px;line-height:1.25">${esc(n.title)}</h2>
    ${people.length?`<div class="chips" style="margin-bottom:12px">${people.map(p=>`<a class="chip" href="${playerHref(p)}">${face(p,20,false)} ${esc(shortName(p.name))}</a>`).join('')}</div>`:''}
    <div class="reader">${body}</div>
-   <div class="grid3" style="margin-top:16px"><button class="btn ghost sm" onclick="toggleSave(${i})">${on?'★ Guardada':'☆ Guardar'}</button><button class="btn ghost sm" onclick="shareNews(${i})">Partilhar</button><a class="btn sm" href="${esc(n.url)}" target="_blank" rel="noopener">Abrir fonte ↗</a></div>`);
+   <div class="grid3" style="margin-top:16px"><button class="btn ghost sm" onclick="toggleSave(${i})">${on?fi('star',1)+' Guardada':fi('star')+' Guardar'}</button><button class="btn ghost sm" onclick="shareNews(${i})">Partilhar</button><a class="btn sm" href="${esc(n.url)}" target="_blank" rel="noopener">Abrir fonte${EXT}</a></div>`);
   const r=LS.get('read',[]);if(!r.includes(n.url)){r.push(n.url);LS.set('read',r.slice(-300))}
 }
 function toggleSave(i){const n=NEWS_ALL[i];let s=LS.get('saved',[]);s=s.includes(n.url)?s.filter(x=>x!==n.url):[...s,n.url];LS.set('saved',s);openArticle(i);vibrate(15)}
 async function shareNews(i){const n=NEWS_ALL[i];try{if(navigator.share){await navigator.share({title:n.title,url:n.url});return}}catch{}try{await navigator.clipboard.writeText(n.url);toast('<b>Link copiado</b>')}catch{}}
 let NW_CAT='todas',NW_Q='',NW_N=24;
-function newsTile(n,big){const read=LS.get('read',[]).includes(n.url);return `<button class="panel hover nt ${big?'big':''} ${read?'read':''}" onclick="openArticle(${n._i})"><div class="img" style="background-image:url('${esc(n.image||'')}')"></div><div class="tx"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="badge b-neon">${esc(n.source||'')}</span><span class="badge b-mut">${{futebol:'Futebol',mercado:'Mercado',modalidades:'Modalidades',feminino:'Feminino'}[NEWS_CAT(n)]}</span></div><b>${esc(n.title)}</b><small>${n._t?ago(n._t):''} · ${readMins(n)} min${LS.get('saved',[]).includes(n.url)?' · ★':''}</small></div></button>`}
+function newsTile(n,big){const read=LS.get('read',[]).includes(n.url);return `<button class="panel hover nt ${big?'big':''} ${read?'read':''}" onclick="openArticle(${n._i})"><div class="img" style="background-image:url('${esc(n.image||'')}')"></div><div class="tx"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="badge b-neon">${esc(n.source||'')}</span><span class="badge b-mut">${{futebol:'Futebol',mercado:'Mercado',modalidades:'Modalidades',feminino:'Feminino'}[NEWS_CAT(n)]}</span></div><b>${esc(n.title)}</b><small>${n._t?ago(n._t):''} · ${readMins(n)} min${LS.get('saved',[]).includes(n.url)?' · '+fi('star',1):''}</small></div></button>`}
 route('noticias',()=>{
   const all=newsItems();const saved=LS.get('saved',[]);const q=norm(NW_Q);
   let list=all.filter(n=>NW_CAT==='todas'||(NW_CAT==='guardadas'?saved.includes(n.url):NEWS_CAT(n)===NW_CAT)).filter(n=>!q||norm(n.title+' '+(n.description||'')).includes(q));
@@ -1145,7 +1148,7 @@ route('noticias',()=>{
   const [hero,...rest]=list;
   return `<div class="sec-h"><div><div class="kick">News Center</div><div class="h1">Notícias</div></div><span class="mut mono" style="font-size:11px">${all.length} artigos</span></div>
   <div class="pal-in panel" style="margin-top:12px;border-radius:16px"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="nwq" placeholder="Pesquisar notícias…" value="${esc(NW_Q)}" oninput="NW_Q=this.value;clearTimeout(window._nq);window._nq=setTimeout(()=>{render();const i=$('#nwq');i&&(i.focus(),i.setSelectionRange(99,99))},300)"></div>
-  <div class="chips" style="margin-top:12px">${[['todas','Todas'],['futebol','Futebol'],['mercado','Mercado'],['modalidades','Modalidades'],['feminino','Feminino'],['guardadas','★ Guardadas']].map(([k,l])=>`<button class="chip ${NW_CAT===k?'on':''}" onclick="NW_CAT='${k}';NW_N=24;render()">${l}</button>`).join('')}</div>
+  <div class="chips" style="margin-top:12px">${[['todas','Todas'],['futebol','Futebol'],['mercado','Mercado'],['modalidades','Modalidades'],['feminino','Feminino'],['guardadas',fi('star',1)+' Guardadas']].map(([k,l])=>`<button class="chip ${NW_CAT===k?'on':''}" onclick="NW_CAT='${k}';NW_N=24;render()">${l}</button>`).join('')}</div>
   ${trend.length?`<div class="sec"><div class="kick" style="margin-bottom:10px">Em destaque nas notícias</div><div class="chips">${trend.map(x=>`<button class="chip" onclick="NW_Q='${esc(shortName(x.p.name).split(' ').pop())}';render()">${face(x.p,22,false)} ${esc(shortName(x.p.name))} <span class="mut">${x.c}</span></button>`).join('')}</div></div>`:''}
   ${hero?`<div class="sec">${newsTile(hero,true)}</div>`:'<div class="panel empty sec">Sem notícias nesta seleção.</div>'}
   <div class="ngrid" style="margin-top:12px">${rest.slice(0,NW_N).map(n=>newsTile(n)).join('')}</div>${rest.length>NW_N?`<button class="btn ghost" style="width:100%;margin-top:12px" onclick="NW_N+=24;render()">Carregar mais (${rest.length-NW_N})</button>`:''}
@@ -1161,7 +1164,7 @@ function modEuro(s){
     const games=(c.games||[]).map(g=>{const oc=g.played?(g.outcome==='V'?'var(--neon)':g.outcome==='D'?'#ff8d98':'var(--gold)'):'var(--mut)';
       const sc=g.played?`<span class="num" style="color:${oc}">${g.home_score}–${g.away_score}</span>`:`<span class="mono" style="opacity:.7">${new Date(g.date).toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})}</span>`;
       return `<div class="li" style="padding:10px 14px"><div><b style="font-size:13.5px">${esc(g.home)} ${sc} ${esc(g.away)}</b><small>${[g.stage,g.played?'':'Próximo',g.venue].filter(Boolean).map(esc).join(' · ')}</small></div><small>${dayISO(String(g.date).slice(0,10))}</small></div>`}).join('');
-    return `<div class="month" style="margin-top:16px">${SPORT_IC[s.key]||''} ${esc(s.label)} · 🌍 ${esc(c.competition)}${c.stage?` <span style="opacity:.6">· ${esc(c.stage)}</span>`:''}</div>${tbl}<div class="panel modc" style="--sc:${col}"><div class="kick" style="padding:10px 14px 0">${ko?'Eliminatória · jogos':'Percurso na prova'}</div>${games||'<div class="empty">Sem jogos.</div>'}</div>`;
+    return `<div class="month" style="margin-top:16px">${SPORT_IC[s.key]||''} ${esc(s.label)} · ${fi('globe')} ${esc(c.competition)}${c.stage?` <span style="opacity:.6">· ${esc(c.stage)}</span>`:''}</div>${tbl}<div class="panel modc" style="--sc:${col}"><div class="kick" style="padding:10px 14px 0">${ko?'Eliminatória · jogos':'Percurso na prova'}</div>${games||'<div class="empty">Sem jogos.</div>'}</div>`;
   }).join('');
 }
 let MOD_TAB='cal';MOD_SP='todas';
@@ -1176,7 +1179,7 @@ route('modalidades',()=>{
   const W=rs.filter(r=>r.outcome==='V').length,E=rs.filter(r=>r.outcome==='E').length,Lr=rs.filter(r=>r.outcome==='D').length;
   let body='';
   if(MOD_TAB==='cal'){let d='';body=fx.slice(0,40).map(x=>{const k=new Date(x.date).toDateString();const h=k!==d?(d=k,`<div class="month">${WD[new Date(x.date).getDay()]}, ${new Date(x.date).getDate()} ${MONTHS_L[new Date(x.date).getMonth()]}</div>`):'';return h+`<div class="panel modc" style="--sc:${SPORT_COL[x.key]||'var(--neon)'}">${modRow(x)}</div>`}).join('')||'<div class="panel empty">Sem jogos agendados.</div>'}
-  if(MOD_TAB==='res')body=rs.slice(0,40).map(r=>`<div class="panel modc" style="--sc:${SPORT_COL[r.key]||'var(--neon)'};margin-bottom:8px"><div class="li" style="padding:12px 16px"><div style="display:flex;gap:12px;align-items:center"><span style="font-size:20px">${SPORT_IC[r.key]||'🏟️'}</span><div><b>${esc(r.home)} <span class="num" style="color:${r.outcome==='V'?'var(--neon)':r.outcome==='D'?'#ff8d98':'var(--gold)'}">${r.home_score}–${r.away_score}</span> ${esc(r.away)}</b><small>${esc(r.label)} · ${esc(r.competition||'')}</small></div></div><small>${dayISO(String(r.date).slice(0,10))}</small></div></div>`).join('')||'<div class="panel empty">Sem resultados.</div>';
+  if(MOD_TAB==='res')body=rs.slice(0,40).map(r=>`<div class="panel modc" style="--sc:${SPORT_COL[r.key]||'var(--neon)'};margin-bottom:8px"><div class="li" style="padding:12px 16px"><div style="display:flex;gap:12px;align-items:center"><span style="font-size:20px">${SPORT_IC[r.key]||fi('court-sport')}</span><div><b>${esc(r.home)} <span class="num" style="color:${r.outcome==='V'?'var(--neon)':r.outcome==='D'?'#ff8d98':'var(--gold)'}">${r.home_score}–${r.away_score}</span> ${esc(r.away)}</b><small>${esc(r.label)} · ${esc(r.competition||'')}</small></div></div><small>${dayISO(String(r.date).slice(0,10))}</small></div></div>`).join('')||'<div class="panel empty">Sem resultados.</div>';
   if(MOD_TAB==='tab')body=pick.map(s=>{const tb=Array.isArray(s.standings)?s.standings[0]:s.standings;const eu=modEuro(s);if(!tb)return eu;return `<div class="month">${SPORT_IC[s.key]||''} ${esc(s.label)} · ${esc(tb.competition||'')}</div><div class="panel" style="overflow-x:auto"><table class="tbl"><tr><th>#</th><th style="text-align:left">Equipa</th><th>J</th><th>V</th><th>E</th><th>D</th><th>DG</th><th>Pts</th></tr>${(tb.rows||tb.table||[]).map((r,i)=>`<tr class="${r.sporting?'us':''}"><td class="mono">${r.pos||i+1}</td><td class="tm">${esc(r.team?.name||r.team)}</td><td>${r.played??''}</td><td>${r.won??''}</td><td>${r.drawn??''}</td><td>${r.lost??''}</td><td>${r.gd>0?'+':''}${r.gd??''}</td><td><b>${r.points??''}</b></td></tr>`).join('')}</table></div>${eu}`}).join('')||'<div class="panel empty">Sem classificações.</div>';
   if(MOD_TAB==='news')body=`<div class="ngrid">${nw.map(n=>{const x=NEWS_ALL.find(y=>y.url===n.url);return x?newsTile(x):''}).join('')}</div>`||'<div class="panel empty">Sem notícias.</div>';
   return `<div><div class="kick">Ecletismo leonino</div><div class="h1">Modalidades</div></div>
@@ -1193,7 +1196,7 @@ timeline=function(det,f){
   return '<div class="tl">'+inc.map((i,n)=>{
     const t=i.incidentType,side=i.isHome?'l':'r',us=!!i.isHome===isHome(f);let who='',cls='';
     const pp=us?(playerByFid(i.player?.id)||playerByName(i.player?.name)):null;
-    if(t==='goal'){cls='goal';who=`${us&&pp?face(pp,30):'⚽'} <span><b>${pp?plink(pp):esc(shortName(i.player?.name||i.description))}</b>${i.assist?`<small>assist. ${esc(shortName(i.assist.name||i.assist))}</small>`:'<small>Golo</small>'}</span>`}
+    if(t==='goal'){cls='goal';who=`${us&&pp?face(pp,30):fi('football')} <span><b>${pp?plink(pp):esc(shortName(i.player?.name||i.description))}</b>${i.assist?`<small>assist. ${esc(shortName(i.assist.name||i.assist))}</small>`:'<small>Golo</small>'}</span>`}
     else if(t==='card'){who=`<span class="card-${i.cardType==='red'?'r':'y'}"></span> <span>${pp?plink(pp):esc(shortName(i.player?.name||i.description))}</span>`}
     else if(t==='substitution'){const s=i.swap||[];const pin=us?playerByFid(s[0]?.id):null,pout=us?playerByFid(s[1]?.id):null;who=`<span><span style="color:var(--neon)">▲</span> ${pin?plink(pin):esc(shortName(s[0]?.name))}<small><span style="color:#ff8d98">▼</span> ${pout?plink(pout):esc(shortName(s[1]?.name))}</small></span>`}
     else return '';
@@ -1215,13 +1218,13 @@ route('jogo',id=>{
   const vid=(D['match-videos']?.videos||[]).find(v=>String(v.match_id)===String(id));
   if(vid&&vid.video_id&&(t==null||t==='resumo')){
     h=h.replace(/<a class="panel hover pad" href="[^"]*" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:center;margin-bottom:12px"><img src="[^"]*" alt="" style="width:110px[^>]*><div><div class="kick neon">Resumo em vídeo<\/div>[\s\S]*?<\/a>/,
-     `<div class="panel" style="margin-bottom:12px;overflow:hidden"><div class="vwrap" id="vw" onclick="this.innerHTML='<iframe src=&quot;https://www.youtube-nocookie.com/embed/${esc(vid.video_id)}?autoplay=1&amp;rel=0&quot; allow=&quot;autoplay; encrypted-media; picture-in-picture&quot; allowfullscreen></iframe>'" style="background-image:url('${esc(vid.thumbnail)}')"><span class="btn" style="width:64px;height:64px;border-radius:50%;padding:0">${IC.play}</span></div><div class="pad" style="padding:12px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center"><div style="font-size:13px;font-weight:600">${esc(vid.title)}</div><a class="link" href="${esc(vid.url)}" target="_blank" rel="noopener" style="white-space:nowrap">YouTube ↗</a></div></div>`);
+     `<div class="panel" style="margin-bottom:12px;overflow:hidden"><div class="vwrap" id="vw" onclick="this.innerHTML='<iframe src=&quot;https://www.youtube-nocookie.com/embed/${esc(vid.video_id)}?autoplay=1&amp;rel=0&quot; allow=&quot;autoplay; encrypted-media; picture-in-picture&quot; allowfullscreen></iframe>'" style="background-image:url('${esc(vid.thumbnail)}')"><span class="btn" style="width:64px;height:64px;border-radius:50%;padding:0">${IC.play}</span></div><div class="pad" style="padding:12px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center"><div style="font-size:13px;font-weight:600">${esc(vid.title)}</div><a class="link" href="${esc(vid.url)}" target="_blank" rel="noopener" style="white-space:nowrap">YouTube${EXT}</a></div></div>`);
   }
   const det=IDX.det[String(id)];
   // marcadores das duas equipas por baixo de cada emblema + homem do jogo
   const allGoals=(det?.incidents?.incidents||[]).filter(i=>i.incidentType==='goal').sort((a,b)=>(+a.time||0)-(+b.time||0));
   if(allGoals.length){
-    const side=home=>allGoals.filter(g=>!!g.isHome===home).map(g=>{const us=home===isHome(f);const p=us?(playerByFid(g.player?.id)||playerByName(g.player?.name)):null;const nm=esc(shortName(g.player?.name||g.description));return `<div class="sc-g">${p?`<a href="${playerHref(p)}">${face(p,18,false)}${nm}</a>`:`⚽ ${nm}`} <span class="mut">${esc(g.time)}'${/own|autogolo/i.test(g.description||'')?' (p.b.)':''}</span></div>`}).join('');
+    const side=home=>allGoals.filter(g=>!!g.isHome===home).map(g=>{const us=home===isHome(f);const p=us?(playerByFid(g.player?.id)||playerByName(g.player?.name)):null;const nm=esc(shortName(g.player?.name||g.description));return `<div class="sc-g">${p?`<a href="${playerHref(p)}">${face(p,18,false)}${nm}</a>`:`${fi('football')} ${nm}`} <span class="mut">${esc(g.time)}'${/own|autogolo/i.test(g.description||'')?' (p.b.)':''}</span></div>`}).join('');
     h=h.replace('</section>\n  <div class="tabs">',`<div class="scorers"><div>${side(true)}</div><div></div><div>${side(false)}</div></div></section>\n  <div class="tabs">`);
   }
   if(finished(f)&&(t==null||t==='resumo')){
@@ -1230,7 +1233,7 @@ route('jogo',id=>{
     const best=pl.sort((a,b)=>(+b.statistics.rating)-(+a.statistics.rating))[0];
     const offP=off&&playerByName(off.name);
     const bestUs=best&&(best._h===isHome(f));const bestP=bestUs?(playerByFid(best.player?.id)||playerByName(best.player?.name)):null;
-    const card=(lbl,name,team,extra,p,col)=>`<${p?`a href="${playerHref(p)}"`:'div'} class="panel ${p?'hover':''} pad motm" style="--mc:${col}">${p?`<img src="${esc(photo(p))}" alt="" onerror="this.src='${esc(photoLo(p))}'">`:'<div class="motm-ic">🏅</div>'}<div><div class="kick" style="color:var(--mc)">${lbl}</div><div style="font-weight:800;font-size:17px;margin-top:2px">${esc(name)}</div><div class="mut" style="font-size:12px">${esc(team)}${extra?' · '+extra:''}</div></div></${p?'a':'div'}>`;
+    const card=(lbl,name,team,extra,p,col)=>`<${p?`a href="${playerHref(p)}"`:'div'} class="panel ${p?'hover':''} pad motm" style="--mc:${col}">${p?`<img src="${esc(photo(p))}" alt="" onerror="this.src='${esc(photoLo(p))}'">`:'<div class="motm-ic">'+fi('medal')+'</div>'}<div><div class="kick" style="color:var(--mc)">${lbl}</div><div style="font-weight:800;font-size:17px;margin-top:2px">${esc(name)}</div><div class="mut" style="font-size:12px">${esc(team)}${extra?' · '+extra:''}</div></div></${p?'a':'div'}>`;
     let motm='';
     if(off)motm+=card('Homem do jogo · oficial',off.name,off.team||'Sporting CP','',offP,'var(--gold)');
     if(best&&(!off||norm(off.name)!==norm(best.player?.name)))motm+=card(off?'Melhor nota em campo':'Homem do jogo',best.player?.name,best._h?f.home?.name:f.away?.name,'nota <b style="color:var(--neon)">'+fmt1(+best.statistics.rating)+'</b> (FotMob)',bestP,off?'var(--neon)':'var(--gold)');
@@ -1263,7 +1266,7 @@ route('stats',()=>{
   const crow=(l,a,b,f=v=>v,inv)=>`<div class="cmp"><b class="${(inv?a<b:a>b)?'wa':''}">${f(a)}</b><span>${l}</span><b class="${(inv?b<a:b>a)?'wb':''}">${f(b)}</b></div>`;
   const pct=x=>x.m?Math.round(x.w/x.m*100)+'%':'—';
   const extra=`<div class="cols"><section class="sec"><div class="kick" style="margin-bottom:10px">Resultados</div><div class="panel pad" style="display:flex;align-items:center;gap:18px">${ring}<div style="flex:1">${[['Vitórias',T.W,'var(--neon)'],['Empates',T.D,'var(--gold)'],['Derrotas',T.L,'#ff8d98']].map(([l,v,c])=>`<div class="li"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${c};margin-right:8px"></i>${l}</span><b class="num">${v} <span class="mut" style="font-size:11px">${Math.round(v/n*100)}%</span></b></div>`).join('')}</div></div></section>
-   <section class="sec"><div class="kick" style="margin-bottom:10px">Maior vitória · pior resultado</div><div style="display:grid;gap:8px">${res(best)}${worst&&margin(worst)<0?res(worst):'<div class="panel pad mut">Sem derrotas nesta seleção 🦁</div>'}</div></section></div>
+   <section class="sec"><div class="kick" style="margin-bottom:10px">Maior vitória · pior resultado</div><div style="display:grid;gap:8px">${res(best)}${worst&&margin(worst)<0?res(worst):'<div class="panel pad mut">Sem derrotas nesta seleção '+fi('lion-head')+'</div>'}</div></section></div>
   ${cards.length?`<section class="sec"><div class="kick" style="margin-bottom:10px">Disciplina</div><div class="panel pad">${cards.map(x=>`<a class="li" href="${playerHref(x.p)}"><span style="display:flex;gap:10px;align-items:center">${face(x.p,30)}${esc(shortName(x.p.name))}</span><span>${x.y?`<span class="card-y"></span> ${x.y} `:''}${x.r?` <span class="card-r"></span> ${x.r}`:''}</span></a>`).join('')}</div></section>`:''}
   ${seasons.length>1?`<section class="sec"><div class="kick" style="margin-bottom:10px">Comparar épocas</div><div class="panel pad"><div class="grid2"><select class="inp" onchange="ST_CMP[0]=this.value;render()">${seasons.map(s=>`<option ${s===ST_CMP[0]?'selected':''}>${s}</option>`).join('')}</select><select class="inp" onchange="ST_CMP[1]=this.value;render()">${seasons.map(s=>`<option ${s===ST_CMP[1]?'selected':''}>${s}</option>`).join('')}</select></div>
    <div style="margin-top:10px">${crow('Jogos',A.m,B.m)}${crow('Vitórias',A.w,B.w)}${crow('% vitórias',A.m?A.w/A.m:0,B.m?B.w/B.m:0,v=>Math.round(v*100)+'%')}${crow('Golos marcados',A.g,B.g)}${crow('Golos sofridos',A.ga,B.ga,v=>v,1)}${crow('Golos por jogo',A.m?A.g/A.m:0,B.m?B.g/B.m:0,v=>fmt1(v,2))}${crow('Jogos sem sofrer',A.cs,B.cs)}</div><div class="mut" style="font-size:11px;margin-top:8px">Competições oficiais. Não inclui seleções nem particulares.</div></div></section>`:''}`;
@@ -1298,10 +1301,10 @@ function mediaBlock(f){
      ${q.context?`<div class="qctx">${esc(q.context)}</div>`:''}
      <p class="${long&&!open?'clamp':''}">${esc(q.text)}</p>
      ${long?`<button class="link qmore" onclick="MED_OPEN.${open?'delete':'add'}('${key}');render()">${open?'Mostrar menos':'Ler declaração completa'}</button>`:''}
-     <div class="qmeta"><span class="mut">${q.published?new Date(q.published*1000).toLocaleString('pt-PT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''}</span>${ai>=0?`<button class="link" onclick="openArticle(${ai})">${esc(q.source||'Notícia')} →</button>`:`<a class="link" href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.source||'Fonte')} ↗</a>`}</div></article>`};
-  return `<div class="panel pad media-hero"><div><div class="kick neon">Media center · pós-jogo</div><div style="font-weight:800;font-size:18px;margin-top:4px">${esc(f.home?.name)} ${scoreOf(f).join('–')} ${esc(f.away?.name)}</div><div class="sub">${all.length} declarações · ${vids.length} vídeos do Sporting</div></div><div class="mic">🎙️</div></div>
+     <div class="qmeta"><span class="mut">${q.published?new Date(q.published*1000).toLocaleString('pt-PT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''}</span>${ai>=0?`<button class="link" onclick="openArticle(${ai})">${esc(q.source||'Notícia')} →</button>`:`<a class="link" href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.source||'Fonte')}${EXT}</a>`}</div></article>`};
+  return `<div class="panel pad media-hero"><div><div class="kick neon">Media center · pós-jogo</div><div style="font-weight:800;font-size:18px;margin-top:4px">${esc(f.home?.name)} ${scoreOf(f).join('–')} ${esc(f.away?.name)}</div><div class="sub">${all.length} declarações · ${vids.length} vídeos do Sporting</div></div><div class="mic">${fi('microphone')}</div></div>
   ${vids.length?`<div class="sec-h" style="margin-top:16px"><span class="kick">Vídeos</span></div><div class="vgrid">${vids.map(v=>{const ok=v.embed!==false;const th=`https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg`;
-     return `<div class="panel vcard"><div class="vframe vthumb" ${ok?`onclick="playYT(this,'${esc(v.id)}')"`:''}><img class="vimg" src="https://i.ytimg.com/vi/${esc(v.id)}/maxresdefault.jpg" alt="" loading="lazy" onload="if(this.naturalWidth<200)this.src='${th}'" onerror="this.onerror=null;this.src='${th}'">${ok?`<span class="vplay">${IC.play}</span>`:`<a class="vyt" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">Ver no YouTube ↗</a>`}</div><div class="vinfo"><div class="vtags"><span class="badge ${v.kind==='Flash interview'||v.kind==='Conferência'?'b-neon':'b-red'}">${esc(v.kind)}</span><span class="mut">${esc(v.channel||'YouTube')}${ok?'':' · só disponível no YouTube'}</span></div><div class="vt">${esc(v.title)}</div></div></div>`}).join('')}</div>`:''}
+     return `<div class="panel vcard"><div class="vframe vthumb" ${ok?`onclick="playYT(this,'${esc(v.id)}')"`:''}><img class="vimg" src="https://i.ytimg.com/vi/${esc(v.id)}/maxresdefault.jpg" alt="" loading="lazy" onload="if(this.naturalWidth<200)this.src='${th}'" onerror="this.onerror=null;this.src='${th}'">${ok?`<span class="vplay">${IC.play}</span>`:`<a class="vyt" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">Ver no YouTube${EXT}</a>`}</div><div class="vinfo"><div class="vtags"><span class="badge ${v.kind==='Flash interview'||v.kind==='Conferência'?'b-neon':'b-red'}">${esc(v.kind)}</span><span class="mut">${esc(v.channel||'YouTube')}${ok?'':' · só disponível no YouTube'}</span></div><div class="vt">${esc(v.title)}</div></div></div>`}).join('')}</div>`:''}
   ${all.length?`<div class="sec-h" style="margin-top:18px"><span class="kick">Declarações</span><span class="mut" style="font-size:11px">flash interview e conferência de imprensa</span></div>
    <div class="chips" style="margin-bottom:10px">${[['todos','Todas',all.length],['treinadores','Treinador'],['jogadores','Jogadores']].map(([k,l,n])=>`<button class="chip ${MED_F===k?'on':''}" onclick="MED_F='${k}';render()">${esc(l)}${n!=null?` <span class="mut">${n}</span>`:''}</button>`).join('')}</div>
    <div class="qgrid">${qs.map((q,i)=>qcard(q,all.indexOf(q))).join('')||'<div class="panel empty">Sem declarações neste filtro.</div>'}</div>
@@ -1355,7 +1358,7 @@ function calView(cf){
         <div class="cal-sc">${h!=null&&(fin||li.live)?`<span>${h}</span><i>–</i><span>${a}</span>`:`<span class="t">${hhmm(f.date)}</span>`}${st}</div>
         <div class="cal-t ${!isHome(f)?'us':''}">${crest(f.away,'lg')}<b>${esc(shortTeam(f.away?.name))}</b></div></div>
       <a class="btn ghost cal-go" href="#/jogo/${f.id}">${fin||li.live?'Match Center':'Antevisão do jogo'}</a>
-      <div class="cal-v">${esc(f.venue?.name||'')}${f.transmission?` · 📺 ${esc(f.transmission)}`:''}</div></article>`}).join('');
+      <div class="cal-v">${esc(f.venue?.name||'')}${f.transmission?` · ${fi('tv-retro')} ${esc(f.transmission)}`:''}</div></article>`}).join('');
   after(()=>{const m=document.getElementById('calMon');m&&m.scrollIntoView({inline:'center',block:'nearest'});
     const c=document.querySelector('.cal-card.sel');c&&c.parentElement.scrollTo({left:c.offsetLeft-(c.parentElement.clientWidth-c.clientWidth)/2});
     const rail=document.querySelector('.cal-rail');if(rail&&!rail._b){rail._b=1;let t;rail.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const mid=rail.scrollLeft+rail.clientWidth/2;let best=null,bd=1e9;rail.querySelectorAll('.cal-card').forEach(el=>{const dd=Math.abs(el.offsetLeft+el.clientWidth/2-mid);if(dd<bd){bd=dd;best=el}});
@@ -1379,7 +1382,7 @@ function honoursBlock(tro){
   const total=list.reduce((n,x)=>n+x.seasons.length,0);
   return `<div class="sec"><div class="sec-h"><span class="kick">Palmarés no Sporting</span><span class="mut" style="font-size:12px">${total} ${total===1?'título':'títulos'}</span></div>
    <div class="panel hon">${list.map(x=>{const art=TROPHY_ART[x.name],n=x.seasons.length;
-     return `<div class="hon-i"><div class="hon-top"><b class="hon-n">${n}</b>${art?`<img src="../assets/trophies/${art[0]}.webp?v=5" alt="" loading="lazy">`:'<span class="hon-ph">🏆</span>'}</div>
+     return `<div class="hon-i"><div class="hon-top"><b class="hon-n">${n}</b>${art?`<img src="../assets/trophies/${art[0]}.webp?v=5" alt="" loading="lazy">`:`<span class="hon-ph">${fi('trophy')}</span>`}</div>
       <div class="hon-l">${esc(art?(n>1?art[1]:art[2]):(TROPH[x.name]||x.name))}</div>
       <div class="hon-s">${x.seasons.map(s=>s.replace(/^(\d{4})\/\d{2}(\d{2})$/,'$1/$2')).join(' · ')}</div></div>`}).join('')}</div></div>`;
 }
@@ -1620,7 +1623,7 @@ async function nickTaken(n){const F=await fb();try{const d=await F.S.getDoc(F.S.
 async function saveNick(user,nk){const F=await fb();const b=F.S.writeBatch(F.db);
   b.set(F.S.doc(F.db,'nicks',nk.toLowerCase()),{uid:user.uid});
   b.set(F.S.doc(F.db,'users',user.uid),{nick:nk,createdAt:F.S.serverTimestamp()});
-  await b.commit();PROFILE={nick:nk};pushLocalPicks();closeSheet();toast(`<span style="font-size:22px">🦁</span><div><b>Bem-vindo, ${esc(nk)}</b><div class="sub">Os teus palpites já contam para a classificação.</div></div>`);render()}
+  await b.commit();PROFILE={nick:nk};pushLocalPicks();closeSheet();toast(`<span style="font-size:22px;color:var(--neon)">${fi('lion-head')}</span><div><b>Bem-vindo, ${esc(nk)}</b><div class="sub">Os teus palpites já contam para a classificação.</div></div>`);render()}
 function askNick(){openSheet(`<div class="kick">Último passo</div><div class="h2" style="margin:4px 0 6px">Escolhe o teu nick</div>
   <p class="mut" style="font-size:13px;line-height:1.5;margin:0 0 12px">É o nome que aparece na classificação. Não pode ser mudado depois.</p>
   <input id="auNick" class="inp" maxlength="16" placeholder="ex.: LeaoDeAlvalade"><div id="auErr" class="au-err"></div>
@@ -1686,7 +1689,7 @@ async function ppShare(id){const p=await ppTx('readonly',s=>s.get(id));const fil
   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch{}}else{const a=document.createElement('a');a.href=ppURL(p.blob);a.download=file.name;a.click()}}
 async function ppDel(id,mid){await ppTx('readwrite',s=>s.delete(id));closeSheet();toast('<b>Foto apagada</b>');render()}
 function ppRemove(mid){localStorage.removeItem('ldn.pass.'+mid);ppPhotos(mid).then(ph=>Promise.all(ph.map(p=>ppTx('readwrite',s=>s.delete(p.id))))).then(()=>render())}
-const PP_WHERE=[['estadio','🏟️ No estádio'],['casa','📺 Em casa'],['cafe','🍻 Café / tasca'],['fora','✈️ Deslocação']];
+const PP_WHERE=[['estadio','No estádio','court-sport'],['casa','Em casa','tv-retro'],['cafe','Café / tasca','beer'],['fora','Deslocação','plane-alt']];
 /* código do jogo no passaporte: competição + jornada/eliminatória (ex.: LP.J12) */
 function ppCode(f){
   const cn=String(f.competition?.name||''),rd=String(f.competition?.round||'').trim();
@@ -1702,7 +1705,7 @@ function ppCode(f){
   return (cn.replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase()||'JG')+'.'+i;
 }
 let PP_EDIT={};
-function ppSave(mid){const m=ppMeta(mid)||{where:'estadio',ts:Date.now()};m.saved=true;m.savedAt=Date.now();LS.set('pass.'+mid,m);PP_EDIT[mid]=false;vibrate([20,40,20]);toast('<b>Passaporte carimbado ✓</b><div class="sub">Guardado neste telemóvel.</div>');render()}
+function ppSave(mid){const m=ppMeta(mid)||{where:'estadio',ts:Date.now()};m.saved=true;m.savedAt=Date.now();LS.set('pass.'+mid,m);PP_EDIT[mid]=false;vibrate([20,40,20]);toast('<b>Passaporte carimbado '+fi('check')+'</b><div class="sub">Guardado neste telemóvel.</div>');render()}
 async function ppFillView(mid){const g=document.querySelector(`.ppv-photos[data-mid="${mid}"]`);if(!g)return;const ph=await ppPhotos(mid);
   g.innerHTML=ph.length?ph.map((p,i)=>`<button class="ppv-pol" style="--r:${[-3,2.5,-1.5,3,-2.5,1.5][i%6]}deg" onclick="ppView(${p.id})"><img src="${ppURL(p.blob)}" alt=""></button>`).join(''):'<div class="ppv-nophoto">Sem fotos — toca em Editar para juntar as tuas.</div>';
   const n=document.querySelector(`[data-ppvn="${mid}"]`);if(n)n.textContent=ph.length}
@@ -1711,11 +1714,11 @@ function passportBlock(f){
   const editing=!m||!m.saved||PP_EDIT[mid];
   if(!editing)return passportView(f,m);
   after(()=>{ppRevoke();ppFill(mid)});
-  return `<div class="panel pad pp-card"><div class="pp-stamp ${m?'on':''}"><span>${m?'✓':'+'}</span></div>
+  return `<div class="panel pad pp-card"><div class="pp-stamp ${m?'on':''}"><span>${m?fi('check'):'+'}</span></div>
     <div class="kick neon">${m?.saved?'Editar passaporte':'O meu passaporte'}</div><div style="font-weight:800;font-size:17px;margin-top:4px">${esc(f.home?.name)} ${finished(f)?scoreOf(f).join('–'):'vs'} ${esc(f.away?.name)}</div>
     <div class="sub">${dShort(f.date)} · ${esc(f.venue?.name||'')}</div>
     <div class="kick" style="margin:16px 0 8px">Onde viste o jogo</div>
-    <div class="chips">${PP_WHERE.map(([k,l])=>`<button class="chip ${m?.where===k?'on':''}" onclick="ppSet('${mid}','where','${k}');render()">${l}</button>`).join('')}</div>
+    <div class="chips">${PP_WHERE.map(([k,l,ic])=>`<button class="chip ${m?.where===k?'on':''}" onclick="ppSet('${mid}','where','${k}');render()">${fi(ic)} ${l}</button>`).join('')}</div>
     ${m?.where==='estadio'||m?.where==='fora'?`<input class="inp" style="margin-top:10px" placeholder="Bancada, porta, lugar (opcional)" value="${esc(m?.seat||'')}" onchange="ppSet('${mid}','seat',this.value)">`:''}
     <input class="inp" style="margin-top:10px" placeholder="Com quem foste (opcional)" value="${esc(m?.with||'')}" onchange="ppSet('${mid}','with',this.value)">
     <textarea class="inp" rows="3" style="margin-top:10px;resize:vertical" placeholder="Uma nota sobre o jogo (o que sentiste, o momento do jogo…)" onchange="ppSet('${mid}','note',this.value)">${esc(m?.note||'')}</textarea>
@@ -1742,18 +1745,18 @@ function passportView(f,m){
       <div><span>Competição</span><b>${esc(compLabel(f.competition?.name)||'Particular')}</b></div>
       <div><span>Data</span><b>${dd}</b></div>
       <div class="w"><span>Estádio</span><b>${esc(f.venue?.name||'—')}</b></div>
-      <div><span>Onde vi</span><b>${esc(where.replace(/^\S+\s/,''))}</b></div>
+      <div><span>Onde vi</span><b>${esc(where)}</b></div>
       ${m.seat?`<div><span>Lugar</span><b>${esc(m.seat)}</b></div>`:''}
       ${m.with?`<div class="w"><span>Com</span><b>${esc(m.with)}</b></div>`:''}
     </div>
     <div class="ppv-row">${m.note?`<blockquote class="ppv-note">${esc(m.note)}</blockquote>`:'<span style="flex:1"></span>'}
-    <div class="ppv-stamp ${r?'r'+r:''}"><div><small>${esc(where.replace(/^\S+\s/,'').toUpperCase())}</small><b>${dd}</b><small>LION'S DEN</small></div></div></div>
+    <div class="ppv-stamp ${r?'r'+r:''}"><div><small>${esc(where.toUpperCase())}</small><b>${dd}</b><small>LION'S DEN</small></div></div></div>
     <div class="ppv-photos" data-mid="${mid}"></div>
     <div class="ppv-mrz">P&lt;SCP&lt;&lt;${esc((f.home?.name||'').toUpperCase().replace(/[^A-Z]/g,''))}&lt;${esc((f.away?.name||'').toUpperCase().replace(/[^A-Z]/g,''))}&lt;&lt;&lt;&lt;<br>${code}&lt;${d.toISOString().slice(2,10).replace(/-/g,'')}&lt;${h??0}${a??0}&lt;&lt;&lt;<span data-ppvn="${mid}">0</span>F&lt;&lt;&lt;&lt;</div>
   </div>
-  <button class="btn pp-story" style="width:100%;margin-top:14px" onclick="ppStory('${mid}','share')">${IC.ig||'📸'} Partilhar no Instagram Stories</button>
+  <button class="btn pp-story" style="width:100%;margin-top:14px" onclick="ppStory('${mid}','share')">${IC.ig||fi('camera')} Partilhar no Instagram Stories</button>
   <button class="btn ghost" style="width:100%;margin-top:8px" onclick="ppStory('${mid}','save')">⤓ Guardar imagem no telemóvel</button>
-  <div class="grid2" style="margin-top:8px"><button class="btn ghost" onclick="PP_EDIT['${mid}']=true;render()">✎ Editar</button><label class="btn ghost" style="cursor:pointer;text-align:center">＋ Fotos<input type="file" accept="image/*" multiple hidden onchange="ppAdd('${mid}',this)"></label></div>
+  <div class="grid2" style="margin-top:8px"><button class="btn ghost" onclick="PP_EDIT['${mid}']=true;render()">${fi('pencil')} Editar</button><label class="btn ghost" style="cursor:pointer;text-align:center">＋ Fotos<input type="file" accept="image/*" multiple hidden onchange="ppAdd('${mid}',this)"></label></div>
   <div class="mut" style="font-size:11px;margin-top:10px;line-height:1.5;text-align:center">Guardado só neste dispositivo.</div>`;
 }
 function passportUI(){
@@ -1773,7 +1776,7 @@ function passportUI(){
    <div class="mut" style="font-size:11px;margin-top:10px;line-height:1.5">O passaporte é pessoal e fica guardado só neste dispositivo (fotos incluídas).</div>`;
 }
 function ppPick(){const past=IDX.fx.filter(f=>f.date*1000<Date.now()).sort((a,b)=>b.date-a.date);
-  openSheet(`<div class="kick" style="margin-bottom:10px">Escolhe o jogo</div>${past.map(f=>`<button class="vote" style="width:100%;margin-bottom:6px" onclick="closeSheet();MC_TAB['${f.id}']='passaporte';location.hash='#/jogo/${f.id}'">${crest(opp(f),'sm')}<div style="flex:1;text-align:left"><b>${esc(f.home?.name)} ${scoreOf(f).join('–')} ${esc(f.away?.name)}</b><div class="sub">${esc(compLabel(f.competition?.name)||'Particular')} · ${dShort(f.date)}</div></div>${ppMeta(f.id)?'<span class="badge b-neon">✓</span>':''}</button>`).join('')}`)}
+  openSheet(`<div class="kick" style="margin-bottom:10px">Escolhe o jogo</div>${past.map(f=>`<button class="vote" style="width:100%;margin-bottom:6px" onclick="closeSheet();MC_TAB['${f.id}']='passaporte';location.hash='#/jogo/${f.id}'">${crest(opp(f),'sm')}<div style="flex:1;text-align:left"><b>${esc(f.home?.name)} ${scoreOf(f).join('–')} ${esc(f.away?.name)}</b><div class="sub">${esc(compLabel(f.competition?.name)||'Particular')} · ${dShort(f.date)}</div></div>${ppMeta(f.id)?`<span class="badge b-neon">${fi('check')}</span>`:''}</button>`).join('')}`)}
 // arranque: só carrega o Firebase se a pessoa já tinha sessão iniciada
 if(LS.get('fb.had',false))setTimeout(()=>fb(),1200);
 
@@ -1787,7 +1790,7 @@ async function ppStoryCanvas(mid){
   try{await Promise.all([document.fonts.load('44px "Special Elite"'),document.fonts.load('800 40px Inter'),document.fonts.load('600 30px Inter')])}catch{}
   const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
   const TY='"Special Elite", "Courier New", monospace',SANS='Inter, system-ui, sans-serif';
-  const r=resultOf(f),[h,a]=scoreOf(f),where=(PP_WHERE.find(z=>z[0]===m.where)||['',''])[1].replace(/^\S+\s/,'');
+  const r=resultOf(f),[h,a]=scoreOf(f),where=(PP_WHERE.find(z=>z[0]===m.where)||['',''])[1];
   const d=new Date(f.date*1000),dd=d.toLocaleDateString('pt-PT',{day:'2-digit',month:'2-digit',year:'numeric'});
   const ids=Object.keys(localStorage).filter(k=>k.startsWith('ldn.pass.')).map(k=>k.slice(9)).map(id=>IDX.fx.find(z=>String(z.id)===id)).filter(Boolean).sort((p,q)=>p.date-q.date);
   const no=String((ids.findIndex(z=>String(z.id)===String(mid))+1)||1).padStart(3,'0');

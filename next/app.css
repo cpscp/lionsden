@@ -554,7 +554,7 @@ kbd{font-family:var(--f-m);font-size:10px;color:var(--mut);border:1px solid var(
 .pp-list{display:grid;gap:10px}
 .pp-item{display:flex;gap:12px;padding:10px;text-decoration:none;color:inherit;align-items:center}
 .pp-thumb{width:78px;height:78px;border-radius:14px;flex-shrink:0;background:#0b1a13 center/cover no-repeat;position:relative;display:grid;place-items:center}
-.pp-thumb::before{content:"🎟️";font-size:28px;opacity:.5}.pp-thumb.has::before{content:none}
+.pp-thumb::before{content:"\fd9d";font-family:"uicons-ld";font-size:28px;opacity:.5}.pp-thumb.has::before{content:none}
 .pp-n{position:absolute;right:5px;bottom:5px;font-size:10px;font-weight:700;background:rgba(0,0,0,.6);border-radius:999px;padding:2px 6px}
 .pp-thumb:not(.has) .pp-n{display:none}
 .pp-info{flex:1;min-width:0}.pp-comp{font-size:11.5px;color:var(--mut)}
@@ -810,3 +810,8 @@ kbd{font-family:var(--f-m);font-size:10px;color:var(--mut);border:1px solid var(
 .st-main .crest{flex:none}
 .st-gaps .eq b{color:var(--gold)}
 .badge.rnd{font-weight:600;letter-spacing:.06em}
+/* Ícones: Flaticon UIcons (www.flaticon.com/uicons) — regular/solid rounded, subconjunto */
+@font-face{font-family:"uicons-ld";src:url(fonts/uicons-ld.woff2) format("woff2");font-display:block}
+@font-face{font-family:"uicons-ld-s";src:url(fonts/uicons-ld-solid.woff2) format("woff2");font-display:block}
+.fi{font-family:"uicons-ld";font-style:normal;font-weight:normal;line-height:1;display:inline-block;vertical-align:-.14em;speak:none;-webkit-font-smoothing:antialiased}.fi.s{font-family:"uicons-ld-s"}
+.fi-football:before{content:"\f6c0"}.fi-ball:before{content:"\f1fe"}.fi-basketball:before{content:"\f21f"}.fi-volleyball:before{content:"\fecb"}.fi-uniform-martial-arts:before{content:"\fe6d"}.fi-gym:before{content:"\f740"}.fi-goal-net:before{content:"\f706"}.fi-running:before{content:"\fb7c"}.fi-court-sport:before{content:"\f4e3"}.fi-calendar:before{content:"\f339"}.fi-check:before{content:"\f3c8"}.fi-medal:before{content:"\f910"}.fi-compass-alt:before{content:"\f4bd"}.fi-tv-retro:before{content:"\fe60"}.fi-subway:before{content:"\fd10"}.fi-bus:before{content:"\f310"}.fi-car-side:before{content:"\f365"}.fi-globe:before{content:"\f705"}.fi-microphone:before{content:"\f944"}.fi-trophy:before{content:"\fe39"}.fi-beer:before{content:"\f231"}.fi-plane-alt:before{content:"\fa8a"}.fi-camera:before{content:"\f348"}.fi-pencil:before{content:"\fa29"}.fi-arrow-up-right-from-square:before{content:"\f1b3"}.fi-star:before{content:"\fce9"}.fi-lion-head:before{content:"\f8bb"}.fi-ticket:before{content:"\fd9d"}.fi.s.fi-star:before{content:"\fcc1"}
