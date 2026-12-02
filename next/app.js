@@ -46,6 +46,7 @@ async function loadAll(list=FILES){
       const r=await fetch('../data/'+f+'.json?t='+Date.now(),{cache:'no-store',signal:ctl.signal});clearTimeout(t);
       if(r.ok)D[f]=await r.json();}catch(e){}
   }));
+  if(list.includes('news')||list.includes('modalidades')){try{NEWS_ALL=[]}catch(e){}}
   buildIndexes();
 }
 let IDX={};
@@ -141,15 +142,18 @@ function notifyGoal(f,scorerSide,h,a){
 /* ---- polling ao vivo ---- */
 let LAST_SCORES={};
 function snapshotScores(){const m={};IDX.fx.forEach(f=>{if(liveInfo(f).live||Math.abs(f.date*1000-Date.now())<6*3600e3)m[f.id]=scoreOf(f).join('-')});return m}
+let LAST_POLL=0,POLL_T=null;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-LAST_POLL>60000)poll()});
 async function poll(){
+  clearTimeout(POLL_T);LAST_POLL=Date.now();
   const live=liveMatch();
   await loadAll(live?['fixtures','match-extra','match-details']:['fixtures','match-extra','news','mercado']);
   const now=snapshotScores();
   Object.entries(now).forEach(([id,sc])=>{const prev=LAST_SCORES[id];if(prev&&prev!==sc){const f=IDX.fx.find(x=>String(x.id)===id);const [ph,pa]=prev.split('-').map(Number),[h,a]=sc.split('-').map(Number);if(f&&(h>ph||a>pa))notifyGoal(f,h>ph?'home':'away',h,a)}});
   LAST_SCORES=now;updateLivePill();
   const name=(location.hash.replace(/^#\/?/,'')||'inicio').split('/')[0];
-  if(['inicio','jogos','jogo'].includes(name)&&!document.querySelector('.sheet-wrap.open,.palette-wrap.open')&&!document.activeElement?.matches('input,select'))render();
-  setTimeout(poll,liveMatch()?45000:300000);
+  if(['inicio','jogos','jogo','noticias'].includes(name)&&!document.querySelector('.sheet-wrap.open,.palette-wrap.open')&&!document.activeElement?.matches('input,select'))render();
+  POLL_T=setTimeout(poll,liveMatch()?45000:300000);
 }
 function updateLivePill(){const f=liveMatch(),p=$('#livePill');if(!f){p.classList.add('hidden');return}const [h,a]=scoreOf(f),li=liveInfo(f);p.classList.remove('hidden');p.href='#/jogo/'+f.id;$('#livePillTxt').textContent=`${initials(f.home?.name)} ${h??0}-${a??0} ${initials(f.away?.name)}${li.min?' · '+li.min:''}`}
 
