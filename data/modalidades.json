@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-02T09:36:53.560980+00:00",
+  "_updated_at": "2026-12-02T11:33:14.746761+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -3479,7 +3479,7 @@
           "last": "2026-11-11T19:30:00+00:00"
         }
       ],
-      "news_count": 21
+      "news_count": 20
     },
     {
       "key": "voleibol-feminino",
@@ -4021,7 +4021,7 @@
       "summary": "Candidatos continuam nos primeiros lugares da prova",
       "url": "https://www.record.pt/modalidades/voleibol/detalhe/sporting-sofreu-para-vencer-ala-gondomar-e-benfica-cumpre-na-rececao-ao-leixoes-para-o-campeonato-de-voleibol?ref=Modalidades_DestaquesPrincipais",
       "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-01-20-39-27-2478826.png",
-      "published": "2026-12-01T21:16:03Z",
+      "published": "2026-12-01T20:45:45Z",
       "sport": "voleibol",
       "sport_label": "Voleibol",
       "source": "Record"
@@ -4055,16 +4055,6 @@
       "sport": "voleibol",
       "sport_label": "Voleibol",
       "source": "Sporting.pt"
-    },
-    {
-      "title": "Benfica vai reforçar o plantel de voleibol ainda este inverno",
-      "summary": "Águias querem dar mais luta a Sporting",
-      "url": "https://www.record.pt/modalidades/voleibol/detalhe/benfica-vao-reforcar-o-plantel-de-voleibol-ainda-este-inverno?ref=Modalidades_DestaquesPrincipais",
-      "image": "https://cdn.record.pt/images/2026-11/img_1200x721uu2026-11-30-17-59-46-2478628.png",
-      "published": "2026-12-01T08:35:00Z",
-      "sport": "voleibol",
-      "sport_label": "Voleibol",
-      "source": "Record"
     },
     {
       "title": "3.ª edição do torneio de Natal de hóquei do Sporting CP juntou centenas em Sacavém",
@@ -5204,6 +5194,16 @@
       "published": "2026-11-06T12:00:00Z",
       "sport": "hoquei-em-patins",
       "sport_label": "Hóquei em Patins",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "João Fernandes: \"Precisamos de ganhar\"",
+      "summary": "Equipa de basquetebol do Sporting CP recebe Vitória SC, este sábado, às 15h00, para a Liga",
+      "url": "https://sporting.pt/noticias/joao-fernandes-precisamos-de-ganhar",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1793971720016-20261024_jpm-134.webp",
+      "published": "2026-11-06T12:00:00Z",
+      "sport": "basquetebol",
+      "sport_label": "Basquetebol",
       "source": "Sporting.pt"
     }
   ],
