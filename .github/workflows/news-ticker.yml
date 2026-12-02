@@ -32,8 +32,17 @@ jobs:
         run: |
           end=$(( $(date +%s) + 335*60 ))
           while [ $(date +%s) -lt $end ]; do
-            gh workflow run update-news.yml --ref main || echo "dispatch falhou"
-            sleep 1500
+            t0=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+            if gh workflow run update-news.yml --ref main; then
+              sleep 20
+              id=$(gh run list --workflow update-news.yml --event workflow_dispatch -L 1 --json databaseId,createdAt -q ".[] | select(.createdAt >= \"$t0\") | .databaseId")
+              if [ -n "$id" ]; then
+                gh run watch "$id" --exit-status >/dev/null 2>&1 && gh workflow run firebase-hosting-main.yml --ref main || echo "notícias sem sucesso"
+              fi
+            else
+              echo "dispatch falhou"
+            fi
+            sleep 1380
           done
       - name: Relançar o relógio
         if: steps.guard.outputs.outros == '0'

@@ -11,6 +11,10 @@ on:
     paths-ignore:
       - 'data/**'
 
+  # Disparado pelo "Relógio de notícias" (execuções lançadas com GITHUB_TOKEN
+  # não geram workflow_run).
+  workflow_dispatch:
+
   # Deploy after the automated data pipelines finish successfully.
   workflow_run:
     workflows:
@@ -34,7 +38,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: ${{ github.event_name == 'push' || github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
