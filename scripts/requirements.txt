@@ -4,5 +4,6 @@ pandas>=2.2
 lxml>=5.3
 feedparser>=6.0
 googlenewsdecoder==0.2.1
+selectolax<1.0
 
 curl_cffi>=0.14.0

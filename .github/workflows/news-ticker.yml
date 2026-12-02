@@ -1,0 +1,40 @@
+name: Relógio de notícias
+# O GitHub atrasa muito os "schedule" (às vezes 5-10 h entre execuções).
+# Este relógio mantém-se vivo: dispara "Atualizar notícias" a cada ~25 min
+# durante ~5h45 e depois volta a lançar-se a si próprio. O cron horário é só
+# rede de segurança caso a cadeia se quebre. Repositório público: sem custos.
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Só um relógio de cada vez
+        id: guard
+        run: |
+          n=$(gh run list --workflow news-ticker.yml --json databaseId,status -q "[.[] | select((.status==\"in_progress\" or .status==\"queued\") and .databaseId != ${{ github.run_id }})] | length")
+          echo "outros=$n" >> "$GITHUB_OUTPUT"
+          [ "$n" = "0" ] || echo "Já há um relógio ativo — termina."
+      - name: Disparar notícias a cada 25 min
+        if: steps.guard.outputs.outros == '0'
+        run: |
+          end=$(( $(date +%s) + 335*60 ))
+          while [ $(date +%s) -lt $end ]; do
+            gh workflow run update-news.yml --ref main || echo "dispatch falhou"
+            sleep 1500
+          done
+      - name: Relançar o relógio
+        if: steps.guard.outputs.outros == '0'
+        run: gh workflow run news-ticker.yml --ref main
