@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-01T20:44:14.668409+00:00",
+  "_updated_at": "2026-12-02T03:07:53.541767+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -1311,7 +1311,7 @@
           "last": "2027-03-03T17:45:00.000Z"
         }
       ],
-      "news_count": 21
+      "news_count": 20
     },
     {
       "key": "hoquei-em-patins",
@@ -1944,7 +1944,7 @@
           "last": "2027-02-25T20:00:00.000Z"
         }
       ],
-      "news_count": 19
+      "news_count": 20
     },
     {
       "key": "basquetebol",
@@ -3120,6 +3120,22 @@
         {
           "sport": "voleibol",
           "sport_label": "Voleibol",
+          "date": "2026-12-01T18:30:00+00:00",
+          "competition": "Liga Una Seguros",
+          "home": "Sporting CP",
+          "away": "Gondomar",
+          "home_score": 3,
+          "away_score": 1,
+          "sporting_home": true,
+          "outcome": "V",
+          "date_iso": "2026-12-01T18:30:00Z",
+          "source": "365scores",
+          "id": 4856436,
+          "competition_id": 5747
+        },
+        {
+          "sport": "voleibol",
+          "sport_label": "Voleibol",
           "date": "2026-11-29T18:30:00+00:00",
           "competition": "Liga Una Seguros",
           "home": "AA Espinho",
@@ -3463,7 +3479,7 @@
           "last": "2026-11-11T19:30:00+00:00"
         }
       ],
-      "news_count": 20
+      "news_count": 21
     },
     {
       "key": "voleibol-feminino",
@@ -3991,6 +4007,26 @@
   ],
   "news": [
     {
+      "title": "Leão vence com demasiada folga | Sporting bate Oeiras em hóquei em patins",
+      "summary": "Sporting bateu de forma robusta o Oeiras, o que não traduziu a réplica dos visitantes",
+      "url": "https://www-ojogo-pt.translate.goog/modalidades/artigo/leao-vence-com-demasiada-folga-sporting-bate-oeiras-em-hoquei-em-patins/18154409?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
+      "image": "https://staticx.noticiasilimitadas.pt/oj/1d15e008-bf42-42b5-81bc-8ee8485588b0_1200x675.jpg",
+      "published": "2026-12-01T23:15:00Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
+      "source": "O Jogo"
+    },
+    {
+      "title": "Sporting sofreu para vencer Ala Gondomar e Benfica cumpre na receção ao Leixões para o campeonato de voleibol",
+      "summary": "Candidatos continuam nos primeiros lugares da prova",
+      "url": "https://www.record.pt/modalidades/voleibol/detalhe/sporting-sofreu-para-vencer-ala-gondomar-e-benfica-cumpre-na-rececao-ao-leixoes-para-o-campeonato-de-voleibol?ref=Modalidades_BucketDestaquesPrincipais",
+      "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-01-20-39-27-2478826.png",
+      "published": "2026-12-01T20:45:45Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Record"
+    },
+    {
       "title": "A lei do mais forte",
       "summary": "Hóquei venceu a AD Oeiras por 7-2",
       "url": "https://sporting.pt/noticias/a-lei-do-mais-forte",
@@ -4005,6 +4041,16 @@
       "summary": "Leões do voleibol superiores à Ala de Nun'Álvares (3-1)",
       "url": "https://sporting.pt/noticias/de-vitoria-em-vitoria",
       "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796157447073-IISA0769-2.webp",
+      "published": "2026-12-01T12:00:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "João Coelho: \"Só graças aos adeptos é que nos conseguimos reerguer\"",
+      "summary": "Técnico mostrou-se frustrado com a exibição verde e branca",
+      "url": "https://sporting.pt/noticias/joao-coelho-so-gracas-aos-adeptos-e-que-nos-conseguimos-reerguer",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796161083519-IISA0123.webp",
       "published": "2026-12-01T12:00:00Z",
       "sport": "voleibol",
       "sport_label": "Voleibol",
@@ -4119,26 +4165,6 @@
       "sport": "voleibol-feminino",
       "sport_label": "Voleibol Feminino",
       "source": "Sporting.pt"
-    },
-    {
-      "title": "Sporting muito superior ao ABC no campeonato de andebol",
-      "summary": "Triunfo robusto antes da receção ao Barcelona na quinta-feira para a Champions",
-      "url": "https://www.record.pt/modalidades/andebol/detalhe/sporting-muito-superior-ao-abc-no-campeonato?ref=Modalidades_BucketDestaquesPrincipais",
-      "image": "https://cdn.record.pt/images/2026-11/img_1200x721uu2026-11-28-19-04-16-2478171.jpg",
-      "published": "2026-11-28T20:10:52Z",
-      "sport": "andebol",
-      "sport_label": "Andebol",
-      "source": "Record"
-    },
-    {
-      "title": "Benfica opera recuperação incrível frente ao V. Guimarães no campeonato de voleibol",
-      "summary": "Encarnados sobem ao topo com jogo a mais que Sporting após triunfo muito sofrido (3-1)",
-      "url": "https://www.record.pt/modalidades/voleibol/detalhe/benfica-opera-recuperacao-incrivel-frente-ao-v-guimaraes-no-campeonato?ref=Modalidades_BucketDestaquesPrincipais",
-      "image": "https://cdn.record.pt/images/2026-11/img_1200x721uu2026-11-28-18-29-54-2478154.jpg",
-      "published": "2026-11-28T19:12:00Z",
-      "sport": "voleibol",
-      "sport_label": "Voleibol",
-      "source": "Record"
     },
     {
       "title": "Gonçalo Sousa: \"Vamos voltar ainda melhor\"",
@@ -5178,16 +5204,6 @@
       "published": "2026-11-06T12:00:00Z",
       "sport": "hoquei-em-patins",
       "sport_label": "Hóquei em Patins",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "João Fernandes: \"Precisamos de ganhar\"",
-      "summary": "Equipa de basquetebol do Sporting CP recebe Vitória SC, este sábado, às 15h00, para a Liga",
-      "url": "https://sporting.pt/noticias/joao-fernandes-precisamos-de-ganhar",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1793971720016-20261024_jpm-134.webp",
-      "published": "2026-11-06T12:00:00Z",
-      "sport": "basquetebol",
-      "sport_label": "Basquetebol",
       "source": "Sporting.pt"
     }
   ],
