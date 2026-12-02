@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-02T11:33:14.746761+00:00",
+  "_updated_at": "2026-12-02T19:05:21.115975+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -1124,18 +1124,18 @@
               },
               {
                 "pos": 3,
-                "team": "Sporting CP",
-                "sporting": true,
-                "played": 2,
+                "team": "Kielce",
+                "sporting": false,
+                "played": 3,
                 "won": 1,
-                "drawn": 0,
+                "drawn": 1,
                 "lost": 1,
-                "points": 2.0
+                "points": 3.0
               },
               {
                 "pos": 4,
-                "team": "Kielce",
-                "sporting": false,
+                "team": "Sporting CP",
+                "sporting": true,
                 "played": 2,
                 "won": 1,
                 "drawn": 0,
@@ -1146,11 +1146,11 @@
                 "pos": 5,
                 "team": "GOG",
                 "sporting": false,
-                "played": 2,
+                "played": 3,
                 "won": 0,
-                "drawn": 0,
+                "drawn": 1,
                 "lost": 2,
-                "points": 0.0
+                "points": 1.0
               },
               {
                 "pos": 6,
@@ -1311,7 +1311,7 @@
           "last": "2027-03-03T17:45:00.000Z"
         }
       ],
-      "news_count": 20
+      "news_count": 21
     },
     {
       "key": "hoquei-em-patins",
@@ -1990,10 +1990,10 @@
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
           "date": "2026-12-12T16:00:00.000Z",
-          "competition": "Campeonato Portugal · Fase regular, Jornada 10",
-          "opponent": "UD Oliveirense",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 11",
+          "opponent": "AD Sanjoanense",
           "home_away": "fora",
-          "venue": "Simoldes Arena",
+          "venue": "Pavilhão Municipal Paulo Pinto",
           "labels": [],
           "tickets": null,
           "source": "Sporting.pt"
@@ -3986,7 +3986,7 @@
       "fixtures": [],
       "results": [],
       "standings": null,
-      "news_count": 3
+      "news_count": 5
     },
     {
       "key": "judo",
@@ -4007,9 +4007,29 @@
   ],
   "news": [
     {
+      "title": "Salvador Salvador: \"Estamos muito motivados para fazer um bom jogo\"",
+      "summary": "Andebol recebe o FC Barcelona esta quinta-feira (19h45)",
+      "url": "https://sporting.pt/noticias/salvador-salvador-estamos-muito-motivados-para-fazer-um-bom-jogo",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796212743363-20261119_SPORTINGCP_Dinamo_Bucuresti_JPM-45.webp",
+      "published": "2026-12-02T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Sporting CP renova com Liv Dinis",
+      "summary": "Atleta de meio-fundo quer continuar a evoluir a proporcionar sucessos de Leão ao peito",
+      "url": "https://sporting.pt/noticias/sporting-cp-renova-com-liv-dinis",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796212461453-wtkT2nNg.webp",
+      "published": "2026-12-02T12:00:00Z",
+      "sport": "atletismo",
+      "sport_label": "Atletismo",
+      "source": "Sporting.pt"
+    },
+    {
       "title": "Leão vence com demasiada folga | Sporting bate Oeiras em hóquei em patins",
       "summary": "Sporting bateu de forma robusta o Oeiras, o que não traduziu a réplica dos visitantes",
-      "url": "https://www.ojogo.pt/modalidades/artigo/leao-vence-com-demasiada-folga-sporting-bate-oeiras-em-hoquei-em-patins/18154409",
+      "url": "https://www-ojogo-pt.translate.goog/modalidades/artigo/leao-vence-com-demasiada-folga-sporting-bate-oeiras-em-hoquei-em-patins/18154409?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
       "image": "https://staticx.noticiasilimitadas.pt/oj/1d15e008-bf42-42b5-81bc-8ee8485588b0_1200x675.jpg",
       "published": "2026-12-01T23:15:00Z",
       "sport": "hoquei-em-patins",
@@ -4021,7 +4041,7 @@
       "summary": "Candidatos continuam nos primeiros lugares da prova",
       "url": "https://www.record.pt/modalidades/voleibol/detalhe/sporting-sofreu-para-vencer-ala-gondomar-e-benfica-cumpre-na-rececao-ao-leixoes-para-o-campeonato-de-voleibol?ref=Modalidades_DestaquesPrincipais",
       "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-01-20-39-27-2478826.png",
-      "published": "2026-12-01T20:45:45Z",
+      "published": "2026-12-01T21:16:03Z",
       "sport": "voleibol",
       "sport_label": "Voleibol",
       "source": "Record"
@@ -4074,6 +4094,16 @@
       "published": "2026-11-30T12:00:00Z",
       "sport": "hoquei-em-patins",
       "sport_label": "Hóquei em Patins",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Contrato renovado para Leandro Monteiro",
+      "summary": "Especialista nos 3 mil metros obstáculos continua a ser aposta",
+      "url": "https://sporting.pt/noticias/contrato-renovado-para-leandro-monteiro",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796061256056-JN__2163.webp",
+      "published": "2026-11-30T12:00:00Z",
+      "sport": "atletismo",
+      "sport_label": "Atletismo",
       "source": "Sporting.pt"
     },
     {
@@ -5174,36 +5204,6 @@
       "published": "2026-11-06T12:00:00Z",
       "sport": "voleibol",
       "sport_label": "Voleibol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Luana Serranho: “Todos os jogos são difíceis e este vai ser mais um desafio”",
-      "summary": "Sporting CP recebe GDESSA Barreiro, sábado, às 11h30, na Liga feminina de basquetebol",
-      "url": "https://sporting.pt/noticias/luana-serranho-todos-os-jogos-sao-dificeis-e-este-vai-ser-mais-um-desafio",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1793956806850-IISA8653.webp",
-      "published": "2026-11-06T12:00:00Z",
-      "sport": "basquetebol-feminino",
-      "sport_label": "Basquetebol Feminino",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Edo Bosch: \"A equipa vai dar tudo\"",
-      "summary": "Sporting CP defronta SL Benfica, este sábado, em Santo Tirso, para a Supertaça Nacional de hóquei em patins",
-      "url": "https://sporting.pt/noticias/edo-bosch-a-equipa-vai-dar-tudo",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1793964448781-20261024_jpm-20.webp",
-      "published": "2026-11-06T12:00:00Z",
-      "sport": "hoquei-em-patins",
-      "sport_label": "Hóquei em Patins",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "João Fernandes: \"Precisamos de ganhar\"",
-      "summary": "Equipa de basquetebol do Sporting CP recebe Vitória SC, este sábado, às 15h00, para a Liga",
-      "url": "https://sporting.pt/noticias/joao-fernandes-precisamos-de-ganhar",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1793971720016-20261024_jpm-134.webp",
-      "published": "2026-11-06T12:00:00Z",
-      "sport": "basquetebol",
-      "sport_label": "Basquetebol",
       "source": "Sporting.pt"
     }
   ],
