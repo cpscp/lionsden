@@ -12,7 +12,7 @@ OUT = os.path.join(ROOT, 'assets', 'players-lv')
 MAN = os.path.join(ROOT, 'data', 'player-lv.json')
 UA = {"User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/130 Mobile Safari/537.36"}
 PAGES = ["https://lojaverde.sporting.pt/", "https://lojaverde.sporting.pt/collections/shop-by-player-list"]
-MODEL = 'birefnet-general+fill'
+MODEL = 'birefnet-general+smartfill'
 RX = re.compile(r'cdn/shop/files/([a-z0-9-]+?)-sporting-(\d{4}-\d{2})(-festejo)?\.(jpg|jpeg|png|webp)\?v=(\d+)', re.I)
 
 
@@ -84,11 +84,23 @@ def main():
             r = requests.get(url, headers=UA, timeout=60); r.raise_for_status()
             im = Image.open(io.BytesIO(r.content)).convert('RGB')
             cut = remove(im, session=sess)
-            # preenche buracos dentro da silhueta (riscas verdes da camisola confundidas com o fundo)
+            # Buracos dentro da silhueta: só se preenchem os que NÃO têm a cor do fundo do estúdio
+            # (ex.: riscas verdes da camisola). Espaços entre braços e cabeça ficam transparentes.
+            orig = np.array(im).astype(np.int16)
             a = np.array(cut.getchannel('A'))
-            solid = ndimage.binary_fill_holes(a > 128)
-            a = np.where(solid & (a < 250), 255, a).astype('uint8')
-            cut.putalpha(Image.fromarray(a))
+            border = np.concatenate([orig[:6].reshape(-1, 3), orig[-6:].reshape(-1, 3), orig[:, :6].reshape(-1, 3), orig[:, -6:].reshape(-1, 3)])
+            bgc = np.median(border, axis=0)
+            holes = ndimage.binary_fill_holes(a > 128) & (a < 128)
+            lab, n = ndimage.label(holes)
+            rgb = np.array(cut.convert('RGB')).astype(np.uint8)
+            for k in range(1, n + 1):
+                m = lab == k
+                col = orig[m].mean(axis=0)
+                if np.abs(col - bgc).max() > 38:  # não é fundo → é parte do jogador
+                    a[m] = 255
+                    rgb[m] = orig[m].astype(np.uint8)
+            cut = Image.fromarray(rgb).convert('RGBA')
+            cut.putalpha(Image.fromarray(a.astype('uint8')))
             bb = cut.getbbox()
             if bb:
                 cut = cut.crop(bb)
