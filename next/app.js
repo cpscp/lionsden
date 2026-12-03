@@ -847,14 +847,21 @@ async function hudBackground(x,W,H,o){const acc=o.acc||'#1df2a0',accA=o.accA||(a
   x.save();x.translate(58,H*.5);x.rotate(-Math.PI/2);x.textAlign='center';x.fillText(o.left||'',0,0);x.restore();
   x.save();x.translate(W-58,H*.5);x.rotate(Math.PI/2);x.textAlign='center';x.fillText(o.right||'LIONSDEN.SYS',0,0);x.restore();
   // branding compacto, como o cabeçalho da app
-  const logo=await tcLoadImg([NB+'logo.svg']);if(logo)x.drawImage(logo,80,92,64,64);
+  const logo=await tcLoadImg([NB+'logo.svg']);
+  if(o.compact){// cabeçalho numa linha só, para formatos mais baixos (1:1)
+    if(logo)x.drawImage(logo,80,58,40,40);
+    x.textAlign='left';x.fillStyle='#fff';x.font='900 24px Inter';x.fillText("LION'S DEN",132,86);
+    x.textAlign='right';x.font='700 16px ui-monospace,Menlo,monospace';x.fillStyle=acc;const t2=o.tag2||'';x.fillText(o.tag1||'',W-80-(t2?x.measureText(t2+'  ·  ').width:0),86);
+    if(t2){x.fillStyle='rgba(233,255,246,.55)';x.fillText('  ·  '+t2,W-80,86)}
+    x.fillStyle=accA(.3);x.fillRect(80,114,W-160,2);return}
+  if(logo)x.drawImage(logo,80,92,64,64);
   x.textAlign='left';x.fillStyle='#fff';x.font='900 34px Inter';x.fillText("LION'S DEN",160,124);
   x.fillStyle='rgba(233,255,246,.55)';x.font='700 18px Inter';x.fillText('1 9 0 6',162,150);
   x.textAlign='right';x.font='700 20px ui-monospace,Menlo,monospace';x.fillStyle=acc;x.fillText(o.tag1||'',W-80,118);x.fillStyle='rgba(233,255,246,.55)';x.fillText(o.tag2||'',W-80,146);
   x.fillStyle=accA(.35);x.fillRect(80,186,W-160,2);
 }
-async function hudLink(x,W,H,accA,ly=H-128){const link='lionsdenscp.web.app';x.font='800 30px Inter';const lw=x.measureText(link).width+96;
-  x.beginPath();x.roundRect?x.roundRect(W/2-lw/2,ly-48,lw,72,36):x.rect(W/2-lw/2,ly-48,lw,72);x.fillStyle='rgba(3,12,8,.85)';x.fill();x.lineWidth=2.5;x.strokeStyle=accA(.8);x.stroke();
+async function hudLink(x,W,H,accA,ly=H-128,sm=false){const link='lionsdenscp.web.app',fs=sm?20:30,bh=sm?44:72,pad=sm?56:96;x.font=`800 ${fs}px Inter`;const lw=x.measureText(link).width+pad,by=ly-fs*.36-bh/2;
+  x.beginPath();x.roundRect?x.roundRect(W/2-lw/2,by,lw,bh,bh/2):x.rect(W/2-lw/2,by,lw,bh);x.fillStyle='rgba(3,12,8,.85)';x.fill();x.lineWidth=2.5;x.strokeStyle=accA(.8);x.stroke();
   x.fillStyle='#e9fff6';x.textAlign='center';x.fillText(link,W/2,ly)}
 async function tcCanvas(p,side='front'){
   try{await Promise.all([document.fonts.load('900 120px Inter'),document.fonts.load('800 40px Inter')])}catch{}
@@ -1110,13 +1117,13 @@ async function exportXI(mode='share'){
   const [logo,...faces]=await Promise.all([img(NB+'logo.svg'),...players.map(p=>img(localPhoto(p)))]);
   // fundo hi-tech igual ao da Trading Card
   const accA=a=>`rgba(29,242,160,${a})`;
-  await hudBackground(x,W,H,{acc:'#1df2a0',accA,watermark:st.f,left:`SCP // O MEU ONZE // ${st.f}`,right:'LIONSDEN.SYS // ONZE 26/27',tag1:'O MEU ONZE',tag2:'ÉPOCA 26/27'});
+  await hudBackground(x,W,H,{acc:'#1df2a0',accA,watermark:st.f,left:`SCP // O MEU ONZE // ${st.f}`,right:'LIONSDEN.SYS // ONZE 26/27',tag1:'O MEU ONZE',tag2:'ÉPOCA 26/27',compact:SQ});
   // título
 if(!SQ){
   x.textAlign='left';x.fillStyle='#fff';x.font=`900 78px ${SANS}`;x.fillText('O MEU',80,300);x.fillStyle='#1df2a0';x.shadowColor='rgba(29,242,160,.55)';x.shadowBlur=30;x.fillText('ONZE',80+x.measureText('O MEU ').width,300);x.shadowBlur=0;
   x.font='700 26px ui-monospace,Menlo,monospace';x.fillStyle='rgba(233,255,246,.6)';x.fillText(`SPORTING CP // ${st.f}`,84,346);}
   // relvado em perspetiva
-  const top=SQ?214:430,bot=SQ?H-250:H-250,tw=SQ?.64:.72,P=(sx,sy)=>{const t=sy/100,y=top+(bot-top)*t,k=tw+(1-tw)*t,hw=(W-120)/2*k;return [W/2+(sx/100-.5)*2*hw,y,k]};
+  const top=SQ?150:430,bot=SQ?H-150:H-250,tw=SQ?.66:.72,P=(sx,sy)=>{const t=sy/100,y=top+(bot-top)*t,k=tw+(1-tw)*t,hw=(W-120)/2*k;return [W/2+(sx/100-.5)*2*hw,y,k]};
   const quad=(y0,y1,fill)=>{const [l0,a0]=P(0,y0),[r0]=P(100,y0),[l1,a1]=P(0,y1),[r1]=P(100,y1);x.beginPath();x.moveTo(l0,a0);x.lineTo(r0,a0);x.lineTo(r1,a1);x.lineTo(l1,a1);x.closePath();x.fillStyle=fill;x.fill()};
   x.save();x.shadowColor='rgba(29,242,160,.55)';x.shadowBlur=70;quad(0,100,'#0f442d');x.shadowBlur=30;x.shadowColor='rgba(29,242,160,.5)';quad(0,100,'#0f442d');x.restore();
   for(let i=0;i<10;i++)quad(i*10,(i+1)*10,i%2?'#0d3b27':'#0f442d');
@@ -1126,18 +1133,18 @@ if(!SQ){
   {const [cx,cy,k]=P(50,50);x.beginPath();x.ellipse(cx,cy,95*k,70*k,0,0,7);x.stroke()}
   // jogadores (de trás para a frente, para as fotos de baixo ficarem por cima)
   const order=fm.map((v,i)=>i).sort((a,b)=>fm[a][1]-fm[b][1]);
-  for(const i of order){const [sx,sy]=fm[i],p=players[i],[cx,cy,k]=P(sx,sy),R=(SQ?50:68)*(.86+.14*k);
+  for(const i of order){const [sx,sy]=fm[i],p=players[i],[cx,cy,k]=P(sx,sy),R=(SQ?44:68)*(.86+.14*k);
     x.save();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=24;x.shadowOffsetY=10;x.beginPath();x.arc(cx,cy,R+5,0,7);x.fillStyle=p?'#1df2a0':'rgba(255,255,255,.2)';x.fill();x.restore();
     x.save();x.beginPath();x.arc(cx,cy,R,0,7);x.clip();const rg=x.createRadialGradient(cx,cy-R*.3,R*.2,cx,cy,R);rg.addColorStop(0,'#1b5a3e');rg.addColorStop(1,'#0a2418');x.fillStyle=rg;x.fillRect(cx-R,cy-R,2*R,2*R);
     const f=faces[i];if(f){const s=2.05*R;x.drawImage(f,cx-s/2,cy-R*.92,s,s)}else if(p){x.fillStyle='#1df2a0';x.font=`900 ${R*.8}px ${SANS}`;x.textAlign='center';x.fillText(String(p.shirtNumber??''),cx,cy+R*.28)}x.restore();
     if(p){// número
-      const bx=cx+R*.72,by=cy+R*.62;x.beginPath();x.arc(bx,by,20,0,7);x.fillStyle='#04140d';x.fill();x.lineWidth=3;x.strokeStyle='#1df2a0';x.stroke();x.fillStyle='#1df2a0';x.font=`800 20px ${SANS}`;x.textAlign='center';x.fillText(String(p.shirtNumber??''),bx,by+7);
+      const bR=SQ?16:20,bx=cx+R*(SQ?.9:.72),by=cy+R*(SQ?.22:.62);x.beginPath();x.arc(bx,by,bR,0,7);x.fillStyle='#04140d';x.fill();x.lineWidth=3;x.strokeStyle='#1df2a0';x.stroke();x.fillStyle='#1df2a0';x.font=`800 ${SQ?16:20}px ${SANS}`;x.textAlign='center';x.fillText(String(p.shirtNumber??''),bx,by+(SQ?6:7));
       // nome
-      const nm=shortName(p.name).split(' ').pop().toUpperCase();x.font=`800 22px ${SANS}`;const tw2=x.measureText(nm).width+28,ny=cy+R+16;
-      x.fillStyle='rgba(3,12,8,.82)';x.beginPath();x.roundRect(cx-tw2/2,ny,tw2,36,18);x.fill();x.strokeStyle='rgba(29,242,160,.45)';x.lineWidth=2;x.stroke();
-      x.fillStyle='#fff';x.fillText(nm,cx,ny+25)}
+      const nm=shortName(p.name).split(' ').pop().toUpperCase();x.font=`800 ${SQ?18:22}px ${SANS}`;const ph=SQ?28:36,tw2=x.measureText(nm).width+(SQ?22:28),ny=SQ?cy+R-4:cy+R+16;
+      x.fillStyle='rgba(3,12,8,.82)';x.beginPath();x.roundRect(cx-tw2/2,ny,tw2,ph,ph/2);x.fill();x.strokeStyle='rgba(29,242,160,.45)';x.lineWidth=2;x.stroke();
+      x.fillStyle='#fff';x.fillText(nm,cx,ny+(SQ?20:25))}
     x.textAlign='left'}
-  await hudLink(x,W,H,accA,SQ?H-84:H-128);
+  await hudLink(x,W,H,accA,SQ?H-62:H-128,SQ);
   const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],SQ?'o-meu-onze-quadrado.png':'o-meu-onze.png',{type:'image/png'});
   const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if((mode==='share'||iOS)&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'O meu onze do Sporting'});return}catch(e){if(e&&e.name==='AbortError')return}}
