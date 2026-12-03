@@ -914,8 +914,11 @@ async function hudBackground(x,W,H,o){const acc=o.acc||'#1df2a0',accA=o.accA||(a
   // branding compacto, como o cabeçalho da app
   const logo=await tcLoadImg([NB+'logo.svg']);
   if(o.compact){// cabeçalho numa linha só (formato 1:1): marca e título à mesma escala
-    if(logo)x.drawImage(logo,80,52,46,46);
-    x.textAlign='left';x.fillStyle='#fff';x.font='900 38px Inter';x.fillText("LION'S DEN",138,89);
+    // marca como no cabeçalho da app (ícone 34px + LION'S DEN espaçado + 1906), à escala 1.6
+    if(logo){x.save();x.shadowColor=accA(.45);x.shadowBlur=18;x.drawImage(logo,80,50,54,54);x.restore()}
+    x.textAlign='left';const ls=x.letterSpacing!==undefined;
+    x.fillStyle='#fff';x.font='800 26px Inter';if(ls)x.letterSpacing='3.6px';x.fillText("LION'S DEN",150,78);
+    x.fillStyle='rgba(233,255,246,.55)';x.font='600 17px Inter';if(ls)x.letterSpacing='5.4px';x.fillText('1906',151,101);if(ls)x.letterSpacing='0px';
     // título: última palavra a verde (O MEU ONZE)
     const t=String(o.tag1||''),sp=t.lastIndexOf(' '),t1=sp>0?t.slice(0,sp+1):'',t2=sp>0?t.slice(sp+1):t;
     x.textAlign='left';x.font='900 38px Inter';const w1=x.measureText(t1).width,w2=x.measureText(t2).width,tx=W-80-w1-w2;
