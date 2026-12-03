@@ -61,13 +61,36 @@ def main():
     smap = squad_map()
     todo = []
     for sl, d in found().items():
-        fid = smap.get(sl) or next((v for k, v in smap.items() if k.endswith('-' + sl.split('-')[-1]) and k.split('-')[0] == sl.split('-')[0]), None)
+        fid = smap.get(sl) or next((v for k, v in smap.items() if k.endswith('-' + sl.split('-')[-1]) and (k.split('-')[0] == sl.split('-')[0] or '-' not in sl)), None)
         if not fid:
             print('sem correspondência no plantel:', sl); continue
         for kind in ('base', 'festejo'):
             url = d.get(kind)
             if url and (P.get(fid, {}).get(kind) != url or P.get(fid, {}).get('model') != MODEL or not os.path.exists(os.path.join(OUT, f'{fid}-{kind}.webp'))):
                 todo.append((fid, kind, url, d['season']))
+    # Jogadores do plantel ainda sem foto: tenta os nomes de ficheiro habituais diretamente no CDN
+    sq = json.load(open(os.path.join(ROOT, 'data', 'squad.json'), encoding='utf-8'))
+    season = max([r.get('season', '') for r in P.values()] + ['2026-27'])
+    for p in sq.get('squad') or []:
+        fid = str(p.get('fotmob_id') or '')
+        if not fid or (P.get(fid, {}).get('festejo') and P.get(fid, {}).get('model') == MODEL):
+            continue
+        sl = slug(p['name']); cands = [sl, sl.split('-')[-1]]
+        for c in dict.fromkeys(cands):
+            got = {}
+            for kind, suf in (('base', ''), ('festejo', '-festejo')):
+                u = f"https://lojaverde.sporting.pt/cdn/shop/files/{c}-sporting-{season}{suf}.jpg?width=1100"
+                try:
+                    r = requests.head(u, headers=UA, timeout=20, allow_redirects=True)
+                    if r.ok and 'image' in r.headers.get('content-type', ''):
+                        got[kind] = u
+                except Exception:
+                    pass
+            if got:
+                for kind, u in got.items():
+                    if P.get(fid, {}).get(kind) != u or P.get(fid, {}).get('model') != MODEL:
+                        todo.append((fid, kind, u, season))
+                break
     # Se as páginas não responderem, reprocessa a partir dos URLs já conhecidos (o CDN das imagens continua acessível)
     if not todo:
         for fid, rec in P.items():
