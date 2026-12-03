@@ -835,3 +835,7 @@ kbd{font-family:var(--f-m);font-size:10px;color:var(--mut);border:1px solid var(
 .panel::before{background:linear-gradient(140deg,rgba(29,242,160,.35),transparent 30%,transparent 70%,rgba(97,201,255,.18)),linear-gradient(var(--line),var(--line))}
 .st-hero{border-color:transparent}
 .st-hero::before{background:linear-gradient(140deg,rgba(29,242,160,.45),rgba(29,242,160,.28) 40%,rgba(29,242,160,.28))}
+/* painéis cujo ::before não é o anel: mantêm a borda normal */
+.hero.has-bg,.nm-hero,.ppv{border-color:var(--line2)!important;background-clip:border-box}
+/* o anel fica por cima das imagens a toda a largura (resumos, fotos), para nunca desaparecer */
+.panel::before{z-index:4}
