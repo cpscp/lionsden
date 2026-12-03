@@ -961,3 +961,5 @@ kbd{font-family:var(--f-m);font-size:10px;color:var(--mut);border:1px solid var(
 
 .tc-actions{margin:4px 0 0}
 .tc-actions+.tc-wrap{margin-top:6px}
+/* atualizações em segundo plano: sem animações de entrada (não pisca) */
+body.no-anim *,body.no-anim *::before,body.no-anim *::after{animation:none!important;transition:none!important}
