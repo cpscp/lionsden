@@ -822,10 +822,8 @@ async function tcDrawBack(x,p,cx,cy,cw){const d=tcData(p),pos=TC_POS[d.g]||d.g;
   x.save();rr(0,0,W2,H2,R);x.clip();x.fillStyle=tcGrainPattern(x);x.globalCompositeOperation='multiply';x.globalAlpha=.45;x.fillRect(0,0,W2,H2);x.restore();
   x.restore();
 }
-async function tcCanvas(p,side='front'){
-  try{await Promise.all([document.fonts.load('900 120px Inter'),document.fonts.load('800 40px Inter')])}catch{}
-  const d=tcData(p),W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
-  const acc=d.legend?'#e9c46a':d.holo?'#7df3ff':'#1df2a0',accA=a=>d.legend?`rgba(233,196,106,${a})`:d.holo?`rgba(125,243,255,${a})`:`rgba(29,242,160,${a})`;
+/* fundo hi-tech partilhado pelas exportações (Trading Card, onze…) */
+async function hudBackground(x,W,H,o){const acc=o.acc||'#1df2a0',accA=o.accA||(a=>`rgba(29,242,160,${a})`),d={ovr:o.watermark};
   // fundo hi-tech: base escura, grelha em perspetiva, feixes, brilhos e linhas de varrimento
   x.fillStyle='#020806';x.fillRect(0,0,W,H);
   let g1=x.createRadialGradient(W*.5,H*.46,40,W*.5,H*.46,W*.95);g1.addColorStop(0,accA(.22));g1.addColorStop(.5,'rgba(12,90,60,.18)');g1.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g1;x.fillRect(0,0,W,H);
@@ -846,24 +844,30 @@ async function tcCanvas(p,side='front'){
   // cantos HUD
   x.strokeStyle=accA(.75);x.lineWidth=4;[[40,40,1,1],[W-40,40,-1,1],[40,H-40,1,-1],[W-40,H-40,-1,-1]].forEach(([X,Y,a,b])=>{x.beginPath();x.moveTo(X,Y+b*70);x.lineTo(X,Y);x.lineTo(X+a*70,Y);x.stroke()});
   x.font='600 20px ui-monospace,Menlo,monospace';x.fillStyle=accA(.6);x.textAlign='left';
-  x.save();x.translate(58,H*.5);x.rotate(-Math.PI/2);x.textAlign='center';x.fillText(`SCP // ${TC_TIER(d)} // Nº ${String(p.shirtNumber??'').padStart(2,'0')} // OVR ${d.ovr??'—'}`,0,0);x.restore();
-  x.save();x.translate(W-58,H*.5);x.rotate(Math.PI/2);x.textAlign='center';x.fillText('LIONSDEN.SYS // TRADING CARD 26/27',0,0);x.restore();
+  x.save();x.translate(58,H*.5);x.rotate(-Math.PI/2);x.textAlign='center';x.fillText(o.left||'',0,0);x.restore();
+  x.save();x.translate(W-58,H*.5);x.rotate(Math.PI/2);x.textAlign='center';x.fillText(o.right||'LIONSDEN.SYS',0,0);x.restore();
   // branding compacto, como o cabeçalho da app
   const logo=await tcLoadImg([NB+'logo.svg']);if(logo)x.drawImage(logo,80,92,64,64);
   x.textAlign='left';x.fillStyle='#fff';x.font='900 34px Inter';x.fillText("LION'S DEN",160,124);
   x.fillStyle='rgba(233,255,246,.55)';x.font='700 18px Inter';x.fillText('1 9 0 6',162,150);
-  x.textAlign='right';x.font='700 20px ui-monospace,Menlo,monospace';x.fillStyle=acc;x.fillText('TRADING CARD',W-80,118);x.fillStyle='rgba(233,255,246,.55)';x.fillText('ÉPOCA 26/27',W-80,146);
+  x.textAlign='right';x.font='700 20px ui-monospace,Menlo,monospace';x.fillStyle=acc;x.fillText(o.tag1||'',W-80,118);x.fillStyle='rgba(233,255,246,.55)';x.fillText(o.tag2||'',W-80,146);
   x.fillStyle=accA(.35);x.fillRect(80,186,W-160,2);
+}
+async function hudLink(x,W,H,accA){const link='lionsdenscp.web.app',ly=H-128;x.font='800 30px Inter';const lw=x.measureText(link).width+96;
+  x.beginPath();x.roundRect?x.roundRect(W/2-lw/2,ly-48,lw,72,36):x.rect(W/2-lw/2,ly-48,lw,72);x.fillStyle='rgba(3,12,8,.85)';x.fill();x.lineWidth=2.5;x.strokeStyle=accA(.8);x.stroke();
+  x.fillStyle='#e9fff6';x.textAlign='center';x.fillText(link,W/2,ly)}
+async function tcCanvas(p,side='front'){
+  try{await Promise.all([document.fonts.load('900 120px Inter'),document.fonts.load('800 40px Inter')])}catch{}
+  const d=tcData(p),W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const acc=d.legend?'#e9c46a':d.holo?'#7df3ff':'#1df2a0',accA=a=>d.legend?`rgba(233,196,106,${a})`:d.holo?`rgba(125,243,255,${a})`:`rgba(29,242,160,${a})`;
+  await hudBackground(x,W,H,{acc,accA,watermark:d.ovr,left:`SCP // ${TC_TIER(d)} // Nº ${String(p.shirtNumber??'').padStart(2,'0')} // OVR ${d.ovr??'—'}`,right:'LIONSDEN.SYS // TRADING CARD 26/27',tag1:'TRADING CARD',tag2:'ÉPOCA 26/27'});
   // carta(s) com rotação dinâmica
   const put=async(fn,cx,cy,cw,rot)=>{const ch=cw*88/63;x.save();x.translate(cx+cw/2,cy+ch/2);x.rotate(rot);x.shadowColor=accA(.35);x.shadowBlur=90;await fn(x,p,-cw/2,-ch/2,cw);x.restore()};
   if(side==='both'){
     await put(tcDrawBack,W*.36,290,640,.12);
     await put(tcDrawFront,W*.02,610,690,-.08);
   }else{const cw=820,ch=cw*88/63;await put(side==='back'?tcDrawBack:tcDrawFront,(W-cw)/2,(H-ch)/2+40,cw,side==='back'?.025:-.025)}
-  // link da app
-  const link='lionsdenscp.web.app',ly=H-128;x.font='800 30px Inter';const lw=x.measureText(link).width+96;
-  x.beginPath();x.roundRect?x.roundRect(W/2-lw/2,ly-48,lw,72,36):x.rect(W/2-lw/2,ly-48,lw,72);x.fillStyle='rgba(3,12,8,.85)';x.fill();x.lineWidth=2.5;x.strokeStyle=accA(.8);x.stroke();
-  x.fillStyle='#e9fff6';x.textAlign='center';x.fillText(link,W/2,ly);
+  await hudLink(x,W,H,accA);
   return cv;
 }
 let TC_SIDE='front';
@@ -1095,24 +1099,21 @@ function pickXI(i){
 function setXI(i,fid){const st=LS.get('xi',{f:'4-3-3',p:[]});st.p=st.p.map(x=>x===fid?null:x);st.p[i]=fid;LS.set('xi',st);closeSheet();vibrate(15);render()}
 async function exportXI(mode='share'){
   toast('<b>A preparar a imagem…</b>','',1200);
-  const st=LS.get('xi',{f:'4-3-3',p:[]}),fm=FORMS[st.f];const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const st=LS.get('xi',{f:'4-3-3',p:[]}),fm=FORMS[st.f];const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   const SANS='Inter, system-ui, sans-serif';
   try{await Promise.all([document.fonts.load('900 80px Inter'),document.fonts.load('700 26px Inter')])}catch{}
   const img=src=>new Promise(r=>{if(!src)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
   const localPhoto=p=>{const h=D['player-photos']?.players?.[String(p?.fotmob_id)];return h?`${NB}../assets/players-hd/${p.fotmob_id}.webp?v=${h.v}`:null};
   const players=fm.map((_,i)=>IDX.pByFid[st.p[i]]||null);
   const [logo,...faces]=await Promise.all([img(NB+'logo.svg'),...players.map(p=>img(localPhoto(p)))]);
-  // fundo no estilo da app: preto esverdeado com auras suaves (como o fundo animado)
-  x.fillStyle='#030907';x.fillRect(0,0,W,H);
-  const blob2=(cx,cy,r,col,a)=>{const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,col.replace('A',a));g.addColorStop(.65,col.replace('A',0));x.fillStyle=g;x.fillRect(0,0,W,H)};
-  {const g=x.createRadialGradient(W/2,-H*.1,0,W/2,-H*.1,H*.75);g.addColorStop(0,'#0b2a1e');g.addColorStop(1,'rgba(3,9,7,0)');x.fillStyle=g;x.fillRect(0,0,W,H)}
-  blob2(-W*.1,-H*.05,W*.75,'rgba(15,122,80,A)',.55);blob2(W*1.1,H*.35,W*.6,'rgba(10,95,106,A)',.45);blob2(W*.5,H*1.05,W*.75,'rgba(18,61,44,A)',.7);
-  // cabeçalho
-  x.textAlign='left';x.fillStyle='#fff';x.font=`900 84px ${SANS}`;x.fillText('O MEU',60,128);x.fillStyle='#1df2a0';x.shadowColor='rgba(29,242,160,.55)';x.shadowBlur=30;x.fillText('ONZE',60+x.measureText('O MEU ').width,128);x.shadowBlur=0;
-  x.fillStyle='rgba(255,255,255,.7)';x.font=`600 28px ${SANS}`;x.fillText(`Sporting CP  ·  ${st.f}`,62,176);
-  if(logo){x.drawImage(logo,W-60-96,62,96,96)}
+  // fundo hi-tech igual ao da Trading Card
+  const accA=a=>`rgba(29,242,160,${a})`;
+  await hudBackground(x,W,H,{acc:'#1df2a0',accA,watermark:st.f,left:`SCP // O MEU ONZE // ${st.f}`,right:'LIONSDEN.SYS // ONZE 26/27',tag1:'O MEU ONZE',tag2:'ÉPOCA 26/27'});
+  // título
+  x.textAlign='left';x.fillStyle='#fff';x.font=`900 78px ${SANS}`;x.fillText('O MEU',80,300);x.fillStyle='#1df2a0';x.shadowColor='rgba(29,242,160,.55)';x.shadowBlur=30;x.fillText('ONZE',80+x.measureText('O MEU ').width,300);x.shadowBlur=0;
+  x.font='700 26px ui-monospace,Menlo,monospace';x.fillStyle='rgba(233,255,246,.6)';x.fillText(`SPORTING CP // ${st.f}`,84,346);
   // relvado em perspetiva
-  const top=230,bot=H-110,tw=.72,P=(sx,sy)=>{const t=sy/100,y=top+(bot-top)*t,k=tw+(1-tw)*t,hw=(W-120)/2*k;return [W/2+(sx/100-.5)*2*hw,y,k]};
+  const top=430,bot=H-250,tw=.72,P=(sx,sy)=>{const t=sy/100,y=top+(bot-top)*t,k=tw+(1-tw)*t,hw=(W-120)/2*k;return [W/2+(sx/100-.5)*2*hw,y,k]};
   const quad=(y0,y1,fill)=>{const [l0,a0]=P(0,y0),[r0]=P(100,y0),[l1,a1]=P(0,y1),[r1]=P(100,y1);x.beginPath();x.moveTo(l0,a0);x.lineTo(r0,a0);x.lineTo(r1,a1);x.lineTo(l1,a1);x.closePath();x.fillStyle=fill;x.fill()};
   x.save();x.shadowColor='rgba(29,242,160,.55)';x.shadowBlur=70;quad(0,100,'#0f442d');x.shadowBlur=30;x.shadowColor='rgba(29,242,160,.5)';quad(0,100,'#0f442d');x.restore();
   for(let i=0;i<10;i++)quad(i*10,(i+1)*10,i%2?'#0d3b27':'#0f442d');
@@ -1122,7 +1123,7 @@ async function exportXI(mode='share'){
   {const [cx,cy,k]=P(50,50);x.beginPath();x.ellipse(cx,cy,95*k,70*k,0,0,7);x.stroke()}
   // jogadores (de trás para a frente, para as fotos de baixo ficarem por cima)
   const order=fm.map((v,i)=>i).sort((a,b)=>fm[a][1]-fm[b][1]);
-  for(const i of order){const [sx,sy]=fm[i],p=players[i],[cx,cy,k]=P(sx,sy),R=58*(.86+.14*k);
+  for(const i of order){const [sx,sy]=fm[i],p=players[i],[cx,cy,k]=P(sx,sy),R=68*(.86+.14*k);
     x.save();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=24;x.shadowOffsetY=10;x.beginPath();x.arc(cx,cy,R+5,0,7);x.fillStyle=p?'#1df2a0':'rgba(255,255,255,.2)';x.fill();x.restore();
     x.save();x.beginPath();x.arc(cx,cy,R,0,7);x.clip();const rg=x.createRadialGradient(cx,cy-R*.3,R*.2,cx,cy,R);rg.addColorStop(0,'#1b5a3e');rg.addColorStop(1,'#0a2418');x.fillStyle=rg;x.fillRect(cx-R,cy-R,2*R,2*R);
     const f=faces[i];if(f){const s=2.05*R;x.drawImage(f,cx-s/2,cy-R*.92,s,s)}else if(p){x.fillStyle='#1df2a0';x.font=`900 ${R*.8}px ${SANS}`;x.textAlign='center';x.fillText(String(p.shirtNumber??''),cx,cy+R*.28)}x.restore();
@@ -1133,8 +1134,7 @@ async function exportXI(mode='share'){
       x.fillStyle='rgba(3,12,8,.82)';x.beginPath();x.roundRect(cx-tw2/2,ny,tw2,36,18);x.fill();x.strokeStyle='rgba(29,242,160,.45)';x.lineWidth=2;x.stroke();
       x.fillStyle='#fff';x.fillText(nm,cx,ny+25)}
     x.textAlign='left'}
-  // rodapé
-  x.fillStyle='rgba(255,255,255,.55)';x.font=`600 24px ${SANS}`;x.textAlign='left';x.fillText("Lion's Den",60,H-46);x.textAlign='right';x.fillText('lionsdenscp.web.app',W-60,H-46);x.textAlign='left';
+  await hudLink(x,W,H,accA);
   const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],'o-meu-onze.png',{type:'image/png'});
   const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if((mode==='share'||iOS)&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'O meu onze do Sporting'});return}catch(e){if(e&&e.name==='AbortError')return}}
