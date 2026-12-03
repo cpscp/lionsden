@@ -1228,26 +1228,33 @@ if(!SQ){
   x.textAlign='left';x.fillStyle='#fff';x.font=`900 78px ${SANS}`;x.fillText('O MEU',80,300);x.fillStyle='#1df2a0';x.shadowColor='rgba(29,242,160,.55)';x.shadowBlur=30;x.fillText('ONZE',80+x.measureText('O MEU ').width,300);x.shadowBlur=0;
   x.font='700 26px ui-monospace,Menlo,monospace';x.fillStyle='rgba(233,255,246,.6)';x.fillText(`SPORTING CP // ${st.f}`,84,346);}
   // relvado em perspetiva
-  const top=SQ?150:430,bot=SQ?H-150:H-250,tw=SQ?.66:.72,P=(sx,sy)=>{const t=sy/100,y=top+(bot-top)*t,k=tw+(1-tw)*t,hw=(W-120)/2*k;return [W/2+(sx/100-.5)*2*hw,y,k]};
+  const top=SQ?132:430,bot=SQ?H-104:H-250,tw=SQ?1:.72,P=(sx,sy)=>{const t=sy/100,y=top+(bot-top)*t,k=tw+(1-tw)*t,hw=(W-(SQ?140:120))/2*k;return [W/2+(sx/100-.5)*2*hw,y,k]};
   const quad=(y0,y1,fill)=>{const [l0,a0]=P(0,y0),[r0]=P(100,y0),[l1,a1]=P(0,y1),[r1]=P(100,y1);x.beginPath();x.moveTo(l0,a0);x.lineTo(r0,a0);x.lineTo(r1,a1);x.lineTo(l1,a1);x.closePath();x.fillStyle=fill;x.fill()};
   x.save();x.shadowColor='rgba(29,242,160,.55)';x.shadowBlur=70;quad(0,100,'#0f442d');x.shadowBlur=30;x.shadowColor='rgba(29,242,160,.5)';quad(0,100,'#0f442d');x.restore();
   for(let i=0;i<10;i++)quad(i*10,(i+1)*10,i%2?'#0d3b27':'#0f442d');
   const vg=x.createLinearGradient(0,top,0,bot);vg.addColorStop(0,'rgba(2,8,6,.55)');vg.addColorStop(.35,'rgba(2,8,6,0)');vg.addColorStop(1,'rgba(2,8,6,.35)');quad(0,100,vg);
   x.strokeStyle='rgba(255,255,255,.3)';x.lineWidth=3;const line=pts=>{x.beginPath();pts.forEach(([a,b],i)=>{const [X,Y]=P(a,b);i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke()};
   x.save();x.strokeStyle='rgba(29,242,160,.85)';x.lineWidth=4;x.shadowColor='#1df2a0';x.shadowBlur=18;line([[0,0],[100,0],[100,100],[0,100],[0,0]]);x.restore();line([[0,50],[100,50]]);line([[30,100],[30,84],[70,84],[70,100]]);line([[30,0],[30,16],[70,16],[70,0]]);
-  {const [cx,cy,k]=P(50,50);x.beginPath();x.ellipse(cx,cy,95*k,70*k,0,0,7);x.stroke()}
+  {const [cx,cy,k]=P(50,50);x.beginPath();SQ?x.arc(cx,cy,92,0,7):x.ellipse(cx,cy,95*k,70*k,0,0,7);x.stroke()}
   // jogadores (de trás para a frente, para as fotos de baixo ficarem por cima)
   const order=fm.map((v,i)=>i).sort((a,b)=>fm[a][1]-fm[b][1]);
-  for(const i of order){const [sx,sy]=fm[i],p=players[i],[cx,cy,k]=P(sx,sy),R=(SQ?44:68)*(.86+.14*k);
+  // quadrado: agrupa os jogadores por linha (defesa, meio, ataque…) e distribui as linhas por igual na altura
+  const RS=SQ?(st.f==='4-2-3-1'?54:58):0,PH=SQ?38:36;let POS=null;
+  if(SQ){const ys=[...new Set(fm.map(v=>v[1]))].sort((a,b)=>a-b),rows=[];ys.forEach(y=>{const r=rows[rows.length-1];if(r&&y-r[r.length-1]<=7)r.push(y);else rows.push([y])});
+    const rowOf=y=>rows.findIndex(r=>r.includes(y)),n=rows.length,y0=top+RS+14,y1=bot-RS-PH+6,gap=n>1?(y1-y0)/(n-1):0;
+    POS=fm.map(([sx,sy])=>{const ri=rowOf(sy),r=rows[ri],mean=r.reduce((a,b)=>a+b,0)/r.length;return [70+(W-140)*(.06+.88*sx/100),y0+gap*ri+(sy-mean)*3,1]})}
+  for(const i of order){const [sx,sy]=fm[i],p=players[i],[cx,cy,k]=SQ?POS[i]:P(sx,sy),R=SQ?RS:68*(.86+.14*k);
     x.save();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=24;x.shadowOffsetY=10;x.beginPath();x.arc(cx,cy,R+5,0,7);x.fillStyle=p?'#1df2a0':'rgba(255,255,255,.2)';x.fill();x.restore();
     x.save();x.beginPath();x.arc(cx,cy,R,0,7);x.clip();const rg=x.createRadialGradient(cx,cy-R*.3,R*.2,cx,cy,R);rg.addColorStop(0,'#1b5a3e');rg.addColorStop(1,'#0a2418');x.fillStyle=rg;x.fillRect(cx-R,cy-R,2*R,2*R);
     const f=faces[i];if(f){const s=2.05*R;x.drawImage(f,cx-s/2,cy-R*.92,s,s)}else if(p){x.fillStyle='#1df2a0';x.font=`900 ${R*.8}px ${SANS}`;x.textAlign='center';x.fillText(String(p.shirtNumber??''),cx,cy+R*.28)}x.restore();
     if(p){// número
-      const bR=SQ?16:20,bx=cx+R*(SQ?.9:.72),by=cy+R*(SQ?.22:.62);x.beginPath();x.arc(bx,by,bR,0,7);x.fillStyle='#04140d';x.fill();x.lineWidth=3;x.strokeStyle='#1df2a0';x.stroke();x.fillStyle='#1df2a0';x.font=`800 ${SQ?16:20}px ${SANS}`;x.textAlign='center';x.fillText(String(p.shirtNumber??''),bx,by+(SQ?6:7));
+      const bR=SQ?22:20,bx=cx+R*(SQ?.78:.72),by=cy-R*(SQ?.66:-.62);x.beginPath();x.arc(bx,by,bR,0,7);x.fillStyle='#04140d';x.fill();x.lineWidth=3;x.strokeStyle='#1df2a0';x.stroke();x.fillStyle='#1df2a0';x.font=`800 ${SQ?22:20}px ${SANS}`;x.textAlign='center';x.fillText(String(p.shirtNumber??''),bx,by+(SQ?8:7));
       // nome
-      const nm=shortName(p.name).split(' ').pop().toUpperCase();x.font=`800 ${SQ?18:22}px ${SANS}`;const ph=SQ?28:36,tw2=x.measureText(nm).width+(SQ?22:28),ny=SQ?cy+R-4:cy+R+16;
+      const nm=kitName(p.name);let fs=SQ?26:22;
+      if(SQ){const near=POS.filter((q,j)=>j!==i&&Math.abs(q[1]-cy)<R*1.2).map(q=>Math.abs(q[0]-cx));const room=(near.length?Math.min(...near):W)-14;x.font=`800 ${fs}px ${SANS}`;while(fs>17&&x.measureText(nm).width+26>room){fs--;x.font=`800 ${fs}px ${SANS}`}}
+      x.font=`800 ${fs}px ${SANS}`;const ph=SQ?PH:36,tw2=x.measureText(nm).width+(SQ?26:28),ny=SQ?cy+R-6:cy+R+16;
       x.fillStyle='rgba(3,12,8,.82)';x.beginPath();x.roundRect(cx-tw2/2,ny,tw2,ph,ph/2);x.fill();x.strokeStyle='rgba(29,242,160,.45)';x.lineWidth=2;x.stroke();
-      x.fillStyle='#fff';x.fillText(nm,cx,ny+(SQ?20:25))}
+      x.fillStyle='#fff';x.fillText(nm,cx,ny+(SQ?ph/2+fs*.36:25))}
     x.textAlign='left'}
   await hudLink(x,W,H,accA,SQ?H-62:H-128,SQ);
   const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],SQ?'o-meu-onze-quadrado.png':'o-meu-onze.png',{type:'image/png'});
