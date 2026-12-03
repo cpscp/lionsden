@@ -7,7 +7,7 @@ jobs:
     steps:
       - run: npm i -g lighthouse@12 >/dev/null 2>&1
       - run: |
-          for u in https://lionsdenscp.web.app/ https://lionsdenscp.web.app/plantel/luis-suarez/; do
+          for u in https://lionsdenscp.web.app/ https://lionsdenscp.web.app/jogos/fc-porto-vs-sporting-cp-2026-11-29/ https://lionsdenscp.web.app/en/; do
             n=$(echo $u | md5sum | cut -c1-6)
             lighthouse $u --quiet --chrome-flags="--headless=new --no-sandbox" --only-categories=performance,seo,accessibility,best-practices --output=json --output-path=lh-$n.json >/dev/null 2>&1 || true
             python3 - lh-$n.json <<'PY'
