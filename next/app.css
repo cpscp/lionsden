@@ -944,3 +944,13 @@ kbd{font-family:var(--f-m);font-size:10px;color:var(--mut);border:1px solid var(
 
 /* o 3D da carta fica confinado à sua caixa: nunca tapa os botões por baixo (bug de composição em Android/iOS) */
 .tc-wrap{contain:layout paint;padding:40px 24px 24px;margin:-6px -24px 0;overflow:hidden}
+/* destaques do plantel: foto de celebração recortada (Loja Verde) sobre um brilho verde */
+.star{background:radial-gradient(120% 75% at 50% 38%,rgba(29,242,160,.38),rgba(12,106,69,.35) 38%,rgba(4,20,13,.9) 72%),#04140d}
+.star::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:repeating-conic-gradient(from 0deg at 50% 40%,rgba(191,255,230,.05) 0 6deg,transparent 6deg 12deg);z-index:0}
+.star img.cut{inset:auto 0 0 50%;translate:-50% 0;width:auto;height:96%;max-width:none;object-fit:contain;object-position:50% 100%;z-index:1;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+.star .sc{z-index:2;padding:46px 10px 10px;background:linear-gradient(to top,rgba(3,12,8,.96) 0%,rgba(3,12,8,.78) 32%,rgba(3,12,8,.35) 62%,rgba(3,12,8,0) 100%)}
+.star .sc{background:linear-gradient(to top,rgba(3,12,8,.97) 0%,rgba(3,12,8,.88) 34%,rgba(3,12,8,.5) 62%,rgba(3,12,8,0) 100%)}
+.star .sc .kick{color:#9ff5cf!important;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.star .sc b,.star .sc em{text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.star img.cut{height:92%}
+.star .sc .kick{letter-spacing:.03em!important;font-size:8px!important}
