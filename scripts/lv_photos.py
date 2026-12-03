@@ -1,0 +1,102 @@
+"""Fotos oficiais dos jogadores da Loja Verde (lojaverde.sporting.pt → "Compra por jogador").
+
+Cada jogador tem uma foto base e uma foto 'festejo' (em ação/pose) da época atual, com o nome
+<slug>-sporting-AAAA-AA[-festejo].jpg. O fundo é removido (rembg) para a Trading Card.
+Saída: assets/players-lv/<fotmob_id>-{base,festejo}.webp e data/player-lv.json.
+Modo --check: só indica se há fotos novas (sem rembg)."""
+import io, json, os, re, sys, time, unicodedata
+import requests
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, 'assets', 'players-lv')
+MAN = os.path.join(ROOT, 'data', 'player-lv.json')
+UA = {"User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/130 Mobile Safari/537.36"}
+PAGES = ["https://lojaverde.sporting.pt/", "https://lojaverde.sporting.pt/collections/shop-by-player-list"]
+RX = re.compile(r'cdn/shop/files/([a-z0-9-]+?)-sporting-(\d{4}-\d{2})(-festejo)?\.(jpg|jpeg|png|webp)\?v=(\d+)', re.I)
+
+
+def slug(s):
+    s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
+
+
+def found():
+    out = {}
+    for u in PAGES:
+        try:
+            h = requests.get(u, headers=UA, timeout=40).text
+        except Exception as e:
+            print('aviso', u, e); continue
+        for sl, season, fest, ext, v in RX.findall(h):
+            k = out.setdefault(sl, {'season': season})
+            if season > k['season']:
+                out[sl] = k = {'season': season}
+            if season == k['season']:
+                k['festejo' if fest else 'base'] = f"https://lojaverde.sporting.pt/cdn/shop/files/{sl}-sporting-{season}{fest}.{ext}?v={v}&width=1100"
+    return out
+
+
+def squad_map():
+    sq = json.load(open(os.path.join(ROOT, 'data', 'squad.json'), encoding='utf-8'))
+    m = {}
+    for p in sq.get('squad') or []:
+        if not p.get('fotmob_id'):
+            continue
+        s = slug(p['name']); parts = s.split('-')
+        for k in {s, parts[0] + '-' + parts[-1]}:
+            m[k] = str(p['fotmob_id'])
+    return m
+
+
+def main():
+    check = '--check' in sys.argv
+    try:
+        man = json.load(open(MAN, encoding='utf-8'))
+    except Exception:
+        man = {"players": {}}
+    P = man.setdefault('players', {})
+    smap = squad_map()
+    todo = []
+    for sl, d in found().items():
+        fid = smap.get(sl) or next((v for k, v in smap.items() if k.endswith('-' + sl.split('-')[-1]) and k.split('-')[0] == sl.split('-')[0]), None)
+        if not fid:
+            print('sem correspondência no plantel:', sl); continue
+        for kind in ('base', 'festejo'):
+            url = d.get(kind)
+            if url and (P.get(fid, {}).get(kind) != url or not os.path.exists(os.path.join(OUT, f'{fid}-{kind}.webp'))):
+                todo.append((fid, kind, url, d['season']))
+    print('Loja Verde: fotos por processar:', len(todo))
+    if check:
+        with open(os.environ.get('GITHUB_OUTPUT', os.devnull), 'a') as fh:
+            fh.write(f"lv={'true' if todo else 'false'}\n")
+        return
+    if not todo:
+        return
+    from PIL import Image
+    from rembg import remove, new_session
+    sess = new_session('isnet-general-use')
+    os.makedirs(OUT, exist_ok=True)
+    for fid, kind, url, season in todo:
+        try:
+            r = requests.get(url, headers=UA, timeout=60); r.raise_for_status()
+            im = Image.open(io.BytesIO(r.content)).convert('RGB')
+            cut = remove(im, session=sess, post_process_mask=True)
+            bb = cut.getbbox()
+            if bb:
+                cut = cut.crop(bb)
+            if cut.height > 1200:
+                cut = cut.resize((round(cut.width * 1200 / cut.height), 1200), Image.LANCZOS)
+            cut.save(os.path.join(OUT, f'{fid}-{kind}.webp'), 'WEBP', quality=88, method=6)
+            P.setdefault(fid, {})[kind] = url
+            P[fid]['season'] = season
+            P[fid]['v'] = str(int(time.time()))[-7:]
+            print(fid, kind, 'ok')
+        except Exception as e:
+            print('erro', fid, kind, e)
+    man['updated'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+    man['source'] = 'Loja Verde (lojaverde.sporting.pt) — fotos oficiais por jogador, fundo removido'
+    json.dump(man, open(MAN, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+
+if __name__ == '__main__':
+    main()

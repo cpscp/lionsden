@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/hd_photos.py', '.github/workflows/player-photos.yml']
+    paths: ['scripts/hd_photos.py', 'scripts/lv_photos.py', '.github/workflows/player-photos.yml']
 
 permissions:
   contents: write
@@ -40,4 +40,16 @@ jobs:
           git add assets/players-hd assets/portraits-hd data/player-photos.json
           git diff --cached --quiet && exit 0
           git commit -m "Fotos HD do plantel"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push origin HEAD:main && break; sleep 10; done
+      - id: lv
+        run: python scripts/lv_photos.py --check
+      - if: steps.lv.outputs.lv == 'true'
+        run: |
+          pip install -q "rembg[cpu]" pillow
+          python scripts/lv_photos.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/players-lv data/player-lv.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Fotos da Loja Verde (Trading Card)"
           for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push origin HEAD:main && break; sleep 10; done
