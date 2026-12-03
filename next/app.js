@@ -698,7 +698,7 @@ const TC_POS={GR:'GR',DEF:'DEF',MED:'MED',AV:'AV'};
 function tcCardHTML(p){const d=tcData(p),pos=TC_POS[d.g]||d.g;
   const kind=d.legend?'tc-legend':d.holo?'tc-holo':'tc-base',nm=String(shortName(p.name)||'').trim().split(/\s+/),last=nm.length>1?nm.slice(1).join(' '):nm[0],first=nm.length>1?nm[0]:'';
   const top3=d.attrs.filter(x=>x.v!=null).sort((x,y)=>y.v-x.v).slice(0,3);
-  return `<div class="tc-wrap"><div class="tc ${kind} in" id="tcCard" onanimationend="this.classList.remove('in')" onclick="tcFlip(this)" onpointermove="tcTilt(event,this)" onpointerleave="tcReset(this)">
+  return `<div class="tc-wrap"><div class="tc ${kind} in" id="tcCard" onanimationend="this.classList.remove('in');tcNudge()" onclick="tcFlip(this)" onpointermove="tcTilt(event,this)" onpointerleave="tcReset(this)">
    <div class="tc-face tc-front">
     <div class="tc-stock"></div>
     <div class="tc-win"><div class="tc-hoops"></div><div class="tc-burst"></div><div class="tc-dots"></div><div class="tc-hud"><i></i><i></i><i></i><i></i></div>
@@ -723,6 +723,7 @@ function tcCardHTML(p){const d=tcData(p),pos=TC_POS[d.g]||d.g;
    </div>
   </div></div><div class="mut" style="text-align:center;font-size:11.5px;margin-top:10px">Inclina o telemóvel ou arrasta · toca para virar</div>`;
 }
+function tcNudge(){const a=document.querySelector('.tc-actions');if(!a)return;a.style.opacity='.999';requestAnimationFrame(()=>{a.style.opacity=''})}
 function tcFlip(el){el.classList.toggle('flip');vibrate(12)}
 function tcSet(el,x,y){el.style.setProperty('--rx',((.5-y)*16).toFixed(2)+'deg');el.style.setProperty('--ry',((x-.5)*20).toFixed(2)+'deg');el.style.setProperty('--mx',(x*100).toFixed(1)+'%');el.style.setProperty('--my',(y*100).toFixed(1)+'%');el.style.setProperty('--px',((x-.5)*2).toFixed(3));el.style.setProperty('--py',((y-.5)*2).toFixed(3))}
 function tcTilt(e,el){const r=el.getBoundingClientRect();tcSet(el,Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)))}
@@ -733,9 +734,9 @@ window.addEventListener('deviceorientation',e=>{if(e.gamma==null)return;TC_G=e;i
   const x=Math.round(Math.min(1,Math.max(0,.5+TC_G.gamma/50))*40)/40,y=Math.round(Math.min(1,Math.max(0,.5+((TC_G.beta||45)-45)/50))*40)/40;
   if(el._gx===x&&el._gy===y)return;el._gx=x;el._gy=y;tcSet(el,x,y)})},{passive:true});
 function tcBlock(p){const d=tcData(p);
-  return `<div class="tc-actions"><div class="seg tc-side">${[['front','Frente'],['back','Verso'],['both','Ambas']].map(([k,l])=>`<button class="${TC_SIDE===k?'on':''}" onclick="TC_SIDE='${k}';this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">${l}</button>`).join('')}</div>
+  return `${tcCardHTML(p)}
+  <div class="tc-actions"><div class="seg tc-side">${[['front','Frente'],['back','Verso'],['both','Ambas']].map(([k,l])=>`<button class="${TC_SIDE===k?'on':''}" onclick="TC_SIDE='${k}';this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">${l}</button>`).join('')}</div>
   <div class="grid2" style="margin-top:10px"><button class="btn" onclick="tcExport('${p.fotmob_id}','share')">${fi('arrow-up-right-from-square')} Partilhar</button><button class="btn ghost" onclick="tcExport('${p.fotmob_id}','save')">${fi('camera')} Guardar imagem</button></div></div>
-  ${tcCardHTML(p)}
   <div class="panel pad sec" style="margin-top:14px"><div class="kick" style="margin-bottom:8px">Como é calculado</div>
    <div class="mut" style="font-size:12.5px;line-height:1.6"><b>Overall ${d.ovr??'—'}</b>: ${d.ea?`base ${esc(D['ea-ratings'].game||'EA SPORTS FC')} (${d.ea.ovr})${d.form?` ${d.form>0?'+':''}${d.form} pelo momento`:' — momento neutro'}`:'sem rating EA — calculado só pelo rendimento'}. O momento vem da nota média FotMob desta época${d.a?.rating?` (${fmt1(d.a.rating,2)} em ${d.a.ratedMatches} jogos)`:''}, ponderada pelos minutos, e faz o Overall subir ou descer até 4 pontos<br>
    <b>Atributos</b>: ${d.ea?`os do cartão ${esc(D['ea-ratings'].game||'EA SPORTS FC')} (${d.attrs.map(x=>x.l.toLowerCase()).join(', ')})`:`posição relativa no plantel em métricas reais por 90 minutos (${d.attrs.map(x=>x.l.toLowerCase()).join(', ')}), entre jogadores com pelo menos 270 minutos`}.<br>

@@ -959,7 +959,9 @@ kbd{font-family:var(--f-m);font-size:10px;color:var(--mut);border:1px solid var(
 .star::after{display:none}
 .star img.cut{inset:5% auto auto 50%;height:140%;filter:drop-shadow(0 0 12px rgba(29,242,160,.32)) drop-shadow(0 6px 12px rgba(0,0,0,.45))}
 
-.tc-actions{margin:4px 0 0}
-.tc-actions+.tc-wrap{margin-top:6px}
 /* atualizações em segundo plano: sem animações de entrada (não pisca) */
 body.no-anim *,body.no-anim *::before,body.no-anim *::after{animation:none!important;transition:none!important}
+
+/* botões por baixo da carta: a carta fica numa camada própria e fechada; os botões noutra, por cima */
+.tc-wrap{transform:translateZ(0);isolation:isolate;z-index:0}
+.tc-actions{position:relative;z-index:3;will-change:transform;transform:translateZ(0);margin-top:10px}
