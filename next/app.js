@@ -913,11 +913,14 @@ async function hudBackground(x,W,H,o){const acc=o.acc||'#1df2a0',accA=o.accA||(a
   x.save();x.translate(W-58,H*.5);x.rotate(Math.PI/2);x.textAlign='center';x.fillText(o.right||'LIONSDEN.SYS',0,0);x.restore();
   // branding compacto, como o cabeçalho da app
   const logo=await tcLoadImg([NB+'logo.svg']);
-  if(o.compact){// cabeçalho numa linha só (formato 1:1): marca discreta à esquerda, título em destaque à direita
-    if(logo)x.drawImage(logo,80,62,30,30);
-    x.textAlign='left';x.fillStyle='rgba(255,255,255,.85)';x.font='900 18px Inter';x.fillText("LION'S DEN",120,84);
-    x.textAlign='right';x.font='900 40px Inter';x.fillStyle=acc;x.shadowColor=accA(.6);x.shadowBlur=24;x.fillText(o.tag1||'',W-80,92);x.shadowBlur=0;
-    const tw=x.measureText(o.tag1||'').width;if(o.tag2){x.font='700 15px ui-monospace,Menlo,monospace';x.fillStyle='rgba(233,255,246,.55)';x.fillText(o.tag2,W-80-tw-20,90)}
+  if(o.compact){// cabeçalho numa linha só (formato 1:1): marca e título à mesma escala
+    if(logo)x.drawImage(logo,80,52,46,46);
+    x.textAlign='left';x.fillStyle='#fff';x.font='900 38px Inter';x.fillText("LION'S DEN",138,89);
+    // título: última palavra a verde (O MEU ONZE)
+    const t=String(o.tag1||''),sp=t.lastIndexOf(' '),t1=sp>0?t.slice(0,sp+1):'',t2=sp>0?t.slice(sp+1):t;
+    x.textAlign='left';x.font='900 38px Inter';const w1=x.measureText(t1).width,w2=x.measureText(t2).width,tx=W-80-w1-w2;
+    x.fillStyle='#fff';x.fillText(t1,tx,89);x.fillStyle=acc;x.shadowColor=accA(.6);x.shadowBlur=24;x.fillText(t2,tx+w1,89);x.shadowBlur=0;
+    if(o.tag2){x.textAlign='right';x.font='700 15px ui-monospace,Menlo,monospace';x.fillStyle='rgba(233,255,246,.55)';x.fillText(o.tag2,tx-20,87)}
     x.fillStyle=accA(.3);x.fillRect(80,110,W-160,2);return}
   if(logo)x.drawImage(logo,80,92,64,64);
   x.textAlign='left';x.fillStyle='#fff';x.font='900 34px Inter';x.fillText("LION'S DEN",160,124);
