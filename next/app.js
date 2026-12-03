@@ -261,7 +261,7 @@ $('#menuBtn')?.addEventListener('click',()=>openSheet(`<div class="kick" style="
  <a href="#/estadio">${MENU_IC.st}Estádio</a><a href="#/tv">${MENU_IC.tv}TV</a><a href="https://tickets.sporting.pt/pt" target="_blank" rel="noopener">${MENU_IC.tk}Bilhetes</a>
  <a href="#/noticias">${MENU_IC.news}Notícias</a><a href="#/mercado">${MENU_IC.mk}Mercado</a><a href="#/fan">${MENU_IC.fan}Fan Zone</a>
  <a href="https://lojaverde.sporting.pt" target="_blank" rel="noopener">${MENU_IC.shop}Loja Verde</a><a href="https://sportingnumminuto.pt/pt" target="_blank" rel="noopener">${MENU_IC.soc}Sócios</a><a href="https://gamebox.sporting.pt/estadio" target="_blank" rel="noopener">${MENU_IC.gb}Gamebox</a>
- <a href="#/fontes">${MENU_IC.src}Fontes</a><a href="#/definicoes">${MENU_IC.cfg}Definições</a><a href="../app/">${MENU_IC.old}App clássica</a></div>
+ <a href="#/fontes">${MENU_IC.src}Fontes</a><a href="#/definicoes">${MENU_IC.cfg}Definições</a></div>
  <div class="mut" style="font-size:11px;line-height:1.5;margin-top:16px;text-align:center">${DISCLAIMER}</div>`));
 
 /* ---- paleta de comandos ---- */
