@@ -1,0 +1,10 @@
+name: tmp-probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Safari/537.36"
+          for u in "https://drop-api.ea.com/rating/ea-sports-fc?locale=en&limit=5&offset=0&search=Suarez" "https://drop-api.ea.com/rating/ea-sports-fc?locale=en&limit=60&offset=0&team=237"; do
+            echo "== $u"; curl -s -A "$UA" -H "Accept: application/json" "$u" | head -c 1500; echo; done
