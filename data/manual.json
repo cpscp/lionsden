@@ -204,5 +204,48 @@
   "referees": {
     "5887698": "Luís Godinho"
   },
-  "_fontes_jogo_5887698": "Árbitro: CA da FPF (nomeações da 13.ª jornada, 2 dez 2026). Canal: sporttv.pt — exclusivo SPORT.TV1."
+  "_fontes_jogo_5887698": "Árbitro: CA da FPF (nomeações da 13.ª jornada, 2 dez 2026). Canal: sporttv.pt — exclusivo SPORT.TV1.",
+  "season_honours": {
+    "season": "2025/26",
+    "players": [
+      {
+        "name": "Luis Suárez",
+        "fotmob_id": 792303,
+        "honours": [
+          "Melhor marcador da Liga (28 golos)",
+          "Onze do Ano da Liga"
+        ]
+      },
+      {
+        "name": "Maxi Araújo",
+        "fotmob_id": 1031656,
+        "honours": [
+          "Onze do Ano da Liga"
+        ]
+      },
+      {
+        "name": "Rodrigo Zalazar",
+        "fotmob_id": 1070776,
+        "honours": [
+          "Onze do Ano da Liga (pelo SC Braga)"
+        ]
+      },
+      {
+        "name": "Morten Hjulmand",
+        "honours": [
+          "Onze do Ano da Liga"
+        ]
+      },
+      {
+        "name": "Francisco Trincão",
+        "honours": [
+          "Onze do Ano da Liga"
+        ]
+      }
+    ],
+    "_fontes": [
+      "ligaportugal.pt — Luis Suárez é o Melhor Marcador da Liga Portugal Betclic (28 golos)",
+      "dn.pt / sapo.pt — Onze do Ano 2025/26: Maxi Araújo, Hjulmand, Trincão, Luis Suárez; Zalazar (SC Braga)"
+    ]
+  }
 }

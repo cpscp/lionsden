@@ -9120,6 +9120,41 @@ def cache_crests():
             print("crest warning:", tid, e)
 
 
+def cache_portraits():
+    """Guarda localmente os retratos do Transfermarkt dos jogadores do plantel (assets/portraits/<fotmob_id>.jpg)
+    para a Trading Card poder ser exportada em imagem (o canvas precisa de imagens da mesma origem).
+    Tenta a versão 'header' (maior) e recorre à 'big'. Renova quando o URL do retrato muda."""
+    mk = (safe_existing("mercado.json") or {}).get("players") or []
+    out = ROOT / "assets" / "portraits"
+    out.mkdir(parents=True, exist_ok=True)
+    idx_path = out / "index.json"
+    try:
+        idx = json.loads(idx_path.read_text(encoding="utf-8"))
+    except Exception:
+        idx = {}
+    changed = False
+    for m in mk:
+        fid, url = str(m.get("fotmob_id") or ""), m.get("portrait") or ""
+        if not fid or not url or "default" in url:
+            continue
+        dest = out / f"{fid}.jpg"
+        if idx.get(fid) == url and dest.exists():
+            continue
+        for u in (url.replace("/portrait/big/", "/portrait/header/"), url):
+            try:
+                r = session.get(u, timeout=20, headers={"User-Agent": USER_AGENT, "Referer": "https://www.transfermarkt.pt/"})
+                if r.ok and r.content[:3] == b"\xff\xd8\xff" and len(r.content) > 3000:
+                    dest.write_bytes(r.content)
+                    idx[fid] = url
+                    changed = True
+                    break
+            except Exception as e:
+                print("portrait warning:", fid, e)
+    if changed:
+        idx_path.write_text(json.dumps(idx, indent=1), encoding="utf-8")
+    print("Retratos guardados:", len(idx))
+
+
 def compute_fan_leaderboard():
     """Classificação dos palpites da Fan Zone (/next).
 
@@ -9324,7 +9359,7 @@ def main():
             finalize_player_stats()
         except Exception as e:
             print(f"Final player stats skipped: {e}")
-        for step in (fill_player_trophies, fetch_player_analysis, fetch_mercado_and_player_extras, fetch_match_extras, fetch_match_media, compute_fan_leaderboard, cache_crests):
+        for step in (fill_player_trophies, fetch_player_analysis, fetch_mercado_and_player_extras, fetch_match_extras, fetch_match_media, compute_fan_leaderboard, cache_crests, cache_portraits):
             try:
                 step()
             except Exception as e:

@@ -597,11 +597,12 @@ route('jogador',fid=>{
     const rows=p.careerStats||[];
     body=`<div class="panel">${rows.length?`<table class="tbl"><tr><th style="text-align:left;padding-left:16px">Época</th><th style="text-align:left">Clube</th><th>J</th><th>G</th><th>A</th></tr>${rows.map(r=>`<tr><td style="text-align:left;padding-left:16px" class="mono">${esc(r.season)}</td><td style="text-align:left">${esc(r.club)}</td><td>${r.matches??'—'}</td><td>${r.goals??0}</td><td>${r.assists??0}</td></tr>`).join('')}</table>`:'<div class="empty">Percurso indisponível.</div>'}</div>`;
   }
+  if(t==='card')body=tcBlock(p);
   return `${backLink('#/clube')}
   <section class="panel ph" style="margin-top:10px"><div class="art"></div>${bigNo(p.shirtNumber)}<img class="photo cut" src="${esc(photoLo(p))}" alt="" onerror="this.remove()">
    <div class="info"><span class="badge b-neon">${POS_L[g]}</span><div class="h1" style="margin-top:10px">${esc(p.name)}</div>
     <div class="facts"><div><span>Nacionalidade</span>${esc(natPT(p.nationality))}</div><div><span>Idade</span>${age?age+' anos':'—'}</div>${p.height||p.weight?`<div><span>${p.height&&p.weight?'Altura · Peso':p.height?'Altura':'Peso'}</span>${[p.height?(p.height/100).toFixed(2).replace('.',',')+' m':'',p.weight?p.weight+' kg':''].filter(Boolean).join(' · ')}</div>`:''}${mk?.marketValue?`<div><span>Valor</span><b style="color:var(--neon)">${money(mk.marketValue)}</b></div>`:''}</div></div></section>
-  <div class="tabs">${[['perfil','Perfil'],['analise','Análise'],['comparar','Comparar'],['percurso','Percurso']].map(([k,l])=>`<button class="${k===t?'on':''}" onclick="PL_TAB['${fid}']='${k}';render()">${l}</button>`).join('')}</div>${body}`;
+  <div class="tabs">${[['perfil','Perfil'],['analise','Análise'],['comparar','Comparar'],['percurso','Percurso'],['card','Trading Card']].map(([k,l])=>`<button class="${k===t?'on':''}" onclick="PL_TAB['${fid}']='${k}';render()">${l}</button>`).join('')}</div>${body}`;
 });
 
 /* ---- Mercado ---- */
@@ -633,6 +634,118 @@ route('mercado',()=>{
   ${rec.in||rec.out?`<div class="grid2" style="margin-top:10px">${[['Compra recorde',rec.in],['Venda recorde',rec.out]].map(([l,r])=>r?`<div class="panel kpi" style="background:linear-gradient(140deg,rgba(242,201,76,.12),transparent)"><span style="color:var(--gold)">${l}</span><b class="num">${money(r.fee)}</b><small><b style="color:var(--txt)">${esc(r.name)}</b> · ${esc(r.club||'')} ${r.year||''}</small></div>`:'').join('')}</div>`:''}
   <div class="tabs">${[['entradas','Entradas'],['saidas','Saídas'],['emprestimos','Empréstimos'],['rumores','Rumores']].map(([k,l])=>`<button class="${MK_TAB===k?'on':''}" onclick="MK_TAB='${k}';render()">${l}</button>`).join('')}</div>${body||'<div class="panel empty">Sem movimentos.</div>'}`;
 });
+
+
+/* ---- Trading Card (cromo do jogador) ----
+   OVR: nota média FotMob nos jogos oficiais desta época → escala 45–97 (60 + (nota−6)×16).
+   Atributos: percentil entre os colegas de plantel (≥270 min) de métricas reais por 90 min → 40–95.
+   Holográfica: distinções individuais na época anterior (manual.json → season_honours, com fontes).
+   Legend: 5 ou mais troféus conquistados pelo Sporting. */
+const TC_ATTR_OUT=[['VEL','Velocidade',[a=>tcv(a,'physical_metrics_number_of_sprints'),a=>tcpct(a,'physical_metrics_sprinting')]],
+ ['REM','Remate',[a=>mval(a,'goals'),a=>mval(a,'xg'),a=>mval(a,'sot')]],
+ ['PAS','Passe',[a=>mval(a,'pass'),a=>mval(a,'chances'),a=>mval(a,'xa')]],
+ ['DRI','Drible',[a=>mval(a,'dribbles'),a=>mval(a,'box')]],
+ ['DEF','Defesa',[a=>mval(a,'tackles'),a=>mval(a,'inter'),a=>mval(a,'recov')]],
+ ['FÍS','Físico',[a=>mval(a,'duels'),a=>tcv(a,'aerials_won'),a=>tcv(a,'physical_metrics_distance_covered')]]];
+const TC_ATTR_GK=[['MER','Golos evitados',[a=>mval(a,'prevented')]],['DEF','Defesas',[a=>mval(a,'saves')]],['REF','Defesas na área',[a=>mval(a,'sbox'),a=>tcv(a,'keeper_diving_save')]],
+ ['SAÍ','Saídas',[a=>mval(a,'sweeper'),a=>tcv(a,'keeper_high_claim')]],['PAS','Passe',[a=>mval(a,'pass'),a=>mval(a,'longb')]],['SOF','Golos sofridos',[a=>{const v=mval(a,'conceded');return v==null?null:-v}]]];
+const TC_TRAIT={VEL:'Velocista',REM:'Finalizador',PAS:'Criativo',DRI:'Driblador',DEF:'Muralha',FÍS:'Duelista',MER:'Salvador',REF:'Reflexos',SAÍ:'Dono da área'};
+function tcv(a,k){const t=a?.totals?.[k];return t&&a.minutes?t[0]/a.minutes*90:null}
+function tcpct(a,k){const t=a?.totals?.[k];return t&&t[1]?t[0]/t[1]*100:null}
+function tcHonours(p){const H=D.manual?.season_honours;if(!H)return null;const n=norm(p.name);const x=(H.players||[]).find(z=>String(z.fotmob_id||'')===String(p.fotmob_id)||norm(z.name)===n);return x?{season:H.season,list:x.honours||[]}:null}
+function tcTrophies(p){return (p.sportingTrophies||[]).reduce((t,x)=>t+(x.seasons||[]).length,0)}
+function tcData(p){
+  const a=ana(p),g=posGroup(p.position),gk=g==='GR',defs=gk?TC_ATTR_GK:TC_ATTR_OUT;
+  const pool=IDX.squad.filter(q=>(posGroup(q.position)==='GR')===gk).map(q=>ana(q)).filter(x=>x&&x.minutes>=270);
+  const attrs=defs.map(([k,l,fs])=>{
+    if(!a||a.minutes<90)return {k,l,v:null};
+    const sc=fs.map(f=>{const mine=f(a);if(mine==null)return null;const vals=pool.map(f).filter(v=>v!=null);if(!vals.length)return null;
+      return vals.filter(v=>v<mine).length/Math.max(1,vals.length-1)}).filter(x=>x!=null);
+    return {k,l,v:sc.length?Math.round(40+Math.min(1,sc.reduce((s,x)=>s+x,0)/sc.length)*55):null}});
+  const ovr=a?.rating?Math.max(45,Math.min(97,Math.round(60+(a.rating-6)*16))):null;
+  const hon=tcHonours(p),tro=tcTrophies(p),legend=tro>=5;
+  const traits=attrs.filter(x=>x.v!=null&&x.v>=80).sort((x,y)=>y.v-x.v).slice(0,3).map(x=>TC_TRAIT[x.k]).filter(Boolean);
+  if(!gk&&(p.stats?.goals||0)>=10)traits.unshift('Goleador');
+  return {a,g,ovr,attrs,hon,tro,legend,holo:!!hon,traits:[...new Set(traits)].slice(0,3),prov:a&&a.ratedMatches<3,
+    img:`../assets/portraits/${p.fotmob_id}.jpg`,img2:photoAction(p)||photo(p),hd:photoHD(p.fotmob_id)};
+}
+function tcCardHTML(p){const d=tcData(p),pos={GR:'GR',DEF:'DEF',MED:'MED',AV:'AV'}[d.g]||d.g;
+  const kind=d.legend?'tc-legend':d.holo?'tc-holo':'tc-base';
+  return `<div class="tc-wrap"><div class="tc ${kind}" id="tcCard" onpointermove="tcTilt(event,this)" onpointerleave="this.style.removeProperty('--rx');this.style.removeProperty('--ry')">
+   <div class="tc-in">
+    <div class="tc-top"><div class="tc-ovr"><b>${d.ovr??'—'}</b><span>${pos}</span><img src="../assets/crests/${SPORTING_ID}.png" alt=""></div>
+     <div class="tc-tag">${d.legend?'LEGEND':d.holo?'HONRAS '+esc(d.hon.season):'2026/27'}</div></div>
+    <div class="tc-photo"><img src="${esc(d.img)}" alt="" onerror="this.onerror=()=>{this.onerror=null;this.src='${esc(d.hd)}'};this.src='${esc(d.img2)}'"><span class="tc-no">${esc(p.shirtNumber??'')}</span></div>
+    <div class="tc-name">${esc(shortName(p.name))}</div>
+    <div class="tc-attrs">${d.attrs.map(x=>`<div><b>${x.v??'—'}</b><span>${x.k}</span></div>`).join('')}</div>
+    <div class="tc-traits">${d.legend?`<span class="tc-chip g">${fi('crown')} ${d.tro} troféus pelo Sporting</span>`:''}${d.hon?d.hon.list.map(h=>`<span class="tc-chip h">${fi('trophy')} ${esc(h)}</span>`).join(''):''}${d.traits.map(t=>`<span class="tc-chip">${esc(t)}</span>`).join('')}</div>
+   </div><div class="tc-shine"></div></div></div>`;
+}
+function tcTilt(e,el){const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;el.style.setProperty('--rx',((.5-y)*10).toFixed(2)+'deg');el.style.setProperty('--ry',((x-.5)*12).toFixed(2)+'deg');el.style.setProperty('--mx',(x*100).toFixed(1)+'%');el.style.setProperty('--my',(y*100).toFixed(1)+'%')}
+function tcBlock(p){const d=tcData(p);
+  return `${tcCardHTML(p)}
+  <div class="grid2" style="margin-top:14px"><button class="btn" onclick="tcExport('${p.fotmob_id}','share')">${fi('arrow-up-right-from-square')} Partilhar</button><button class="btn ghost" onclick="tcExport('${p.fotmob_id}','save')">${fi('camera')} Guardar imagem</button></div>
+  <div class="panel pad sec" style="margin-top:14px"><div class="kick" style="margin-bottom:8px">Como é calculado</div>
+   <div class="mut" style="font-size:12.5px;line-height:1.6"><b>Overall ${d.ovr??'—'}</b>: nota média FotMob${d.a?.rating?` (${fmt1(d.a.rating,2)} em ${d.a.ratedMatches} jogos)`:''} nos jogos oficiais desta época${d.prov?' — provisório, poucos jogos':''}.<br>
+   <b>Atributos</b>: posição relativa no plantel em métricas reais por 90 minutos (${d.attrs.map(x=>x.l.toLowerCase()).join(', ')}), entre jogadores com pelo menos 270 minutos.<br>
+   <b>Holográfica</b>: distinção individual na época anterior${d.hon?` — ${esc(d.hon.list.join(' · '))} (${esc(d.hon.season)})`:''}. <b>Legend</b>: 5 ou mais troféus pelo Sporting${d.tro?` — tem ${d.tro}`:''}.</div></div>`;
+}
+/* exportação em imagem (1080×1350), como o onze e o passaporte */
+async function tcLoadImg(srcs){for(const s of srcs){try{const im=await new Promise((ok,ko)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=ko;i.src=new URL(s,location.href).href});return im}catch(e){}}return null}
+async function tcCanvas(p){
+  const d=tcData(p),W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  try{await Promise.all([document.fonts.load('900 120px Inter'),document.fonts.load('700 40px Inter')])}catch{}
+  const gold=d.legend,holo=d.holo&&!gold;
+  // fundo estilo app
+  let bg=x.createRadialGradient(W*.2,0,40,W*.5,H*.4,H);bg.addColorStop(0,'#123d29');bg.addColorStop(.55,'#07130d');bg.addColorStop(1,'#030907');x.fillStyle=bg;x.fillRect(0,0,W,H);
+  const cw=700,ch=1000,cx=(W-cw)/2,cy=110,r=46;
+  const rr=(X,Y,w,h,R)=>{x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+w,Y,X+w,Y+h,R);x.arcTo(X+w,Y+h,X,Y+h,R);x.arcTo(X,Y+h,X,Y,R);x.arcTo(X,Y,X+w,Y,R);x.closePath()};
+  x.save();x.shadowColor=gold?'rgba(242,201,76,.55)':'rgba(29,242,160,.45)';x.shadowBlur=90;rr(cx,cy,cw,ch,r);x.fillStyle='#0a1a12';x.fill();x.restore();
+  // moldura
+  let fr=x.createLinearGradient(cx,cy,cx+cw,cy+ch);
+  if(gold){fr.addColorStop(0,'#fff1b8');fr.addColorStop(.35,'#c9a24a');fr.addColorStop(.7,'#f7dc8a');fr.addColorStop(1,'#8a6a22')}
+  else if(holo){['#7dffd0','#61c9ff','#c792ff','#ff9ad5','#ffe27a','#7dffd0'].forEach((c,i,arr)=>fr.addColorStop(i/(arr.length-1),c))}
+  else{fr.addColorStop(0,'#1df2a0');fr.addColorStop(.5,'#0b5e3f');fr.addColorStop(1,'#1df2a0')}
+  rr(cx,cy,cw,ch,r);x.fillStyle=fr;x.fill();
+  rr(cx+14,cy+14,cw-28,ch-28,r-12);let inner=x.createLinearGradient(0,cy,0,cy+ch);
+  if(gold){inner.addColorStop(0,'#2a2210');inner.addColorStop(1,'#0c0a05')}else{inner.addColorStop(0,'#0f3a28');inner.addColorStop(1,'#06120c')}
+  x.fillStyle=inner;x.fill();
+  // foto
+  const im=await tcLoadImg([d.img,d.hd]);
+  x.save();rr(cx+14,cy+14,cw-28,640,r-12);x.clip();
+  if(im){const ar=im.width/im.height,bw=cw-28,bh=640;let w=bw,h=bw/ar;if(h<bh){h=bh;w=bh*ar}x.drawImage(im,cx+14+(bw-w)/2,cy+14,w,h)}
+  let fd=x.createLinearGradient(0,cy+380,0,cy+654);fd.addColorStop(0,'rgba(0,0,0,0)');fd.addColorStop(1,gold?'#1d170a':'#0b281c');x.fillStyle=fd;x.fillRect(cx,cy+300,cw,360);x.restore();
+  if(holo||gold){x.save();rr(cx+14,cy+14,cw-28,ch-28,r-12);x.clip();x.globalCompositeOperation='overlay';
+    let hl=x.createLinearGradient(cx,cy,cx+cw,cy+ch);(gold?['rgba(255,240,180,.0)','rgba(255,240,180,.45)','rgba(255,240,180,0)','rgba(255,220,120,.35)','rgba(255,240,180,0)']:['rgba(125,255,208,.0)','rgba(97,201,255,.5)','rgba(199,146,255,.45)','rgba(255,154,213,.45)','rgba(255,226,122,.45)','rgba(125,255,208,0)']).forEach((c,i,arr)=>hl.addColorStop(i/(arr.length-1),c));
+    x.fillStyle=hl;x.fillRect(cx,cy,cw,ch);x.restore()}
+  const acc=gold?'#f7dc8a':'#1df2a0';
+  // OVR + posição
+  x.fillStyle='#fff';x.font='900 128px Inter';x.textAlign='left';x.textBaseline='alphabetic';x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=18;x.fillText(String(d.ovr??'—'),cx+50,cy+160);
+  x.font='800 40px Inter';x.fillStyle=acc;x.fillText({GR:'GR',DEF:'DEF',MED:'MED',AV:'AV'}[d.g]||'',cx+56,cy+212);x.shadowBlur=0;
+  const crest=await tcLoadImg([`../assets/crests/${SPORTING_ID}.png`]);if(crest)x.drawImage(crest,cx+54,cy+236,72,72);
+  // etiqueta
+  const tag=gold?'LEGEND':holo?'HONRAS '+d.hon.season:'2026/27';x.font='800 28px Inter';const tw=x.measureText(tag).width+44;rr(cx+cw-60-tw,cy+52,tw,54,27);x.fillStyle='rgba(3,9,7,.72)';x.fill();x.fillStyle=acc;x.textAlign='center';x.fillText(tag,cx+cw-60-tw/2,cy+89);
+  // nome
+  x.fillStyle='#fff';x.font='800 64px Inter';x.textAlign='center';x.fillText(shortName(p.name).toUpperCase(),W/2,cy+715,cw-80);
+  x.fillStyle=acc;x.fillRect(W/2-60,cy+740,120,5);
+  // atributos 3×2
+  d.attrs.forEach((a,i)=>{const col=i%3,row=Math.floor(i/3),ax=cx+150+col*200,ay=cy+825+row*92;
+    x.font='900 54px Inter';x.fillStyle='#fff';x.textAlign='right';x.fillText(a.v??'—',ax+20,ay);x.font='700 30px Inter';x.fillStyle=acc;x.textAlign='left';x.fillText(a.k,ax+34,ay)});
+  // traits
+  const chips=[...(gold?[d.tro+' troféus']:[]),...(holo?d.hon.list.map(h=>h.replace(/ \(.*\)/,'')):[]),...d.traits].slice(0,3);
+  x.font='700 26px Inter';let tot=chips.reduce((s,c)=>s+x.measureText(c).width+48,0)+(chips.length-1)*14,sx=W/2-tot/2;
+  chips.forEach(c=>{const w=x.measureText(c).width+48;rr(sx,cy+ch+50,w,56,28);x.fillStyle='rgba(29,242,160,.14)';x.fill();x.strokeStyle=acc;x.lineWidth=2;x.stroke();x.fillStyle='#e9fff6';x.textAlign='center';x.fillText(c,sx+w/2,cy+ch+87);sx+=w+14});
+  x.font='800 30px Inter';x.fillStyle='rgba(233,255,246,.55)';x.textAlign='center';x.fillText("LION'S DEN",W/2,H-34);
+  return cv;
+}
+async function tcExport(fid,mode){const p=IDX.pByFid[String(fid)];if(!p)return;toast('<b>A preparar a imagem…</b>','',1200);
+  const cv=await tcCanvas(p);cv.toBlob(async b=>{const fn=`trading-card-${shortName(p.name)}.png`.toLowerCase().replace(/[^a-z0-9.\-]+/g,'-');const file=new File([b],fn,{type:'image/png'});
+    const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    if(mode==='share'||iOS){if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Trading Card · '+p.name});return}catch(e){if(e&&e.name==='AbortError')return}}
+      if(mode==='share')toast('<b>Este browser não deixa partilhar diretamente</b><div class="sub">A imagem foi guardada — publica-a a partir da galeria.</div>')}
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+    if(mode==='save')toast('<b>Imagem guardada</b> nas Transferências');vibrate(20)},'image/png');
+}
 /* ---- Estatísticas ---- */
 let ST_COMP='geral',ST_PERIOD=null,ST_LEAD=null;
 function stCompute(key){
