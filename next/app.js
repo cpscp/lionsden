@@ -667,7 +667,7 @@ function tcData(p){
   const traits=attrs.filter(x=>x.v!=null&&x.v>=80).sort((x,y)=>y.v-x.v).slice(0,3).map(x=>TC_TRAIT[x.k]).filter(Boolean);
   if(!gk&&(p.stats?.goals||0)>=10)traits.unshift('Goleador');
   return {a,g,ovr,attrs,hon,tro,legend,holo:!!hon,traits:[...new Set(traits)].slice(0,3),prov:a&&a.ratedMatches<3,
-    img:`../assets/portraits/${p.fotmob_id}.jpg`,img2:photoAction(p)||photo(p),hd:photoHD(p.fotmob_id)};
+    img:D['player-photos']?.portraits?.[String(p.fotmob_id)]?`../assets/portraits-hd/${p.fotmob_id}.webp`:`../assets/portraits/${p.fotmob_id}.jpg`,img2:photoAction(p)||photo(p),hd:photoHD(p.fotmob_id)};
 }
 function tcCardHTML(p){const d=tcData(p),pos={GR:'GR',DEF:'DEF',MED:'MED',AV:'AV'}[d.g]||d.g;
   const kind=d.legend?'tc-legend':d.holo?'tc-holo':'tc-base';

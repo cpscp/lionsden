@@ -46,12 +46,25 @@ def main():
         if P.get(str(fid), {}).get('src') == h and os.path.exists(os.path.join(OUT, f'{fid}.webp')):
             continue
         todo.append((fid, b, h))
-    print(f"Fotos HD: {len(todo)} por processar")
+    # retratos do Transfermarkt (Trading Card): assets/portraits/<id>.jpg → assets/portraits-hd/<id>.webp
+    PR = man.setdefault('portraits', {})
+    ptodo = []
+    pdir = os.path.join(ROOT, 'assets', 'portraits')
+    for f in sorted(os.listdir(pdir)) if os.path.isdir(pdir) else []:
+        if not f.endswith('.jpg'):
+            continue
+        b = open(os.path.join(pdir, f), 'rb').read()
+        h = hashlib.sha1(b).hexdigest()[:10]
+        fid = f[:-4]
+        if PR.get(fid, {}).get('src') == h and os.path.exists(os.path.join(ROOT, 'assets', 'portraits-hd', f'{fid}.webp')):
+            continue
+        ptodo.append((fid, b, h))
+    print(f"Fotos HD: {len(todo)} por processar · retratos: {len(ptodo)}")
     if check:
         with open(os.environ.get('GITHUB_OUTPUT', os.devnull), 'a') as fh:
-            fh.write(f"todo={'true' if todo else 'false'}\n")
+            fh.write(f"todo={'true' if (todo or ptodo) else 'false'}\n")
         return
-    if not todo:
+    if not todo and not ptodo:
         return
     import numpy as np, torch
     from PIL import Image, ImageFilter
@@ -74,6 +87,17 @@ def main():
         out.save(os.path.join(OUT, f'{fid}.webp'), 'WEBP', quality=88, method=6)
         P[str(fid)] = {"src": h, "v": hashlib.sha1(open(os.path.join(OUT, f'{fid}.webp'), 'rb').read()).hexdigest()[:8]}
         print(fid, 'ok', round(time.time() - t, 1), 's')
+    os.makedirs(os.path.join(ROOT, 'assets', 'portraits-hd'), exist_ok=True)
+    for fid, b, h in ptodo:
+        im = Image.open(io.BytesIO(b)).convert('RGB')
+        a = np.asarray(im).astype(np.float32) / 255
+        with torch.no_grad():
+            o = model(torch.from_numpy(a).permute(2, 0, 1)[None]).clamp(0, 1)[0].permute(1, 2, 0).numpy()
+        bic = np.asarray(im.resize((o.shape[1], o.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+        rgb = 0.6 * o + 0.4 * bic
+        Image.fromarray((rgb * 255).round().astype('uint8')).save(os.path.join(ROOT, 'assets', 'portraits-hd', f'{fid}.webp'), 'WEBP', quality=88, method=6)
+        PR[fid] = {"src": h}
+        print('retrato', fid, 'ok')
     man['updated'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
     man['source'] = 'FotMob (foto oficial recortada) ampliada 4x com Real-ESRGAN'
     json.dump(man, open(MAN, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
