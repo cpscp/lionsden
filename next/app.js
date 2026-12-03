@@ -853,7 +853,7 @@ async function hudBackground(x,W,H,o){const acc=o.acc||'#1df2a0',accA=o.accA||(a
   x.textAlign='right';x.font='700 20px ui-monospace,Menlo,monospace';x.fillStyle=acc;x.fillText(o.tag1||'',W-80,118);x.fillStyle='rgba(233,255,246,.55)';x.fillText(o.tag2||'',W-80,146);
   x.fillStyle=accA(.35);x.fillRect(80,186,W-160,2);
 }
-async function hudLink(x,W,H,accA){const link='lionsdenscp.web.app',ly=H-128;x.font='800 30px Inter';const lw=x.measureText(link).width+96;
+async function hudLink(x,W,H,accA,ly=H-128){const link='lionsdenscp.web.app';x.font='800 30px Inter';const lw=x.measureText(link).width+96;
   x.beginPath();x.roundRect?x.roundRect(W/2-lw/2,ly-48,lw,72,36):x.rect(W/2-lw/2,ly-48,lw,72);x.fillStyle='rgba(3,12,8,.85)';x.fill();x.lineWidth=2.5;x.strokeStyle=accA(.8);x.stroke();
   x.fillStyle='#e9fff6';x.textAlign='center';x.fillText(link,W/2,ly)}
 async function tcCanvas(p,side='front'){
@@ -1068,7 +1068,8 @@ route('fan',()=>{
     body=`<div class="chips" style="margin-bottom:12px">${Object.keys(FORMS).map(f=>`<button class="chip ${st.f===f?'on':''}" onclick="LS.set('xi',{...LS.get('xi',{p:[]}),f:'${f}'});render()">${f}</button>`).join('')}</div>
      <div class="pitch" id="xiPitch"><svg class="lines" viewBox="0 0 68 105" preserveAspectRatio="none" fill="none" stroke="rgba(255,255,255,.3)" stroke-width=".4"><path d="M0 52.5h68"/><circle cx="34" cy="52.5" r="9.15"/><path d="M13.84 0V16.5H54.16V0M13.84 105V88.5H54.16V105M24.84 0V5.5H43.16V0M24.84 105V99.5H43.16V105"/></svg>
       ${fm.map(([x,y],i)=>{const p=IDX.pByFid[st.p[i]];return `<button class="slot ${p?'full':''}" style="left:${x}%;top:${y}%" onclick="pickXI(${i})"><span class="c">${p?`<img src="${esc(photo(p))}" alt="" onerror="this.remove()">`:'+'}</span><span class="nm">${p?esc(shortName(p.name).split(' ').pop()):SLOT_G(st.f)[i]}</span></button>`}).join('')}</div>
-     <div class="grid2" style="margin-top:12px"><button class="btn" onclick="exportXI('share')">Partilhar imagem</button><button class="btn ghost" onclick="exportXI('save')">⤓ Guardar imagem</button></div>
+     <div class="seg tc-side" style="margin-top:12px">${[['story','Story 9:16'],['square','Quadrado 1:1']].map(([k,l])=>`<button class="${XI_FMT===k?'on':''}" onclick="XI_FMT='${k}';this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">${l}</button>`).join('')}</div>
+     <div class="grid2" style="margin-top:10px"><button class="btn" onclick="exportXI('share')">${fi('arrow-up-right-from-square')} Partilhar imagem</button><button class="btn ghost" onclick="exportXI('save')">${fi('camera')} Guardar imagem</button></div>
      <button class="btn ghost" style="width:100%;margin-top:8px" onclick="LS.set('xi',{f:LS.get('xi',{f:'4-3-3'}).f,p:[]});render()">Limpar onze</button>
      <div class="mut" style="font-size:11px;margin-top:10px;text-align:center">Toca numa posição para escolher o jogador. Fica guardado neste dispositivo.</div>`;
   }
@@ -1097,9 +1098,10 @@ function pickXI(i){
   openSheet(`<div class="kick" style="margin-bottom:10px">Escolher · ${POS_L[g]}</div>${list.map(p=>`<button class="vote" style="width:100%;margin-bottom:6px;${st.p.includes(String(p.fotmob_id))?'opacity:.4':''}" onclick="setXI(${i},'${p.fotmob_id}')"><img src="${esc(photo(p))}" alt=""><div style="flex:1;text-align:left"><b>${esc(p.name)}</b><div class="mut" style="font-size:11px">${POS_L[posGroup(p.position)]}${ana(p)?.rating?' · '+fi('star',1)+' '+fmt1(ana(p).rating):''}</div></div><span class="mono mut">${esc(p.shirtNumber??'')}</span></button>`).join('')}`);
 }
 function setXI(i,fid){const st=LS.get('xi',{f:'4-3-3',p:[]});st.p=st.p.map(x=>x===fid?null:x);st.p[i]=fid;LS.set('xi',st);closeSheet();vibrate(15);render()}
+let XI_FMT='story';
 async function exportXI(mode='share'){
   toast('<b>A preparar a imagem…</b>','',1200);
-  const st=LS.get('xi',{f:'4-3-3',p:[]}),fm=FORMS[st.f];const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const st=LS.get('xi',{f:'4-3-3',p:[]}),fm=FORMS[st.f];const SQ=XI_FMT==='square',W=1080,H=SQ?1080:1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   const SANS='Inter, system-ui, sans-serif';
   try{await Promise.all([document.fonts.load('900 80px Inter'),document.fonts.load('700 26px Inter')])}catch{}
   const img=src=>new Promise(r=>{if(!src)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
@@ -1110,10 +1112,11 @@ async function exportXI(mode='share'){
   const accA=a=>`rgba(29,242,160,${a})`;
   await hudBackground(x,W,H,{acc:'#1df2a0',accA,watermark:st.f,left:`SCP // O MEU ONZE // ${st.f}`,right:'LIONSDEN.SYS // ONZE 26/27',tag1:'O MEU ONZE',tag2:'ÉPOCA 26/27'});
   // título
+if(!SQ){
   x.textAlign='left';x.fillStyle='#fff';x.font=`900 78px ${SANS}`;x.fillText('O MEU',80,300);x.fillStyle='#1df2a0';x.shadowColor='rgba(29,242,160,.55)';x.shadowBlur=30;x.fillText('ONZE',80+x.measureText('O MEU ').width,300);x.shadowBlur=0;
-  x.font='700 26px ui-monospace,Menlo,monospace';x.fillStyle='rgba(233,255,246,.6)';x.fillText(`SPORTING CP // ${st.f}`,84,346);
+  x.font='700 26px ui-monospace,Menlo,monospace';x.fillStyle='rgba(233,255,246,.6)';x.fillText(`SPORTING CP // ${st.f}`,84,346);}
   // relvado em perspetiva
-  const top=430,bot=H-250,tw=.72,P=(sx,sy)=>{const t=sy/100,y=top+(bot-top)*t,k=tw+(1-tw)*t,hw=(W-120)/2*k;return [W/2+(sx/100-.5)*2*hw,y,k]};
+  const top=SQ?214:430,bot=SQ?H-250:H-250,tw=SQ?.64:.72,P=(sx,sy)=>{const t=sy/100,y=top+(bot-top)*t,k=tw+(1-tw)*t,hw=(W-120)/2*k;return [W/2+(sx/100-.5)*2*hw,y,k]};
   const quad=(y0,y1,fill)=>{const [l0,a0]=P(0,y0),[r0]=P(100,y0),[l1,a1]=P(0,y1),[r1]=P(100,y1);x.beginPath();x.moveTo(l0,a0);x.lineTo(r0,a0);x.lineTo(r1,a1);x.lineTo(l1,a1);x.closePath();x.fillStyle=fill;x.fill()};
   x.save();x.shadowColor='rgba(29,242,160,.55)';x.shadowBlur=70;quad(0,100,'#0f442d');x.shadowBlur=30;x.shadowColor='rgba(29,242,160,.5)';quad(0,100,'#0f442d');x.restore();
   for(let i=0;i<10;i++)quad(i*10,(i+1)*10,i%2?'#0d3b27':'#0f442d');
@@ -1123,7 +1126,7 @@ async function exportXI(mode='share'){
   {const [cx,cy,k]=P(50,50);x.beginPath();x.ellipse(cx,cy,95*k,70*k,0,0,7);x.stroke()}
   // jogadores (de trás para a frente, para as fotos de baixo ficarem por cima)
   const order=fm.map((v,i)=>i).sort((a,b)=>fm[a][1]-fm[b][1]);
-  for(const i of order){const [sx,sy]=fm[i],p=players[i],[cx,cy,k]=P(sx,sy),R=68*(.86+.14*k);
+  for(const i of order){const [sx,sy]=fm[i],p=players[i],[cx,cy,k]=P(sx,sy),R=(SQ?50:68)*(.86+.14*k);
     x.save();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=24;x.shadowOffsetY=10;x.beginPath();x.arc(cx,cy,R+5,0,7);x.fillStyle=p?'#1df2a0':'rgba(255,255,255,.2)';x.fill();x.restore();
     x.save();x.beginPath();x.arc(cx,cy,R,0,7);x.clip();const rg=x.createRadialGradient(cx,cy-R*.3,R*.2,cx,cy,R);rg.addColorStop(0,'#1b5a3e');rg.addColorStop(1,'#0a2418');x.fillStyle=rg;x.fillRect(cx-R,cy-R,2*R,2*R);
     const f=faces[i];if(f){const s=2.05*R;x.drawImage(f,cx-s/2,cy-R*.92,s,s)}else if(p){x.fillStyle='#1df2a0';x.font=`900 ${R*.8}px ${SANS}`;x.textAlign='center';x.fillText(String(p.shirtNumber??''),cx,cy+R*.28)}x.restore();
@@ -1134,8 +1137,8 @@ async function exportXI(mode='share'){
       x.fillStyle='rgba(3,12,8,.82)';x.beginPath();x.roundRect(cx-tw2/2,ny,tw2,36,18);x.fill();x.strokeStyle='rgba(29,242,160,.45)';x.lineWidth=2;x.stroke();
       x.fillStyle='#fff';x.fillText(nm,cx,ny+25)}
     x.textAlign='left'}
-  await hudLink(x,W,H,accA);
-  const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],'o-meu-onze.png',{type:'image/png'});
+  await hudLink(x,W,H,accA,SQ?H-84:H-128);
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],SQ?'o-meu-onze-quadrado.png':'o-meu-onze.png',{type:'image/png'});
   const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if((mode==='share'||iOS)&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'O meu onze do Sporting'});return}catch(e){if(e&&e.name==='AbortError')return}}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='o-meu-onze.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
