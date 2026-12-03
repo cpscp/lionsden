@@ -1388,10 +1388,32 @@ route('fontes',()=>`<div><div class="kick">Transparência</div><div class="h1">F
 /* ===== Parte 7: paridade com a app clássica e mais ===== */
 
 /* ---- menu flutuante (dock "Mais") ---- */
+/* ---- instalar a app (PWA) ----
+   Chrome/Edge/Samsung no Android e computador: usa o pedido de instalação nativo (beforeinstallprompt).
+   iPhone/iPad (Safari, Chrome iOS…) e browsers sem esse pedido: mostra os passos certos para esse browser. */
+let INSTALL_EVT=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL_EVT=e});
+window.addEventListener('appinstalled',()=>{INSTALL_EVT=null;closeSheet&&closeSheet();toast(`<b>${fi('check')} App instalada</b><div class="sub">Já tens a Lion's Den no ecrã principal.</div>`)});
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+async function installApp(){
+  toggleFloat(false);
+  if(isStandalone()){toast(`<b>${fi('check')} Já estás na app instalada</b>`);return}
+  if(INSTALL_EVT){const ev=INSTALL_EVT;INSTALL_EVT=null;try{ev.prompt();const r=await ev.userChoice;if(r&&r.outcome==='accepted')return}catch(e){}}
+  const ua=navigator.userAgent,ios=/iP(hone|ad|od)/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
+    inApp=/FBAN|FBAV|Instagram|Line\/|Twitter|TikTok|GSA\//.test(ua),android=/Android/.test(ua),
+    step=(ic,t,d)=>`<div class="inst-step">${fi(ic)}<div><b>${t}</b>${d?`<small>${d}</small>`:''}</div></div>`;
+  let steps;
+  if(inApp)steps=step('globe','Abre este link no browser',ios?'Toca em ⋯ ou no ícone de partilha e escolhe “Abrir no Safari”.':'Toca em ⋮ e escolhe “Abrir no Chrome” (ou no teu browser).')+step('download','Depois toca outra vez em “Instalar app”','Os browsers dentro das redes sociais não deixam instalar apps.');
+  else if(ios)steps=step('arrow-up-from-square','Toca em Partilhar',/CriOS|EdgiOS|FxiOS/.test(ua)?'É o ícone do quadrado com a seta, junto à barra de endereço.':'É o ícone do quadrado com a seta, na barra de baixo do Safari.')
+    +step('square-plus','Escolhe “Adicionar ao ecrã principal”','Se não aparecer, desliza a lista de opções para baixo.')+step('check','Toca em “Adicionar”','A Lion\'s Den fica no ecrã principal como uma app.');
+  else if(android)steps=step('menu-dots','Abre o menu do browser','Os três pontos ⋮ no canto superior (ou ☰ em baixo, no Samsung Internet).')
+    +step('mobile-notch','Escolhe “Instalar app” ou “Adicionar ao ecrã principal”','')+step('check','Confirma em “Instalar”','A Lion\'s Den fica com ícone próprio, como as outras apps.');
+  else steps=step('download','Clica no ícone de instalar na barra de endereço','No Chrome e no Edge aparece à direita do endereço. Também está no menu ⋮ → “Instalar Lion\'s Den”.')+step('mobile-notch','No telemóvel é ainda mais simples','Abre lionsdenscp.web.app no telemóvel e toca em “Instalar app” no menu Mais.');
+  openSheet(`<div class="kick">Instalar app</div><div class="h2" style="margin:6px 0 4px">Lion's Den no ecrã principal</div><p class="mut" style="margin:0 0 14px;font-size:13.5px">Abre como uma app, em ecrã inteiro e mais rápida. É grátis e não ocupa quase espaço.</p><div class="inst-steps">${steps}</div>`)}
 const FLOAT_ITEMS=[['#/modalidades','mod','Modalidades'],['#/tv','tv','TV'],['#/estadio','st','Estádio'],['https://tickets.sporting.pt/pt','tk','Bilhetes'],['#/mercado','mk','Mercado'],['#/fan','fan','Fan Zone'],['https://lojaverde.sporting.pt','shop','Loja Verde'],['https://sportingnumminuto.pt/pt','soc','Sócios'],['https://gamebox.sporting.pt/estadio','gb','Gamebox'],['#/fontes','src','Fontes'],['#/definicoes','cfg','Definições'],['../app/','old','App clássica']];
 function toggleFloat(force){
   const m=$('#floatMenu');const open=force!=null?force:!m.classList.contains('open');m.classList.toggle('open',open);$('#dockMore')?.classList.toggle('on-more',open);
-  if(open){m.innerHTML=`<div class="fm-head"><span class="kick">Explorar</span><button class="icon-btn" onclick="toggleFloat(false);openPalette()" aria-label="Pesquisar">${fi('search')}</button></div><div class="fm-grid">${FLOAT_ITEMS.map(([h,ic,l],i)=>`<a href="${h}" ${h.startsWith('http')?'target="_blank" rel="noopener"':''} style="animation-delay:${i*.025}s" onclick="toggleFloat(false)">${MENU_IC[ic]||''}<span>${l}</span></a>`).join('')}</div><div class="fm-foot">${DISCLAIMER}</div>`}
+  if(open){m.innerHTML=`<div class="fm-head"><span class="kick">Explorar</span><button class="icon-btn" onclick="toggleFloat(false);openPalette()" aria-label="Pesquisar">${fi('search')}</button></div><div class="fm-grid">${FLOAT_ITEMS.map(([h,ic,l],i)=>`<a href="${h}" ${h.startsWith('http')?'target="_blank" rel="noopener"':''} style="animation-delay:${i*.025}s" onclick="toggleFloat(false)">${MENU_IC[ic]||''}<span>${l}</span></a>`).join('')}</div>${isStandalone()?'':`<button class="fm-install" style="animation-delay:${FLOAT_ITEMS.length*.025}s" onclick="installApp()">${fi('download')}<span><b>Instalar app</b><small>Adiciona a Lion's Den ao ecrã principal</small></span>${fi('angle-small-right')}</button>`}<div class="fm-foot">${DISCLAIMER}</div>`}
 }
 document.addEventListener('click',e=>{const m=$('#floatMenu');if(m?.classList.contains('open')&&!e.target.closest('#floatMenu,#dockMore'))toggleFloat(false)});
 window.addEventListener('hashchange',()=>toggleFloat(false));
