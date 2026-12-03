@@ -3,7 +3,7 @@ const NB=(()=>{try{return new URL('.',document.currentScript.src).href}catch{ret
 /* Lion's Den Next — app (núcleo) */
 'use strict';
 const D={};
-const FILES=['fixtures','standings','standings-competitions','squad','team-stats','news','match-details','match-videos','match-context','h2h','manual','modalidades','mercado','player-analysis','match-extra','venues','betano-odds','youtube','match-media','player-photos','fan-leaderboard'];
+const FILES=['fixtures','standings','standings-competitions','squad','team-stats','news','match-details','match-videos','match-context','h2h','manual','modalidades','mercado','player-analysis','match-extra','venues','betano-odds','youtube','match-media','player-photos','fan-leaderboard','player-action'];
 const SPORTING_ID=9768;
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -101,6 +101,7 @@ const pAge=dob=>{if(!dob)return null;const d=new Date(dob),n=new Date();let a=n.
 const NAT={Portugal:'Portugal',Brazil:'Brasil',Spain:'Espanha',Uruguay:'Uruguai',Greece:'Grécia',Belgium:'Bélgica',Denmark:'Dinamarca',Sweden:'Suécia',Mozambique:'Moçambique','Ivory Coast':'Costa do Marfim',"Cote d'Ivoire":'Costa do Marfim',Senegal:'Senegal',Australia:'Austrália',Italy:'Itália',Colombia:'Colômbia',England:'Inglaterra',Morocco:'Marrocos',Argentina:'Argentina',Netherlands:'Países Baixos',Germany:'Alemanha',France:'França',Japan:'Japão',Georgia:'Geórgia','Guinea-Bissau':'Guiné-Bissau','Cape Verde':'Cabo Verde',Angola:'Angola',Mali:'Mali',Ghana:'Gana',Nigeria:'Nigéria',Algeria:'Argélia',Poland:'Polónia',Croatia:'Croácia',Serbia:'Sérvia',Norway:'Noruega',Switzerland:'Suíça',Austria:'Áustria',Mexico:'México',USA:'EUA',Canada:'Canadá',Venezuela:'Venezuela',Chile:'Chile',Paraguay:'Paraguai',Peru:'Peru',Ecuador:'Equador'};
 const natPT=v=>NAT[v]||v||'—';
 const playerHref=p=>'#/jogador/'+p.fotmob_id;
+const photoAction=p=>D['player-action']?.players?.[String(p?.fotmob_id)]?.image||'';
 const photoHD=fid=>{const h=D['player-photos']?.players?.[String(fid)];return h?`../assets/players-hd/${fid}.webp?v=${h.v}`:`https://images.fotmob.com/image_resources/playerimages/${fid}.png`};
 const photoSm=p=>p?.fotmob_id?`https://images.fotmob.com/image_resources/playerimages/${p.fotmob_id}.png`:(p?.photo||'');
 const photoLo=p=>p?.fotmob_id?photoHD(p.fotmob_id):(p?.photo||'');
@@ -1024,7 +1025,7 @@ route('inicio',()=>{
   const t=(D.standings?.table||[]);const us=t.findIndex(r=>r.team?.id==SPORTING_ID);
   const mini=t.length?t.slice(0,Math.max(5,us+2)).slice(-6):[];
   const form=officialDone().slice(-6);
-  const extra=`<section class="sec"><div class="sec-h"><span class="kick">Destaques do plantel</span><a class="link" href="#/stats">Estatísticas</a></div><div class="stars">${top.map(([l,x,f])=>`<a class="panel hover star" href="${playerHref(x.p)}"><img src="${esc(photo(x.p))}" alt="" onerror="this.onerror=null;this.src='${esc(photoLo(x.p))}'"><div class="sc"><span class="kick">${l}</span><b>${esc(shortName(x.p.name))}</b><em>${f(x.v)}</em></div></a>`).join('')}</div></section>
+  const extra=`<section class="sec"><div class="sec-h"><span class="kick">Destaques do plantel</span><a class="link" href="#/stats">Estatísticas</a></div><div class="stars">${top.map(([l,x,f])=>`<a class="panel hover star" href="${playerHref(x.p)}"><img src="${esc(photoAction(x.p)||photo(x.p))}" alt="" class="${photoAction(x.p)?'act':''}" onerror="this.onerror=null;this.className='';this.src='${esc(photo(x.p))}'"><div class="sc"><span class="kick">${l}</span><b>${esc(shortName(x.p.name))}</b><em>${f(x.v)}</em></div></a>`).join('')}</div></section>
   <div class="cols"><section class="sec"><div class="sec-h"><span class="kick">Liga Portugal</span><a class="link" href="#/classificacao">Tabela completa</a></div><div class="panel">${mini.map(r=>`<a class="li tbl-row ${r.team?.id==SPORTING_ID?'us':''}" href="#/classificacao" style="padding:11px 16px"><span style="display:flex;gap:10px;align-items:center"><b class="mono" style="width:20px;color:var(--mut)">${r.position}</b>${crest(r.team,'xs')}${esc(r.team?.shortName||r.team?.name)}</span><span class="mono"><span class="mut">${r.playedGames}J</span> <b>${r.points}</b></span></a>`).join('')}</div></section>
   <section class="sec"><div class="sec-h"><span class="kick">Forma · últimos 6</span><span class="mut" style="font-size:11px">mais antigo → recente</span></div><div class="grid3" style="grid-template-columns:repeat(6,1fr);gap:6px">${form.map(f=>{const r=resultOf(f),[h,a]=scoreOf(f);return `<a class="panel hover formc ${r}" href="#/jogo/${f.id}">${crest(opp(f),'sm')}<b>${{W:'V',D:'E',L:'D'}[r]}</b><small>${isHome(f)?h+'-'+a:a+'-'+h}</small></a>`}).join('')}</div></section></div>`;
   html=html.replace(/<section class="sec"><div class="sec-h"><span class="kick">Modalidades · próximos jogos[\s\S]*?<\/section>/,'');

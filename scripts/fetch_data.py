@@ -6063,8 +6063,79 @@ def fetch_news():
         except Exception as e:
             print("Limpeza de artigo:", e)
     write_json("news.json", {"items": final})
+    try:
+        update_player_action_photos(final)
+    except Exception as e:
+        print("Fotos em ação: aviso:", e)
     print("News feed:", len(final), "items;",
           {source: sum(1 for x in final if x.get("source") == source) for source, _ in SOURCES})
+
+def update_player_action_photos(items):
+    """Foto em ação mais recente de cada jogador do plantel, tirada das notícias da
+    imprensa/Sporting.pt cujo título COMEÇA pelo nome do jogador e não refere outro
+    jogador do plantel. Guarda o histórico (data/player-action.json) para a foto não
+    desaparecer quando a notícia sai do feed. manual.json → player_action_photos
+    ({fotmob_id: url}) tem prioridade, para corrigir algum caso."""
+    squad = (safe_existing("squad.json") or {})
+    players = [p for p in (squad.get("squad") or squad.get("players") or []) if p.get("name") and p.get("fotmob_id")]
+    prev = (safe_existing("player-action.json") or {}).get("players") or {}
+    manual = (safe_existing("manual.json") or {}).get("player_action_photos") or {}
+    ok_sources = {"Record", "A Bola", "O Jogo", "Sporting.pt", "Sporting CP"}
+
+    def keys(name):
+        n = zz_norm(name)
+        parts = n.split()
+        out = {n}
+        if len(parts) >= 2:
+            out.add(parts[-1])
+            out.add(parts[0] + " " + parts[-1])
+        return {k for k in out if len(k) >= 4}
+
+    pkeys = {str(p["fotmob_id"]): keys(p["name"]) for p in players}
+    # foto noutro clube não serve: exclui títulos que falam de outros clubes
+    other_clubs = set()
+    for r in ((safe_existing("standings.json") or {}).get("table") or []):
+        nm = zz_norm(((r.get("team") or {}).get("name")) or "")
+        if nm and "sporting" not in nm:
+            other_clubs.add(nm.replace("fc ", "").replace(" sc", "").strip())
+    other_clubs |= {"benfica", "porto", "braga", "toluca", "seleção", "selecao"}
+    other_clubs = {c for c in other_clubs if len(c) >= 4}
+
+    def ts(it):
+        v = str(it.get("published") or "")
+        try:
+            return datetime.fromisoformat(v.replace("Z", "+00:00")).timestamp()
+        except Exception:
+            try:
+                from email.utils import parsedate_to_datetime
+                return parsedate_to_datetime(v).timestamp()
+            except Exception:
+                return 0
+
+    out = dict(prev)
+    for it in sorted(items, key=ts):  # mais antigas primeiro → a mais recente fica
+        img = it.get("image") or ""
+        if not img or it.get("source") not in ok_sources or _BAD_IMG.search(img):
+            continue
+        t = zz_norm(it.get("title") or "")
+        t = re.sub(r"^(sporting|leoes|exclusivo|video|veja|oficial)\s*[:|-]\s*", "", t)
+        mentioned = [fid for fid, ks in pkeys.items() if any(re.search(r"(?<![a-z0-9])" + re.escape(k) + r"(?![a-z0-9])", t) for k in ks)]
+        if len(mentioned) != 1 or re.search(r"instagram|tempos d[oa]|selecao|mundial|ex-|antigo clube|quando jogava", t):
+            continue
+        if any(re.search(r"(?<![a-z0-9])" + re.escape(c) + r"(?![a-z0-9])", t) for c in other_clubs):
+            continue
+        fid = mentioned[0]
+        if not any(t.startswith(k + " ") or t.startswith(k + ":") or t.startswith(k + ",") for k in pkeys[fid]):
+            continue
+        out[fid] = {"image": img, "source": it.get("source"), "url": it.get("url"), "title": clean(it.get("title")), "published": it.get("published")}
+    for fid, url in manual.items():
+        if url:
+            out[str(fid)] = {"image": url, "source": "manual", "url": "", "title": "", "published": ""}
+    current = {str(p["fotmob_id"]) for p in players}
+    out = {k: v for k, v in out.items() if k in current}
+    write_json("player-action.json", {"_updated_at": now_iso(), "players": out})
+    print("Fotos em ação:", len(out), "jogadores")
+
 
 def build_fixtures_from_fbref():
     """Build the main fixtures.json from the current FBref schedule."""
