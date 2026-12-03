@@ -1,0 +1,17 @@
+name: tmp-probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for q in "Luis Suárez Sporting" "Geny Catamo" "Sergi Altimira" "Morten Hjulmand" "Francisco Trincão" "Rui Silva Sporting" "Maxi Araújo Sporting" "Gonçalo Inácio" "Zeno Debast" "Fotis Ioannidis Sporting"; do
+            echo "== $q"
+            curl -s -A "LionsDen/1.0 (github.com/cpscp/lionsden)" "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$q")&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=DateTimeOriginal|LicenseShortName|Artist" | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)
+          for p in (d.get('query',{}).get('pages',{}) or {}).values():
+              ii=p['imageinfo'][0];m=ii.get('extmetadata',{})
+              print(' ',p['title'][:80],ii['width'],'x',ii['height'],m.get('DateTimeOriginal',{}).get('value','')[:10],m.get('LicenseShortName',{}).get('value',''))
+          "
+          done
