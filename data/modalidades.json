@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-02T19:05:21.115975+00:00",
+  "_updated_at": "2026-12-03T00:35:52.232164+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -1104,6 +1104,16 @@
             "rows": [
               {
                 "pos": 1,
+                "team": "SC Magdeburg",
+                "sporting": false,
+                "played": 3,
+                "won": 3,
+                "drawn": 0,
+                "lost": 0,
+                "points": 6.0
+              },
+              {
+                "pos": 2,
                 "team": "Barcelona",
                 "sporting": false,
                 "played": 2,
@@ -1113,27 +1123,7 @@
                 "points": 4.0
               },
               {
-                "pos": 2,
-                "team": "SC Magdeburg",
-                "sporting": false,
-                "played": 2,
-                "won": 2,
-                "drawn": 0,
-                "lost": 0,
-                "points": 4.0
-              },
-              {
                 "pos": 3,
-                "team": "Kielce",
-                "sporting": false,
-                "played": 3,
-                "won": 1,
-                "drawn": 1,
-                "lost": 1,
-                "points": 3.0
-              },
-              {
-                "pos": 4,
                 "team": "Sporting CP",
                 "sporting": true,
                 "played": 2,
@@ -1143,23 +1133,33 @@
                 "points": 2.0
               },
               {
+                "pos": 4,
+                "team": "Kielce",
+                "sporting": false,
+                "played": 3,
+                "won": 1,
+                "drawn": 0,
+                "lost": 2,
+                "points": 2.0
+              },
+              {
                 "pos": 5,
                 "team": "GOG",
                 "sporting": false,
                 "played": 3,
-                "won": 0,
-                "drawn": 1,
+                "won": 1,
+                "drawn": 0,
                 "lost": 2,
-                "points": 1.0
+                "points": 2.0
               },
               {
                 "pos": 6,
                 "team": "Dinamo Bucuresti",
                 "sporting": false,
-                "played": 2,
+                "played": 3,
                 "won": 0,
                 "drawn": 0,
-                "lost": 2,
+                "lost": 3,
                 "points": 0.0
               }
             ]
@@ -1708,27 +1708,27 @@
             "pos": 1,
             "team": "OC Barcelos SAD",
             "sporting": false,
-            "points": 10,
-            "played": 4,
-            "won": 3,
+            "points": 13,
+            "played": 5,
+            "won": 4,
             "drawn": 1,
             "lost": 0,
-            "gf": 24,
-            "ga": 11,
-            "gd": 13
+            "gf": 28,
+            "ga": 12,
+            "gd": 16
           },
           {
             "pos": 2,
-            "team": "FC Porto",
+            "team": "UD Oliveirense / Simoldes",
             "sporting": false,
-            "points": 10,
-            "played": 4,
-            "won": 3,
+            "points": 13,
+            "played": 5,
+            "won": 4,
             "drawn": 1,
             "lost": 0,
-            "gf": 17,
-            "ga": 7,
-            "gd": 10
+            "gf": 23,
+            "ga": 12,
+            "gd": 11
           },
           {
             "pos": 3,
@@ -1745,45 +1745,71 @@
           },
           {
             "pos": 4,
-            "team": "UD Oliveirense / Simoldes",
+            "team": "FC Porto",
             "sporting": false,
             "points": 10,
             "played": 4,
             "won": 3,
             "drawn": 1,
             "lost": 0,
-            "gf": 19,
-            "ga": 11,
-            "gd": 8
+            "gf": 17,
+            "ga": 7,
+            "gd": 10
           },
           {
             "pos": 5,
-            "team": "Riba d' Ave HC / CSJ Group",
+            "team": "SL Benfica",
             "sporting": false,
-            "points": 7,
-            "played": 4,
+            "points": 8,
+            "played": 5,
             "won": 2,
-            "drawn": 1,
+            "drawn": 2,
             "lost": 1,
-            "gf": 12,
-            "ga": 10,
-            "gd": 2
+            "gf": 23,
+            "ga": 17,
+            "gd": 6
           },
           {
             "pos": 6,
-            "team": "J. Pacense / Des Compagnons",
+            "team": "AD Valongo / Colquímica",
             "sporting": false,
             "points": 7,
-            "played": 4,
+            "played": 5,
             "won": 2,
             "drawn": 1,
-            "lost": 1,
-            "gf": 15,
-            "ga": 14,
-            "gd": 1
+            "lost": 2,
+            "gf": 14,
+            "ga": 12,
+            "gd": 2
           },
           {
             "pos": 7,
+            "team": "Riba d' Ave HC / CSJ Group",
+            "sporting": false,
+            "points": 7,
+            "played": 5,
+            "won": 2,
+            "drawn": 1,
+            "lost": 2,
+            "gf": 13,
+            "ga": 14,
+            "gd": -1
+          },
+          {
+            "pos": 8,
+            "team": "J. Pacense / Des Compagnons",
+            "sporting": false,
+            "points": 7,
+            "played": 5,
+            "won": 2,
+            "drawn": 1,
+            "lost": 2,
+            "gf": 16,
+            "ga": 18,
+            "gd": -2
+          },
+          {
+            "pos": 9,
             "team": "HC Braga SAD/SPORMEX",
             "sporting": false,
             "points": 6,
@@ -1793,32 +1819,6 @@
             "lost": 2,
             "gf": 16,
             "ga": 16,
-            "gd": 0
-          },
-          {
-            "pos": 8,
-            "team": "SL Benfica",
-            "sporting": false,
-            "points": 5,
-            "played": 4,
-            "won": 1,
-            "drawn": 2,
-            "lost": 1,
-            "gf": 19,
-            "ga": 16,
-            "gd": 3
-          },
-          {
-            "pos": 9,
-            "team": "AD Valongo / Colquímica",
-            "sporting": false,
-            "points": 4,
-            "played": 4,
-            "won": 1,
-            "drawn": 1,
-            "lost": 2,
-            "gf": 10,
-            "ga": 10,
             "gd": 0
           },
           {
@@ -1852,26 +1852,26 @@
             "team": "AJ Viana",
             "sporting": false,
             "points": 3,
-            "played": 4,
+            "played": 5,
             "won": 1,
             "drawn": 0,
-            "lost": 3,
-            "gf": 13,
-            "ga": 19,
-            "gd": -6
+            "lost": 4,
+            "gf": 15,
+            "ga": 23,
+            "gd": -8
           },
           {
             "pos": 13,
             "team": "SCT / UP TOMAR",
             "sporting": false,
             "points": 0,
-            "played": 3,
+            "played": 4,
             "won": 0,
             "drawn": 0,
-            "lost": 3,
-            "gf": 5,
-            "ga": 18,
-            "gd": -13
+            "lost": 4,
+            "gf": 6,
+            "ga": 22,
+            "gd": -16
           },
           {
             "pos": 14,
@@ -1990,10 +1990,10 @@
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
           "date": "2026-12-12T16:00:00.000Z",
-          "competition": "Campeonato Portugal · Fase regular, Jornada 11",
-          "opponent": "AD Sanjoanense",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 10",
+          "opponent": "UD Oliveirense",
           "home_away": "fora",
-          "venue": "Pavilhão Municipal Paulo Pinto",
+          "venue": "Simoldes Arena",
           "labels": [],
           "tickets": null,
           "source": "Sporting.pt"
@@ -4027,9 +4027,9 @@
       "source": "Sporting.pt"
     },
     {
-      "title": "Leão vence com demasiada folga | Sporting bate Oeiras em hóquei em patins",
+      "title": "Leão vence com demasiada folga | Sporting bate Oeiras em hóquei em patins - O Jogo",
       "summary": "Sporting bateu de forma robusta o Oeiras, o que não traduziu a réplica dos visitantes",
-      "url": "https://www-ojogo-pt.translate.goog/modalidades/artigo/leao-vence-com-demasiada-folga-sporting-bate-oeiras-em-hoquei-em-patins/18154409?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
+      "url": "https://www.ojogo.pt/modalidades/artigo/leao-vence-com-demasiada-folga-sporting-bate-oeiras-em-hoquei-em-patins/18154409",
       "image": "https://staticx.noticiasilimitadas.pt/oj/1d15e008-bf42-42b5-81bc-8ee8485588b0_1200x675.jpg",
       "published": "2026-12-01T23:15:00Z",
       "sport": "hoquei-em-patins",
@@ -4039,9 +4039,9 @@
     {
       "title": "Sporting sofreu para vencer Ala Gondomar e Benfica cumpre na receção ao Leixões para o campeonato de voleibol",
       "summary": "Candidatos continuam nos primeiros lugares da prova",
-      "url": "https://www.record.pt/modalidades/voleibol/detalhe/sporting-sofreu-para-vencer-ala-gondomar-e-benfica-cumpre-na-rececao-ao-leixoes-para-o-campeonato-de-voleibol?ref=Modalidades_DestaquesPrincipais",
+      "url": "https://www.record.pt/modalidades/voleibol/detalhe/sporting-sofreu-para-vencer-ala-gondomar-e-benfica-cumpre-na-rececao-ao-leixoes-para-o-campeonato-de-voleibol?ref=Modalidades_BucketDestaquesPrincipais",
       "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-01-20-39-27-2478826.png",
-      "published": "2026-12-01T21:16:03Z",
+      "published": "2026-12-01T20:45:45Z",
       "sport": "voleibol",
       "sport_label": "Voleibol",
       "source": "Record"

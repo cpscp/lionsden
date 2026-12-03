@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-02T19:07:35.755750+00:00",
+  "_updated_at": "2026-12-03T00:37:51.016252+00:00",
   "fixtures": {
     "5887698": {
       "home": {
@@ -150,7 +150,7 @@
         "away_wins": 6,
         "total": 34
       },
-      "updated_at": "2026-12-02T19:07:19.020393+00:00"
+      "updated_at": "2026-12-03T00:37:38.267136+00:00"
     },
     "6106275": {
       "home": {
@@ -283,7 +283,7 @@
         "away_wins": 2,
         "total": 2
       },
-      "updated_at": "2026-12-02T19:07:19.168319+00:00"
+      "updated_at": "2026-12-03T00:37:38.416015+00:00"
     },
     "5887702": {
       "home": {
@@ -434,7 +434,7 @@
         "away_wins": 19,
         "total": 25
       },
-      "updated_at": "2026-12-02T19:07:19.333644+00:00"
+      "updated_at": "2026-12-03T00:37:38.763068+00:00"
     },
     "6739522": {
       "home": {
@@ -543,7 +543,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-02T19:07:19.478961+00:00"
+      "updated_at": "2026-12-03T00:37:38.910443+00:00"
     },
     "5887716": {
       "home": {
@@ -694,7 +694,7 @@
         "away_wins": 5,
         "total": 24
       },
-      "updated_at": "2026-12-02T19:07:19.882410+00:00"
+      "updated_at": "2026-12-03T00:37:39.047186+00:00"
     },
     "5887724": {
       "home": {
@@ -845,7 +845,7 @@
         "away_wins": 13,
         "total": 46
       },
-      "updated_at": "2026-12-02T19:07:20.272924+00:00"
+      "updated_at": "2026-12-03T00:37:39.204449+00:00"
     },
     "5887734": {
       "home": {
@@ -996,7 +996,7 @@
         "away_wins": 2,
         "total": 17
       },
-      "updated_at": "2026-12-02T19:07:20.429506+00:00"
+      "updated_at": "2026-12-03T00:37:39.346131+00:00"
     },
     "5985969": {
       "home": {
@@ -1147,7 +1147,7 @@
         "away_wins": 2,
         "total": 18
       },
-      "updated_at": "2026-12-02T19:07:20.580981+00:00"
+      "updated_at": "2026-12-03T00:37:39.483948+00:00"
     },
     "5887735": {
       "home": {
@@ -1298,7 +1298,7 @@
         "away_wins": 0,
         "total": 7
       },
-      "updated_at": "2026-12-02T19:07:22.320395+00:00"
+      "updated_at": "2026-12-03T00:37:40.331263+00:00"
     },
     "6106278": {
       "home": {
@@ -1359,14 +1359,6 @@
         "form": [
           {
             "result": "W",
-            "score": "3 - 0",
-            "date": "2026-11-03T20:00:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Aston Villa",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "1 - 2",
             "date": "2026-11-08T20:00:00.000Z",
             "competition": "LaLiga",
@@ -1395,6 +1387,14 @@
             "date": "2026-11-29T15:15:00.000Z",
             "competition": "LaLiga",
             "opponent": "Deportivo A Coruña",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "2 - 1",
+            "date": "2026-12-02T20:30:00.000Z",
+            "competition": "LaLiga",
+            "opponent": "Atlético Madrid",
             "match_id": null
           }
         ],
@@ -1431,7 +1431,7 @@
         "away_wins": 2,
         "total": 2
       },
-      "updated_at": "2026-12-02T19:07:23.157474+00:00"
+      "updated_at": "2026-12-03T00:37:40.905702+00:00"
     },
     "5887752": {
       "home": {
@@ -1582,21 +1582,13 @@
         "away_wins": 22,
         "total": 36
       },
-      "updated_at": "2026-12-02T19:07:24.382821+00:00"
+      "updated_at": "2026-12-03T00:37:41.848260+00:00"
     },
     "6106255": {
       "home": {
         "id": 8456,
         "name": "Man City",
         "form": [
-          {
-            "result": "W",
-            "score": "2 - 3",
-            "date": "2026-11-04T20:00:00.000Z",
-            "competition": "Champions League",
-            "opponent": "RB Leipzig",
-            "match_id": null
-          },
           {
             "result": "L",
             "score": "3 - 1",
@@ -1627,6 +1619,14 @@
             "date": "2026-11-29T16:30:00.000Z",
             "competition": "Premier League",
             "opponent": "Arsenal",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "2 - 0",
+            "date": "2026-12-02T19:30:00.000Z",
+            "competition": "Premier League",
+            "opponent": "Leeds United",
             "match_id": null
           }
         ],
@@ -1733,7 +1733,7 @@
         "away_wins": 3,
         "total": 6
       },
-      "updated_at": "2026-12-02T19:07:25.010800+00:00"
+      "updated_at": "2026-12-03T00:37:42.408380+00:00"
     },
     "5887760": {
       "home": {
@@ -1841,13 +1841,50 @@
         }
       },
       "h2h": {
-        "matches": [],
-        "home_wins": 0,
+        "matches": [
+          {
+            "id": null,
+            "date": "2026-08-22T19:30:00.000Z",
+            "home": "Sporting CP",
+            "away": "Alverca",
+            "home_score": 3,
+            "away_score": 1,
+            "competition": "Liga Portugal"
+          },
+          {
+            "id": null,
+            "date": "2026-03-22T18:00:00.000Z",
+            "home": "Alverca",
+            "away": "Sporting CP",
+            "home_score": 1,
+            "away_score": 4,
+            "competition": "Liga Portugal"
+          },
+          {
+            "id": null,
+            "date": "2025-10-31T20:15:00.000Z",
+            "home": "Sporting CP",
+            "away": "Alverca",
+            "home_score": 2,
+            "away_score": 0,
+            "competition": "Liga Portugal"
+          },
+          {
+            "id": null,
+            "date": "2025-10-28T20:15:00.000Z",
+            "home": "Sporting CP",
+            "away": "Alverca",
+            "home_score": 5,
+            "away_score": 1,
+            "competition": "League Cup"
+          }
+        ],
+        "home_wins": 1,
         "draws": 0,
-        "away_wins": 0,
-        "total": 0
+        "away_wins": 4,
+        "total": 5
       },
-      "updated_at": "2026-12-02T19:07:25.607608+00:00"
+      "updated_at": "2026-12-03T00:37:42.925422+00:00"
     },
     "5887769": {
       "home": {
@@ -1961,7 +1998,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-02T19:07:26.720057+00:00"
+      "updated_at": "2026-12-03T00:37:43.932692+00:00"
     },
     "5887778": {
       "home": {
@@ -2075,7 +2112,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-02T19:07:28.062194+00:00"
+      "updated_at": "2026-12-03T00:37:45.053131+00:00"
     },
     "5887784": {
       "home": {
@@ -2189,7 +2226,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-02T19:07:29.641176+00:00"
+      "updated_at": "2026-12-03T00:37:45.613375+00:00"
     },
     "5887796": {
       "home": {
@@ -2303,7 +2340,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-02T19:07:30.383590+00:00"
+      "updated_at": "2026-12-03T00:37:46.200918+00:00"
     },
     "5887800": {
       "home": {
@@ -2417,7 +2454,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-02T19:07:31.033906+00:00"
+      "updated_at": "2026-12-03T00:37:47.088014+00:00"
     },
     "5887814": {
       "home": {
@@ -2531,7 +2568,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-02T19:07:31.634463+00:00"
+      "updated_at": "2026-12-03T00:37:47.673667+00:00"
     },
     "5887819": {
       "home": {
@@ -2645,7 +2682,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-02T19:07:32.760487+00:00"
+      "updated_at": "2026-12-03T00:37:48.219303+00:00"
     },
     "5887832": {
       "home": {
@@ -2759,7 +2796,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-02T19:07:33.429627+00:00"
+      "updated_at": "2026-12-03T00:37:49.189990+00:00"
     },
     "5887840": {
       "home": {
@@ -2873,7 +2910,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-02T19:07:34.022760+00:00"
+      "updated_at": "2026-12-03T00:37:49.755449+00:00"
     },
     "5887851": {
       "home": {
@@ -2987,7 +3024,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-02T19:07:34.675109+00:00"
+      "updated_at": "2026-12-03T00:37:50.465267+00:00"
     },
     "5887855": {
       "home": {
@@ -3101,7 +3138,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-02T19:07:34.822362+00:00"
+      "updated_at": "2026-12-03T00:37:50.603535+00:00"
     },
     "5887869": {
       "home": {
@@ -3252,7 +3289,7 @@
         "away_wins": 16,
         "total": 24
       },
-      "updated_at": "2026-12-02T19:07:35.211127+00:00"
+      "updated_at": "2026-12-03T00:37:50.742250+00:00"
     },
     "5887877": {
       "home": {
@@ -3366,7 +3403,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-02T19:07:35.610013+00:00"
+      "updated_at": "2026-12-03T00:37:50.879722+00:00"
     },
     "5887887": {
       "home": {
@@ -3480,7 +3517,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-02T19:07:35.755742+00:00"
+      "updated_at": "2026-12-03T00:37:51.016228+00:00"
     }
   },
   "source": "FotMob · current standings · team form · match H2H",

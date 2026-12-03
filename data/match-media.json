@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-02T19:10:15.856269+00:00",
+  "_updated_at": "2026-12-03T00:40:49.176051+00:00",
   "source": "Imprensa (Record, O Jogo, A Bola, Sporting.pt) e canais oficiais no YouTube (Sporting CP, clubes adversários, Liga Portugal/VSPORTS)",
   "matches": {
     "5887666": {
@@ -188,6 +188,32 @@
           "context": "O Sporting está fora da luta?"
         },
         {
+          "speaker": "Paulo Fonseca",
+          "team": "sporting",
+          "role": "Treinador",
+          "fid": null,
+          "text": "Não tive conversa nenhuma com presidente ou quem quer que seja sobre ter reforços ou saídas. Estou unicamente focado nos jogadores que temos e teremos tempo de pensar nisso.",
+          "title": "Sporting redefine metas após adeus ao título e avalia central em janeiro",
+          "url": "https://www.abola.pt/noticias/sporting-redefine-metas-apos-adeus-ao-titulo-e-avalia-central-em-janeiro-2026113023564924048",
+          "source": "A Bola",
+          "published": 1796121900,
+          "phase": "Reação",
+          "context": "Há menos de duas semanas, Paulo Fonseca confessava:"
+        },
+        {
+          "speaker": "Paulo Fonseca",
+          "team": "sporting",
+          "role": "Treinador",
+          "fid": null,
+          "text": "Quero ser muito realista relativamente a isso. Doze pontos são praticamente impossíveis de recuperar",
+          "title": "Sporting redefine metas após adeus ao título e avalia central em janeiro",
+          "url": "https://www.abola.pt/noticias/sporting-redefine-metas-apos-adeus-ao-titulo-e-avalia-central-em-janeiro-2026113023564924048",
+          "source": "A Bola",
+          "published": 1796121900,
+          "phase": "Reação",
+          "context": ""
+        },
+        {
           "speaker": "Rui Silva",
           "team": "sporting",
           "role": "Jogador",
@@ -225,6 +251,19 @@
           "published": 1795993020,
           "phase": "Reação",
           "context": "Que análise faz do jogo? O que falhou?"
+        },
+        {
+          "speaker": "Maxi Araújo",
+          "team": "sporting",
+          "role": "Jogador",
+          "fid": 1031656,
+          "text": "Acho que temos de nos focar agora no nosso processo, no crescimento da equipa. Acho que há muito a evoluir, a crescer e é isso que temos de fazer, sem pensar sequer na possibilidade de chegarmos ao 1.º lugar, porque é praticamente impossível e temos que o assumir",
+          "title": "Sporting redefine metas após adeus ao título e avalia central em janeiro",
+          "url": "https://www.abola.pt/noticias/sporting-redefine-metas-apos-adeus-ao-titulo-e-avalia-central-em-janeiro-2026113023564924048",
+          "source": "A Bola",
+          "published": 1796121900,
+          "phase": "Reação",
+          "context": ""
         },
         {
           "speaker": "Luis Suárez",
@@ -377,7 +416,7 @@
           "embed": true
         }
       ],
-      "yt_searched": 1796238599
+      "yt_searched": 1796258430
     },
     "5887616": {
       "quotes": [],
