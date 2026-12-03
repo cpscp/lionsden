@@ -928,7 +928,7 @@ kbd{font-family:var(--f-m);font-size:10px;color:var(--mut);border:1px solid var(
 @media (prefers-reduced-motion:reduce){.tc.in{animation:none}}
 
 .tc-wrap{position:relative;z-index:0;isolation:isolate}
-.tc-actions{position:relative;z-index:2;margin-top:18px;transform:translateZ(0)}
+.tc-actions{position:relative;z-index:2;margin-top:18px}
 .tc-side{display:flex;gap:6px;justify-content:center}
 .tc-side button{flex:1;max-width:110px;padding:8px 0;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--mut);font-weight:700;font-size:13px}
 .tc-side button.on{background:var(--neon);color:#03170e;border-color:var(--neon)}
@@ -941,3 +941,6 @@ kbd{font-family:var(--f-m);font-size:10px;color:var(--mut);border:1px solid var(
 .tc-traits span{white-space:normal;line-height:1.2}
 .tc-tbl td{padding:2px 2px}
 .tc-bars{gap:3px}
+
+/* o 3D da carta fica confinado à sua caixa: nunca tapa os botões por baixo (bug de composição em Android/iOS) */
+.tc-wrap{contain:layout paint;padding:40px 24px 24px;margin:-6px -24px 0;overflow:hidden}
