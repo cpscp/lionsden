@@ -302,6 +302,7 @@ head = (f'<!--seo-->\n<link rel="canonical" href="{BASE}/">\n<meta name="robots"
         f'<meta property="og:title" content="{e(TITLE)}"><meta property="og:description" content="{e(DESC)}"><meta property="og:url" content="{BASE}/">\n'
         f'<meta property="og:image" content="{BASE}/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
         f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(TITLE)}"><meta name="twitter:description" content="{e(DESC)}"><meta name="twitter:image" content="{BASE}/assets/og.png">\n'
+        f'<meta name="msvalidate.01" content="EEC00CA86391755A81F78982CCD39EBE">\n'
         f'<meta name="application-name" content="Lion\'s Den"><meta name="apple-mobile-web-app-title" content="Lion\'s Den">\n'
         f'<script>document.documentElement.classList.add("js")</script><style>html.js .seo-static{{display:none}}</style>\n'
         + "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (site_ld, app_ld, faq_ld))
