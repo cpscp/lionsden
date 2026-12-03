@@ -1,2 +1,11 @@
 __pycache__/
 .models/
+
+# gerados no deploy por scripts/seo_build.py
+/plantel/
+/jogos/
+/classificacao/
+/sobre/
+/sitemap.xml
+/llms.txt
+/robots.txt

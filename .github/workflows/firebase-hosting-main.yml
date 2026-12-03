@@ -87,6 +87,11 @@ jobs:
           xargs -P 8 -I{} curl -sS -o /dev/null -w '%{http_code} {}\n' -X DELETE -H "$AUTH" \
             "https://firebasehosting.googleapis.com/v1beta1/{}" < to_delete.txt | awk '{print $1}' | sort | uniq -c
 
+      # SEO: páginas estáticas (plantel, jogadores, jogos, classificação, sobre), metadados,
+      # sitemap.xml, robots.txt e llms.txt gerados a partir dos dados acabados de atualizar.
+      - name: Gerar páginas e ficheiros de SEO
+        run: python3 scripts/seo_build.py
+
       - name: Deploy to Firebase Hosting
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
@@ -97,3 +102,25 @@ jobs:
           # check that this service account is not allowed to perform. Keep the
           # pin until the account has roles/serviceusage.serviceUsageConsumer.
           firebaseToolsVersion: 15.34.0
+
+      # Avisa os motores de pesquisa compatíveis com IndexNow (Bing, que alimenta o ChatGPT e o Copilot, Yandex, Seznam…)
+      # de que as páginas foram atualizadas. Falhas aqui não afetam o deploy.
+      - name: IndexNow
+        continue-on-error: true
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, time, urllib.request
+          # só em publicações de código ou uma vez por dia (entre as 07:00 e as 07:59 UTC), não a cada atualização de dados
+          if os.environ.get("EVENT") != "push" and time.gmtime().tm_hour != 7:
+              print("IndexNow: sem envio nesta execução"); raise SystemExit(0)
+          urls = re.findall(r"<loc>([^<]+)</loc>", open("sitemap.xml").read())
+          body = json.dumps({"host": "lionsdenscp.web.app", "key": "ea2c8cd2ecf95b949ac421b4cc0f197d", "keyLocation": "https://lionsdenscp.web.app/ea2c8cd2ecf95b949ac421b4cc0f197d.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body, headers={"Content-Type": "application/json; charset=utf-8"})
+          try:
+              print("IndexNow:", urllib.request.urlopen(req, timeout=20).status, len(urls), "URLs")
+          except Exception as e:
+              print("IndexNow aviso:", e)
+          PY
+
