@@ -669,17 +669,42 @@ function tcData(p){
   return {a,g,ovr,attrs,hon,tro,legend,holo:!!hon,traits:[...new Set(traits)].slice(0,3),prov:a&&a.ratedMatches<3,
     img:D['player-photos']?.portraits?.[String(p.fotmob_id)]?`../assets/portraits-hd/${p.fotmob_id}.webp`:`../assets/portraits/${p.fotmob_id}.jpg`,img2:photoAction(p)||photo(p),hd:photoHD(p.fotmob_id)};
 }
+/* desenho art-déco da carta (viewBox 300×420), usado no ecrã (SVG) e na exportação (Path2D) */
+const TC_DECO=(()=>{const L=[];
+  [[22,176,'C22 122 64 92 118 76'],[36,186,'C36 136 72 108 122 94'],[50,196,'C50 150 82 126 128 112'],[64,214,'C64 170 92 146 132 132']].forEach(([x,v,c])=>L.push(`M${x} 404V${v}${c}`));
+  for(let y=262;y<=396;y+=7)L.push(`M22 ${y}H50`);
+  L.push('M28 188V150A8 8 0 0 1 44 150V188Z');
+  const mir=d=>d.replace(/([MHVCAZ])([^MHVCAZ]*)/g,(m,c,args)=>{const n=args.trim().split(/[\s,]+/).filter(Boolean).map(Number);
+    if(c==='Z'||c==='V')return m;if(c==='H')return 'H'+(300-n[0]);
+    if(c==='A')return `A${n[0]} ${n[1]} ${n[2]} ${n[3]} ${n[4]?0:1} ${300-n[5]} ${n[6]}`;
+    const o=[];for(let i=0;i<n.length;i+=2)o.push((300-n[i])+' '+n[i+1]);return c+o.join(' ')});
+  return [...L,...L.map(mir),'M14 14H286V406H14Z','M20 20H280V400H20Z'];})();
+const TC_TIER=d=>d.legend?'LEGEND':d.holo?'HOLO':'BASE';
+const tcStars=o=>o==null?0:o>=88?5:o>=82?4:o>=76?3:o>=70?2:1;
 function tcCardHTML(p){const d=tcData(p),pos={GR:'GR',DEF:'DEF',MED:'MED',AV:'AV'}[d.g]||d.g;
-  const kind=d.legend?'tc-legend':d.holo?'tc-holo':'tc-base';
-  return `<div class="tc-wrap"><div class="tc ${kind}" id="tcCard" onpointermove="tcTilt(event,this)" onpointerleave="this.style.removeProperty('--rx');this.style.removeProperty('--ry')">
-   <div class="tc-in">
-    <div class="tc-top"><div class="tc-ovr"><b>${d.ovr??'—'}</b><span>${pos}</span><img src="../assets/crests/${SPORTING_ID}.png" alt=""></div>
-     <div class="tc-tag">${d.legend?'LEGEND':d.holo?'HONRAS '+esc(d.hon.season):'2026/27'}</div></div>
-    <div class="tc-photo"><img src="${esc(d.img)}" alt="" onerror="this.onerror=()=>{this.onerror=null;this.src='${esc(d.hd)}'};this.src='${esc(d.img2)}'"><span class="tc-no">${esc(p.shirtNumber??'')}</span></div>
+  const kind=d.legend?'tc-legend':d.holo?'tc-holo':'tc-base',st=tcStars(d.ovr);
+  const starsSVG=Array.from({length:5},(_,i)=>`<path transform="translate(${26+i*15} 70)" d="M6 0l1.8 3.9 4.2.5-3.1 2.9.8 4.2L6 9.4 2.3 11.5l.8-4.2L0 4.4l4.2-.5z" fill="${i<st?'var(--tcg)':'none'}" stroke="var(--tcg)" stroke-width=".8"/>`).join('');
+  return `<div class="tc-wrap"><div class="tc ${kind}" id="tcCard" onclick="this.classList.toggle('flip')" onpointermove="tcTilt(event,this)" onpointerleave="this.style.removeProperty('--rx');this.style.removeProperty('--ry')">
+   <div class="tc-face tc-front"><div class="tc-foil"></div><div class="tc-in">
+    <svg class="tc-deco" viewBox="0 0 300 420" preserveAspectRatio="none"><g fill="none" stroke="var(--tcg)" stroke-width=".9" stroke-linecap="round">${TC_DECO.map(x=>`<path d="${x}"/>`).join('')}</g>
+     <rect x="24" y="26" width="98" height="26" rx="1.5" fill="var(--tcg)"/><text x="73" y="44.5" text-anchor="middle" class="tc-plate">${TC_TIER(d)}</text>
+     <text x="26" y="64" class="tc-sub">SPORTING CP</text>${starsSVG}
+     <circle cx="246" cy="58" r="30" fill="none" stroke="var(--tcg)" stroke-width=".9"/></svg>
+    <img class="tc-crest" src="../assets/crests/${SPORTING_ID}.png" alt="">
+    <img class="tc-cut" src="${esc(d.hd)}" alt="">
     <div class="tc-name">${esc(shortName(p.name))}</div>
-    <div class="tc-attrs">${d.attrs.map(x=>`<div><b>${x.v??'—'}</b><span>${x.k}</span></div>`).join('')}</div>
+    <div class="tc-brand">LION'S DEN · 26/27</div>
+    <div class="tc-medal"><b>${d.ovr??'—'}</b><span>${pos}</span></div>
+   </div><div class="tc-shine"></div></div>
+   <div class="tc-face tc-back"><div class="tc-foil"></div><div class="tc-in tc-bk">
+    <div class="tc-bk-h"><div><small>Nº ${esc(p.shirtNumber??'—')} · ${pos}</small><b>${esc(p.name)}</b></div><div class="tc-medal sm"><b>${d.ovr??'—'}</b><span>OVR</span></div></div>
+    <table class="tc-tbl"><tr><th>Época</th><th>J</th><th>G</th><th>A</th><th>Nota</th></tr><tr><td>2026/27</td><td>${p.stats?.matches??'—'}</td><td>${p.stats?.goals??'—'}</td><td>${p.stats?.assists??'—'}</td><td>${d.a?.rating?fmt1(d.a.rating,2):'—'}</td></tr>
+     ${(p.careerStats||[]).filter(r=>/sporting/i.test(r.club)&&r.season!=='2026/27').slice(0,3).map(r=>`<tr><td>${esc(r.season)}</td><td>${r.matches??'—'}</td><td>${r.goals??'—'}</td><td>${r.assists??'—'}</td><td>—</td></tr>`).join('')}</table>
+    <div class="tc-bars">${d.attrs.map(x=>`<div><span>${x.k}</span><i><em style="width:${x.v??0}%"></em></i><b>${x.v??'—'}</b></div>`).join('')}</div>
     <div class="tc-traits">${d.legend?`<span class="tc-chip g">${fi('crown')} ${d.tro} troféus pelo Sporting</span>`:''}${d.hon?d.hon.list.map(h=>`<span class="tc-chip h">${fi('trophy')} ${esc(h)}</span>`).join(''):''}${d.traits.map(t=>`<span class="tc-chip">${esc(t)}</span>`).join('')}</div>
-   </div><div class="tc-shine"></div></div></div>`;
+    <div class="tc-brand bk">LION'S DEN · TRADING CARD 2026/27</div>
+   </div></div>
+  </div></div><div class="mut" style="text-align:center;font-size:11.5px;margin-top:8px">Toca na carta para a virar</div>`;
 }
 function tcTilt(e,el){const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;el.style.setProperty('--rx',((.5-y)*10).toFixed(2)+'deg');el.style.setProperty('--ry',((x-.5)*12).toFixed(2)+'deg');el.style.setProperty('--mx',(x*100).toFixed(1)+'%');el.style.setProperty('--my',(y*100).toFixed(1)+'%')}
 function tcBlock(p){const d=tcData(p);
@@ -694,48 +719,43 @@ function tcBlock(p){const d=tcData(p);
 async function tcLoadImg(srcs){for(const s of srcs){try{const im=await new Promise((ok,ko)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=ko;i.src=new URL(s,location.href).href});return im}catch(e){}}return null}
 async function tcCanvas(p){
   const d=tcData(p),W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
-  try{await Promise.all([document.fonts.load('900 120px Inter'),document.fonts.load('700 40px Inter')])}catch{}
-  const gold=d.legend,holo=d.holo&&!gold;
-  // fundo estilo app
+  try{await Promise.all([document.fonts.load('900 120px Inter'),document.fonts.load('800 40px Inter')])}catch{}
+  const gold=d.legend,holo=d.holo&&!gold,G=gold?'#e9c46a':'#c9a24a';
   let bg=x.createRadialGradient(W*.2,0,40,W*.5,H*.4,H);bg.addColorStop(0,'#123d29');bg.addColorStop(.55,'#07130d');bg.addColorStop(1,'#030907');x.fillStyle=bg;x.fillRect(0,0,W,H);
-  const cw=700,ch=1000,cx=(W-cw)/2,cy=110,r=46;
-  const rr=(X,Y,w,h,R)=>{x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+w,Y,X+w,Y+h,R);x.arcTo(X+w,Y+h,X,Y+h,R);x.arcTo(X,Y+h,X,Y,R);x.arcTo(X,Y,X+w,Y,R);x.closePath()};
-  x.save();x.shadowColor=gold?'rgba(242,201,76,.55)':'rgba(29,242,160,.45)';x.shadowBlur=90;rr(cx,cy,cw,ch,r);x.fillStyle='#0a1a12';x.fill();x.restore();
-  // moldura
-  let fr=x.createLinearGradient(cx,cy,cx+cw,cy+ch);
-  if(gold){fr.addColorStop(0,'#fff1b8');fr.addColorStop(.35,'#c9a24a');fr.addColorStop(.7,'#f7dc8a');fr.addColorStop(1,'#8a6a22')}
-  else if(holo){['#7dffd0','#61c9ff','#c792ff','#ff9ad5','#ffe27a','#7dffd0'].forEach((c,i,arr)=>fr.addColorStop(i/(arr.length-1),c))}
-  else{fr.addColorStop(0,'#1df2a0');fr.addColorStop(.5,'#0b5e3f');fr.addColorStop(1,'#1df2a0')}
-  rr(cx,cy,cw,ch,r);x.fillStyle=fr;x.fill();
-  rr(cx+14,cy+14,cw-28,ch-28,r-12);let inner=x.createLinearGradient(0,cy,0,cy+ch);
-  if(gold){inner.addColorStop(0,'#2a2210');inner.addColorStop(1,'#0c0a05')}else{inner.addColorStop(0,'#0f3a28');inner.addColorStop(1,'#06120c')}
-  x.fillStyle=inner;x.fill();
-  // foto
-  const im=await tcLoadImg([d.img,d.hd]);
-  x.save();rr(cx+14,cy+14,cw-28,640,r-12);x.clip();
-  if(im){const ar=im.width/im.height,bw=cw-28,bh=640;let w=bw,h=bw/ar;if(h<bh){h=bh;w=bh*ar}x.drawImage(im,cx+14+(bw-w)/2,cy+14,w,h)}
-  let fd=x.createLinearGradient(0,cy+380,0,cy+654);fd.addColorStop(0,'rgba(0,0,0,0)');fd.addColorStop(1,gold?'#1d170a':'#0b281c');x.fillStyle=fd;x.fillRect(cx,cy+300,cw,360);x.restore();
-  if(holo||gold){x.save();rr(cx+14,cy+14,cw-28,ch-28,r-12);x.clip();x.globalCompositeOperation='overlay';
-    let hl=x.createLinearGradient(cx,cy,cx+cw,cy+ch);(gold?['rgba(255,240,180,.0)','rgba(255,240,180,.45)','rgba(255,240,180,0)','rgba(255,220,120,.35)','rgba(255,240,180,0)']:['rgba(125,255,208,.0)','rgba(97,201,255,.5)','rgba(199,146,255,.45)','rgba(255,154,213,.45)','rgba(255,226,122,.45)','rgba(125,255,208,0)']).forEach((c,i,arr)=>hl.addColorStop(i/(arr.length-1),c));
+  const cw=760,ch=1064,cx=(W-cw)/2,cy=(H-ch)/2-18,R=26,S=cw/300;
+  const rr=(X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
+  // sombra + moldura em foil
+  x.save();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=60;x.shadowOffsetY=24;rr(cx,cy,cw,ch,R);x.fillStyle='#ccc';x.fill();x.restore();
+  let fo=x.createLinearGradient(cx,cy,cx+cw,cy+ch);
+  const stops=gold?['#fff3c4','#c9a24a','#fbe7a1','#9c7a2c','#fff3c4']:holo?['#f4f4f4','#9ff3ff','#d8b4ff','#ffd1ea','#fff2a8','#bff8d9','#f4f4f4']:['#fafafa','#b9bcbc','#f1f1f1','#9ea2a2','#e9e9e9'];
+  stops.forEach((c,i)=>fo.addColorStop(i/(stops.length-1),c));rr(cx,cy,cw,ch,R);x.fillStyle=fo;x.fill();
+  const ix=cx+26,iy=cy+26,iw=cw-52,ih=ch-52;
+  rr(ix,iy,iw,ih,8);let inn=x.createLinearGradient(0,iy,0,iy+ih);inn.addColorStop(0,gold?'#1b1608':'#0a2219');inn.addColorStop(1,gold?'#0b0904':'#040d09');x.fillStyle=inn;x.fill();
+  x.save();rr(ix,iy,iw,ih,8);x.clip();x.translate(ix,iy);x.scale(iw/300,ih/420);
+  x.strokeStyle=G;x.lineWidth=1.1;x.lineCap='round';TC_DECO.forEach(dd=>x.stroke(new Path2D(dd)));
+  x.fillStyle=G;x.fillRect(24,26,98,26);x.fillStyle='#0b0904';x.font='900 15px Inter';x.textAlign='center';x.fillText(TC_TIER(d),73,44.5);
+  x.fillStyle=G;x.textAlign='left';x.font='800 8.5px Inter';x.fillText('SPORTING CP',26,64);
+  const st=tcStars(d.ovr),star=new Path2D('M6 0l1.8 3.9 4.2.5-3.1 2.9.8 4.2L6 9.4 2.3 11.5l.8-4.2L0 4.4l4.2-.5z');
+  for(let i=0;i<5;i++){x.save();x.translate(26+i*15,70);x.lineWidth=.8;x.stroke(star);if(i<st)x.fill(star);x.restore()}
+  x.beginPath();x.arc(246,58,30,0,Math.PI*2);x.stroke();x.restore();
+  const crest=await tcLoadImg([`../assets/crests/${SPORTING_ID}.png`]);const sx=iw/300,sy=ih/420;
+  if(crest)x.drawImage(crest,ix+(246-22)*sx,iy+(58-22)*sy,44*sx,44*sy);
+  // jogador recortado com contorno de luz
+  const im=await tcLoadImg([d.hd]);
+  if(im){const pw=iw*.86,ph=pw*im.height/im.width,px=ix+(iw-pw)/2-iw*.03,py=iy+ih-ph-ih*.04;
+    x.save();x.shadowColor='rgba(255,255,255,.95)';x.shadowBlur=14;x.drawImage(im,px,py,pw,ph);x.shadowColor=gold?'rgba(242,201,76,.9)':'rgba(29,242,160,.85)';x.shadowBlur=40;x.drawImage(im,px,py,pw,ph);x.restore()}
+  // nome na vertical
+  x.save();x.translate(ix+iw-28*sx,iy+ih-104*sy);x.rotate(-Math.PI/2);x.fillStyle=G;x.font=`900 ${Math.round(24*sx)}px Inter`;x.textAlign='left';x.fillText(shortName(p.name).toUpperCase(),0,0,ih*.5);x.restore();
+  x.save();x.translate(ix+16*sx,iy+ih-24*sy);x.rotate(-Math.PI/2);x.fillStyle=G;x.font=`800 ${Math.round(7*sx)}px Inter`;x.fillText("LION'S DEN · 26/27",0,0);x.restore();
+  // medalha OVR
+  const mx=ix+iw-48*sx,my=iy+ih-54*sy,mr=30*sx;let mg=x.createRadialGradient(mx-mr*.3,my-mr*.3,4,mx,my,mr);mg.addColorStop(0,gold?'#fff3c4':'#ffffff');mg.addColorStop(1,gold?'#b08a33':'#cfd6d2');
+  x.save();x.shadowColor=gold?'rgba(242,201,76,.8)':'rgba(29,242,160,.8)';x.shadowBlur=30;x.beginPath();x.arc(mx,my,mr,0,Math.PI*2);x.fillStyle=mg;x.fill();x.restore();
+  x.lineWidth=3;x.strokeStyle=G;x.stroke();x.fillStyle='#07130d';x.textAlign='center';x.font=`900 ${Math.round(26*sx)}px Inter`;x.fillText(String(d.ovr??'—'),mx,my+6*sx);x.font=`800 ${Math.round(7.5*sx)}px Inter`;x.fillText({GR:'GR',DEF:'DEF',MED:'MED',AV:'AV'}[d.g]||'',mx,my+17*sx);
+  // brilho holográfico
+  if(holo||gold){x.save();rr(cx,cy,cw,ch,R);x.clip();x.globalCompositeOperation='overlay';let hl=x.createLinearGradient(cx,cy,cx+cw,cy+ch);
+    (gold?['rgba(255,240,180,0)','rgba(255,240,180,.5)','rgba(255,240,180,0)','rgba(255,220,120,.35)','rgba(255,240,180,0)']:['rgba(160,255,255,0)','rgba(97,201,255,.45)','rgba(199,146,255,.4)','rgba(255,154,213,.4)','rgba(255,226,122,.4)','rgba(160,255,255,0)']).forEach((c,i,a)=>hl.addColorStop(i/(a.length-1),c));
     x.fillStyle=hl;x.fillRect(cx,cy,cw,ch);x.restore()}
-  const acc=gold?'#f7dc8a':'#1df2a0';
-  // OVR + posição
-  x.fillStyle='#fff';x.font='900 128px Inter';x.textAlign='left';x.textBaseline='alphabetic';x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=18;x.fillText(String(d.ovr??'—'),cx+50,cy+160);
-  x.font='800 40px Inter';x.fillStyle=acc;x.fillText({GR:'GR',DEF:'DEF',MED:'MED',AV:'AV'}[d.g]||'',cx+56,cy+212);x.shadowBlur=0;
-  const crest=await tcLoadImg([`../assets/crests/${SPORTING_ID}.png`]);if(crest)x.drawImage(crest,cx+54,cy+236,72,72);
-  // etiqueta
-  const tag=gold?'LEGEND':holo?'HONRAS '+d.hon.season:'2026/27';x.font='800 28px Inter';const tw=x.measureText(tag).width+44;rr(cx+cw-60-tw,cy+52,tw,54,27);x.fillStyle='rgba(3,9,7,.72)';x.fill();x.fillStyle=acc;x.textAlign='center';x.fillText(tag,cx+cw-60-tw/2,cy+89);
-  // nome
-  x.fillStyle='#fff';x.font='800 64px Inter';x.textAlign='center';x.fillText(shortName(p.name).toUpperCase(),W/2,cy+715,cw-80);
-  x.fillStyle=acc;x.fillRect(W/2-60,cy+740,120,5);
-  // atributos 3×2
-  d.attrs.forEach((a,i)=>{const col=i%3,row=Math.floor(i/3),ax=cx+150+col*200,ay=cy+825+row*92;
-    x.font='900 54px Inter';x.fillStyle='#fff';x.textAlign='right';x.fillText(a.v??'—',ax+20,ay);x.font='700 30px Inter';x.fillStyle=acc;x.textAlign='left';x.fillText(a.k,ax+34,ay)});
-  // traits
-  const chips=[...(gold?[d.tro+' troféus']:[]),...(holo?d.hon.list.map(h=>h.replace(/ \(.*\)/,'')):[]),...d.traits].slice(0,3);
-  x.font='700 26px Inter';let tot=chips.reduce((s,c)=>s+x.measureText(c).width+48,0)+(chips.length-1)*14,sx=W/2-tot/2;
-  chips.forEach(c=>{const w=x.measureText(c).width+48;rr(sx,cy+ch+50,w,56,28);x.fillStyle='rgba(29,242,160,.14)';x.fill();x.strokeStyle=acc;x.lineWidth=2;x.stroke();x.fillStyle='#e9fff6';x.textAlign='center';x.fillText(c,sx+w/2,cy+ch+87);sx+=w+14});
-  x.font='800 30px Inter';x.fillStyle='rgba(233,255,246,.55)';x.textAlign='center';x.fillText("LION'S DEN",W/2,H-34);
+  x.font='800 26px Inter';x.fillStyle='rgba(233,255,246,.55)';x.textAlign='center';x.fillText("LION'S DEN",W/2,H-30);
   return cv;
 }
 async function tcExport(fid,mode){const p=IDX.pByFid[String(fid)];if(!p)return;toast('<b>A preparar a imagem…</b>','',1200);
