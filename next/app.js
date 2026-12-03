@@ -108,7 +108,7 @@ window.addEventListener('hashchange',e=>{const h=curHash();
   if(NAV.length>1&&NAV[NAV.length-2]===h){NAV.pop();NAV_BACK=true}else{NAV_SCROLL[old]=window.scrollY;NAV.push(h);NAV_BACK=false}},true);
 function goBack(fb){if(NAV.length>1){history.back()}else{NAV.length=0;NAV.push(fb);location.hash=fb}return false}
 function backLink(fb){const prev=NAV.length>1?NAV[NAV.length-2]:fb;const n=prev.replace(/^#\/?/,'').split('/')[0]||'inicio';
-  return `<a href="${fb}" class="link" onclick="return goBack('${fb}')">← ${NAV_LBL[n]||'Voltar'}</a>`}
+  return `<a href="${fb}" class="link" onclick="return goBack('${fb}')">${fi('arrow-small-left')} ${NAV_LBL[n]||'Voltar'}</a>`}
 function originTab(){for(let i=NAV.length-1;i>=0;i--){const n=NAV[i].replace(/^#\/?/,'').split('/')[0]||'inicio';if(TOP_TABS.includes(n))return n}return null}
 let CUR='';
 function render(){
@@ -137,7 +137,7 @@ async function enableAlerts(){
 }
 function notifyGoal(f,scorerSide,h,a){
   const t=`${f.home?.name} ${h}–${a} ${f.away?.name}`;const ours=(scorerSide==='home')===isHome(f);
-  toast(`<span style="font-size:26px">${fi(ours?'lion-head':'football')}</span><div><b>${ours?'GOLO DO SPORTING!':'Golo'}</b><div class="sub">${esc(t)}</div></div>`,'goal',8000);
+  toast(`<span style="font-size:26px">${fi(ours?'lion':'football')}</span><div><b>${ours?'GOLO DO SPORTING!':'Golo'}</b><div class="sub">${esc(t)}</div></div>`,'goal',8000);
   if(ours)vibrate([120,60,120,60,300]);
   if(LS.get('alerts',false)&&Notification.permission==='granted'){try{new Notification(ours?'GOLO DO SPORTING!':'Golo',{body:t,icon:NB+'logo.svg',tag:'goal-'+f.id})}catch{}}
 }
@@ -179,20 +179,20 @@ function closeSheet(){const w=$('#sheetWrap');w.classList.remove('open');w.setAt
   sh.addEventListener('touchend',end);sh.addEventListener('touchcancel',end)})();
 document.addEventListener('click',e=>{if(e.target.matches('[data-close]')){closeSheet();closePalette()}if(e.target.closest('#sheet a[href^="#"]'))setTimeout(closeSheet,10)});
 const MENU_IC={
- mod:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>',
- tab:'<svg viewBox="0 0 24 24"><path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/></svg>',
- mk:'<svg viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>',
- fan:'<svg viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>',
- news:'<svg viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>',
- st:'<svg viewBox="0 0 24 24"><path d="M3 9c0-1.7 4-3 9-3s9 1.3 9 3v6c0 1.7-4 3-9 3s-9-1.3-9-3Z"/><path d="M3 9c0 1.7 4 3 9 3s9-1.3 9-3"/><path d="M7 11.7v4.6M12 12v6M17 11.7v4.6"/></svg>',
- cfg:'<svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>',
- old:'<svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>',
- tv:'<svg viewBox="0 0 24 24"><rect width="20" height="15" x="2" y="7" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>',
- tk:'<svg viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>',
- shop:'<svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
- soc:'<svg viewBox="0 0 24 24"><path d="M16 10h2"/><path d="M16 14h2"/><path d="M6.17 15a3 3 0 0 1 5.66 0"/><circle cx="9" cy="11" r="2"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg>',
- gb:'<svg viewBox="0 0 24 24"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M5 18v2"/><path d="M19 18v2"/></svg>',
- src:'<svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>'
+ mod:fi('basketball'),
+ tab:fi('trophy'),
+ mk:fi('arrows-repeat'),
+ fan:fi('star'),
+ news:fi('newspaper'),
+ st:fi('court-sport'),
+ cfg:fi('settings'),
+ old:fi('rotate-left'),
+ tv:fi('tv-retro'),
+ tk:fi('ticket-alt'),
+ shop:fi('shopping-bag'),
+ soc:fi('id-badge'),
+ gb:fi('sofa'),
+ src:fi('book-open-cover')
 };
 $('#menuBtn')?.addEventListener('click',()=>openSheet(`<div class="kick" style="margin-bottom:12px">Mais</div><div class="menu-grid">
  <a href="#/estadio">${MENU_IC.st}Estádio</a><a href="#/tv">${MENU_IC.tv}TV</a><a href="https://tickets.sporting.pt/pt" target="_blank" rel="noopener">${MENU_IC.tk}Bilhetes</a>
@@ -231,11 +231,11 @@ document.addEventListener('keydown',e=>{
 });
 /* ---- Início ---- */
 const IC={
- pin:'<svg viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>',
- tv:'<svg viewBox="0 0 24 24"><path d="M10 7.75a.75.75 0 0 1 1.142-.638l3.664 2.249a.75.75 0 0 1 0 1.278l-3.664 2.25a.75.75 0 0 1-1.142-.64z"/><path d="M7 21h10"/><rect width="20" height="14" x="2" y="3" rx="2"/></svg>',
- cal:'<svg viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>',
- whistle:'<svg viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg>',
- play:'<svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:#03140d"><path d="M8 5v14l11-7z"/></svg>'
+ pin:fi('marker'),
+ tv:fi('tv-retro'),
+ cal:fi('calendar'),
+ whistle:fi('whistle'),
+ play:fi('play')
 };
 function heroMatch(f,label){
   if(!f)return '<section class="panel hero"><div class="empty">Sem jogos agendados.</div></section>';
@@ -323,7 +323,7 @@ route('jogos',()=>{
   return `<div class="sec-h"><div><div class="kick">Calendário</div><div class="h1">Jogos</div></div><button class="btn sm ghost" onclick="addAllCal()">${fi('calendar')} Adicionar todos</button></div>
   <div class="grid3 sec" style="margin-top:16px"><div class="panel kpi neon"><span>Vitórias</span><b class="num">${W}</b></div><div class="panel kpi"><span>Empates</span><b class="num" style="color:var(--gold)">${E}</b></div><div class="panel kpi"><span>Derrotas</span><b class="num" style="color:#ff8d98">${L}</b></div></div>
   <div class="vswitch sec" style="margin-top:16px"><div class="seg">${view==='cal'?`<button class="on">Calendário da época</button>`:`<button class="${tab==='prox'?'on':''}" onclick="LS.set('jogosTab','prox');render()">Próximos</button><button class="${tab==='res'?'on':''}" onclick="LS.set('jogosTab','res');render()">Resultados</button>`}</div>
-   <div class="vtog"><button class="${view!=='cal'?'on':''}" title="Lista" aria-label="Lista" onclick="LS.set('jogosView','lista');render()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></button><button class="${view==='cal'?'on':''}" title="Calendário" aria-label="Calendário" onclick="LS.set('jogosView','cal');render()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></button></div></div>
+   <div class="vtog"><button class="${view!=='cal'?'on':''}" title="Lista" aria-label="Lista" onclick="LS.set('jogosView','lista');render()">${fi('list')}</button><button class="${view==='cal'?'on':''}" title="Calendário" aria-label="Calendário" onclick="LS.set('jogosView','cal');render()">${fi('calendar')}</button></div></div>
   <div class="chips" style="margin-top:12px"><button class="chip ${cf==='all'?'on':''}" onclick="LS.set('jogosComp','all');render()">Todas</button>${comps.map(k=>`<button class="chip ${cf===k?'on':''}" onclick="LS.set('jogosComp','${k}');render()">${esc(COMP[k]||'Particulares')}</button>`).join('')}</div>
   ${view==='cal'?calView(cf):(out||'<div class="panel empty sec">Sem jogos nesta seleção.</div>')}`;
 });
@@ -663,7 +663,7 @@ function leadCard(id,title,list,f,max){
    ${list.length>3?`<div class="link" style="font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-top:6px">${open?'Mostrar menos':'Top '+Math.min(10,list.length)}</div>`:''}</div>`;
 }
 function donut(v,l){const p=v==null?0:Math.max(0,Math.min(100,v)),r=42,c=2*Math.PI*r;return `<div class="donut"><svg viewBox="0 0 100 100"><defs><linearGradient id="dg"><stop offset="0" stop-color="#00c27a"/><stop offset="1" stop-color="#7dffd0"/></linearGradient></defs><circle class="bg" cx="50" cy="50" r="${r}"/><circle class="fg" cx="50" cy="50" r="${r}" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle">${v==null?'—':Math.round(v)+'%'}</text></svg><div>${l}</div></div>`}
-const AXI={goal:"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m12 7 4 3-1.5 4.5h-5L8 10z\"/></svg>",xg:"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/></svg>",shot:"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20 20 4\"/><path d=\"M14 4h6v6\"/></svg>",def:"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z\"/></svg>",flag:"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4\"/><path d=\"M5 4h11l-2 4 2 4H5\"/></svg>",glove:"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"12\" rx=\"1\"/><path d=\"M3 10h18M3 14h18M8 6v12M16 6v12\"/></svg>"};
+const AXI={goal:fi('football'),xg:fi('bullseye'),shot:fi('arrow-up-right'),def:fi('shield'),flag:fi('flag-alt'),glove:fi('hand-paper')};
 route('stats',()=>{
   const keys=[['geral','Todas'],['primeira-liga','Liga'],['champions','Champions'],['taca-portugal','Taça de Portugal'],['taca-liga','Taça da Liga']].filter(([k])=>k==='geral'||officialDone(k).length);
   if(!keys.some(k=>k[0]===ST_COMP))ST_COMP='geral';
@@ -792,7 +792,7 @@ route('fan',()=>{
   const nx=nextMatch();
   const hist=IDX.fx.filter(f=>LS.get('pred.'+f.id,null)&&finished(f));
   const total=hist.reduce((s,f)=>s+(predPoints(f,LS.get('pred.'+f.id))||0),0),exact=hist.filter(f=>predPoints(f,LS.get('pred.'+f.id))>=3).length;
-  const lvl=total>=40?['Lenda de Alvalade','b-gold']:total>=20?['Rugido Verde','b-neon']:total>=8?['Leão de Bancada','b-blue']:['Leão Novato','b-mut'];
+  const lvl=total>=40?['Lenda de Alvalade','b-gold','crown','var(--gold)']:total>=20?['Rugido Verde','b-neon','paw-claws','var(--neon)']:total>=8?['Leão de Bancada','b-blue','paw','#61c9ff']:['Leão Novato','b-mut','lion','var(--neon)'];
   let body='';
   if(FAN_TAB==='palpite'){
     if(!nx)body='<div class="panel empty">Sem próximo jogo agendado.</div>';
@@ -827,7 +827,7 @@ route('fan',()=>{
      <div style="display:grid;gap:8px">${played.map(p=>{const fid=String(p.player?.id),sp=IDX.pByFid[fid];return `<button class="vote ${my===fid?'on':''}" onclick="LS.set('motm.${lm.id}','${fid}');vibrate(20);render()"><img src="${photoHD(fid)}" alt="" onerror="this.style.visibility='hidden'"><div style="flex:1;text-align:left"><b>${esc(p.player?.name)}</b><div class="mut" style="font-size:11px">${sp?POS_L[posGroup(sp.position)]:''}${p.statistics?.rating?' · nota '+fmt1(+p.statistics.rating):''}</div></div>${my===fid?'<span class="badge b-neon">O teu voto</span>':''}</button>`}).join('')}</div>`;
   }
   return `<div><div class="kick">Comunidade</div><div class="h1">Fan Zone</div></div>
-  <div class="panel pad sec" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(120deg,rgba(29,242,160,.16),rgba(97,201,255,.06))"><div><span class="badge ${lvl[1]}">${lvl[0]}</span><div class="num" style="font-size:32px;font-weight:700;margin-top:6px">${total} <span class="mut" style="font-size:14px">pontos</span></div><div class="sub">${hist.length} palpites · ${exact} exatos</div></div><div style="font-size:46px;filter:drop-shadow(0 0 20px rgba(29,242,160,.5))">${fi('lion-head')}</div></div>
+  <div class="panel pad sec" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(120deg,rgba(29,242,160,.16),rgba(97,201,255,.06))"><div><span class="badge ${lvl[1]}">${fi(lvl[2],"margin-right:5px")}${lvl[0]}</span><div class="num" style="font-size:32px;font-weight:700;margin-top:6px">${total} <span class="mut" style="font-size:14px">pontos</span></div><div class="sub">${hist.length} palpites · ${exact} exatos</div></div><div style="font-size:46px;color:${lvl[3]};filter:drop-shadow(0 0 20px rgba(29,242,160,.5))">${fi(lvl[2])}</div></div>
   ${accountCard()}
   <div class="tabs">${[['palpite','Palpite'],['ranking','Classificação'],['passaporte','Passaporte'],['onze','Onze ideal'],['voto','Homem do jogo'],['wall','Wallpaper']].map(([k,l])=>`<button class="${FAN_TAB===k?'on':''}" onclick="FAN_TAB='${k}';render()">${l}</button>`).join('')}</div>${body}
 `;
@@ -927,7 +927,7 @@ route('estadio',()=>{
   const gq=norm(GATE_Q).replace(/\s/g,'');const gates=GATES.filter(([g,s])=>!gq||norm(s).replace(/\s/g,'').includes(gq)||('porta'+g)===gq||g===gq);
   return `<div><div class="kick">José Alvalade · Alvalade XXI</div><div class="h1">Estádio</div></div>
   <section class="panel sec st-car" id="stCar" style="margin-top:14px;padding:0">${ST_PHOTOS.map(([u,a],i)=>`<div class="slide ${i===ST_PH?'on':''}"><img src="${u}" alt="${esc(a)}" loading="${i?'lazy':'eager'}"></div>`).join('')}
-   <div class="shade"></div><button class="icon-btn nav l" onclick="stPhoto(-1)" aria-label="Anterior">‹</button><button class="icon-btn nav r" onclick="stPhoto(1)" aria-label="Seguinte">›</button>
+   <div class="shade"></div><button class="icon-btn nav l" onclick="stPhoto(-1)" aria-label="Anterior">${fi('angle-small-left')}</button><button class="icon-btn nav r" onclick="stPhoto(1)" aria-label="Seguinte">${fi('angle-small-right')}</button>
    <div class="cap" style="justify-content:flex-end"><div class="dots">${ST_PHOTOS.map((_,i)=>`<i class="${i===ST_PH?'on':''}"></i>`).join('')}</div></div></section>
   <div class="grid3" style="margin-top:10px"><div class="panel kpi"><span>Lugares</span><b class="num" style="font-size:21px">52 095</b></div><div class="panel kpi"><span>Relvado</span><b class="num" style="font-size:21px">105×68</b></div><div class="panel kpi neon"><span>Desde</span><b class="num">2003</b></div></div>
   <section class="sec"><div class="sec-h"><span class="kick">Diagrama do estádio</span></div><div class="st-diag"><img src="../assets/mapa-estadio-alvalade.svg" alt="Diagrama de setores do Estádio José Alvalade" draggable="false" oncontextmenu="return false"></div></section>
@@ -992,7 +992,7 @@ route('fontes',()=>`<div><div class="kick">Transparência</div><div class="h1">F
 const FLOAT_ITEMS=[['#/modalidades','mod','Modalidades'],['#/tv','tv','TV'],['#/estadio','st','Estádio'],['https://tickets.sporting.pt/pt','tk','Bilhetes'],['#/mercado','mk','Mercado'],['#/fan','fan','Fan Zone'],['https://lojaverde.sporting.pt','shop','Loja Verde'],['https://sportingnumminuto.pt/pt','soc','Sócios'],['https://gamebox.sporting.pt/estadio','gb','Gamebox'],['#/fontes','src','Fontes'],['#/definicoes','cfg','Definições'],['../app/','old','App clássica']];
 function toggleFloat(force){
   const m=$('#floatMenu');const open=force!=null?force:!m.classList.contains('open');m.classList.toggle('open',open);$('#dockMore')?.classList.toggle('on-more',open);
-  if(open){m.innerHTML=`<div class="fm-head"><span class="kick">Explorar</span><button class="icon-btn" onclick="toggleFloat(false);openPalette()" aria-label="Pesquisar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button></div><div class="fm-grid">${FLOAT_ITEMS.map(([h,ic,l],i)=>`<a href="${h}" ${h.startsWith('http')?'target="_blank" rel="noopener"':''} style="animation-delay:${i*.025}s" onclick="toggleFloat(false)">${MENU_IC[ic]||''}<span>${l}</span></a>`).join('')}</div><div class="fm-foot">${DISCLAIMER}</div>`}
+  if(open){m.innerHTML=`<div class="fm-head"><span class="kick">Explorar</span><button class="icon-btn" onclick="toggleFloat(false);openPalette()" aria-label="Pesquisar">${fi('search')}</button></div><div class="fm-grid">${FLOAT_ITEMS.map(([h,ic,l],i)=>`<a href="${h}" ${h.startsWith('http')?'target="_blank" rel="noopener"':''} style="animation-delay:${i*.025}s" onclick="toggleFloat(false)">${MENU_IC[ic]||''}<span>${l}</span></a>`).join('')}</div><div class="fm-foot">${DISCLAIMER}</div>`}
 }
 document.addEventListener('click',e=>{const m=$('#floatMenu');if(m?.classList.contains('open')&&!e.target.closest('#floatMenu,#dockMore'))toggleFloat(false)});
 window.addEventListener('hashchange',()=>toggleFloat(false));
@@ -1059,7 +1059,7 @@ route('treinador',()=>{
   <section class="sec"><div class="kick" style="margin-bottom:10px">Carreira</div><div class="panel" style="overflow-x:auto"><table class="tbl"><tr><th style="text-align:left;padding-left:16px">Época</th><th style="text-align:left">Clube</th><th>J</th><th>V</th><th>E</th><th>D</th><th>%V</th></tr>${rows.map(r=>`<tr class="${r.cur?'us':''}"><td style="text-align:left;padding-left:16px" class="mono">${esc(r.season)}</td><td style="text-align:left">${esc(r.club)}</td><td>${r.matches}</td><td>${r.wins}</td><td>${r.draws}</td><td>${r.losses}</td><td>${r.matches?Math.round(r.wins/r.matches*100)+'%':'—'}</td></tr>`).join('')}</table></div></section>`;
 });
 const _clubRoute=ROUTES.clube;
-route('clube',()=>_clubRoute().replace(/<div class="month">Treinador<\/div><div class="panel pad"/,'<div class="month">Treinador</div><a href="#/treinador" class="panel hover pad"').replace(/(<div class="sub">Treinador principal<\/div><\/div>)<\/div>/,'$1<span class="link" style="margin-left:auto">Ver →</span></a>'));
+route('clube',()=>_clubRoute().replace(/<div class="month">Treinador<\/div><div class="panel pad"/,'<div class="month">Treinador</div><a href="#/treinador" class="panel hover pad"').replace(/(<div class="sub">Treinador principal<\/div><\/div>)<\/div>/,'$1<span class="link" style="margin-left:auto">Ver '+fi('arrow-small-right')+'</span></a>'));
 
 /* ---- Classificações com zonas ---- */
 const ZONES={
@@ -1093,7 +1093,7 @@ route('classificacao',()=>{
         ${open?`<div class="st-x"><div class="st-wdl"><i class="w" style="flex:${r.won||.001}"></i><i class="d" style="flex:${r.draw||.001}"></i><i class="l" style="flex:${r.lost||.001}"></i></div>
           <div class="st-xg"><div><b class="num">${r.won}</b><span>V</span></div><div><b class="num">${r.draw}</b><span>E</span></div><div><b class="num">${r.lost}</b><span>D</span></div><div><b class="num">${r.goalsFor??'—'}</b><span>GM</span></div><div><b class="num">${r.goalsAgainst??'—'}</b><span>GS</span></div><div><b class="num">${(r.points/pg).toFixed(1).replace('.',',')}</b><span>pts/j</span></div></div>
           ${me&&!us?`<div class="st-vs">${r.points>me.points?`${nm} está <b>${r.points-me.points}</b> pts à frente do Sporting`:r.points<me.points?`Sporting está <b>${me.points-r.points}</b> pts à frente`:'Igualados em pontos com o Sporting'}</div>`:''}
-          ${g&&!us?`<a class="btn sm ghost" href="#/jogo/${g.id}" style="margin-top:10px">${finished(g)?'Ver último jogo':'Ver próximo jogo'} vs Sporting →</a>`:''}</div>`:''}</div>`};
+          ${g&&!us?`<a class="btn sm ghost" href="#/jogo/${g.id}" style="margin-top:10px">${finished(g)?'Ver último jogo':'Ver próximo jogo'} vs Sporting ${fi('arrow-small-right')}</a>`:''}</div>`:''}</div>`};
     body=`${hero}<div class="st-head"><span>#</span><span>Equipa</span><span></span><span>J</span><span>DG</span><span>Pts</span></div>
       <div class="st-list">${T.map(row).join('')}</div>
       ${zones.length?`<div class="zlegend">${zones.map(z=>`<span><i class="${z[2]}"></i>${z[3]}</span>`).join('')}</div>`:''}
@@ -1147,7 +1147,7 @@ route('noticias',()=>{
   const trend=IDX.squad.map(p=>{const l=norm(p.name).split(' ').pop();return {p,c:l.length>3?all.slice(0,80).filter(n=>norm(n.title).includes(l)).length:0}}).filter(x=>x.c).sort((a,b)=>b.c-a.c).slice(0,8);
   const [hero,...rest]=list;
   return `<div class="sec-h"><div><div class="kick">News Center</div><div class="h1">Notícias</div></div><span class="mut mono" style="font-size:11px">${all.length} artigos</span></div>
-  <div class="pal-in panel" style="margin-top:12px;border-radius:16px"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="nwq" placeholder="Pesquisar notícias…" value="${esc(NW_Q)}" oninput="NW_Q=this.value;clearTimeout(window._nq);window._nq=setTimeout(()=>{render();const i=$('#nwq');i&&(i.focus(),i.setSelectionRange(99,99))},300)"></div>
+  <div class="pal-in panel" style="margin-top:12px;border-radius:16px">${fi('search')}<input id="nwq" placeholder="Pesquisar notícias…" value="${esc(NW_Q)}" oninput="NW_Q=this.value;clearTimeout(window._nq);window._nq=setTimeout(()=>{render();const i=$('#nwq');i&&(i.focus(),i.setSelectionRange(99,99))},300)"></div>
   <div class="chips" style="margin-top:12px">${[['todas','Todas'],['futebol','Futebol'],['mercado','Mercado'],['modalidades','Modalidades'],['feminino','Feminino'],['guardadas',fi('star',1)+' Guardadas']].map(([k,l])=>`<button class="chip ${NW_CAT===k?'on':''}" onclick="NW_CAT='${k}';NW_N=24;render()">${l}</button>`).join('')}</div>
   ${trend.length?`<div class="sec"><div class="kick" style="margin-bottom:10px">Em destaque nas notícias</div><div class="chips">${trend.map(x=>`<button class="chip" onclick="NW_Q='${esc(shortName(x.p.name).split(' ').pop())}';render()">${face(x.p,22,false)} ${esc(shortName(x.p.name))} <span class="mut">${x.c}</span></button>`).join('')}</div></div>`:''}
   ${hero?`<div class="sec">${newsTile(hero,true)}</div>`:'<div class="panel empty sec">Sem notícias nesta seleção.</div>'}
@@ -1266,7 +1266,7 @@ route('stats',()=>{
   const crow=(l,a,b,f=v=>v,inv)=>`<div class="cmp"><b class="${(inv?a<b:a>b)?'wa':''}">${f(a)}</b><span>${l}</span><b class="${(inv?b<a:b>a)?'wb':''}">${f(b)}</b></div>`;
   const pct=x=>x.m?Math.round(x.w/x.m*100)+'%':'—';
   const extra=`<div class="cols"><section class="sec"><div class="kick" style="margin-bottom:10px">Resultados</div><div class="panel pad" style="display:flex;align-items:center;gap:18px">${ring}<div style="flex:1">${[['Vitórias',T.W,'var(--neon)'],['Empates',T.D,'var(--gold)'],['Derrotas',T.L,'#ff8d98']].map(([l,v,c])=>`<div class="li"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${c};margin-right:8px"></i>${l}</span><b class="num">${v} <span class="mut" style="font-size:11px">${Math.round(v/n*100)}%</span></b></div>`).join('')}</div></div></section>
-   <section class="sec"><div class="kick" style="margin-bottom:10px">Maior vitória · pior resultado</div><div style="display:grid;gap:8px">${res(best)}${worst&&margin(worst)<0?res(worst):'<div class="panel pad mut">Sem derrotas nesta seleção '+fi('lion-head')+'</div>'}</div></section></div>
+   <section class="sec"><div class="kick" style="margin-bottom:10px">Maior vitória · pior resultado</div><div style="display:grid;gap:8px">${res(best)}${worst&&margin(worst)<0?res(worst):'<div class="panel pad mut">Sem derrotas nesta seleção '+fi('lion')+'</div>'}</div></section></div>
   ${cards.length?`<section class="sec"><div class="kick" style="margin-bottom:10px">Disciplina</div><div class="panel pad">${cards.map(x=>`<a class="li" href="${playerHref(x.p)}"><span style="display:flex;gap:10px;align-items:center">${face(x.p,30)}${esc(shortName(x.p.name))}</span><span>${x.y?`<span class="card-y"></span> ${x.y} `:''}${x.r?` <span class="card-r"></span> ${x.r}`:''}</span></a>`).join('')}</div></section>`:''}
   ${seasons.length>1?`<section class="sec"><div class="kick" style="margin-bottom:10px">Comparar épocas</div><div class="panel pad"><div class="grid2"><select class="inp" onchange="ST_CMP[0]=this.value;render()">${seasons.map(s=>`<option ${s===ST_CMP[0]?'selected':''}>${s}</option>`).join('')}</select><select class="inp" onchange="ST_CMP[1]=this.value;render()">${seasons.map(s=>`<option ${s===ST_CMP[1]?'selected':''}>${s}</option>`).join('')}</select></div>
    <div style="margin-top:10px">${crow('Jogos',A.m,B.m)}${crow('Vitórias',A.w,B.w)}${crow('% vitórias',A.m?A.w/A.m:0,B.m?B.w/B.m:0,v=>Math.round(v*100)+'%')}${crow('Golos marcados',A.g,B.g)}${crow('Golos sofridos',A.ga,B.ga,v=>v,1)}${crow('Golos por jogo',A.m?A.g/A.m:0,B.m?B.g/B.m:0,v=>fmt1(v,2))}${crow('Jogos sem sofrer',A.cs,B.cs)}</div><div class="mut" style="font-size:11px;margin-top:8px">Competições oficiais. Não inclui seleções nem particulares.</div></div></section>`:''}`;
@@ -1275,7 +1275,7 @@ route('stats',()=>{
 
 /* ---- arranque extra ---- */
 (function(){
-  const dock=$('#dock');if(dock&&!$('#dockMore')){const b=document.createElement('button');b.id='dockMore';b.setAttribute('aria-label','Mais');b.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/><circle cx="5" cy="12" r="1.4"/></svg><span>Mais</span>';b.onclick=e=>{e.stopPropagation();toggleFloat()};dock.appendChild(b)}
+  const dock=$('#dock');if(dock&&!$('#dockMore')){const b=document.createElement('button');b.id='dockMore';b.setAttribute('aria-label','Mais');b.innerHTML=fi('menu-dots')+'<span>Mais</span>';b.onclick=e=>{e.stopPropagation();toggleFloat()};dock.appendChild(b)}
   if(!$('#floatMenu')){const m=document.createElement('div');m.id='floatMenu';m.className='float-menu';document.body.appendChild(m)}
 })();
 
@@ -1301,7 +1301,7 @@ function mediaBlock(f){
      ${q.context?`<div class="qctx">${esc(q.context)}</div>`:''}
      <p class="${long&&!open?'clamp':''}">${esc(q.text)}</p>
      ${long?`<button class="link qmore" onclick="MED_OPEN.${open?'delete':'add'}('${key}');render()">${open?'Mostrar menos':'Ler declaração completa'}</button>`:''}
-     <div class="qmeta"><span class="mut">${q.published?new Date(q.published*1000).toLocaleString('pt-PT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''}</span>${ai>=0?`<button class="link" onclick="openArticle(${ai})">${esc(q.source||'Notícia')} →</button>`:`<a class="link" href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.source||'Fonte')}${EXT}</a>`}</div></article>`};
+     <div class="qmeta"><span class="mut">${q.published?new Date(q.published*1000).toLocaleString('pt-PT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''}</span>${ai>=0?`<button class="link" onclick="openArticle(${ai})">${esc(q.source||'Notícia')} ${fi('arrow-small-right')}</button>`:`<a class="link" href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.source||'Fonte')}${EXT}</a>`}</div></article>`};
   return `<div class="panel pad media-hero"><div><div class="kick neon">Media center · pós-jogo</div><div style="font-weight:800;font-size:18px;margin-top:4px">${esc(f.home?.name)} ${scoreOf(f).join('–')} ${esc(f.away?.name)}</div><div class="sub">${all.length} declarações · ${vids.length} vídeos do Sporting</div></div><div class="mic">${fi('microphone')}</div></div>
   ${vids.length?`<div class="sec-h" style="margin-top:16px"><span class="kick">Vídeos</span></div><div class="vgrid">${vids.map(v=>{const ok=v.embed!==false;const th=`https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg`;
      return `<div class="panel vcard"><div class="vframe vthumb" ${ok?`onclick="playYT(this,'${esc(v.id)}')"`:''}><img class="vimg" src="https://i.ytimg.com/vi/${esc(v.id)}/maxresdefault.jpg" alt="" loading="lazy" onload="if(this.naturalWidth<200)this.src='${th}'" onerror="this.onerror=null;this.src='${th}'">${ok?`<span class="vplay">${IC.play}</span>`:`<a class="vyt" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">Ver no YouTube${EXT}</a>`}</div><div class="vinfo"><div class="vtags"><span class="badge ${v.kind==='Flash interview'||v.kind==='Conferência'?'b-neon':'b-red'}">${esc(v.kind)}</span><span class="mut">${esc(v.channel||'YouTube')}${ok?'':' · só disponível no YouTube'}</span></div><div class="vt">${esc(v.title)}</div></div></div>`}).join('')}</div>`:''}
@@ -1623,7 +1623,7 @@ async function nickTaken(n){const F=await fb();try{const d=await F.S.getDoc(F.S.
 async function saveNick(user,nk){const F=await fb();const b=F.S.writeBatch(F.db);
   b.set(F.S.doc(F.db,'nicks',nk.toLowerCase()),{uid:user.uid});
   b.set(F.S.doc(F.db,'users',user.uid),{nick:nk,createdAt:F.S.serverTimestamp()});
-  await b.commit();PROFILE={nick:nk};pushLocalPicks();closeSheet();toast(`<span style="font-size:22px;color:var(--neon)">${fi('lion-head')}</span><div><b>Bem-vindo, ${esc(nk)}</b><div class="sub">Os teus palpites já contam para a classificação.</div></div>`);render()}
+  await b.commit();PROFILE={nick:nk};pushLocalPicks();closeSheet();toast(`<span style="font-size:22px;color:var(--neon)">${fi('lion')}</span><div><b>Bem-vindo, ${esc(nk)}</b><div class="sub">Os teus palpites já contam para a classificação.</div></div>`);render()}
 function askNick(){openSheet(`<div class="kick">Último passo</div><div class="h2" style="margin:4px 0 6px">Escolhe o teu nick</div>
   <p class="mut" style="font-size:13px;line-height:1.5;margin:0 0 12px">É o nome que aparece na classificação. Não pode ser mudado depois.</p>
   <input id="auNick" class="inp" maxlength="16" placeholder="ex.: LeaoDeAlvalade"><div id="auErr" class="au-err"></div>
@@ -1781,7 +1781,7 @@ function ppPick(){const past=IDX.fx.filter(f=>f.date*1000<Date.now()).sort((a,b)
 if(LS.get('fb.had',false))setTimeout(()=>fb(),1200);
 
 /* ---- Passaporte → imagem Story 1080×1920 ---- */
-IC.ig='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>';
+IC.ig=`<i class="fi fi-ig b" aria-hidden="true"></i>`;
 function ppImg(src){return new Promise(r=>{if(!src)return r(null);const i=new Image();i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
 function ppWrap(x,t,maxW){const words=String(t||'').split(/\s+/),lines=[];let cur='';for(const w of words){const tt=cur?cur+' '+w:w;if(x.measureText(tt).width>maxW&&cur){lines.push(cur);cur=w}else cur=tt}if(cur)lines.push(cur);return lines}
 function ppRR(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
