@@ -940,7 +940,7 @@
         "short": "scheduled",
         "long": "Agendado"
       },
-      "referee": null,
+      "referee": "Luís Godinho",
       "venue": {
         "name": "Estádio José Alvalade",
         "city": "Lisboa",
@@ -970,7 +970,8 @@
         "home": null,
         "away": null
       },
-      "source": "FotMob"
+      "source": "FotMob",
+      "transmission": "SportTV 1"
     },
     {
       "id": 6106275,

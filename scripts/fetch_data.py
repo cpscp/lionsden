@@ -7574,8 +7574,15 @@ def enrich_fixture_transmissions():
     }
 
     changed = False
-    manual_tv = (safe_existing("manual.json") or {}).get("transmissions") or {}
+    manual = safe_existing("manual.json") or {}
+    manual_tv = manual.get("transmissions") or {}
+    manual_ref = manual.get("referees") or {}
     for f in fixtures:
+        # Árbitro nomeado pelo CA da FPF (manual.json → referees), enquanto as fontes não o mostram
+        mref = clean(manual_ref.get(str(f.get("id"))) or "")
+        if mref and not _sane_referee(f.get("referee")):
+            f["referee"] = mref
+            changed = True
         ref = _sane_referee(f.get("referee"))
         if ref != f.get("referee"):
             f["referee"] = ref
