@@ -9152,6 +9152,12 @@ def update_ea_ratings():
     distinct = len({(x["ovr"], tuple(x["stats"])) for x in out})
     ovr_sorted = all(out[k]["ovr"] >= out[k + 1]["ovr"] for k in range(len(out) - 1))
     if len(out) >= 15 and distinct >= len(out) * 0.8 and ovr_sorted:
+        # jogadores que a leitura falhou mantêm os valores anteriores (se ainda estiverem na lista do site)
+        prev = {x["name"]: x for x in ((safe_existing("ea-ratings.json") or {}).get("players") or [])}
+        names = {clean(it.get("name")) for it in items}
+        got = {x["name"] for x in out}
+        out += [prev[n] for n in names if n not in got and n in prev]
+        out.sort(key=lambda x: -x["ovr"])
         write_json("ea-ratings.json", {"game": "EA SPORTS " + game, "source": "fcratings.com/clubs/sporting-cp-237",
                                         "updated": now_iso()[:10], "players": out})
         print("EA ratings:", len(out), "jogadores")
