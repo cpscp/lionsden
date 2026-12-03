@@ -184,6 +184,29 @@ function bigNo(n){if(n==null||n==='')return '';const t=esc(String(n)),w=Math.rou
   return `<svg class="big-no" viewBox="0 0 ${w} 200" width="${w}" height="200" aria-hidden="true"><defs><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="200"><rect width="${w}" height="200" fill="#fff"/><text x="${w-6}" y="172" text-anchor="end" fill="#000">${t}</text></mask></defs><text x="${w-6}" y="172" text-anchor="end" fill="none" stroke="rgba(29,242,160,.28)" stroke-width="3.2" stroke-linejoin="round" mask="url(#${id})">${t}</text></svg>`}
 /* ---- folha (sheet) ---- */
 function openSheet(html){const w=$('#sheetWrap');$('#sheet').innerHTML='<div class="grab"></div>'+html;$('#sheet').scrollTop=0;w.classList.add('open');w.setAttribute('aria-hidden','false')}
+/* ---- Menus de seleção no estilo da app ----
+   Qualquer <select> da app abre esta folha em vez do seletor nativo do sistema.
+   O <select> continua a existir (valor, onchange, acessibilidade por teclado); só o toque é intercetado. */
+let SEL_CUR=null;
+function selClose(){const w=document.getElementById('pickWrap');if(w){w.classList.remove('open');w.setAttribute('aria-hidden','true')}SEL_CUR=null}
+function selOpen(sel){
+  if(!sel||sel.disabled)return;SEL_CUR=sel;
+  let w=document.getElementById('pickWrap');
+  if(!w){w=document.createElement('div');w.id='pickWrap';w.className='sheet-wrap pick-wrap';w.setAttribute('aria-hidden','true');
+    w.innerHTML='<div class="sheet-bg"></div><section class="sheet pick" role="listbox"></section>';document.body.appendChild(w);
+    w.querySelector('.sheet-bg').addEventListener('click',selClose);
+    w.querySelector('.pick').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b||b.disabled||!SEL_CUR)return;const s=SEL_CUR,i=+b.dataset.i;selClose();
+      if(s.selectedIndex!==i){s.selectedIndex=i;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}))}vibrate&&vibrate(8)})}
+  const lab=sel.getAttribute('aria-label')||'';let i=0,h=`<div class="grab"></div>${lab?`<div class="kick pick-t">${esc(lab)}</div>`:''}`;
+  const opt=o=>{const k=i++,on=k===sel.selectedIndex;return `<button class="pick-opt${on?' on':''}" data-i="${k}" role="option" aria-selected="${on}" ${o.disabled?'disabled':''}><span>${esc(o.textContent.trim()||'—')}</span>${on?fi('check'):''}</button>`};
+  for(const c of sel.children){if(c.tagName==='OPTGROUP'){h+=`<div class="pick-g">${esc(c.label)}</div>`;for(const o of c.children)h+=opt(o)}else h+=opt(c)}
+  const p=w.querySelector('.pick');p.innerHTML=h;w.classList.add('open');w.setAttribute('aria-hidden','false');
+  const on=p.querySelector('.pick-opt.on');p.scrollTop=0;if(on)on.scrollIntoView({block:'center'})}
+// toque: o <select> tem pointer-events:none, por isso procura-se o que está debaixo do dedo
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#pickWrap'))return;
+  for(const s of document.querySelectorAll('select')){const r=s.getBoundingClientRect();if(r.width&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){e.preventDefault();e.stopPropagation();selOpen(s);return}}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&SEL_CUR){selClose();return}
+  if(e.target.tagName==='SELECT'&&(e.key==='Enter'||e.key===' '||(e.altKey&&e.key==='ArrowDown'))){e.preventDefault();selOpen(e.target)}},true);
 function closeSheet(){const w=$('#sheetWrap');w.classList.remove('open');w.setAttribute('aria-hidden','true');const sh=$('#sheet');if(sh){sh.style.transform='';sh.style.transition='';sh.style.animation=''};const bg=w.querySelector('.sheet-bg');if(bg)bg.style.opacity=''}
 /* arrastar para baixo para fechar a folha (telemóvel) */
 (function(){const sh=$('#sheet');if(!sh)return;let y0=null,t0=0,dy=0,drag=false;
@@ -590,7 +613,7 @@ route('jogador',fid=>{
   }
   if(t==='comparar'){
     const others=IDX.squad.filter(q=>q!==p&&ana(q));const sel=CMP_WITH[fid];const B=sel&&IDX.pByFid[sel];
-    body=`<div class="panel pad"><div class="kick" style="margin-bottom:8px">Comparar com</div><select class="inp" onchange="CMP_WITH['${fid}']=this.value;render()"><option value="">Escolher jogador…</option>${['GR','DEF','MED','AV'].map(gg=>`<optgroup label="${POS_PL[gg]}">${others.filter(q=>posGroup(q.position)===gg).map(q=>`<option value="${q.fotmob_id}" ${String(q.fotmob_id)===String(sel)?'selected':''}>${esc(q.name)}</option>`).join('')}</optgroup>`).join('')}</select></div>`;
+    body=`<div class="panel pad"><div class="kick" style="margin-bottom:8px">Comparar com</div><select class="inp" aria-label="Comparar com" onchange="CMP_WITH['${fid}']=this.value;render()"><option value="">Escolher jogador…</option>${['GR','DEF','MED','AV'].map(gg=>`<optgroup label="${POS_PL[gg]}">${others.filter(q=>posGroup(q.position)===gg).map(q=>`<option value="${q.fotmob_id}" ${String(q.fotmob_id)===String(sel)?'selected':''}>${esc(q.name)}</option>`).join('')}</optgroup>`).join('')}</select></div>`;
     if(B&&a){const b=ana(B),cfg=MSET[g],rs=mstats(g,a,cfg.radar,b),bv=cfg.radar.map(id=>mval(b,id));const mB=IDX.market[String(B.fotmob_id)];
       const row=(l,x,y,f=v=>v??'—',inv)=>{const wa=x!=null&&y!=null&&(inv?x<y:x>y),wb=x!=null&&y!=null&&(inv?y<x:y>x);return `<div class="cmp"><b class="${wa?'wa':''}">${f(x)}</b><span>${l}</span><b class="${wb?'wb':''}">${f(y)}</b></div>`};
       body+=`<div class="panel pad sec" style="margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><a href="${playerHref(p)}" style="display:flex;gap:8px;align-items:center;color:var(--neon);font-weight:700"><img src="${esc(photo(p))}" alt="" style="width:38px;height:38px;border-radius:12px;object-fit:cover;object-position:top;background:#0b1712">${esc(shortName(p.name))}</a><span class="mut mono">VS</span><a href="${playerHref(B)}" style="display:flex;gap:8px;align-items:center;color:var(--gold);font-weight:700;flex-direction:row-reverse"><img src="${esc(photo(B))}" alt="" style="width:38px;height:38px;border-radius:12px;object-fit:cover;object-position:top;background:#0b1712">${esc(shortName(B.name))}</a></div>
@@ -1135,7 +1158,7 @@ route('fan',()=>{
     else{const pr=LS.get('pred.'+nx.id,{h:isHome(nx)?2:1,a:isHome(nx)?0:2,scorer:''}),locked=nx.date*1000<Date.now();
       body=`<div class="panel pad" style="text-align:center"><div style="display:flex;justify-content:center;gap:8px">${compBadge(nx.competition?.name)}<span class="badge b-mut">${dShort(nx.date)} · ${hhmm(nx.date)}</span></div>
        <div class="vs" style="margin:18px 0 6px"><div class="t">${crest(nx.home,'xl')}<span>${esc(nx.home?.name)}</span><div class="step"><button onclick="stepPred('#pH',-1)" ${locked?'disabled':''}>−</button><b id="pH">${pr.h}</b><button onclick="stepPred('#pH',1)" ${locked?'disabled':''}>+</button></div></div><div class="mid mut mono">VS</div><div class="t">${crest(nx.away,'xl')}<span>${esc(nx.away?.name)}</span><div class="step"><button onclick="stepPred('#pA',-1)" ${locked?'disabled':''}>−</button><b id="pA">${pr.a}</b><button onclick="stepPred('#pA',1)" ${locked?'disabled':''}>+</button></div></div></div>
-       <div style="text-align:left;margin-top:14px"><div class="kick" style="margin-bottom:6px">Primeiro marcador do Sporting (+1 ponto)</div><select id="pS" class="inp" ${locked?'disabled':''}><option value="">Sem palpite</option>${IDX.squad.filter(p=>posGroup(p.position)!=='GR').map(p=>`<option value="${p.fotmob_id}" ${String(pr.scorer)===String(p.fotmob_id)?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
+       <div style="text-align:left;margin-top:14px"><div class="kick" style="margin-bottom:6px">Primeiro marcador do Sporting (+1 ponto)</div><select id="pS" class="inp" aria-label="Primeiro marcador do Sporting" ${locked?'disabled':''}><option value="">Sem palpite</option>${IDX.squad.filter(p=>posGroup(p.position)!=='GR').map(p=>`<option value="${p.fotmob_id}" ${String(pr.scorer)===String(p.fotmob_id)?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
        <button class="btn" style="width:100%;margin-top:16px" onclick="savePred('${nx.id}')" ${locked?'disabled':''}>${locked?'Palpites fechados':'Guardar palpite'}</button>
        <div class="mut" style="font-size:11px;margin-top:10px">3 pontos pelo resultado exato · 1 pelo vencedor/empate · +1 pelo primeiro marcador</div></div>
       ${hist.length?`<div class="month">Os teus palpites</div><div class="panel">${hist.slice().reverse().map(f=>{const p=LS.get('pred.'+f.id),[h,a]=scoreOf(f),pt=predPoints(f,p);return `<a class="li" style="padding:12px 16px" href="#/jogo/${f.id}"><div><b>${esc(f.home?.name)} ${h}–${a} ${esc(f.away?.name)}</b><small>Palpite ${p.h}–${p.a}</small></div><span class="badge ${pt>=3?'b-neon':pt?'b-blue':'b-mut'}">+${pt} pts</span></a>`}).join('')}</div>`:''}`;}
@@ -1604,7 +1627,7 @@ route('stats',()=>{
   const extra=`<div class="cols"><section class="sec"><div class="kick" style="margin-bottom:10px">Resultados</div><div class="panel pad" style="display:flex;align-items:center;gap:18px">${ring}<div style="flex:1">${[['Vitórias',T.W,'var(--neon)'],['Empates',T.D,'var(--gold)'],['Derrotas',T.L,'#ff8d98']].map(([l,v,c])=>`<div class="li"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${c};margin-right:8px"></i>${l}</span><b class="num">${v} <span class="mut" style="font-size:11px">${Math.round(v/n*100)}%</span></b></div>`).join('')}</div></div></section>
    <section class="sec"><div class="kick" style="margin-bottom:10px">Maior vitória · pior resultado</div><div style="display:grid;gap:8px">${res(best)}${worst&&margin(worst)<0?res(worst):'<div class="panel pad mut">Sem derrotas nesta seleção '+fi('lion')+'</div>'}</div></section></div>
   ${cards.length?`<section class="sec"><div class="kick" style="margin-bottom:10px">Disciplina</div><div class="panel pad">${cards.map(x=>`<a class="li" href="${playerHref(x.p)}"><span style="display:flex;gap:10px;align-items:center">${face(x.p,30)}${esc(shortName(x.p.name))}</span><span>${x.y?`<span class="card-y"></span> ${x.y} `:''}${x.r?` <span class="card-r"></span> ${x.r}`:''}</span></a>`).join('')}</div></section>`:''}
-  ${seasons.length>1?`<section class="sec"><div class="kick" style="margin-bottom:10px">Comparar épocas</div><div class="panel pad"><div class="grid2"><select class="inp" onchange="ST_CMP[0]=this.value;render()">${seasons.map(s=>`<option ${s===ST_CMP[0]?'selected':''}>${s}</option>`).join('')}</select><select class="inp" onchange="ST_CMP[1]=this.value;render()">${seasons.map(s=>`<option ${s===ST_CMP[1]?'selected':''}>${s}</option>`).join('')}</select></div>
+  ${seasons.length>1?`<section class="sec"><div class="kick" style="margin-bottom:10px">Comparar épocas</div><div class="panel pad"><div class="grid2"><select class="inp" aria-label="Primeiro jogador" onchange="ST_CMP[0]=this.value;render()">${seasons.map(s=>`<option ${s===ST_CMP[0]?'selected':''}>${s}</option>`).join('')}</select><select class="inp" aria-label="Segundo jogador" onchange="ST_CMP[1]=this.value;render()">${seasons.map(s=>`<option ${s===ST_CMP[1]?'selected':''}>${s}</option>`).join('')}</select></div>
    <div style="margin-top:10px">${crow('Jogos',A.m,B.m)}${crow('Vitórias',A.w,B.w)}${crow('% vitórias',A.m?A.w/A.m:0,B.m?B.w/B.m:0,v=>Math.round(v*100)+'%')}${crow('Golos marcados',A.g,B.g)}${crow('Golos sofridos',A.ga,B.ga,v=>v,1)}${crow('Golos por jogo',A.m?A.g/A.m:0,B.m?B.g/B.m:0,v=>fmt1(v,2))}${crow('Jogos sem sofrer',A.cs,B.cs)}</div><div class="mut" style="font-size:11px;margin-top:8px">Competições oficiais. Não inclui seleções nem particulares.</div></div></section>`:''}`;
   return h+extra;
 });
@@ -1738,7 +1761,7 @@ function wallUI(){
      <div class="kick" style="margin-bottom:10px">A tua camisola</div>
      <label class="wl">Nome<input class="inp" maxlength="13" value="${esc(st.name)}" oninput="wallSet('name',this.value.toUpperCase())" placeholder="O TEU NOME"></label>
      <label class="wl">Número<input class="inp" inputmode="numeric" maxlength="2" value="${esc(st.num)}" oninput="this.value=this.value.replace(/\D/g,'').slice(0,2);wallSet('num',this.value)"></label>
-     <label class="wl">Ou escolhe um jogador<select class="inp" onchange="if(this.value){const [n,k]=this.value.split('|');wallSet('name',n);wallSet('num',k);render()}"><option value="">—</option>${players.map(p=>`<option value="${esc(kitName(p.name))}|${p.shirtNumber}">${p.shirtNumber} · ${esc(p.name)}</option>`).join('')}</select></label>
+     <label class="wl">Ou escolhe um jogador<select class="inp" aria-label="Jogador" onchange="if(this.value){const [n,k]=this.value.split('|');wallSet('name',n);wallSet('num',k);render()}"><option value="">—</option>${players.map(p=>`<option value="${esc(kitName(p.name))}|${p.shirtNumber}">${p.shirtNumber} · ${esc(p.name)}</option>`).join('')}</select></label>
     </div>
     <div class="panel pad" style="margin-top:10px">
      <div class="kick" style="margin-bottom:10px">Equipamento</div>
