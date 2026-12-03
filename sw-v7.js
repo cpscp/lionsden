@@ -23,6 +23,8 @@ self.addEventListener("fetch", event => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.endsWith("/sw-v7.js")) return;
+  // páginas e scripts internos do Firebase Auth (login com Google) passam sempre pela rede
+  if (url.pathname.startsWith("/__/")) return;
 
   if (url.pathname.includes("/data/") && url.pathname.endsWith(".json")) {
     event.respondWith(fetch(req, { cache: "no-cache" }));

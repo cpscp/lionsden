@@ -1904,7 +1904,7 @@ async function wallFabric(ctx,W,H,st,fonts){
 const WALL_IMGS={};function wallImg(src){if(WALL_IMGS[src])return Promise.resolve(WALL_IMGS[src]);return new Promise(r=>{const i=new Image();i.onload=()=>{WALL_IMGS[src]=i;r(i)};i.onerror=()=>r(null);i.src=src})}
 /* ---- Contas (Firebase Auth) + palpites online + classificação + passaporte ---- */
 // Configuração pública da app web do Firebase (não é segredo; a segurança está nas regras do Firestore).
-const FB_CFG={apiKey:'',authDomain:'',projectId:'lionsdenscp',appId:''};
+const FB_CFG={apiKey:'AIzaSyCUSz46cs9Y_UO-j0_qUFDaZuW5wb_5YW0',authDomain:'lionsdenscp.firebaseapp.com',projectId:'lionsdenscp',appId:'1:654324693165:web:c36a66cc43963f8762ee24'};
 const FB_V='10.12.2';
 let FB=null,FB_LOADING=null,USER=null,PROFILE=null;
 const fbReady=()=>!!FB_CFG.apiKey;
