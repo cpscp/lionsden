@@ -6,9 +6,18 @@ jobs:
     steps:
       - run: |
           UA="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/130 Mobile Safari/537.36"
-          curl -sL -A "$UA" https://lojaverde.sporting.pt/ -o h.html -w "%{http_code} %{size_download}\n"
-          grep -aoE 'Shopify|cdn.shopify|myshopify|magento|salesforce|demandware|vtex' h.html | sort | uniq -c | head
-          grep -aoE 'href="[^"]*(jogador|player|plantel)[^"]*"' h.html | sort -u | head -20
-          grep -aoE 'href="/(pages|collections)/[^"]+"' h.html | sort -u | head -60
-          echo == collections.json
-          curl -sL -A "$UA" "https://lojaverde.sporting.pt/collections.json?limit=250" | head -c 3000; echo
+          for u in collections/luis-suarez collections/issa-doumbia; do
+            echo "== $u"; curl -sL -A "$UA" "https://lojaverde.sporting.pt/$u" -o c.html -w "%{http_code}\n"
+            grep -aoE '(src|srcset|data-src|content)="[^"]*(cdn/shop/(files|collections)|cdn.shopify)[^" ]*' c.html | sed 's/ .*//' | sort -u | head -15
+            grep -aoE 'class="[^"]*(collection-hero|banner|player)[^"]*"' c.html | sort -u | head -8
+          done
+          echo "== collection json"; curl -sL -A "$UA" "https://lojaverde.sporting.pt/collections/luis-suarez.json" | head -c 800; echo
+          echo "== list"; curl -sL -A "$UA" "https://lojaverde.sporting.pt/" -o h.html
+          python3 - <<'P'
+          import re
+          h=open('h.html',encoding='utf-8',errors='ignore').read()
+          i=h.find('Compra por jogador'); seg=h[i:i+20000]
+          print(len(seg))
+          for m in re.findall(r'(?:src|srcset|data-src)="([^"]+)"',seg)[:12]: print(' IMG',m[:180])
+          for m in re.findall(r'href="(/collections/[^"]+)"',seg)[:12]: print(' HREF',m)
+          P
