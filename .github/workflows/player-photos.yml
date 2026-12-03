@@ -45,7 +45,7 @@ jobs:
         run: python scripts/lv_photos.py --check
       - if: steps.lv.outputs.lv == 'true'
         run: |
-          pip install -q "rembg[cpu]" pillow
+          pip install -q "rembg[cpu]" pillow scipy numpy
           python scripts/lv_photos.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

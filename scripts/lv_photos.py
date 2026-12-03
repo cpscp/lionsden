@@ -12,6 +12,7 @@ OUT = os.path.join(ROOT, 'assets', 'players-lv')
 MAN = os.path.join(ROOT, 'data', 'player-lv.json')
 UA = {"User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/130 Mobile Safari/537.36"}
 PAGES = ["https://lojaverde.sporting.pt/", "https://lojaverde.sporting.pt/collections/shop-by-player-list"]
+MODEL = 'birefnet-general+fill'
 RX = re.compile(r'cdn/shop/files/([a-z0-9-]+?)-sporting-(\d{4}-\d{2})(-festejo)?\.(jpg|jpeg|png|webp)\?v=(\d+)', re.I)
 
 
@@ -63,7 +64,7 @@ def main():
             print('sem correspondência no plantel:', sl); continue
         for kind in ('base', 'festejo'):
             url = d.get(kind)
-            if url and (P.get(fid, {}).get(kind) != url or not os.path.exists(os.path.join(OUT, f'{fid}-{kind}.webp'))):
+            if url and (P.get(fid, {}).get(kind) != url or P.get(fid, {}).get('model') != MODEL or not os.path.exists(os.path.join(OUT, f'{fid}-{kind}.webp'))):
                 todo.append((fid, kind, url, d['season']))
     print('Loja Verde: fotos por processar:', len(todo))
     if check:
@@ -74,13 +75,20 @@ def main():
         return
     from PIL import Image
     from rembg import remove, new_session
-    sess = new_session('isnet-general-use')
+    import numpy as np
+    from scipy import ndimage
+    sess = new_session('birefnet-general')
     os.makedirs(OUT, exist_ok=True)
     for fid, kind, url, season in todo:
         try:
             r = requests.get(url, headers=UA, timeout=60); r.raise_for_status()
             im = Image.open(io.BytesIO(r.content)).convert('RGB')
-            cut = remove(im, session=sess, post_process_mask=True)
+            cut = remove(im, session=sess)
+            # preenche buracos dentro da silhueta (riscas verdes da camisola confundidas com o fundo)
+            a = np.array(cut.getchannel('A'))
+            solid = ndimage.binary_fill_holes(a > 128)
+            a = np.where(solid & (a < 250), 255, a).astype('uint8')
+            cut.putalpha(Image.fromarray(a))
             bb = cut.getbbox()
             if bb:
                 cut = cut.crop(bb)
@@ -89,6 +97,7 @@ def main():
             cut.save(os.path.join(OUT, f'{fid}-{kind}.webp'), 'WEBP', quality=88, method=6)
             P.setdefault(fid, {})[kind] = url
             P[fid]['season'] = season
+            P[fid]['model'] = MODEL
             P[fid]['v'] = str(int(time.time()))[-7:]
             print(fid, kind, 'ok')
         except Exception as e:
