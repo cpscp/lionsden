@@ -695,12 +695,16 @@ function tcCut(p){const L=D['player-lv']?.players?.[String(p.fotmob_id)];const v
   if(L?.base)return {src:`../assets/players-lv/${p.fotmob_id}-base.webp${v}`,full:1};
   return {src:photoHD(p.fotmob_id),full:0}}
 /* badges de conquistas (Legend) e prémios (Holo), por baixo do overall */
-const TC_TRO_AB={'Liga Portugal':['LIGA','Campeonato Nacional'],'Taça de Portugal':['TAÇA','Taça de Portugal'],'League Cup':['TL','Taça da Liga'],'Super Cup':['SUP','Supertaça'],'Supertaça':['SUP','Supertaça'],'Taça da Liga':['TL','Taça da Liga']};
-function tcHonAb(h){return /marcador/i.test(h)?'BOTA':/onze do ano|equipa do ano/i.test(h)?'XI':/jovem|revela/i.test(h)?'JOV':/jogador|mvp/i.test(h)?'MVP':/guarda-redes/i.test(h)?'GR':'TOP'}
+const TC_TRO_AB={'Liga Portugal':'Liga','Taça de Portugal':'Taça','League Cup':'Taça da Liga','Taça da Liga':'Taça da Liga','Super Cup':'Supertaça','Supertaça':'Supertaça'};
+function tcHonAb(h){return /marcador/i.test(h)?'Melhor marcador':/onze do ano|equipa do ano/i.test(h)?'Onze do Ano':/jovem|revela/i.test(h)?'Melhor jovem':/guarda-redes/i.test(h)?'Melhor GR':/jogador|mvp/i.test(h)?'Melhor jogador':String(h).replace(/\s*\(.*\)/,'').slice(0,18)}
+/* ícones Flaticon UIcons (solid rounded): taça = troféu coletivo, chuteira = prémio individual */
+const TC_IC={trophy:'../assets/icons/fi-sr-trophy.png',boot:'../assets/icons/fi-sr-soccer-boots.png'};
+const TC_GLYPH={lion:0xf8bc,paw:0xfa0f,'paw-claws':0xfa0d,crown:0xf4f9,bullseye:0xf309,'id-badge':0xf7f7};
 function tcBadges(p,d){if(d.badges)return d.badges;const out=[];
-  if(d.hon)d.hon.list.forEach(h=>out.push({t:tcHonAb(h),ti:h,k:'h'}));
-  if(d.legend)(p.sportingTrophies||[]).map(t=>{const a=TC_TRO_AB[t.name]||[String(t.name).slice(0,4).toUpperCase(),t.name],n=(t.seasons||[]).length;return {t:a[0],n,ti:`${a[1]} ×${n}`,k:'g'}}).sort((a,b)=>b.n-a.n).forEach(b=>out.push(b));
+  if(d.hon)d.hon.list.forEach(h=>out.push({t:tcHonAb(h),ti:h,k:'h',ic:'boot'}));
+  if(d.legend)(p.sportingTrophies||[]).map(t=>{const n=(t.seasons||[]).length;return {t:TC_TRO_AB[t.name]||t.name,n,ti:`${TC_TRO_AB[t.name]||t.name} ×${n} (${(t.seasons||[]).join(', ')})`,k:'g',ic:'trophy'}}).sort((a,b)=>b.n-a.n).forEach(b=>out.push(b));
   return out.slice(0,5)}
+function tcBadgeHTML(b){const ic=TC_IC[b.ic]?`<i class="tc-ic" style="--ic:url(${TC_IC[b.ic]})"></i>`:fi(b.ic);return `<span class="tc-badge ${b.k==='g'?'g':'h'}" title="${esc(b.ti)}">${ic}<span>${esc(b.t)}</span>${b.n>1?`<sup>×${b.n}</sup>`:''}</span>`}
 const TC_TIER=d=>d.legend?'LEGEND':d.holo?'HOLO':'BASE';
 const TC_POS={GR:'GR',DEF:'DEF',MED:'MED',AV:'AV'};
 function tcCardHTML(p){const d=tcData(p),pos=TC_POS[d.g]||d.g;
@@ -713,7 +717,7 @@ function tcCardHTML(p){const d=tcData(p),pos=TC_POS[d.g]||d.g;
      <div class="tc-code">SCP·26/27·${esc(String(p.shirtNumber??'00').padStart(2,'0'))}</div></div>
     <img class="tc-player ${d.cut.fan?'fanph':d.cut.logo?'fanlogo':d.cut.full?'full':'bust'}" src="${esc(d.cut.src)}" alt="" onerror="this.onerror=null;this.className='tc-player bust';this.src='${esc(d.hd)}'">
     <div class="tc-chip-ovr"><b>${d.ovr??'—'}</b><span>${pos}</span><small>OVR</small></div>
-    ${(d.legend||d.holo)&&tcBadges(p,d).length?`<div class="tc-badges">${tcBadges(p,d).map(b=>`<span class="tc-badge ${b.k==='g'?'g':'h'}" title="${esc(b.ti)}">${esc(b.t)}${b.n>1?`<sup>${b.n}</sup>`:''}</span>`).join('')}</div>`:''}
+    ${(d.legend||d.holo)&&tcBadges(p,d).length?`<div class="tc-badges">${tcBadges(p,d).map(tcBadgeHTML).join('')}</div>`:''}
     <img class="tc-crest" src="../assets/crests/${SPORTING_ID}-w.png" onerror="this.onerror=null;this.src='../assets/crests/${SPORTING_ID}.png'" alt="">
     <div class="tc-plate"><div class="tc-plate-in">${first?`<small>${esc(first)}</small>`:''}<b>${esc(last)}</b></div><em>${esc(p.shirtNumber??'')}</em></div>
     <div class="tc-mini">${top3.map(x=>`<span><b>${x.v}</b>${x.k}</span>`).join('')}</div>
@@ -794,13 +798,17 @@ async function tcDrawFront(x,p,cx,cy,cw){const d=tcData(p),gold=d.legend,holo=d.
   // OVR
   rr(wx+24,wy+24,150,180,22);x.fillStyle='rgba(3,12,8,.78)';x.fill();x.lineWidth=3;x.strokeStyle=gold?'#e9c46a':'#1df2a0';x.stroke();
   x.fillStyle='#fff';x.textAlign='center';x.font='900 96px Inter';x.fillText(String(d.ovr??'—'),wx+99,wy+124);x.font='900 34px Inter';x.fillStyle=gold?'#e9c46a':'#1df2a0';x.fillText(pos,wx+99,wy+166);x.font='700 18px Inter';x.fillStyle='rgba(255,255,255,.6)';x.fillText('OVR',wx+99,wy+192);
-  if(gold||holo||d.holo){let by=wy+262;for(const bd of tcBadges(p,d)){const bx=wx+99,r=36;
-      x.save();x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=14;x.shadowOffsetY=5;x.beginPath();x.arc(bx,by,r+7,0,7);x.fillStyle='rgba(3,12,8,.85)';x.fill();x.restore();
-      x.beginPath();x.arc(bx,by,r+4,0,7);x.lineWidth=4;x.strokeStyle=gold?'#e9c46a':'#7df3ff';x.stroke();
-      let bg=x.createRadialGradient(bx-r*.3,by-r*.35,2,bx,by,r);if(bd.k==='g'){bg.addColorStop(0,'#fff6d6');bg.addColorStop(.5,'#e9c46a');bg.addColorStop(1,'#9c7a2c')}else{bg.addColorStop(0,'#ffffff');bg.addColorStop(.45,'#bff4ff');bg.addColorStop(.75,'#d8b4ff');bg.addColorStop(1,'#ffb3dc')}
-      x.beginPath();x.arc(bx,by,r,0,7);x.fillStyle=bg;x.fill();x.fillStyle='#07130d';x.textAlign='center';x.font=`900 ${bd.t.length>3?20:24}px Inter`;x.fillText(bd.t,bx,by+8);
-      if(bd.n>1){x.beginPath();x.arc(bx+r*.82,by-r*.72,17,0,7);x.fillStyle='#03100a';x.fill();x.lineWidth=2.5;x.strokeStyle=gold?'#e9c46a':'#7df3ff';x.stroke();x.fillStyle=gold?'#e9c46a':'#7df3ff';x.font='900 18px Inter';x.fillText(String(bd.n),bx+r*.82,by-r*.72+6)}
-      by+=96}}
+  if(gold||holo){let by=wy+226;const acc=gold?'#e9c46a':'#7df3ff';
+    for(const bd of tcBadges(p,d)){const H=46,ic=34,label=String(bd.t).toUpperCase(),cnt=bd.n>1?'×'+bd.n:'';
+      x.font='900 21px Inter';const lw=x.measureText(label).width;x.font='900 19px Inter';const cw2=cnt?x.measureText(cnt).width+14:0;const W=12+ic+10+lw+cw2+16,bx=wx+24;
+      rr(bx,by,W,H,H/2);x.fillStyle='rgba(3,12,8,.86)';x.fill();x.lineWidth=2.5;x.strokeStyle=acc;x.stroke();
+      // ícone (PNG do Flaticon pintado na cor do tier, ou glifo UIcons)
+      const ix=bx+12,iy=by+(H-ic)/2;
+      if(TC_IC[bd.ic]){const im2=await tcLoadImg([TC_IC[bd.ic]]);if(im2){const oc=document.createElement('canvas');oc.width=oc.height=ic*2;const o=oc.getContext('2d');o.drawImage(im2,0,0,ic*2,ic*2);o.globalCompositeOperation='source-in';o.fillStyle=acc;o.fillRect(0,0,ic*2,ic*2);x.drawImage(oc,ix,iy,ic,ic)}}
+      else if(TC_GLYPH[bd.ic]){try{await document.fonts.load('30px "uicons-ld"')}catch{}x.font='30px "uicons-ld"';x.fillStyle=acc;x.textAlign='center';x.fillText(String.fromCharCode(TC_GLYPH[bd.ic]),ix+ic/2,iy+ic-4)}
+      x.textAlign='left';x.fillStyle='#fff';x.font='900 21px Inter';x.fillText(label,ix+ic+10,by+H/2+7.5);
+      if(cnt){x.fillStyle=acc;x.font='900 19px Inter';x.fillText(cnt,ix+ic+10+lw+10,by+H/2+7)}
+      by+=H+10}}
   const crest=await tcLoadImg([`../assets/crests/${SPORTING_ID}-w.png`,`../assets/crests/${SPORTING_ID}.png`]);if(crest)x.drawImage(crest,wx+ww-130,wy+28,100,100);
   // raridade + atributos
   const tier=TC_TIER(d);x.font='900 24px Inter';const tw=x.measureText(tier).width+64;rr(wx+24,wy+wh-60,tw,42,21);x.fillStyle=gold?'#e9c46a':holo?'#c792ff':'#dfe6e2';x.fill();x.fillStyle='#07130d';x.textAlign='left';x.fillText(tier,wx+54,wy+wh-31);
@@ -1090,8 +1098,8 @@ function fanCardP(){const c=fcGet(),st=fanStats(),gk=c.pos==='GR',lab=gk?FC_LAB.
   const attrs=lab.map(([k,l],i)=>({k,l,v:Math.max(40,Math.min(99,+c.attrs[i]||70))}));
   const ovr=Math.round(attrs.reduce((s,a)=>s+a.v,0)/attrs.length);
   const tier=c.tier==='legend'&&st.total>=FC_UNLOCK.legend?'legend':c.tier==='holo'&&st.total>=FC_UNLOCK.holo?'holo':'base';
-  const lvAb={'Leão Novato':'NOV','Leão de Bancada':'BAN','Rugido Verde':'RUG','Lenda de Alvalade':'LEN'};
-  const badges=[{t:lvAb[st.lvl[0]]||'LV',ti:st.lvl[0],k:tier==='legend'?'g':'h'},...(st.exact?[{t:'EXA',n:st.exact,ti:`${st.exact} palpites exatos`,k:tier==='legend'?'g':'h'}]:[]),...(c.since?[{t:String(c.since).slice(-2),ti:'Sócio desde '+c.since,k:tier==='legend'?'g':'h'}]:[])];
+  const k=tier==='legend'?'g':'h';
+  const badges=[{t:st.lvl[0],ti:'Nível de adepto: '+st.lvl[0],k,ic:st.lvl[2]},...(st.exact?[{t:'Palpites exatos',n:st.exact,ti:`${st.exact} palpites exatos`,k,ic:'bullseye'}]:[]),...(c.since?[{t:'Sócio '+c.since,ti:'Sócio desde '+c.since,k,ic:'id-badge'}]:[])];
   const logo=NB+'logo.svg',name=(c.name||'').trim()||'O Teu Nome';
   const d={g:c.pos,ovr,attrs,legend:tier==='legend',holo:tier==='holo',hon:null,tro:0,traits:[st.lvl[0]],badges,
     cut:c.photo?{src:c.photo,fan:1}:{src:logo,full:0,logo:1},hd:logo,
@@ -1306,7 +1314,7 @@ route('bilhetes',()=>`<div><div class="kick">Bilheteira oficial do Sporting CP</
   <a class="btn" href="https://tickets.sporting.pt/pt" target="_blank" rel="noopener">Abrir bilheteira${EXT}</a></div>`);
 
 /* ---- Fontes ---- */
-const SOURCES=[['Tipografia',[['Sporting CP 120 Years 2026','Letra e números da camisola no gerador de wallpaper (fonte de MazuFontLocker).','https://www.mazufontlocker.com/'],['Special Elite','Carimbo do passaporte (Google Fonts, Apache 2.0).','https://fonts.google.com/specimen/Special+Elite']]],['Imagens',[['Loja Verde','Fotos oficiais dos jogadores (base e festejo) usadas nas Trading Cards, com o fundo removido.','https://lojaverde.sporting.pt/'],['Flaticon · UIcons','Ícones da app (modalidades, calendário, direções, estrelas, troféus, passaporte…). Uicons by Flaticon.','https://www.flaticon.com/uicons'],['Troféus','Fotografias dos troféus oficiais (Liga, Taça de Portugal, Taça da Liga e Supertaça), recortadas e convertidas a preto e branco.',''],['Wikisporting','Fotografia do plantel na página Plantel.','https://www.wikisporting.com/'],['Footy Headlines','Novo emblema da AS Roma (as fontes de dados ainda mostram o antigo).','https://www.footyheadlines.com/'],['FotMob','Emblemas dos clubes e fotografias dos jogadores.','https://www.fotmob.com/']]],['Dados de futebol',[['FotMob','Jogos, estatísticas, momentum, mapas de remates, onzes e notas.','https://www.fotmob.com/'],['Liga Portugal · media kits','Histórico de confrontos de sempre (dados zerozero), somado com os jogos seguintes.','https://www.ligaportugal.pt/'],['Transfermarkt','Valores de mercado, transferências e lesões.','https://www.transfermarkt.pt/'],['365Scores e ESPN','Detalhes de jogos quando faltam dados.','https://www.365scores.com/'],['FBref','Estatísticas e informação histórica de competições.','https://fbref.com/'],['ZeroZero','Informação complementar de jogadores e carreiras.','https://www.zerozero.pt/'],['SofaScore','Informação complementar de jogos quando disponível.','https://www.sofascore.com/']]],
+const SOURCES=[['Tipografia',[['Sporting CP 120 Years 2026','Letra e números da camisola no gerador de wallpaper (fonte de MazuFontLocker).','https://www.mazufontlocker.com/'],['Special Elite','Carimbo do passaporte (Google Fonts, Apache 2.0).','https://fonts.google.com/specimen/Special+Elite']]],['Imagens',[['Loja Verde','Fotos oficiais dos jogadores (base e festejo) usadas nas Trading Cards, com o fundo removido.','https://lojaverde.sporting.pt/'],['Flaticon · UIcons','Ícones da app (modalidades, calendário, direções, estrelas, troféus, passaporte…), incluindo a taça e a chuteira dos badges das Trading Cards (trophy e soccer-boots, solid rounded). Uicons by Flaticon.','https://www.flaticon.com/uicons'],['Troféus','Fotografias dos troféus oficiais (Liga, Taça de Portugal, Taça da Liga e Supertaça), recortadas e convertidas a preto e branco.',''],['Wikisporting','Fotografia do plantel na página Plantel.','https://www.wikisporting.com/'],['Footy Headlines','Novo emblema da AS Roma (as fontes de dados ainda mostram o antigo).','https://www.footyheadlines.com/'],['FotMob','Emblemas dos clubes e fotografias dos jogadores.','https://www.fotmob.com/']]],['Dados de futebol',[['FotMob','Jogos, estatísticas, momentum, mapas de remates, onzes e notas.','https://www.fotmob.com/'],['Liga Portugal · media kits','Histórico de confrontos de sempre (dados zerozero), somado com os jogos seguintes.','https://www.ligaportugal.pt/'],['Transfermarkt','Valores de mercado, transferências e lesões.','https://www.transfermarkt.pt/'],['365Scores e ESPN','Detalhes de jogos quando faltam dados.','https://www.365scores.com/'],['FBref','Estatísticas e informação histórica de competições.','https://fbref.com/'],['ZeroZero','Informação complementar de jogadores e carreiras.','https://www.zerozero.pt/'],['SofaScore','Informação complementar de jogos quando disponível.','https://www.sofascore.com/']]],
  ['Modalidades',[['Sporting.pt','Calendário oficial das modalidades.','https://www.sporting.pt/'],['Flashscore','Resultados e classificações (futsal, andebol).','https://www.flashscore.pt/'],['Federação de Patinagem de Portugal','Hóquei em patins.','https://hp.fpp.pt/']]],
  ['Notícias e conteúdo',[['Sporting Clube de Portugal','Notícias e conteúdos institucionais do clube.','https://www.sporting.pt/'],['Record, A Bola, O Jogo, Maisfutebol','Notícias e rumores de mercado.','https://news.google.com/'],['YouTube · Sporting CP','Vídeos oficiais e resumos.','https://www.youtube.com/@SportingCP']]],
  ['Estádio e localização',[['Sporting CP · conteúdos oficiais','Mapa de setores e portas.','https://scpconteudos.pt/'],['Google Maps / OpenStreetMap','Mapas, direções e localização dos estádios.','https://www.openstreetmap.org/']]],

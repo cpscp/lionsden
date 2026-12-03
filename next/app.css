@@ -1001,3 +1001,12 @@ body.no-anim *,body.no-anim *::before,body.no-anim *::after{animation:none!impor
 .tc-player{transform:translate(calc(var(--px)*4px),calc(var(--py)*3px))}
 .tc-player.fanph{transform:none}
 .tc-wrap,.tc-actions{transform:none;will-change:auto}
+/* badges com ícone (Flaticon UIcons) e texto */
+.tc-badges{left:7.5%;width:auto;top:calc(8% + 70px);align-items:flex-start;gap:4px}
+.tc-badge{width:auto;height:17px;border-radius:9px;padding:0 6px 0 3px;display:inline-flex;align-items:center;gap:3px;place-items:initial;background:rgba(3,12,8,.86)!important;color:#fff;font-size:7px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;box-shadow:0 0 0 1.2px var(--acc),0 3px 8px rgba(0,0,0,.45)}
+.tc-badge .tc-ic{width:11px;height:11px;flex:none;background:var(--acc);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.tc-badge .fi{font-size:10px;color:var(--acc);vertical-align:0;flex:none}
+.tc-badge sup{position:static;min-width:0;height:auto;padding:0;border:0;background:none;color:var(--acc);font-size:7px;line-height:1;margin-left:1px}
+.tc-badges{top:calc(8% + 78px)}
+.tc-badge{line-height:1}.tc-badge>span{display:block;line-height:1;padding-top:1px}
+.tc-badge{align-items:center;justify-items:normal}.tc-badge>span{padding-top:0}
