@@ -821,3 +821,11 @@ kbd{font-family:var(--f-m);font-size:10px;color:var(--mut);border:1px solid var(
 .icon-btn .fi,.dock .fi,#dockMore .fi{font-size:21px;vertical-align:0}.menu-grid a .fi{font-size:25px;color:var(--neon)}.fm-grid .fi{font-size:23px;color:var(--neon)}
 .pal-in .fi{font-size:19px;color:var(--mut)}.hero-meta .fi{font-size:13px}.vplay .fi{font-size:22px;margin-left:3px}.vtog button .fi{font-size:18px;vertical-align:0}
 .pp-story .fi{font-size:19px}.ax-ic .fi{font-size:13px;vertical-align:0}.tv-pl .fi{font-size:28px}.tvh-act .btn .fi{font-size:14px}.icon-btn.nav .fi{font-size:22px}
+
+/* relvados: a linha lateral é o próprio contorno arredondado (sem caixas sobrepostas) */
+.pitch{border:1.5px solid rgba(255,255,255,.32)!important;border-radius:18px!important}
+.pitch svg.lines{vector-effect:non-scaling-stroke}.pitch svg.lines *{vector-effect:non-scaling-stroke;stroke-width:1.5px}
+/* cartões em carrossel: brilho com espaço para desvanecer, sem cortes */
+.rail{padding:16px 12px 26px;margin:-14px -12px -20px;scroll-padding-inline:12px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%)}
+.panel.hover:hover{box-shadow:0 0 0 1px rgba(29,242,160,.22),0 10px 34px -12px rgba(29,242,160,.32)}
+@media (hover:none){.panel.hover:hover{transform:none;box-shadow:none}.panel.hover:active{transform:scale(.985)}}
