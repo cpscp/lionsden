@@ -925,9 +925,11 @@ async function hudBackground(x,W,H,o){const acc=o.acc||'#1df2a0',accA=o.accA||(a
     x.fillStyle='#fff';x.fillText(t1,tx,89);x.fillStyle=acc;x.shadowColor=accA(.6);x.shadowBlur=24;x.fillText(t2,tx+w1,89);x.shadowBlur=0;
     if(o.tag2){x.textAlign='right';x.font='700 15px ui-monospace,Menlo,monospace';x.fillStyle='rgba(233,255,246,.55)';x.fillText(o.tag2,tx-20,87)}
     x.fillStyle=accA(.3);x.fillRect(80,110,W-160,2);return}
-  if(logo)x.drawImage(logo,80,92,64,64);
-  x.textAlign='left';x.fillStyle='#fff';x.font='900 34px Inter';x.fillText("LION'S DEN",160,124);
-  x.fillStyle='rgba(233,255,246,.55)';x.font='700 18px Inter';x.fillText('1 9 0 6',162,150);
+  // marca como no cabeçalho da app (ícone + LION'S DEN espaçado + 1906), à escala 1.9
+  if(logo){x.save();x.shadowColor=accA(.45);x.shadowBlur=22;x.drawImage(logo,80,92,64,64);x.restore()}
+  {const ls=x.letterSpacing!==undefined;x.textAlign='left';
+   x.fillStyle='#fff';x.font='800 31px Inter';if(ls)x.letterSpacing='4.3px';x.fillText("LION'S DEN",162,120);
+   x.fillStyle='rgba(233,255,246,.55)';x.font='600 20px Inter';if(ls)x.letterSpacing='6.4px';x.fillText('1906',163,148);if(ls)x.letterSpacing='0px'}
   x.textAlign='right';x.font='700 20px ui-monospace,Menlo,monospace';x.fillStyle=acc;x.fillText(o.tag1||'',W-80,118);x.fillStyle='rgba(233,255,246,.55)';x.fillText(o.tag2||'',W-80,146);
   x.fillStyle=accA(.35);x.fillRect(80,186,W-160,2);
 }
