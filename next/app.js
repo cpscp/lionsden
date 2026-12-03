@@ -662,11 +662,13 @@ function tcData(p){
     const sc=fs.map(f=>{const mine=f(a);if(mine==null)return null;const vals=pool.map(f).filter(v=>v!=null);if(!vals.length)return null;
       return vals.filter(v=>v<mine).length/Math.max(1,vals.length-1)}).filter(x=>x!=null);
     return {k,l,v:sc.length?Math.round(40+Math.min(1,sc.reduce((s,x)=>s+x,0)/sc.length)*55):null}});
-  const ovr=a?.rating?Math.max(45,Math.min(97,Math.round(60+(a.rating-6)*16))):null;
+  const prior=6.8,K=12,g90=a?.minutes?a.minutes/90:0;
+  const radj=a?.rating?(a.rating*g90+prior*K)/(g90+K):null;
+  const ovr=radj?Math.max(45,Math.min(97,Math.round(60+(radj-6)*20))):null;
   const hon=tcHonours(p),tro=tcTrophies(p),legend=tro>=5;
   const traits=attrs.filter(x=>x.v!=null&&x.v>=80).sort((x,y)=>y.v-x.v).slice(0,3).map(x=>TC_TRAIT[x.k]).filter(Boolean);
   if(!gk&&(p.stats?.goals||0)>=10)traits.unshift('Goleador');
-  return {a,g,ovr,attrs,hon,tro,legend,holo:!!hon,traits:[...new Set(traits)].slice(0,3),prov:a&&a.ratedMatches<3,
+  return {a,g,ovr,radj,prior,attrs,hon,tro,legend,holo:!!hon,traits:[...new Set(traits)].slice(0,3),prov:a&&a.ratedMatches<3,
     cut:tcCut(p),img:D['player-photos']?.portraits?.[String(p.fotmob_id)]?`../assets/portraits-hd/${p.fotmob_id}.webp`:`../assets/portraits/${p.fotmob_id}.jpg`,img2:photoAction(p)||photo(p),hd:photoHD(p.fotmob_id)};
 }
 /* foto recortada: festejo da Loja Verde → base da Loja Verde → recorte FotMob HD */
@@ -696,7 +698,7 @@ function tcCardHTML(p){const d=tcData(p),pos=TC_POS[d.g]||d.g;
     <div class="tc-cream">
      <div class="tc-bh"><div><small>Nº ${esc(p.shirtNumber??'—')} · ${pos} · ${esc(natPT(p.nationality)||'')}</small><b>${esc(p.name)}</b></div><div class="tc-bovr"><b>${d.ovr??'—'}</b><span>OVR</span></div></div>
      <table class="tc-tbl"><tr><th>Época</th><th>Clube</th><th>J</th><th>G</th><th>A</th></tr><tr><td>26/27</td><td>Sporting</td><td>${p.stats?.matches??'—'}</td><td>${p.stats?.goals??'—'}</td><td>${p.stats?.assists??'—'}</td></tr>
-      ${(p.careerStats||[]).filter(r=>r.season!=='2026/27').slice(0,4).map(r=>`<tr><td>${esc(String(r.season).replace(/^20/,'').replace('/20','/'))}</td><td>${esc(String(r.club).replace(/\s*\(.*\)|\s*\[.*\]/g,''))}</td><td>${r.matches??'—'}</td><td>${r.goals??'—'}</td><td>${r.assists??'—'}</td></tr>`).join('')}</table>
+      ${(p.careerStats||[]).filter(r=>r.season!=='2026/27').slice(0,3).map(r=>`<tr><td>${esc(String(r.season).replace(/^20/,'').replace('/20','/'))}</td><td>${esc(String(r.club).replace(/\s*\(.*\)|\s*\[.*\]/g,''))}</td><td>${r.matches??'—'}</td><td>${r.goals??'—'}</td><td>${r.assists??'—'}</td></tr>`).join('')}</table>
      <div class="tc-bars">${d.attrs.map(x=>`<div><span>${x.k}</span><i>${Array.from({length:10},(_,j)=>`<u class="${(x.v??0)>=40+j*5.5?'on':''}"></u>`).join('')}</i><b>${x.v??'—'}</b></div>`).join('')}</div>
      <div class="tc-traits">${d.legend?`<span class="g">${fi('crown')} ${d.tro} troféus pelo Sporting</span>`:''}${d.hon?d.hon.list.map(h=>`<span class="h">${fi('trophy')} ${esc(h)}</span>`).join(''):''}${d.traits.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
      <div class="tc-foot"><span>LION'S DEN · TRADING CARD 26/27</span><span>${TC_TIER(d)}</span></div>
@@ -709,14 +711,16 @@ function tcSet(el,x,y){el.style.setProperty('--rx',((.5-y)*16).toFixed(2)+'deg')
 function tcTilt(e,el){const r=el.getBoundingClientRect();tcSet(el,Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)))}
 function tcReset(el){['--rx','--ry','--mx','--my','--px','--py'].forEach(k=>el.style.removeProperty(k))}
 /* giroscópio: a carta mexe-se ao inclinar o telemóvel */
-window.addEventListener('deviceorientation',e=>{const el=document.getElementById('tcCard');if(!el||e.gamma==null)return;
-  tcSet(el,Math.min(1,Math.max(0,.5+e.gamma/50)),Math.min(1,Math.max(0,.5+((e.beta||45)-45)/50)))},{passive:true});
+let TC_RAF=0,TC_G=null;
+window.addEventListener('deviceorientation',e=>{if(e.gamma==null)return;TC_G=e;if(TC_RAF)return;TC_RAF=requestAnimationFrame(()=>{TC_RAF=0;const el=document.getElementById('tcCard');if(!el||el.classList.contains('flip'))return;
+  const x=Math.round(Math.min(1,Math.max(0,.5+TC_G.gamma/50))*40)/40,y=Math.round(Math.min(1,Math.max(0,.5+((TC_G.beta||45)-45)/50))*40)/40;
+  if(el._gx===x&&el._gy===y)return;el._gx=x;el._gy=y;tcSet(el,x,y)})},{passive:true});
 function tcBlock(p){const d=tcData(p);
   return `${tcCardHTML(p)}
   <div class="tc-actions"><div class="seg tc-side">${[['front','Frente'],['back','Verso'],['both','Ambas']].map(([k,l])=>`<button class="${TC_SIDE===k?'on':''}" onclick="TC_SIDE='${k}';this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">${l}</button>`).join('')}</div>
   <div class="grid2" style="margin-top:10px"><button class="btn" onclick="tcExport('${p.fotmob_id}','share')">${fi('arrow-up-right-from-square')} Partilhar</button><button class="btn ghost" onclick="tcExport('${p.fotmob_id}','save')">${fi('camera')} Guardar imagem</button></div></div>
   <div class="panel pad sec" style="margin-top:14px"><div class="kick" style="margin-bottom:8px">Como é calculado</div>
-   <div class="mut" style="font-size:12.5px;line-height:1.6"><b>Overall ${d.ovr??'—'}</b>: nota média FotMob${d.a?.rating?` (${fmt1(d.a.rating,2)} em ${d.a.ratedMatches} jogos)`:''} nos jogos oficiais desta época${d.prov?' — provisório, poucos jogos':''}.<br>
+   <div class="mut" style="font-size:12.5px;line-height:1.6"><b>Overall ${d.ovr??'—'}</b>: nota média FotMob${d.a?.rating?` (${fmt1(d.a.rating,2)} em ${d.a.ratedMatches} jogos)`:''} nos jogos oficiais desta época, ponderada pelos minutos jogados: com poucos minutos aproxima-se de uma nota de referência (${fmt1(d.prior,1)}), para não inflacionar quem jogou pouco${d.radj?` — nota ajustada ${fmt1(d.radj,2)}`:''}.<br>
    <b>Atributos</b>: posição relativa no plantel em métricas reais por 90 minutos (${d.attrs.map(x=>x.l.toLowerCase()).join(', ')}), entre jogadores com pelo menos 270 minutos.<br>
    <b>Holográfica</b>: distinção individual na época anterior${d.hon?` — ${esc(d.hon.list.join(' · '))} (${esc(d.hon.season)})`:''}. <b>Legend</b>: 5 ou mais troféus pelo Sporting${d.tro?` — tem ${d.tro}`:''}.</div></div>`;
 }
@@ -802,13 +806,21 @@ async function tcDrawBack(x,p,cx,cy,cw){const d=tcData(p),pos=TC_POS[d.g]||d.g;
 }
 async function tcCanvas(p,side='front'){
   try{await Promise.all([document.fonts.load('900 120px Inter'),document.fonts.load('800 40px Inter')])}catch{}
-  const both=side==='both',W=both?2000:1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
-  let bg=x.createRadialGradient(W*.2,0,40,W*.5,H*.4,H);bg.addColorStop(0,'#123d29');bg.addColorStop(.55,'#07130d');bg.addColorStop(1,'#030907');x.fillStyle=bg;x.fillRect(0,0,W,H);
-  const cw=both?820:800,ch=Math.round(cw*88/63),cy=(H-ch)/2-6;
-  if(both){await tcDrawFront(x,p,(W/2-cw)/2+30,cy,cw);await tcDrawBack(x,p,W/2+(W/2-cw)/2-30,cy,cw)}
-  else if(side==='back')await tcDrawBack(x,p,(W-cw)/2,cy,cw);
-  else await tcDrawFront(x,p,(W-cw)/2,cy,cw);
-  x.font='800 26px Inter';x.fillStyle='rgba(233,255,246,.55)';x.textAlign='center';x.fillText("LION'S DEN",W/2,H-22);
+  const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  let bg=x.createRadialGradient(W*.25,H*.05,40,W*.5,H*.45,H*.9);bg.addColorStop(0,'#14492f');bg.addColorStop(.55,'#07130d');bg.addColorStop(1,'#030907');x.fillStyle=bg;x.fillRect(0,0,W,H);
+  let gl=x.createRadialGradient(W/2,H*.47,50,W/2,H*.47,W*.75);gl.addColorStop(0,'rgba(29,242,160,.16)');gl.addColorStop(1,'rgba(29,242,160,0)');x.fillStyle=gl;x.fillRect(0,0,W,H);
+  // cabeçalho
+  const logo=await tcLoadImg([NB+'logo.svg']);if(logo)x.drawImage(logo,W/2-46,120,92,92);
+  x.textAlign='center';x.fillStyle='#fff';x.font='900 44px Inter';x.fillText("LION'S DEN",W/2,268);
+  x.fillStyle='#1df2a0';x.font='800 24px Inter';x.fillText('TRADING CARD · 26/27',W/2,308);
+  // carta(s)
+  if(side==='both'){const cw=480,ch=Math.round(cw*88/63),cy=(H-ch)/2+40;await tcDrawFront(x,p,W/2-cw-18,cy,cw);await tcDrawBack(x,p,W/2+18,cy,cw)}
+  else{const cw=820,ch=Math.round(cw*88/63),cy=(H-ch)/2+30;if(side==='back')await tcDrawBack(x,p,(W-cw)/2,cy,cw);else await tcDrawFront(x,p,(W-cw)/2,cy,cw)}
+  // rodapé com o link da app
+  const ly=H-170;x.font='700 26px Inter';const link='lionsdenscp.web.app',lw=x.measureText(link).width+90;
+  x.beginPath();x.roundRect?x.roundRect(W/2-lw/2,ly-44,lw,68,34):x.rect(W/2-lw/2,ly-44,lw,68);x.fillStyle='rgba(29,242,160,.12)';x.fill();x.lineWidth=2;x.strokeStyle='rgba(29,242,160,.6)';x.stroke();
+  x.fillStyle='#e9fff6';x.fillText(link,W/2,ly);
+  x.font='600 22px Inter';x.fillStyle='rgba(233,255,246,.55)';x.fillText('Cria a tua carta na app',W/2,ly+70);
   return cv;
 }
 let TC_SIDE='front';
