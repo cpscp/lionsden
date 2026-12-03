@@ -1115,7 +1115,6 @@ route('definicoes',()=>`<div><div class="kick">App</div><div class="h1">Definiç
   <div class="li"><div><b>Alertas de golo</b><small>Notificação e vibração com a app aberta</small></div><button class="btn sm ${LS.get('alerts',false)?'ghost':''}" onclick="enableAlerts()">${LS.get('alerts',false)?'Ativos':'Ativar'}</button></div>
   <div class="li"><div><b>Modo calmo</b><small>Desliga o fundo animado e as transições</small></div><button class="btn sm ghost" onclick="LS.set('calm',!LS.get('calm',false));document.body.classList.toggle('calm',LS.get('calm',false));render()">${LS.get('calm',false)?'Ligado':'Desligado'}</button></div>
   <div class="li"><div><b>Dados da Fan Zone</b><small>Palpites, onze ideal e votos ficam só neste dispositivo</small></div><button class="btn sm ghost" onclick="if(confirm('Apagar palpites, onze ideal e votos deste dispositivo?')){Object.keys(localStorage).filter(k=>k.startsWith('ldn.')).forEach(k=>localStorage.removeItem(k));render()}">Apagar</button></div>
-  <div class="li"><div><b>Versão clássica</b><small>A app original fica disponível como cópia de segurança</small></div><a class="btn sm ghost" href="/classico.html">Abrir</a></div>
   <div class="li"><div><b>Atalho de pesquisa</b><small>Ctrl/⌘ + K em qualquer ecrã</small></div><kbd>⌘K</kbd></div>
  </div>
  <div class="panel pad sec"><div class="kick">Fontes</div><p class="sub" style="margin:8px 0 0;line-height:1.6">FotMob (jogos, estatísticas, momentum, remates), Transfermarkt (valores e transferências), Sporting.pt, Record, A Bola, O Jogo, Federação de Patinagem, 365Scores e Flashscore (modalidades). Dados atualizados automaticamente a cada 10 minutos.</p></div>
@@ -1385,7 +1384,7 @@ const SOURCES=[['Tipografia',[['Inter','Letra principal da app, das imagens expo
 route('fontes',()=>`<div><div class="kick">Transparência</div><div class="h1">Fontes</div><div class="sub">Fontes de dados, informação e conteúdos utilizados na Lion's Den.</div></div>
  ${SOURCES.map(([cat,list])=>`<section class="sec"><div class="kick" style="margin-bottom:10px">${cat}</div><div class="panel pad">${list.map(([n,d,u])=>u?`<a class="li src-li" href="${u}" target="_blank" rel="noopener"><div><b>${esc(n)}</b><small>${esc(d)}</small></div><span class="link">${esc(u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])}${EXT}</span></a>`:`<div class="li src-li"><div><b>${esc(n)}</b><small>${esc(d)}</small></div></div>`).join('')}</div></section>`).join('')}
  <div class="panel pad sec" style="background:linear-gradient(140deg,rgba(242,201,76,.1),transparent)"><div class="kick" style="color:var(--gold)">Aviso</div><p class="sub" style="margin:8px 0 0;line-height:1.6">${DISCLAIMER} Marcas, nomes e imagens pertencem aos respetivos titulares.</p></div>`);
-/* ===== Parte 7: paridade com a app clássica e mais ===== */
+/* ===== Parte 7: funcionalidades extra ===== */
 
 /* ---- menu flutuante (dock "Mais") ---- */
 /* ---- instalar a app (PWA) ----

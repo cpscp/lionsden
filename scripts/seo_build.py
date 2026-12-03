@@ -639,7 +639,7 @@ urls += [(match_url(f), "daily" if f in upcoming[:3] else "weekly", "0.8" if f i
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>\n" for u, c, pr in urls)
       + "</urlset>\n")
-write("robots.txt", "# Lion's Den — app de adeptos do Sporting CP. Todos os robôs (pesquisa e IA) são bem-vindos.\nUser-agent: *\nAllow: /\nDisallow: /data/\n\n"
+write("robots.txt", "# Lion's Den — app de adeptos do Sporting CP. Todos os robôs (pesquisa e IA) são bem-vindos.\nUser-agent: *\nAllow: /\nDisallow: /data/\nDisallow: /classico.html\nDisallow: /app/\n\n"
       f"Sitemap: {BASE}/sitemap.xml\n")
 llms = [f"# Lion's Den — app de adeptos do Sporting CP", "",
         "> App gratuita e não oficial de adeptos do Sporting CP (Sporting Clube de Portugal), em português de Portugal: jogos ao vivo, match center, resultados, plantel, estatísticas, notícias, mercado, modalidades e Fan Zone (palpites, Trading Cards, o meu onze, wallpapers). Funciona no Android, iPhone e web em " + BASE + "/ (instala-se com \"Adicionar ao ecrã principal\").", "",
