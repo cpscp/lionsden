@@ -733,7 +733,7 @@ function tcCardHTML(p){const d=tcData(p),pos=TC_POS[d.g]||d.g;
   </div></div><div class="mut" style="text-align:center;font-size:11.5px;margin-top:10px">Inclina o telemóvel ou arrasta · toca para virar</div>`;
 }
 function tcNudge(){const a=document.querySelector('.tc-actions');if(!a)return;a.style.opacity='.999';requestAnimationFrame(()=>{a.style.opacity=''})}
-function tcFlip(el){el.classList.toggle('flip');vibrate(12)}
+function tcFlip(el){if(el._fl)return;el._fl=1;el.classList.remove('in');el.classList.add('flipping');vibrate(12);setTimeout(()=>el.classList.toggle('flip'),250);setTimeout(()=>{el.classList.remove('flipping');el._fl=0;tcNudge()},520)}
 function tcSet(el,x,y){el.style.setProperty('--rx',((.5-y)*16).toFixed(2)+'deg');el.style.setProperty('--ry',((x-.5)*20).toFixed(2)+'deg');el.style.setProperty('--mx',(x*100).toFixed(1)+'%');el.style.setProperty('--my',(y*100).toFixed(1)+'%');el.style.setProperty('--px',((x-.5)*2).toFixed(3));el.style.setProperty('--py',((y-.5)*2).toFixed(3))}
 function tcTilt(e,el){const r=el.getBoundingClientRect();tcSet(el,Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)))}
 function tcReset(el){['--rx','--ry','--mx','--my','--px','--py'].forEach(k=>el.style.removeProperty(k))}
