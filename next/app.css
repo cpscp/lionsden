@@ -954,3 +954,7 @@ kbd{font-family:var(--f-m);font-size:10px;color:var(--mut);border:1px solid var(
 .star .sc b,.star .sc em{text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .star img.cut{height:92%}
 .star .sc .kick{letter-spacing:.03em!important;font-size:8px!important}
+/* destaques: fundo simples da app, glow ligeiro à volta do jogador e foto mais próxima */
+.star{background:radial-gradient(70% 45% at 50% 34%,rgba(29,242,160,.16),transparent 70%),linear-gradient(180deg,#0c1f17,#06100c);overflow:hidden}
+.star::after{display:none}
+.star img.cut{inset:5% auto auto 50%;height:140%;filter:drop-shadow(0 0 12px rgba(29,242,160,.32)) drop-shadow(0 6px 12px rgba(0,0,0,.45))}
