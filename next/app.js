@@ -3,7 +3,7 @@ const NB=(()=>{try{return new URL('.',document.currentScript.src).href}catch{ret
 /* Lion's Den Next — app (núcleo) */
 'use strict';
 const D={};
-const FILES=['fixtures','standings','standings-competitions','squad','team-stats','news','match-details','match-videos','match-context','h2h','manual','modalidades','mercado','player-analysis','match-extra','venues','betano-odds','youtube','match-media','player-photos','fan-leaderboard','player-action','player-lv'];
+const FILES=['fixtures','standings','standings-competitions','squad','team-stats','news','match-details','match-videos','match-context','h2h','manual','modalidades','mercado','player-analysis','match-extra','venues','betano-odds','youtube','match-media','player-photos','fan-leaderboard','player-action','player-lv','ea-ratings'];
 const SPORTING_ID=9768;
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -649,9 +649,15 @@ const TC_ATTR_OUT=[['VEL','Velocidade',[a=>tcv(a,'physical_metrics_number_of_spr
  ['FÍS','Físico',[a=>mval(a,'duels'),a=>tcv(a,'aerials_won'),a=>tcv(a,'physical_metrics_distance_covered')]]];
 const TC_ATTR_GK=[['MER','Golos evitados',[a=>mval(a,'prevented')]],['DEF','Defesas',[a=>mval(a,'saves')]],['REF','Defesas na área',[a=>mval(a,'sbox'),a=>tcv(a,'keeper_diving_save')]],
  ['SAÍ','Saídas',[a=>mval(a,'sweeper'),a=>tcv(a,'keeper_high_claim')]],['PAS','Passe',[a=>mval(a,'pass'),a=>mval(a,'longb')]],['SOF','Golos sofridos',[a=>{const v=mval(a,'conceded');return v==null?null:-v}]]];
-const TC_TRAIT={VEL:'Velocista',REM:'Finalizador',PAS:'Criativo',DRI:'Driblador',DEF:'Muralha',FÍS:'Duelista',MER:'Salvador',REF:'Reflexos',SAÍ:'Dono da área'};
+const TC_TRAIT={MÃO:'Mãos seguras',PON:'Pontapé longo',POS:'Bem colocado',VEL:'Velocista',REM:'Finalizador',PAS:'Criativo',DRI:'Driblador',DEF:'Muralha',FÍS:'Duelista',MER:'Salvador',REF:'Reflexos',SAÍ:'Dono da área'};
 function tcv(a,k){const t=a?.totals?.[k];return t&&a.minutes?t[0]/a.minutes*90:null}
 function tcpct(a,k){const t=a?.totals?.[k];return t&&t[1]?t[0]/t[1]*100:null}
+function tcLev(a,b){if(Math.abs(a.length-b.length)>1)return 9;const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]}
+function tcEA(p){const L=D['ea-ratings']?.players||[];const n=norm(p.name),pt=n.split(' '),first=pt[0],last=pt[pt.length-1];
+  const fOk=xf=>xf===first||xf.startsWith(first)||first.startsWith(xf);
+  return L.find(x=>norm(x.name)===n)
+    ||L.find(x=>{const xn=norm(x.name).split(' ');return tcLev(xn[xn.length-1],last)<=1&&(xn.length===1||fOk(xn[0]))})
+    ||L.find(x=>{const xn=norm(x.name).split(' ');return xn.length===1&&pt.includes(xn[0])})||null}
 function tcHonours(p){const H=D.manual?.season_honours;if(!H)return null;const n=norm(p.name);const x=(H.players||[]).find(z=>String(z.fotmob_id||'')===String(p.fotmob_id)||norm(z.name)===n);return x?{season:H.season,list:x.honours||[]}:null}
 function tcTrophies(p){return (p.sportingTrophies||[]).reduce((t,x)=>t+(x.seasons||[]).length,0)}
 function tcData(p){
@@ -664,11 +670,16 @@ function tcData(p){
     return {k,l,v:sc.length?Math.round(40+Math.min(1,sc.reduce((s,x)=>s+x,0)/sc.length)*55):null}});
   const prior=6.8,K=12,g90=a?.minutes?a.minutes/90:0;
   const radj=a?.rating?(a.rating*g90+prior*K)/(g90+K):null;
-  const ovr=radj?Math.max(45,Math.min(97,Math.round(60+(radj-6)*20))):null;
+  const ea=tcEA(p);
+  // base EA FC; o momento (nota ponderada pelos minutos) faz flutuar até ±4
+  const form=(radj!=null&&a.minutes>=180?Math.max(-4,Math.min(4,Math.round((radj-7.0)*5))):0)||0;
+  const ovr=ea?Math.max(40,Math.min(99,ea.ovr+form)):(radj?Math.max(45,Math.min(90,Math.round(60+(radj-6)*15))):null);
+  if(ea){const lab=gk?['MER','MÃO','PON','REF','VEL','POS']:['VEL','REM','PAS','DRI','DEF','FÍS'],nm=gk?['Mergulho','Mãos','Pontapé','Reflexos','Velocidade','Posicionamento']:['Velocidade','Remate','Passe','Drible','Defesa','Físico'];
+    attrs.splice(0,attrs.length,...ea.stats.map((v,i)=>({k:lab[i],l:nm[i],v})))}
   const hon=tcHonours(p),tro=tcTrophies(p),legend=tro>=5;
   const traits=attrs.filter(x=>x.v!=null&&x.v>=80).sort((x,y)=>y.v-x.v).slice(0,3).map(x=>TC_TRAIT[x.k]).filter(Boolean);
   if(!gk&&(p.stats?.goals||0)>=10)traits.unshift('Goleador');
-  return {a,g,ovr,radj,prior,attrs,hon,tro,legend,holo:!!hon,traits:[...new Set(traits)].slice(0,3),prov:a&&a.ratedMatches<3,
+  return {a,g,ovr,radj,prior,ea,form,attrs,hon,tro,legend,holo:!!hon,traits:[...new Set(traits)].slice(0,3),prov:a&&a.ratedMatches<3,
     cut:tcCut(p),img:D['player-photos']?.portraits?.[String(p.fotmob_id)]?`../assets/portraits-hd/${p.fotmob_id}.webp`:`../assets/portraits/${p.fotmob_id}.jpg`,img2:photoAction(p)||photo(p),hd:photoHD(p.fotmob_id)};
 }
 /* foto recortada: festejo da Loja Verde → base da Loja Verde → recorte FotMob HD */
@@ -720,8 +731,8 @@ function tcBlock(p){const d=tcData(p);
   <div class="tc-actions"><div class="seg tc-side">${[['front','Frente'],['back','Verso'],['both','Ambas']].map(([k,l])=>`<button class="${TC_SIDE===k?'on':''}" onclick="TC_SIDE='${k}';this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">${l}</button>`).join('')}</div>
   <div class="grid2" style="margin-top:10px"><button class="btn" onclick="tcExport('${p.fotmob_id}','share')">${fi('arrow-up-right-from-square')} Partilhar</button><button class="btn ghost" onclick="tcExport('${p.fotmob_id}','save')">${fi('camera')} Guardar imagem</button></div></div>
   <div class="panel pad sec" style="margin-top:14px"><div class="kick" style="margin-bottom:8px">Como é calculado</div>
-   <div class="mut" style="font-size:12.5px;line-height:1.6"><b>Overall ${d.ovr??'—'}</b>: nota média FotMob${d.a?.rating?` (${fmt1(d.a.rating,2)} em ${d.a.ratedMatches} jogos)`:''} nos jogos oficiais desta época, ponderada pelos minutos jogados: com poucos minutos aproxima-se de uma nota de referência (${fmt1(d.prior,1)}), para não inflacionar quem jogou pouco${d.radj?` — nota ajustada ${fmt1(d.radj,2)}`:''}.<br>
-   <b>Atributos</b>: posição relativa no plantel em métricas reais por 90 minutos (${d.attrs.map(x=>x.l.toLowerCase()).join(', ')}), entre jogadores com pelo menos 270 minutos.<br>
+   <div class="mut" style="font-size:12.5px;line-height:1.6"><b>Overall ${d.ovr??'—'}</b>: ${d.ea?`base ${esc(D['ea-ratings'].game||'EA SPORTS FC')} (${d.ea.ovr})${d.form?` ${d.form>0?'+':''}${d.form} pelo momento`:' — momento neutro'}`:'sem rating EA — calculado só pelo rendimento'}. O momento vem da nota média FotMob desta época${d.a?.rating?` (${fmt1(d.a.rating,2)} em ${d.a.ratedMatches} jogos)`:''}, ponderada pelos minutos, e faz o Overall subir ou descer até 4 pontos<br>
+   <b>Atributos</b>: ${d.ea?`os do cartão ${esc(D['ea-ratings'].game||'EA SPORTS FC')} (${d.attrs.map(x=>x.l.toLowerCase()).join(', ')})`:`posição relativa no plantel em métricas reais por 90 minutos (${d.attrs.map(x=>x.l.toLowerCase()).join(', ')}), entre jogadores com pelo menos 270 minutos`}.<br>
    <b>Holográfica</b>: distinção individual na época anterior${d.hon?` — ${esc(d.hon.list.join(' · '))} (${esc(d.hon.season)})`:''}. <b>Legend</b>: 5 ou mais troféus pelo Sporting${d.tro?` — tem ${d.tro}`:''}.</div></div>`;
 }
 /* exportação em imagem (1080×1350), como o onze e o passaporte */

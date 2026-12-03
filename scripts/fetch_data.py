@@ -9120,6 +9120,43 @@ def cache_crests():
             print("crest warning:", tid, e)
 
 
+def update_ea_ratings():
+    """Ratings EA SPORTS FC do plantel (fcratings.com). Só substitui data/ea-ratings.json se
+    conseguir ler pelo menos 15 jogadores com OVR e os 6 atributos de cartão."""
+    url = "https://www.fcratings.com/clubs/sporting-cp-237"
+    try:
+        h = session.get(url, timeout=30, headers={"User-Agent": USER_AGENT}).text
+    except Exception as e:
+        print("EA ratings: aviso", e); return
+    m = re.search(r'"@type":"ItemList".*?"itemListElement":(\[.*?\])\}', h, re.S)
+    if not m:
+        print("EA ratings: lista não encontrada"); return
+    try:
+        items = json.loads(m.group(1))
+    except Exception:
+        print("EA ratings: lista ilegível"); return
+    body = h[m.end():]
+    game = (re.search(r'(FC \d\d) Player Ratings', h) or [None, "FC"])[1]
+    out = []
+    for it in items:
+        href = it.get("url", "").replace("https://www.fcratings.com", "")
+        i = body.find(href)
+        if i < 0:
+            continue
+        txt = re.sub(r"<[^>]+>", " ", body[i:i + 4000])
+        nums = [int(x) for x in re.findall(r"(?<![\w.])(\d{2})(?![\w.])", txt)][:7]
+        if len(nums) < 7 or not all(20 <= v <= 99 for v in nums):
+            continue
+        pos = (re.search(r"\b((?:GK|CB|LB|RB|LWB|RWB|CDM|CM|CAM|LM|RM|LW|RW|ST|CF)(?:/(?:GK|CB|LB|RB|LWB|RWB|CDM|CM|CAM|LM|RM|LW|RW|ST|CF))*)\b", txt) or [None, ""])[1]
+        out.append({"name": clean(it.get("name")), "pos": pos, "ovr": nums[0], "stats": nums[1:7]})
+    if len(out) >= 15:
+        write_json("ea-ratings.json", {"game": "EA SPORTS " + game, "source": "fcratings.com/clubs/sporting-cp-237",
+                                        "updated": now_iso()[:10], "players": out})
+        print("EA ratings:", len(out), "jogadores")
+    else:
+        print("EA ratings: só", len(out), "lidos — mantém os anteriores")
+
+
 def cache_portraits():
     """Guarda localmente os retratos do Transfermarkt dos jogadores do plantel (assets/portraits/<fotmob_id>.jpg)
     para a Trading Card poder ser exportada em imagem (o canvas precisa de imagens da mesma origem).
@@ -9359,7 +9396,7 @@ def main():
             finalize_player_stats()
         except Exception as e:
             print(f"Final player stats skipped: {e}")
-        for step in (fill_player_trophies, fetch_player_analysis, fetch_mercado_and_player_extras, fetch_match_extras, fetch_match_media, compute_fan_leaderboard, cache_crests, cache_portraits):
+        for step in (fill_player_trophies, fetch_player_analysis, fetch_mercado_and_player_extras, fetch_match_extras, fetch_match_media, compute_fan_leaderboard, cache_crests, cache_portraits, update_ea_ratings):
             try:
                 step()
             except Exception as e:
