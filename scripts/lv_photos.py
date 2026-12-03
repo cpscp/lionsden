@@ -12,7 +12,7 @@ OUT = os.path.join(ROOT, 'assets', 'players-lv')
 MAN = os.path.join(ROOT, 'data', 'player-lv.json')
 UA = {"User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/130 Mobile Safari/537.36"}
 PAGES = ["https://lojaverde.sporting.pt/", "https://lojaverde.sporting.pt/collections/shop-by-player-list"]
-MODEL = 'birefnet-general+smartfill'
+MODEL = 'birefnet-general+fill'
 RX = re.compile(r'cdn/shop/files/([a-z0-9-]+?)-sporting-(\d{4}-\d{2})(-festejo)?\.(jpg|jpeg|png|webp)\?v=(\d+)', re.I)
 
 
