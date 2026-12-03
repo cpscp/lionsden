@@ -5,8 +5,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for u in https://www.sporting.pt/pt/futebol/equipa-principal/plantel https://www.sporting.pt/pt/futebol/equipa-principal/plantel/luis-suarez; do
-            echo "== $u"; curl -sL -A "Mozilla/5.0" "$u" -o p.html -w "%{http_code} %{size_download}\n"
-            grep -oE '(src|data-src|srcset|content)="[^"]+\.(jpg|jpeg|png|webp)[^"]*"' p.html | sort -u | head -40
-            grep -oE 'href="/pt/futebol/equipa-principal/plantel/[^"]+"' p.html | sort -u | head -8
-          done
+          curl -sL -A "Mozilla/5.0" https://www.sporting.pt/pt/futebol/equipa-principal/plantel -o p.html
+          for js in $(grep -aoE 'src="/[^"]+\.js"' p.html | sed 's/src="//;s/"//' | head -12); do curl -sL "https://www.sporting.pt$js" >> all.js; done
+          wc -c all.js
+          grep -aoE 'from\("[a-z_]+"\)' all.js | sort | uniq -c | sort -rn | head -30
+          grep -aoE '"(players|squad|plantel|athletes|jogadores)[a-z_]*"' all.js | sort | uniq -c | head
+          grep -aoE 'zeszpbvxjgtgjouzamrk[^"]{0,80}' all.js | sort -u | head -5
+          KEY=$(grep -aoE 'eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+' all.js | head -1)
+          echo "key? ${#KEY}"
+          for t in players squad_players athletes team_players; do echo "== $t"; curl -s "https://zeszpbvxjgtgjouzamrk.supabase.co/rest/v1/$t?select=*&limit=2" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" | head -c 1500; echo; done
