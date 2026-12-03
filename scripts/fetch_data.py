@@ -8570,6 +8570,13 @@ def fill_player_trophies():
         hv = info.get("Height")
         if isinstance(hv, dict) and hv.get("numberValue"):
             p["height"] = int(hv["numberValue"])
+        # Pé dominante (FotMob: "Preferred foot" -> right/left/both)
+        fv = info.get("Preferred foot") or info.get("Preferred Foot")
+        if isinstance(fv, dict):
+            fv = fv.get("key") or fv.get("fallback")
+        if isinstance(fv, str) and fv.strip():
+            f = zz_norm(fv)
+            p["foot"] = "both" if ("both" in f or "ambos" in f) else "left" if ("left" in f or "esq" in f) else "right" if ("right" in f or "dir" in f) else p.get("foot")
         mv = (info.get("Market value") or {}).get("numberValue") if isinstance(info.get("Market value"), dict) else None
         if mv and not p.get("marketValueFotmob"):
             p["marketValueFotmob"] = mv

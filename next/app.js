@@ -641,7 +641,7 @@ route('jogador',fid=>{
   return `${backLink('#/clube')}
   <section class="panel ph" style="margin-top:10px"><div class="art"></div>${bigNo(p.shirtNumber)}<img class="photo cut" src="${esc(photoLo(p))}" alt="" onerror="this.remove()">
    <div class="info"><span class="badge b-neon">${POS_L[g]}</span><div class="h1" style="margin-top:10px">${esc(p.name)}</div>
-    <div class="facts"><div><span>Nacionalidade</span>${esc(natPT(p.nationality))}</div><div><span>Idade</span>${age?age+' anos':'—'}</div>${p.height||p.weight?`<div><span>${p.height&&p.weight?'Altura · Peso':p.height?'Altura':'Peso'}</span>${[p.height?(p.height/100).toFixed(2).replace('.',',')+' m':'',p.weight?p.weight+' kg':''].filter(Boolean).join(' · ')}</div>`:''}${mk?.marketValue?`<div><span>Valor</span><b style="color:var(--neon)">${money(mk.marketValue)}</b></div>`:''}</div></div></section>
+    <div class="facts"><div><span>Nacionalidade</span>${esc(natPT(p.nationality))}</div><div><span>Idade</span>${age?age+' anos':'—'}</div>${p.height||p.weight?`<div><span>${p.height&&p.weight?'Altura · Peso':p.height?'Altura':'Peso'}</span>${[p.height?(p.height/100).toFixed(2).replace('.',',')+' m':'',p.weight?p.weight+' kg':''].filter(Boolean).join(' · ')}</div>`:''}${p.foot?`<div><span>Pé dominante</span>${({right:'Direito',left:'Esquerdo',both:'Ambos'})[p.foot]||'—'}</div>`:''}${mk?.marketValue?`<div><span>Valor</span><b style="color:var(--neon)">${money(mk.marketValue)}</b></div>`:''}</div></div></section>
   <div class="tabs">${[['perfil','Perfil'],['analise','Análise'],['comparar','Comparar'],['percurso','Percurso'],['card','Trading Card']].map(([k,l])=>`<button class="${k===t?'on':''}" onclick="PL_TAB['${fid}']='${k}';render()">${l}</button>`).join('')}</div>${body}`;
 });
 
