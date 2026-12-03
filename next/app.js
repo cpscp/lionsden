@@ -774,7 +774,7 @@ async function tcDrawFront(x,p,cx,cy,cw){const d=tcData(p),gold=d.legend,holo=d.
   let pg=x.createLinearGradient(cx,0,cx+cw,0);pg.addColorStop(0,'rgba(3,12,8,.94)');pg.addColorStop(1,'rgba(7,30,20,.94)');x.fillStyle=pg;x.fill();
   x.fillStyle=gold?'#e9c46a':'#1df2a0';x.fillRect(cx+b-6,ny+ch*.13+12,cw-2*b+12,6);x.restore();
   const nm=String(shortName(p.name)||'').trim().split(/\s+/),last=nm.length>1?nm.slice(1).join(' '):nm[0],first=nm.length>1?nm[0]:'';
-  x.save();x.translate(cx+b+30,ny+ch*.105);x.transform(1,0,-.18,1,0,0);x.fillStyle='#fff';x.font='900 84px Inter';x.textAlign='left';x.fillText(last.toUpperCase(),0,0,cw*.68);
+  x.font='900 120px Inter';const numW=x.measureText(String(p.shirtNumber??'')).width;x.save();x.translate(cx+b+30,ny+ch*.105);x.transform(1,0,-.18,1,0,0);x.fillStyle='#fff';x.font='900 84px Inter';x.textAlign='left';x.fillText(last.toUpperCase(),0,0,cw-2*b-70-numW-30);
   if(first){x.font='800 30px Inter';x.fillStyle=gold?'#e9c46a':'#1df2a0';x.fillText(first.toUpperCase(),4,-78)}x.restore();
   x.font='900 120px Inter';x.textAlign='right';x.fillStyle=gold?'rgba(233,196,106,.9)':'rgba(29,242,160,.9)';x.fillText(String(p.shirtNumber??''),cx+cw-b-26,ny+ch*.115);
   // OVR
@@ -823,21 +823,46 @@ async function tcDrawBack(x,p,cx,cy,cw){const d=tcData(p),pos=TC_POS[d.g]||d.g;
 }
 async function tcCanvas(p,side='front'){
   try{await Promise.all([document.fonts.load('900 120px Inter'),document.fonts.load('800 40px Inter')])}catch{}
-  const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
-  let bg=x.createRadialGradient(W*.25,H*.05,40,W*.5,H*.45,H*.9);bg.addColorStop(0,'#14492f');bg.addColorStop(.55,'#07130d');bg.addColorStop(1,'#030907');x.fillStyle=bg;x.fillRect(0,0,W,H);
-  let gl=x.createRadialGradient(W/2,H*.47,50,W/2,H*.47,W*.75);gl.addColorStop(0,'rgba(29,242,160,.16)');gl.addColorStop(1,'rgba(29,242,160,0)');x.fillStyle=gl;x.fillRect(0,0,W,H);
-  // cabeçalho
-  const logo=await tcLoadImg([NB+'logo.svg']);if(logo)x.drawImage(logo,W/2-46,120,92,92);
-  x.textAlign='center';x.fillStyle='#fff';x.font='900 44px Inter';x.fillText("LION'S DEN",W/2,268);
-  x.fillStyle='#1df2a0';x.font='800 24px Inter';x.fillText('TRADING CARD · 26/27',W/2,308);
-  // carta(s)
-  if(side==='both'){const cw=480,ch=Math.round(cw*88/63),cy=(H-ch)/2+40;await tcDrawFront(x,p,W/2-cw-18,cy,cw);await tcDrawBack(x,p,W/2+18,cy,cw)}
-  else{const cw=820,ch=Math.round(cw*88/63),cy=(H-ch)/2+30;if(side==='back')await tcDrawBack(x,p,(W-cw)/2,cy,cw);else await tcDrawFront(x,p,(W-cw)/2,cy,cw)}
-  // rodapé com o link da app
-  const ly=H-170;x.font='700 26px Inter';const link='lionsdenscp.web.app',lw=x.measureText(link).width+90;
-  x.beginPath();x.roundRect?x.roundRect(W/2-lw/2,ly-44,lw,68,34):x.rect(W/2-lw/2,ly-44,lw,68);x.fillStyle='rgba(29,242,160,.12)';x.fill();x.lineWidth=2;x.strokeStyle='rgba(29,242,160,.6)';x.stroke();
-  x.fillStyle='#e9fff6';x.fillText(link,W/2,ly);
-  x.font='600 22px Inter';x.fillStyle='rgba(233,255,246,.55)';x.fillText('Cria a tua carta na app',W/2,ly+70);
+  const d=tcData(p),W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const acc=d.legend?'#e9c46a':d.holo?'#7df3ff':'#1df2a0',accA=a=>d.legend?`rgba(233,196,106,${a})`:d.holo?`rgba(125,243,255,${a})`:`rgba(29,242,160,${a})`;
+  // fundo hi-tech: base escura, grelha em perspetiva, feixes, brilhos e linhas de varrimento
+  x.fillStyle='#020806';x.fillRect(0,0,W,H);
+  let g1=x.createRadialGradient(W*.5,H*.46,40,W*.5,H*.46,W*.95);g1.addColorStop(0,accA(.22));g1.addColorStop(.5,'rgba(12,90,60,.18)');g1.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g1;x.fillRect(0,0,W,H);
+  let g2=x.createRadialGradient(W*.1,H*.08,10,W*.1,H*.08,W*.7);g2.addColorStop(0,'rgba(18,82,55,.55)');g2.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g2;x.fillRect(0,0,W,H);
+  // grelha (chão em perspetiva)
+  x.save();x.strokeStyle=accA(.13);x.lineWidth=1.5;const hy=H*.62,vx=W/2;
+  for(let i=-14;i<=14;i++){x.beginPath();x.moveTo(vx+i*28,hy);x.lineTo(vx+i*260,H);x.stroke()}
+  for(let k=0;k<14;k++){const y=hy+Math.pow(k/13,2.1)*(H-hy);x.globalAlpha=.35+.65*k/13;x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke()}x.restore();
+  let fade=x.createLinearGradient(0,hy-40,0,hy+160);fade.addColorStop(0,'#020806');fade.addColorStop(1,'rgba(2,8,6,0)');x.fillStyle=fade;x.fillRect(0,hy-40,W,200);
+  // grelha fina no topo
+  x.strokeStyle='rgba(255,255,255,.035)';x.lineWidth=1;for(let X=0;X<W;X+=54){x.beginPath();x.moveTo(X,0);x.lineTo(X,hy);x.stroke()}for(let Y=0;Y<hy;Y+=54){x.beginPath();x.moveTo(0,Y);x.lineTo(W,Y);x.stroke()}
+  // feixes diagonais
+  x.save();x.globalCompositeOperation='lighter';[[.2,.10],[.62,.07],[.85,.05]].forEach(([fx,al])=>{let lg=x.createLinearGradient(0,0,W,0);lg.addColorStop(0,'rgba(0,0,0,0)');lg.addColorStop(.5,accA(al));lg.addColorStop(1,'rgba(0,0,0,0)');x.save();x.translate(W*fx,0);x.rotate(.32);x.fillStyle=lg;x.fillRect(-90,-200,180,H*1.4);x.restore()});x.restore();
+  // OVR gigante em marca de água
+  x.save();x.font='900 620px Inter';x.textAlign='center';x.fillStyle=accA(.06);x.fillText(String(d.ovr??''),W/2,H*.5+210);x.restore();
+  // linhas de varrimento
+  x.fillStyle='rgba(255,255,255,.018)';for(let Y=0;Y<H;Y+=4)x.fillRect(0,Y,W,1);
+  // cantos HUD
+  x.strokeStyle=accA(.75);x.lineWidth=4;[[40,40,1,1],[W-40,40,-1,1],[40,H-40,1,-1],[W-40,H-40,-1,-1]].forEach(([X,Y,a,b])=>{x.beginPath();x.moveTo(X,Y+b*70);x.lineTo(X,Y);x.lineTo(X+a*70,Y);x.stroke()});
+  x.font='600 20px ui-monospace,Menlo,monospace';x.fillStyle=accA(.6);x.textAlign='left';
+  x.save();x.translate(58,H*.5);x.rotate(-Math.PI/2);x.textAlign='center';x.fillText(`SCP // ${TC_TIER(d)} // Nº ${String(p.shirtNumber??'').padStart(2,'0')} // OVR ${d.ovr??'—'}`,0,0);x.restore();
+  x.save();x.translate(W-58,H*.5);x.rotate(Math.PI/2);x.textAlign='center';x.fillText('LIONSDEN.SYS // TRADING CARD 26/27',0,0);x.restore();
+  // branding compacto, como o cabeçalho da app
+  const logo=await tcLoadImg([NB+'logo.svg']);if(logo)x.drawImage(logo,80,92,64,64);
+  x.textAlign='left';x.fillStyle='#fff';x.font='900 34px Inter';x.fillText("LION'S DEN",160,124);
+  x.fillStyle='rgba(233,255,246,.55)';x.font='700 18px Inter';x.fillText('1 9 0 6',162,150);
+  x.textAlign='right';x.font='700 20px ui-monospace,Menlo,monospace';x.fillStyle=acc;x.fillText('TRADING CARD',W-80,118);x.fillStyle='rgba(233,255,246,.55)';x.fillText('ÉPOCA 26/27',W-80,146);
+  x.fillStyle=accA(.35);x.fillRect(80,186,W-160,2);
+  // carta(s) com rotação dinâmica
+  const put=async(fn,cx,cy,cw,rot)=>{const ch=cw*88/63;x.save();x.translate(cx+cw/2,cy+ch/2);x.rotate(rot);x.shadowColor=accA(.35);x.shadowBlur=90;await fn(x,p,-cw/2,-ch/2,cw);x.restore()};
+  if(side==='both'){
+    await put(tcDrawBack,W*.36,290,640,.12);
+    await put(tcDrawFront,W*.02,610,690,-.08);
+  }else{const cw=820,ch=cw*88/63;await put(side==='back'?tcDrawBack:tcDrawFront,(W-cw)/2,(H-ch)/2+40,cw,side==='back'?.025:-.025)}
+  // link da app
+  const link='lionsdenscp.web.app',ly=H-128;x.font='800 30px Inter';const lw=x.measureText(link).width+96;
+  x.beginPath();x.roundRect?x.roundRect(W/2-lw/2,ly-48,lw,72,36):x.rect(W/2-lw/2,ly-48,lw,72);x.fillStyle='rgba(3,12,8,.85)';x.fill();x.lineWidth=2.5;x.strokeStyle=accA(.8);x.stroke();
+  x.fillStyle='#e9fff6';x.textAlign='center';x.fillText(link,W/2,ly);
   return cv;
 }
 let TC_SIDE='front';
