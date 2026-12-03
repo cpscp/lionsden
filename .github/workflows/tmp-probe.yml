@@ -4,14 +4,25 @@ jobs:
   p:
     runs-on: ubuntu-latest
     steps:
+      - run: pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null 2>&1
       - run: |
-          for q in "Luis Suárez Sporting" "Geny Catamo" "Sergi Altimira" "Morten Hjulmand" "Francisco Trincão" "Rui Silva Sporting" "Maxi Araújo Sporting" "Gonçalo Inácio" "Zeno Debast" "Fotis Ioannidis Sporting"; do
-            echo "== $q"
-            curl -s -A "LionsDen/1.0 (github.com/cpscp/lionsden)" "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$q")&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=DateTimeOriginal|LicenseShortName|Artist" | python3 -c "
-          import json,sys
-          d=json.load(sys.stdin)
-          for p in (d.get('query',{}).get('pages',{}) or {}).values():
-              ii=p['imageinfo'][0];m=ii.get('extmetadata',{})
-              print(' ',p['title'][:80],ii['width'],'x',ii['height'],m.get('DateTimeOriginal',{}).get('value','')[:10],m.get('LicenseShortName',{}).get('value',''))
-          "
-          done
+          cat > r.py <<'P'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              b=p.chromium.launch();pg=b.new_page(viewport={'width':1300,'height':900})
+              for u in ['https://www.sporting.pt/pt/futebol/equipa-principal/plantel']:
+                  pg.goto(u,wait_until='networkidle',timeout=60000);pg.wait_for_timeout(4000)
+                  for _ in range(8): pg.mouse.wheel(0,1500);pg.wait_for_timeout(600)
+                  imgs=pg.evaluate("[...document.images].map(i=>[i.alt,i.currentSrc,i.naturalWidth,i.naturalHeight]).filter(x=>x[2]>150)")
+                  print(len(imgs))
+                  for x in imgs[:60]: print(x)
+                  links=pg.evaluate("[...document.querySelectorAll('a')].map(a=>a.href).filter(h=>/plantel\\//.test(h))")
+                  print(links[:10])
+                  if links:
+                      pg.goto(links[3],wait_until='networkidle',timeout=60000);pg.wait_for_timeout(4000)
+                      for _ in range(6): pg.mouse.wheel(0,1500);pg.wait_for_timeout(500)
+                      print('PLAYER',links[3])
+                      for x in pg.evaluate("[...document.images].map(i=>[i.alt,i.currentSrc,i.naturalWidth,i.naturalHeight]).filter(x=>x[2]>150)")[:40]: print(x)
+              b.close()
+          P
+          python r.py
