@@ -137,7 +137,8 @@ def page(path, title, desc, body, ld=None, app_hash="#/inicio", og_img=None, lan
         alts = f'<link rel="alternate" hreflang="pt-PT" href="{BASE}{pt_}"><link rel="alternate" hreflang="en" href="{BASE}{en_}"><link rel="alternate" hreflang="x-default" href="{BASE}{pt_}">'
     cta = "Open in the Lion's Den app" if en else "Abrir na app Lion's Den"
     disc = DISCLAIMER_EN if en else DISCLAIMER
-    upd = f"Updated {fdate_en(NOW.timestamp())} (Lisbon time)." if en else f"Atualizado a {fdate(NOW.timestamp())} (hora de Lisboa)."
+    # só o dia: as páginas só mudam quando os dados mudam, e o Firebase só envia os ficheiros alterados
+    upd = f"Updated {fdate_en(NOW.timestamp(), False)}." if en else f"Atualizado a {fdate(NOW.timestamp(), False)}."
     return f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">
