@@ -6,5 +6,10 @@ jobs:
     steps:
       - run: |
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Safari/537.36"
-          for u in "https://drop-api.ea.com/rating/ea-sports-fc?locale=en&limit=5&offset=0&search=Suarez" "https://drop-api.ea.com/rating/ea-sports-fc?locale=en&limit=60&offset=0&team=237"; do
-            echo "== $u"; curl -s -A "$UA" -H "Accept: application/json" "$u" | head -c 1500; echo; done
+          for u in "https://drop-api.ea.com/rating/ea-sports-fc-27?locale=en&limit=3&team=237" "https://drop-api.ea.com/rating/fc-27?locale=en&limit=3&team=237" "https://drop-api.ea.com/rating/ea-sports-fc?locale=en&limit=3&team=237&version=27" "https://drop-api.ea.com/rating/ea-sports-fc?locale=en&limit=3&team=237&gameVersion=FC27" "https://drop-api.ea.com/rating/ea-sports-fc?locale=en&limit=3&search=Luis%20Suarez"; do
+            echo "== $u"; curl -s -A "$UA" "$u" | python3 -c "import sys,json
+          try:
+            d=json.load(sys.stdin);print('total',d.get('totalItems'),[(i.get('commonName') or i['firstName']+' '+i['lastName'],i['overallRating'],i.get('team',{}).get('label'),i['avatarUrl'].split('/')[3]) for i in d.get('items',[])][:5])
+          except Exception as e: print('ERR',e)"; done
+          curl -sL -A "$UA" "https://www.ea.com/games/ea-sports-fc/ratings" -o r.html; grep -aoE 'FC2[5-9]' r.html | sort | uniq -c
+          grep -aoE 'drop-api[^"]{0,120}' r.html | sort -u | head
