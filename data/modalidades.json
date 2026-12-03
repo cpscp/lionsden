@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-03T11:32:22.584900+00:00",
+  "_updated_at": "2026-12-03T11:38:35.813314+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -1961,6 +1961,18 @@
           "labels": [],
           "tickets": null,
           "source": "365scores"
+        },
+        {
+          "sport": "basquetebol",
+          "sport_label": "Basquetebol",
+          "date": "2026-12-06T11:30:00.000Z",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 9",
+          "opponent": "C. União Sportiva",
+          "home_away": "casa",
+          "venue": "Pavilhão João Rocha",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
         },
         {
           "sport": "basquetebol",
@@ -4041,7 +4053,7 @@
       "summary": "Candidatos continuam nos primeiros lugares da prova",
       "url": "https://www.record.pt/modalidades/voleibol/detalhe/sporting-sofreu-para-vencer-ala-gondomar-e-benfica-cumpre-na-rececao-ao-leixoes-para-o-campeonato-de-voleibol?ref=Modalidades_BucketDestaquesPrincipais",
       "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-01-20-39-27-2478826.png",
-      "published": "2026-12-01T20:45:45Z",
+      "published": "2026-12-01T21:16:03Z",
       "sport": "voleibol",
       "sport_label": "Voleibol",
       "source": "Record"
