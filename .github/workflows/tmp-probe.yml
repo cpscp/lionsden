@@ -1,0 +1,10 @@
+name: tmp-probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/130 Mobile Safari/537.36"
+          for u in https://lojaverde.sporting.pt/ https://lojaverde.sporting.pt/collections/shop-by-player-list; do
+          curl -sL -A "$UA" "$u" -o h.html -w "%{http_code} %{size_download}\n"; grep -aoE 'files/[a-z0-9-]+-sporting-[0-9]{4}-[0-9]{2}(-festejo)?\.(jpg|png|webp)' h.html | sort -u | head -5; grep -aoE 'files/[a-z0-9-]+-sporting-[0-9]{4}-[0-9]{2}' h.html | sort -u | wc -l; done
