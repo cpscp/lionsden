@@ -101,7 +101,7 @@ const pAge=dob=>{if(!dob)return null;const d=new Date(dob),n=new Date();let a=n.
 const NAT={Portugal:'Portugal',Brazil:'Brasil',Spain:'Espanha',Uruguay:'Uruguai',Greece:'Grécia',Belgium:'Bélgica',Denmark:'Dinamarca',Sweden:'Suécia',Mozambique:'Moçambique','Ivory Coast':'Costa do Marfim',"Cote d'Ivoire":'Costa do Marfim',Senegal:'Senegal',Australia:'Austrália',Italy:'Itália',Colombia:'Colômbia',England:'Inglaterra',Morocco:'Marrocos',Argentina:'Argentina',Netherlands:'Países Baixos',Germany:'Alemanha',France:'França',Japan:'Japão',Georgia:'Geórgia','Guinea-Bissau':'Guiné-Bissau','Cape Verde':'Cabo Verde',Angola:'Angola',Mali:'Mali',Ghana:'Gana',Nigeria:'Nigéria',Algeria:'Argélia',Poland:'Polónia',Croatia:'Croácia',Serbia:'Sérvia',Norway:'Noruega',Switzerland:'Suíça',Austria:'Áustria',Mexico:'México',USA:'EUA',Canada:'Canadá',Venezuela:'Venezuela',Chile:'Chile',Paraguay:'Paraguai',Peru:'Peru',Ecuador:'Equador'};
 const natPT=v=>NAT[v]||v||'—';
 const playerHref=p=>'#/jogador/'+p.fotmob_id;
-const photoAction=p=>D['player-action']?.players?.[String(p?.fotmob_id)]?.image||'';
+const photoAction=p=>{const x=D['player-action']?.players?.[String(p?.fotmob_id)];return x&&x.source==='manual'?x.image:''};
 const photoHD=fid=>{const h=D['player-photos']?.players?.[String(fid)];return h?`../assets/players-hd/${fid}.webp?v=${h.v}`:`https://images.fotmob.com/image_resources/playerimages/${fid}.png`};
 const photoSm=p=>p?.fotmob_id?`https://images.fotmob.com/image_resources/playerimages/${p.fotmob_id}.png`:(p?.photo||'');
 const photoLo=p=>p?.fotmob_id?photoHD(p.fotmob_id):(p?.photo||'');
