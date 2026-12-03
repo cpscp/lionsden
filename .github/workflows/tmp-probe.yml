@@ -1,0 +1,12 @@
+name: tmp-probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in https://www.sporting.pt/pt/futebol/equipa-principal/plantel https://www.sporting.pt/pt/futebol/equipa-principal/plantel/luis-suarez; do
+            echo "== $u"; curl -sL -A "Mozilla/5.0" "$u" -o p.html -w "%{http_code} %{size_download}\n"
+            grep -oE '(src|data-src|srcset|content)="[^"]+\.(jpg|jpeg|png|webp)[^"]*"' p.html | sort -u | head -40
+            grep -oE 'href="/pt/futebol/equipa-principal/plantel/[^"]+"' p.html | sort -u | head -8
+          done
