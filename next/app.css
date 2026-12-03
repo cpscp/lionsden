@@ -965,3 +965,6 @@ body.no-anim *,body.no-anim *::before,body.no-anim *::after{animation:none!impor
 /* botões por baixo da carta: a carta fica numa camada própria e fechada; os botões noutra, por cima */
 .tc-wrap{transform:translateZ(0);isolation:isolate;z-index:0}
 .tc-actions{position:relative;z-index:3;will-change:transform;transform:translateZ(0);margin-top:10px}
+
+/* painel por baixo da carta: sem desfoque de fundo (no Android desenhava-o retangular por baixo dos cantos) */
+.tc-info{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#0b1913;margin-bottom:8px}
