@@ -3,7 +3,7 @@ const NB=(()=>{try{return new URL('.',document.currentScript.src).href}catch{ret
 /* Lion's Den Next — app (núcleo) */
 'use strict';
 const D={};
-const FILES=['fixtures','standings','standings-competitions','squad','team-stats','news','match-details','match-videos','match-context','h2h','manual','modalidades','mercado','player-analysis','match-extra','venues','betano-odds','youtube','match-media','player-photos','fan-leaderboard','player-action'];
+const FILES=['fixtures','standings','standings-competitions','squad','team-stats','news','match-details','match-videos','match-context','h2h','manual','modalidades','mercado','player-analysis','match-extra','venues','betano-odds','youtube','match-media','player-photos','fan-leaderboard','player-action','player-lv'];
 const SPORTING_ID=9768;
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -667,46 +667,50 @@ function tcData(p){
   const traits=attrs.filter(x=>x.v!=null&&x.v>=80).sort((x,y)=>y.v-x.v).slice(0,3).map(x=>TC_TRAIT[x.k]).filter(Boolean);
   if(!gk&&(p.stats?.goals||0)>=10)traits.unshift('Goleador');
   return {a,g,ovr,attrs,hon,tro,legend,holo:!!hon,traits:[...new Set(traits)].slice(0,3),prov:a&&a.ratedMatches<3,
-    img:D['player-photos']?.portraits?.[String(p.fotmob_id)]?`../assets/portraits-hd/${p.fotmob_id}.webp`:`../assets/portraits/${p.fotmob_id}.jpg`,img2:photoAction(p)||photo(p),hd:photoHD(p.fotmob_id)};
+    cut:tcCut(p),img:D['player-photos']?.portraits?.[String(p.fotmob_id)]?`../assets/portraits-hd/${p.fotmob_id}.webp`:`../assets/portraits/${p.fotmob_id}.jpg`,img2:photoAction(p)||photo(p),hd:photoHD(p.fotmob_id)};
 }
-/* desenho art-déco da carta (viewBox 300×420), usado no ecrã (SVG) e na exportação (Path2D) */
-const TC_DECO=(()=>{const L=[];
-  [[22,176,'C22 122 64 92 118 76'],[36,186,'C36 136 72 108 122 94'],[50,196,'C50 150 82 126 128 112'],[64,214,'C64 170 92 146 132 132']].forEach(([x,v,c])=>L.push(`M${x} 404V${v}${c}`));
-  for(let y=262;y<=396;y+=7)L.push(`M22 ${y}H50`);
-  L.push('M28 188V150A8 8 0 0 1 44 150V188Z');
-  const mir=d=>d.replace(/([MHVCAZ])([^MHVCAZ]*)/g,(m,c,args)=>{const n=args.trim().split(/[\s,]+/).filter(Boolean).map(Number);
-    if(c==='Z'||c==='V')return m;if(c==='H')return 'H'+(300-n[0]);
-    if(c==='A')return `A${n[0]} ${n[1]} ${n[2]} ${n[3]} ${n[4]?0:1} ${300-n[5]} ${n[6]}`;
-    const o=[];for(let i=0;i<n.length;i+=2)o.push((300-n[i])+' '+n[i+1]);return c+o.join(' ')});
-  return [...L,...L.map(mir),'M14 14H286V406H14Z','M20 20H280V400H20Z'];})();
+/* foto recortada: festejo da Loja Verde → base da Loja Verde → recorte FotMob HD */
+function tcCut(p){const L=D['player-lv']?.players?.[String(p.fotmob_id)];const v=L?.v?'?v='+L.v:'';
+  if(L?.festejo)return {src:`../assets/players-lv/${p.fotmob_id}-festejo.webp${v}`,full:1};
+  if(L?.base)return {src:`../assets/players-lv/${p.fotmob_id}-base.webp${v}`,full:1};
+  return {src:photoHD(p.fotmob_id),full:0}}
 const TC_TIER=d=>d.legend?'LEGEND':d.holo?'HOLO':'BASE';
-const tcStars=o=>o==null?0:o>=88?5:o>=82?4:o>=76?3:o>=70?2:1;
-function tcCardHTML(p){const d=tcData(p),pos={GR:'GR',DEF:'DEF',MED:'MED',AV:'AV'}[d.g]||d.g;
-  const kind=d.legend?'tc-legend':d.holo?'tc-holo':'tc-base',st=tcStars(d.ovr);
-  const starsSVG=Array.from({length:5},(_,i)=>`<path transform="translate(${26+i*15} 70)" d="M6 0l1.8 3.9 4.2.5-3.1 2.9.8 4.2L6 9.4 2.3 11.5l.8-4.2L0 4.4l4.2-.5z" fill="${i<st?'var(--tcg)':'none'}" stroke="var(--tcg)" stroke-width=".8"/>`).join('');
-  return `<div class="tc-wrap"><div class="tc ${kind}" id="tcCard" onclick="this.classList.toggle('flip')" onpointermove="tcTilt(event,this)" onpointerleave="this.style.removeProperty('--rx');this.style.removeProperty('--ry')">
-   <div class="tc-face tc-front"><div class="tc-foil"></div><div class="tc-in">
-    <svg class="tc-deco" viewBox="0 0 300 420" preserveAspectRatio="none"><g fill="none" stroke="var(--tcg)" stroke-width=".9" stroke-linecap="round">${TC_DECO.map(x=>`<path d="${x}"/>`).join('')}</g>
-     <rect x="24" y="26" width="98" height="26" rx="1.5" fill="var(--tcg)"/><text x="73" y="44.5" text-anchor="middle" class="tc-plate">${TC_TIER(d)}</text>
-     <text x="26" y="64" class="tc-sub">SPORTING CP</text>${starsSVG}
-     <circle cx="246" cy="58" r="30" fill="none" stroke="var(--tcg)" stroke-width=".9"/></svg>
+const TC_POS={GR:'GR',DEF:'DEF',MED:'MED',AV:'AV'};
+function tcCardHTML(p){const d=tcData(p),pos=TC_POS[d.g]||d.g;
+  const kind=d.legend?'tc-legend':d.holo?'tc-holo':'tc-base',nm=String(shortName(p.name)||'').trim().split(/\s+/),last=nm.length>1?nm.slice(1).join(' '):nm[0],first=nm.length>1?nm[0]:'';
+  const top3=d.attrs.filter(x=>x.v!=null).sort((x,y)=>y.v-x.v).slice(0,3);
+  return `<div class="tc-wrap"><div class="tc ${kind} in" id="tcCard" onanimationend="this.classList.remove('in')" onclick="tcFlip(this)" onpointermove="tcTilt(event,this)" onpointerleave="tcReset(this)">
+   <div class="tc-face tc-front">
+    <div class="tc-stock"></div>
+    <div class="tc-win"><div class="tc-hoops"></div><div class="tc-burst"></div><div class="tc-dots"></div><div class="tc-hud"><i></i><i></i><i></i><i></i></div>
+     <div class="tc-code">SCP·26/27·${esc(String(p.shirtNumber??'00').padStart(2,'0'))}</div></div>
+    <img class="tc-player ${d.cut.full?'full':'bust'}" src="${esc(d.cut.src)}" alt="" onerror="this.onerror=null;this.className='tc-player bust';this.src='${esc(d.hd)}'">
+    <div class="tc-chip-ovr"><b>${d.ovr??'—'}</b><span>${pos}</span><small>OVR</small></div>
     <img class="tc-crest" src="../assets/crests/${SPORTING_ID}.png" alt="">
-    <img class="tc-cut" src="${esc(d.hd)}" alt="">
-    <div class="tc-name">${esc(shortName(p.name))}</div>
-    <div class="tc-brand">LION'S DEN · 26/27</div>
-    <div class="tc-medal"><b>${d.ovr??'—'}</b><span>${pos}</span></div>
-   </div><div class="tc-shine"></div></div>
-   <div class="tc-face tc-back"><div class="tc-foil"></div><div class="tc-in tc-bk">
-    <div class="tc-bk-h"><div><small>Nº ${esc(p.shirtNumber??'—')} · ${pos}</small><b>${esc(p.name)}</b></div><div class="tc-medal sm"><b>${d.ovr??'—'}</b><span>OVR</span></div></div>
-    <table class="tc-tbl"><tr><th>Época</th><th>J</th><th>G</th><th>A</th><th>Nota</th></tr><tr><td>2026/27</td><td>${p.stats?.matches??'—'}</td><td>${p.stats?.goals??'—'}</td><td>${p.stats?.assists??'—'}</td><td>${d.a?.rating?fmt1(d.a.rating,2):'—'}</td></tr>
-     ${(p.careerStats||[]).filter(r=>/sporting/i.test(r.club)&&r.season!=='2026/27').slice(0,3).map(r=>`<tr><td>${esc(r.season)}</td><td>${r.matches??'—'}</td><td>${r.goals??'—'}</td><td>${r.assists??'—'}</td><td>—</td></tr>`).join('')}</table>
-    <div class="tc-bars">${d.attrs.map(x=>`<div><span>${x.k}</span><i><em style="width:${x.v??0}%"></em></i><b>${x.v??'—'}</b></div>`).join('')}</div>
-    <div class="tc-traits">${d.legend?`<span class="tc-chip g">${fi('crown')} ${d.tro} troféus pelo Sporting</span>`:''}${d.hon?d.hon.list.map(h=>`<span class="tc-chip h">${fi('trophy')} ${esc(h)}</span>`).join(''):''}${d.traits.map(t=>`<span class="tc-chip">${esc(t)}</span>`).join('')}</div>
-    <div class="tc-brand bk">LION'S DEN · TRADING CARD 2026/27</div>
-   </div></div>
-  </div></div><div class="mut" style="text-align:center;font-size:11.5px;margin-top:8px">Toca na carta para a virar</div>`;
+    <div class="tc-plate"><div class="tc-plate-in">${first?`<small>${esc(first)}</small>`:''}<b>${esc(last)}</b></div><em>${esc(p.shirtNumber??'')}</em></div>
+    <div class="tc-mini">${top3.map(x=>`<span><b>${x.v}</b>${x.k}</span>`).join('')}</div>
+    <div class="tc-rar"><i></i>${TC_TIER(d)}</div>
+    <div class="tc-foilfx"></div><div class="tc-grain"></div><div class="tc-glare"></div>
+   </div>
+   <div class="tc-face tc-back">
+    <div class="tc-cream">
+     <div class="tc-bh"><div><small>Nº ${esc(p.shirtNumber??'—')} · ${pos} · ${esc(natPT(p.nationality)||'')}</small><b>${esc(p.name)}</b></div><div class="tc-bovr"><b>${d.ovr??'—'}</b><span>OVR</span></div></div>
+     <table class="tc-tbl"><tr><th>Época</th><th>Clube</th><th>J</th><th>G</th><th>A</th></tr><tr><td>26/27</td><td>Sporting</td><td>${p.stats?.matches??'—'}</td><td>${p.stats?.goals??'—'}</td><td>${p.stats?.assists??'—'}</td></tr>
+      ${(p.careerStats||[]).filter(r=>r.season!=='2026/27').slice(0,4).map(r=>`<tr><td>${esc(String(r.season).replace(/^20/,'').replace('/20','/'))}</td><td>${esc(String(r.club).replace(/\s*\(.*\)|\s*\[.*\]/g,''))}</td><td>${r.matches??'—'}</td><td>${r.goals??'—'}</td><td>${r.assists??'—'}</td></tr>`).join('')}</table>
+     <div class="tc-bars">${d.attrs.map(x=>`<div><span>${x.k}</span><i>${Array.from({length:10},(_,j)=>`<u class="${(x.v??0)>=40+j*5.5?'on':''}"></u>`).join('')}</i><b>${x.v??'—'}</b></div>`).join('')}</div>
+     <div class="tc-traits">${d.legend?`<span class="g">${fi('crown')} ${d.tro} troféus pelo Sporting</span>`:''}${d.hon?d.hon.list.map(h=>`<span class="h">${fi('trophy')} ${esc(h)}</span>`).join(''):''}${d.traits.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+     <div class="tc-foot"><span>LION'S DEN · TRADING CARD 26/27</span><span>${TC_TIER(d)}</span></div>
+    </div><div class="tc-grain"></div>
+   </div>
+  </div></div><div class="mut" style="text-align:center;font-size:11.5px;margin-top:10px">Inclina o telemóvel ou arrasta · toca para virar</div>`;
 }
-function tcTilt(e,el){const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;el.style.setProperty('--rx',((.5-y)*10).toFixed(2)+'deg');el.style.setProperty('--ry',((x-.5)*12).toFixed(2)+'deg');el.style.setProperty('--mx',(x*100).toFixed(1)+'%');el.style.setProperty('--my',(y*100).toFixed(1)+'%')}
+function tcFlip(el){el.classList.toggle('flip');vibrate(12)}
+function tcSet(el,x,y){el.style.setProperty('--rx',((.5-y)*16).toFixed(2)+'deg');el.style.setProperty('--ry',((x-.5)*20).toFixed(2)+'deg');el.style.setProperty('--mx',(x*100).toFixed(1)+'%');el.style.setProperty('--my',(y*100).toFixed(1)+'%');el.style.setProperty('--px',((x-.5)*2).toFixed(3));el.style.setProperty('--py',((y-.5)*2).toFixed(3))}
+function tcTilt(e,el){const r=el.getBoundingClientRect();tcSet(el,Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)))}
+function tcReset(el){['--rx','--ry','--mx','--my','--px','--py'].forEach(k=>el.style.removeProperty(k))}
+/* giroscópio: a carta mexe-se ao inclinar o telemóvel */
+window.addEventListener('deviceorientation',e=>{const el=document.getElementById('tcCard');if(!el||e.gamma==null)return;
+  tcSet(el,Math.min(1,Math.max(0,.5+e.gamma/50)),Math.min(1,Math.max(0,.5+((e.beta||45)-45)/50)))},{passive:true});
 function tcBlock(p){const d=tcData(p);
   return `${tcCardHTML(p)}
   <div class="grid2" style="margin-top:14px"><button class="btn" onclick="tcExport('${p.fotmob_id}','share')">${fi('arrow-up-right-from-square')} Partilhar</button><button class="btn ghost" onclick="tcExport('${p.fotmob_id}','save')">${fi('camera')} Guardar imagem</button></div>
@@ -720,42 +724,52 @@ async function tcLoadImg(srcs){for(const s of srcs){try{const im=await new Promi
 async function tcCanvas(p){
   const d=tcData(p),W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
   try{await Promise.all([document.fonts.load('900 120px Inter'),document.fonts.load('800 40px Inter')])}catch{}
-  const gold=d.legend,holo=d.holo&&!gold,G=gold?'#e9c46a':'#c9a24a';
+  const gold=d.legend,holo=d.holo&&!gold,pos=TC_POS[d.g]||d.g;
   let bg=x.createRadialGradient(W*.2,0,40,W*.5,H*.4,H);bg.addColorStop(0,'#123d29');bg.addColorStop(.55,'#07130d');bg.addColorStop(1,'#030907');x.fillStyle=bg;x.fillRect(0,0,W,H);
-  const cw=760,ch=1064,cx=(W-cw)/2,cy=(H-ch)/2-18,R=26,S=cw/300;
+  const cw=800,ch=Math.round(cw*88/63),cx=(W-cw)/2,cy=(H-ch)/2-6,R=34;
   const rr=(X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
-  // sombra + moldura em foil
-  x.save();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=60;x.shadowOffsetY=24;rr(cx,cy,cw,ch,R);x.fillStyle='#ccc';x.fill();x.restore();
-  let fo=x.createLinearGradient(cx,cy,cx+cw,cy+ch);
-  const stops=gold?['#fff3c4','#c9a24a','#fbe7a1','#9c7a2c','#fff3c4']:holo?['#f4f4f4','#9ff3ff','#d8b4ff','#ffd1ea','#fff2a8','#bff8d9','#f4f4f4']:['#fafafa','#b9bcbc','#f1f1f1','#9ea2a2','#e9e9e9'];
-  stops.forEach((c,i)=>fo.addColorStop(i/(stops.length-1),c));rr(cx,cy,cw,ch,R);x.fillStyle=fo;x.fill();
-  const ix=cx+26,iy=cy+26,iw=cw-52,ih=ch-52;
-  rr(ix,iy,iw,ih,8);let inn=x.createLinearGradient(0,iy,0,iy+ih);inn.addColorStop(0,gold?'#1b1608':'#0a2219');inn.addColorStop(1,gold?'#0b0904':'#040d09');x.fillStyle=inn;x.fill();
-  x.save();rr(ix,iy,iw,ih,8);x.clip();x.translate(ix,iy);x.scale(iw/300,ih/420);
-  x.strokeStyle=G;x.lineWidth=1.1;x.lineCap='round';TC_DECO.forEach(dd=>x.stroke(new Path2D(dd)));
-  x.fillStyle=G;x.fillRect(24,26,98,26);x.fillStyle='#0b0904';x.font='900 15px Inter';x.textAlign='center';x.fillText(TC_TIER(d),73,44.5);
-  x.fillStyle=G;x.textAlign='left';x.font='800 8.5px Inter';x.fillText('SPORTING CP',26,64);
-  const st=tcStars(d.ovr),star=new Path2D('M6 0l1.8 3.9 4.2.5-3.1 2.9.8 4.2L6 9.4 2.3 11.5l.8-4.2L0 4.4l4.2-.5z');
-  for(let i=0;i<5;i++){x.save();x.translate(26+i*15,70);x.lineWidth=.8;x.stroke(star);if(i<st)x.fill(star);x.restore()}
-  x.beginPath();x.arc(246,58,30,0,Math.PI*2);x.stroke();x.restore();
-  const crest=await tcLoadImg([`../assets/crests/${SPORTING_ID}.png`]);const sx=iw/300,sy=ih/420;
-  if(crest)x.drawImage(crest,ix+(246-22)*sx,iy+(58-22)*sy,44*sx,44*sy);
-  // jogador recortado com contorno de luz
-  const im=await tcLoadImg([d.hd]);
-  if(im){const pw=iw*.86,ph=pw*im.height/im.width,px=ix+(iw-pw)/2-iw*.03,py=iy+ih-ph-ih*.04;
-    x.save();x.shadowColor='rgba(255,255,255,.95)';x.shadowBlur=14;x.drawImage(im,px,py,pw,ph);x.shadowColor=gold?'rgba(242,201,76,.9)':'rgba(29,242,160,.85)';x.shadowBlur=40;x.drawImage(im,px,py,pw,ph);x.restore()}
-  // nome na vertical
-  x.save();x.translate(ix+iw-28*sx,iy+ih-104*sy);x.rotate(-Math.PI/2);x.fillStyle=G;x.font=`900 ${Math.round(24*sx)}px Inter`;x.textAlign='left';x.fillText(shortName(p.name).toUpperCase(),0,0,ih*.5);x.restore();
-  x.save();x.translate(ix+16*sx,iy+ih-24*sy);x.rotate(-Math.PI/2);x.fillStyle=G;x.font=`800 ${Math.round(7*sx)}px Inter`;x.fillText("LION'S DEN · 26/27",0,0);x.restore();
-  // medalha OVR
-  const mx=ix+iw-48*sx,my=iy+ih-54*sy,mr=30*sx;let mg=x.createRadialGradient(mx-mr*.3,my-mr*.3,4,mx,my,mr);mg.addColorStop(0,gold?'#fff3c4':'#ffffff');mg.addColorStop(1,gold?'#b08a33':'#cfd6d2');
-  x.save();x.shadowColor=gold?'rgba(242,201,76,.8)':'rgba(29,242,160,.8)';x.shadowBlur=30;x.beginPath();x.arc(mx,my,mr,0,Math.PI*2);x.fillStyle=mg;x.fill();x.restore();
-  x.lineWidth=3;x.strokeStyle=G;x.stroke();x.fillStyle='#07130d';x.textAlign='center';x.font=`900 ${Math.round(26*sx)}px Inter`;x.fillText(String(d.ovr??'—'),mx,my+6*sx);x.font=`800 ${Math.round(7.5*sx)}px Inter`;x.fillText({GR:'GR',DEF:'DEF',MED:'MED',AV:'AV'}[d.g]||'',mx,my+17*sx);
-  // brilho holográfico
+  x.save();x.shadowColor='rgba(0,0,0,.65)';x.shadowBlur=70;x.shadowOffsetY=30;rr(cx,cy,cw,ch,R);x.fillStyle='#eee';x.fill();x.restore();
+  // cartão (borda impressa / foil)
+  let st=x.createLinearGradient(cx,cy,cx+cw,cy+ch);
+  const stops=gold?['#fff3c4','#c9a24a','#fbe7a1','#9c7a2c','#fff3c4']:holo?['#e9fbff','#9ff3ff','#d8b4ff','#ffd1ea','#fff2a8','#bff8d9','#e9fbff']:['#f4efe2','#e8e1cf','#f4efe2'];
+  stops.forEach((c,i)=>st.addColorStop(i/(stops.length-1),c));rr(cx,cy,cw,ch,R);x.fillStyle=st;x.fill();
+  // janela
+  const b=cw*.05,wx=cx+b,wy=cy+b,ww=cw-2*b,wh=ch-2*b;
+  x.save();rr(wx,wy,ww,wh,14);x.clip();
+  let wg=x.createLinearGradient(0,wy,0,wy+wh);wg.addColorStop(0,gold?'#2b2208':'#0c6a45');wg.addColorStop(1,gold?'#0f0b03':'#03261a');x.fillStyle=wg;x.fillRect(wx,wy,ww,wh);
+  x.globalAlpha=.09;x.fillStyle='#fff';for(let y=wy+30;y<wy+wh;y+=70)x.fillRect(wx,y,ww,30);x.globalAlpha=1;
+  const ox=wx+ww/2,oy=wy+wh*.45;x.globalAlpha=.08;x.fillStyle=gold?'#ffe7a6':'#bfffe6';
+  for(let i=0;i<36;i+=2){const a0=i*Math.PI/18,a1=(i+1)*Math.PI/18;x.beginPath();x.moveTo(ox,oy);x.arc(ox,oy,ww*1.2,a0,a1);x.closePath();x.fill()}x.globalAlpha=1;
+  x.fillStyle='rgba(0,0,0,.18)';for(let y=wy;y<wy+wh;y+=14)for(let xx=wx+((y/14)%2?7:0);xx<wx+ww;xx+=14){const r=2.6*(y-wy)/wh;if(r>.3){x.beginPath();x.arc(xx,y,r,0,7);x.fill()}}
+  x.strokeStyle=gold?'rgba(255,231,166,.5)':'rgba(29,242,160,.6)';x.lineWidth=3;
+  [[wx+16,wy+16,1,1],[wx+ww-16,wy+16,-1,1],[wx+16,wy+wh-16,1,-1],[wx+ww-16,wy+wh-16,-1,-1]].forEach(([X,Y,sx,sy])=>{x.beginPath();x.moveTo(X,Y+sy*40);x.lineTo(X,Y);x.lineTo(X+sx*40,Y);x.stroke()});
+  x.restore();
+  // jogador
+  const im=await tcLoadImg([d.cut.src,d.hd]);
+  if(im){const full=d.cut.full&&im.width<im.height;const ph=full?wh*.9:ww*.95*im.height/im.width,pw=ph*im.width/im.height,px=cx+(cw-pw)/2,py=full?wy+wh-ph+wh*.02:wy+wh-ph;
+    x.save();rr(cx,cy-60,cw,ch+60-b*.6,R);x.clip();x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=40;x.shadowOffsetY=16;x.drawImage(im,px,py,pw,ph);x.restore()}
+  // placa do nome
+  const ny=cy+ch-b-ch*.2;x.save();x.beginPath();x.moveTo(cx+b-6,ny+30);x.lineTo(cx+cw-b+6,ny);x.lineTo(cx+cw-b+6,ny+ch*.13);x.lineTo(cx+b-6,ny+ch*.13+16);x.closePath();
+  let pg=x.createLinearGradient(cx,0,cx+cw,0);pg.addColorStop(0,'rgba(3,12,8,.94)');pg.addColorStop(1,'rgba(7,30,20,.94)');x.fillStyle=pg;x.fill();
+  x.fillStyle=gold?'#e9c46a':'#1df2a0';x.fillRect(cx+b-6,ny+ch*.13+12,cw-2*b+12,6);x.restore();
+  const nm=String(shortName(p.name)||'').trim().split(/\s+/),last=nm.length>1?nm.slice(1).join(' '):nm[0],first=nm.length>1?nm[0]:'';
+  x.save();x.translate(cx+b+30,ny+ch*.105);x.transform(1,0,-.18,1,0,0);x.fillStyle='#fff';x.font='900 84px Inter';x.textAlign='left';x.fillText(last.toUpperCase(),0,0,cw*.68);
+  if(first){x.font='800 30px Inter';x.fillStyle=gold?'#e9c46a':'#1df2a0';x.fillText(first.toUpperCase(),4,-78)}x.restore();
+  x.font='900 120px Inter';x.textAlign='right';x.lineWidth=3;x.strokeStyle=gold?'rgba(233,196,106,.85)':'rgba(29,242,160,.85)';x.strokeText(String(p.shirtNumber??''),cx+cw-b-26,ny+ch*.115);
+  // OVR
+  rr(wx+24,wy+24,150,180,22);x.fillStyle='rgba(3,12,8,.78)';x.fill();x.lineWidth=3;x.strokeStyle=gold?'#e9c46a':'#1df2a0';x.stroke();
+  x.fillStyle='#fff';x.textAlign='center';x.font='900 96px Inter';x.fillText(String(d.ovr??'—'),wx+99,wy+124);x.font='900 34px Inter';x.fillStyle=gold?'#e9c46a':'#1df2a0';x.fillText(pos,wx+99,wy+166);x.font='700 18px Inter';x.fillStyle='rgba(255,255,255,.6)';x.fillText('OVR',wx+99,wy+192);
+  const crest=await tcLoadImg([`../assets/crests/${SPORTING_ID}.png`]);if(crest)x.drawImage(crest,wx+ww-130,wy+28,100,100);
+  // raridade + atributos
+  const tier=TC_TIER(d);x.font='900 24px Inter';const tw=x.measureText(tier).width+64;rr(wx+24,wy+wh-60,tw,42,21);x.fillStyle=gold?'#e9c46a':holo?'#c792ff':'#dfe6e2';x.fill();x.fillStyle='#07130d';x.textAlign='left';x.fillText(tier,wx+54,wy+wh-31);
+  const top3=d.attrs.filter(a=>a.v!=null).sort((a,b2)=>b2.v-a.v).slice(0,3);x.textAlign='right';let ax=wx+ww-24;
+  top3.reverse().forEach(a=>{x.font='700 22px Inter';x.fillStyle=gold?'#e9c46a':'#1df2a0';x.fillText(a.k,ax,wy+wh-30);const kw=x.measureText(a.k).width;x.font='900 34px Inter';x.fillStyle='#fff';x.fillText(String(a.v),ax-kw-8,wy+wh-30);ax-=kw+x.measureText(String(a.v)).width+34});
+  // foil + grão
   if(holo||gold){x.save();rr(cx,cy,cw,ch,R);x.clip();x.globalCompositeOperation='overlay';let hl=x.createLinearGradient(cx,cy,cx+cw,cy+ch);
     (gold?['rgba(255,240,180,0)','rgba(255,240,180,.5)','rgba(255,240,180,0)','rgba(255,220,120,.35)','rgba(255,240,180,0)']:['rgba(160,255,255,0)','rgba(97,201,255,.45)','rgba(199,146,255,.4)','rgba(255,154,213,.4)','rgba(255,226,122,.4)','rgba(160,255,255,0)']).forEach((c,i,a)=>hl.addColorStop(i/(a.length-1),c));
     x.fillStyle=hl;x.fillRect(cx,cy,cw,ch);x.restore()}
-  x.font='800 26px Inter';x.fillStyle='rgba(233,255,246,.55)';x.textAlign='center';x.fillText("LION'S DEN",W/2,H-30);
+  x.save();rr(cx,cy,cw,ch,R);x.clip();const id=x.getImageData(cx,cy,cw,ch),px=id.data;for(let i=0;i<px.length;i+=4){const n=(Math.random()-.5)*14;px[i]+=n;px[i+1]+=n;px[i+2]+=n}x.putImageData(id,cx,cy);x.restore();
+  x.font='800 26px Inter';x.fillStyle='rgba(233,255,246,.55)';x.textAlign='center';x.fillText("LION'S DEN",W/2,H-22);
   return cv;
 }
 async function tcExport(fid,mode){const p=IDX.pByFid[String(fid)];if(!p)return;toast('<b>A preparar a imagem…</b>','',1200);
