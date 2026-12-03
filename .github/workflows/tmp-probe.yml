@@ -6,20 +6,9 @@ jobs:
     steps:
       - run: |
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Safari/537.36"
-          curl -sL -A "$UA" "https://www.ea.com/games/ea-sports-fc/ratings/teams/sporting-cp/237" -o t.html -w "%{http_code} %{size_download}\n"
-          grep -aoE '.{80}FC27.{80}' t.html | head -5
+          curl -sL -A "$UA" "https://www.fcratings.com/clubs/sporting-cp-237" -o c.html -w "%{http_code} %{size_download}\n"
           python3 - <<'P'
-          import re,json
-          h=open('t.html',encoding='utf-8',errors='ignore').read()
-          m=re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>',h,re.S)
-          if m:
-              d=json.loads(m.group(1));s=json.dumps(d)
-              print('NEXT len',len(s))
-              for mm in re.finditer(r'"overallRating":\s*(\d+)',s):
-                  seg=s[max(0,mm.start()-400):mm.start()+50]
-                  nm=re.findall(r'"(?:commonName|lastName)":\s*"([^"]+)"',seg)
-                  av=re.findall(r'(FC2\d)/full',seg)
-                  print(nm[-2:],mm.group(1),av[:1])
-          else:
-              print('no next data');print(re.findall(r'overallRating[^,]{0,20}',h)[:10])
+          import re
+          h=open('c.html',encoding='utf-8',errors='ignore').read()
+          i=h.find('Zalazar');print(h[i-1500:i+1800])
           P
