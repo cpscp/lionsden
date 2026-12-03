@@ -43,11 +43,23 @@ const roundBadge=f=>{const r=roundName(f);return r?`<span class="badge b-mut rnd
 const fi=(n,st)=>`<i class="fi fi-${n}${st===1?' s':''}"${st&&st!==1?` style="${st}"`:''} aria-hidden="true"></i>`;
 const EXT=' '+`<i class="fi fi-arrow-up-right-from-square" style="font-size:.85em" aria-hidden="true"></i>`;
 /* ---- dados ---- */
+const DATA_CACHE='ld-data-v1';
+const dataURL=f=>new URL('data/'+f+'.json',location.origin+'/').href;
+/* Mostra logo a última cópia guardada (abre instantaneamente) */
+async function loadCached(list=FILES){
+  if(!('caches' in window))return 0;let n=0;
+  try{const c=await caches.open(DATA_CACHE);
+    await Promise.all(list.map(async f=>{try{const r=await c.match(dataURL(f));if(r){D[f]=await r.json();n++}}catch(e){}}));
+  }catch(e){}
+  if(n)buildIndexes();return n;
+}
 async function loadAll(list=FILES){
+  let c=null;try{c=('caches' in window)?await caches.open(DATA_CACHE):null}catch(e){}
   await Promise.all(list.map(async f=>{
     try{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),15000);
-      const r=await fetch('../data/'+f+'.json?t='+Date.now(),{cache:'no-store',signal:ctl.signal});clearTimeout(t);
-      if(r.ok)D[f]=await r.json();}catch(e){}
+      // revalida com ETag (304 quando não mudou) em vez de descarregar sempre tudo
+      const r=await fetch(dataURL(f),{cache:'no-cache',signal:ctl.signal});clearTimeout(t);
+      if(r.ok){if(c)c.put(dataURL(f),r.clone()).catch(()=>{});D[f]=await r.json();}}catch(e){}
   }));
   if(list.includes('news')||list.includes('modalidades')){try{NEWS_ALL=[]}catch(e){}}
   buildIndexes();
@@ -1860,10 +1872,17 @@ async function ppStory(mid,mode){
     if(mode==='save')toast('<b>Imagem guardada</b> nas Transferências');vibrate(20)},'image/png');
 }
 /* ---- arranque ---- */
+function softRender(){if(document.querySelector('.sheet-wrap.open,.palette-wrap.open')||document.activeElement?.matches('input,select,textarea'))return;const y=scrollY;render();scrollTo(0,y)}
 (async function boot(){
   if(LS.get('calm',false))document.body.classList.add('calm');
   $('#view').innerHTML='<div class="skel" style="height:34px;width:60%"></div><div class="skel" style="height:250px;margin-top:20px;border-radius:22px"></div><div class="grid2" style="margin-top:12px"><div class="skel" style="height:90px"></div><div class="skel" style="height:90px"></div></div>';
-  await loadAll();
-  LAST_SCORES=snapshotScores();updateLivePill();render();
+  // 1) cópia guardada → mostra já; 2) dados essenciais da rede; 3) restantes em segundo plano
+  const CORE=['fixtures','standings','squad','news','manual','match-extra','team-stats','player-photos','venues','modalidades','youtube','match-media','fan-leaderboard'];
+  const had=await loadCached();
+  if(had>=5){updateLivePill();render();}
+  await loadAll(had>=5?FILES.filter(f=>CORE.includes(f)):CORE);
+  LAST_SCORES=snapshotScores();updateLivePill();softRender();
+  loadAll(FILES.filter(f=>!CORE.includes(f))).then(softRender);
+  if('serviceWorker' in navigator)setTimeout(()=>navigator.serviceWorker.register('/sw-v7.js',{scope:'/'}).catch(()=>{}),1500);
   POLL_T=setTimeout(poll,liveMatch()?45000:300000);
 })();
