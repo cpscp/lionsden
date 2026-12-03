@@ -28,6 +28,8 @@ def found():
             h = requests.get(u, headers=UA, timeout=40).text
         except Exception as e:
             print('aviso', u, e); continue
+        if not RX.search(h):
+            print('aviso: Loja Verde sem fotos de jogadores na resposta (', len(h), 'bytes) — tenta mais tarde')
         for sl, season, fest, ext, v in RX.findall(h):
             k = out.setdefault(sl, {'season': season})
             if season > k['season']:
