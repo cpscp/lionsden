@@ -131,7 +131,15 @@ function backLink(fb){const prev=NAV.length>1?NAV[NAV.length-2]:fb;const n=prev.
 function originTab(){for(let i=NAV.length-1;i>=0;i--){const n=NAV[i].replace(/^#\/?/,'').split('/')[0]||'inicio';if(TOP_TABS.includes(n))return n}return null}
 let CUR='';
 /* imagens só carregam quando se aproximam do ecrã (as que já indicam loading mantêm-se) */
-const lazyImgs=s=>s.replace(/<img(?![^>]*\bloading=)/g,'<img loading="lazy" decoding="async"');
+const lazyImgs=s=>s.replace(/<img(?![^>]*\bloading=)/g,'<img loading="lazy" decoding="async"')
+  // fundos em CSS (cartões de notícias e vídeos): passam para data-bg e só carregam perto do ecrã
+  .replace(/style="([^"]*?)background-image:url\('([^']+)'\);?([^"]*)"/g,(m,a,u,b)=>BG_SEEN.has(u)?m:`style="${a}${b}" data-bg="${u}"`);
+const BG_SEEN=new Set();let BG_IO=null;
+function lazyBgs(root){const els=root.querySelectorAll('[data-bg]');if(!els.length)return;
+  const show=el=>{const u=el.dataset.bg;if(!u)return;el.style.backgroundImage=`url('${u}')`;BG_SEEN.add(u);el.removeAttribute('data-bg')};
+  if(!('IntersectionObserver' in window)){els.forEach(show);return}
+  BG_IO=BG_IO||new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){BG_IO.unobserve(en.target);show(en.target)}}),{rootMargin:'300px 400px'});
+  els.forEach(el=>BG_IO.observe(el))}
 function render(soft){
   const h=location.hash.replace(/^#\/?/,'')||'inicio';
   const [name,...args]=h.split('/');
@@ -145,7 +153,7 @@ function render(soft){
   if(!same&&!soft&&document.startViewTransition&&!document.body.classList.contains('calm'))document.startViewTransition(doIt);else doIt();
 }
 const AFTER=[];
-function afterRender(v){while(AFTER.length){try{AFTER.shift()(v)}catch(e){console.error(e)}}}
+function afterRender(v){try{lazyBgs(v)}catch(e){}while(AFTER.length){try{AFTER.shift()(v)}catch(e){console.error(e)}}}
 const after=fn=>AFTER.push(fn);
 window.addEventListener('hashchange',()=>render());
 
