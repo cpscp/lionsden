@@ -9140,21 +9140,23 @@ def update_ea_ratings():
     out = []
     for it in items:
         href = it.get("url", "").replace("https://www.fcratings.com", "")
-        i = body.find(href)
+        i = body.rfind(href)  # a linha da tabela (os destaques no topo repetem os links)
         if i < 0:
             continue
-        txt = re.sub(r"<[^>]+>", " ", body[i:i + 4000])
+        txt = re.sub(r"<[^>]+>", " ", body[i:i + 2500])
         nums = [int(x) for x in re.findall(r"(?<![\w.])(\d{2})(?![\w.])", txt)][:7]
         if len(nums) < 7 or not all(20 <= v <= 99 for v in nums):
             continue
         pos = (re.search(r"\b((?:GK|CB|LB|RB|LWB|RWB|CDM|CM|CAM|LM|RM|LW|RW|ST|CF)(?:/(?:GK|CB|LB|RB|LWB|RWB|CDM|CM|CAM|LM|RM|LW|RW|ST|CF))*)\b", txt) or [None, ""])[1]
         out.append({"name": clean(it.get("name")), "pos": pos, "ovr": nums[0], "stats": nums[1:7]})
-    if len(out) >= 15:
+    distinct = len({(x["ovr"], tuple(x["stats"])) for x in out})
+    ovr_sorted = all(out[k]["ovr"] >= out[k + 1]["ovr"] for k in range(len(out) - 1))
+    if len(out) >= 15 and distinct >= len(out) * 0.8 and ovr_sorted:
         write_json("ea-ratings.json", {"game": "EA SPORTS " + game, "source": "fcratings.com/clubs/sporting-cp-237",
                                         "updated": now_iso()[:10], "players": out})
         print("EA ratings:", len(out), "jogadores")
     else:
-        print("EA ratings: só", len(out), "lidos — mantém os anteriores")
+        print("EA ratings: leitura não fiável (", len(out), "lidos,", distinct, "distintos) — mantém os anteriores")
 
 
 def cache_portraits():

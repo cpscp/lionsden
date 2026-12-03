@@ -1,346 +1,384 @@
 {
-  "_updated_at": "2026-12-03T11:36:10.072329+00:00",
-  "game": "EA SPORTS FC 27",
-  "source": "fcratings.com/clubs/sporting-cp-237",
-  "updated": "2026-12-03",
-  "players": [
-    {
-      "name": "Rodrigo Zalazar",
-      "pos": "",
-      "ovr": 82,
-      "stats": [
-        92,
-        83,
-        82,
-        84,
-        81,
-        84
-      ]
-    },
-    {
-      "name": "Pedro Gonçalves",
-      "pos": "",
-      "ovr": 82,
-      "stats": [
-        92,
-        83,
-        82,
-        84,
-        81,
-        84
-      ]
-    },
-    {
-      "name": "Luis Javier Suárez",
-      "pos": "",
-      "ovr": 82,
-      "stats": [
-        92,
-        83,
-        82,
-        84,
-        81,
-        84
-      ]
-    },
-    {
-      "name": "Maximiliano Araújo",
-      "pos": "LM",
-      "ovr": 81,
-      "stats": [
-        85,
-        69,
-        76,
-        81,
-        71,
-        75
-      ]
-    },
-    {
-      "name": "Rui Silva",
-      "pos": "",
-      "ovr": 32,
-      "stats": [
-        27,
-        27,
-        82,
-        92,
-        83,
-        82
-      ]
-    },
-    {
-      "name": "Geny Catamo",
-      "pos": "",
-      "ovr": 92,
-      "stats": [
-        83,
-        82,
-        84,
-        81,
-        84,
-        27
-      ]
-    },
-    {
-      "name": "Zeno Debast",
-      "pos": "CB",
-      "ovr": 78,
-      "stats": [
-        70,
-        56,
-        76,
-        74,
-        78,
-        77
-      ]
-    },
-    {
-      "name": "Eduardo Quaresma",
-      "pos": "CB",
-      "ovr": 78,
-      "stats": [
-        81,
-        54,
-        68,
-        74,
-        78,
-        75
-      ]
-    },
-    {
-      "name": "Daniel Bragança",
-      "pos": "CM",
-      "ovr": 77,
-      "stats": [
-        76,
-        71,
-        76,
-        79,
-        66,
-        63
-      ]
-    },
-    {
-      "name": "Altimira",
-      "pos": "CDM",
-      "ovr": 77,
-      "stats": [
-        69,
-        65,
-        71,
-        73,
-        76,
-        77
-      ]
-    },
-    {
-      "name": "Fresneda",
-      "pos": "RB",
-      "ovr": 76,
-      "stats": [
-        81,
-        51,
-        61,
-        75,
-        72,
-        72
-      ]
-    },
-    {
-      "name": "Fotis Ioannidis",
-      "pos": "ST",
-      "ovr": 76,
-      "stats": [
-        77,
-        75,
-        62,
-        77,
-        35,
-        77
-      ]
-    },
-    {
-      "name": "Nuno Santos",
-      "pos": "LM",
-      "ovr": 75,
-      "stats": [
-        73,
-        78,
-        74,
-        75,
-        69,
-        72
-      ]
-    },
-    {
-      "name": "Georgios Vagiannidis",
-      "pos": "RB",
-      "ovr": 75,
-      "stats": [
-        81,
-        54,
-        70,
-        75,
-        70,
-        70
-      ]
-    },
-    {
-      "name": "Issa Doumbia",
-      "pos": "CM",
-      "ovr": 73,
-      "stats": [
-        73,
-        68,
-        70,
-        73,
-        67,
-        77
-      ]
-    },
-    {
-      "name": "João Virgínia",
-      "pos": "GK",
-      "ovr": 72,
-      "stats": [
-        73,
-        74,
-        66,
-        75,
-        52,
-        70
-      ]
-    },
-    {
-      "name": "Luis Guilherme",
-      "pos": "LM",
-      "ovr": 72,
-      "stats": [
-        76,
-        63,
-        66,
-        76,
-        33,
-        57
-      ]
-    },
-    {
-      "name": "Ibrahima Ba",
-      "pos": "CB",
-      "ovr": 72,
-      "stats": [
-        64,
-        30,
-        45,
-        60,
-        70,
-        78
-      ]
-    },
-    {
-      "name": "Nestory Irankunda",
-      "pos": "RM",
-      "ovr": 70,
-      "stats": [
-        92,
-        71,
-        63,
-        73,
-        43,
-        74
-      ]
-    },
-    {
-      "name": "Pedro Lima",
-      "pos": "CM",
-      "ovr": 69,
-      "stats": [
-        64,
-        54,
-        69,
-        70,
-        58,
-        62
-      ]
-    },
-    {
-      "name": "Diego Calai",
-      "pos": "GK",
-      "ovr": 68,
-      "stats": [
-        68,
-        65,
-        66,
-        70,
-        22,
-        70
-      ]
-    },
-    {
-      "name": "Rafael Nel",
-      "pos": "ST",
-      "ovr": 68,
-      "stats": [
-        76,
-        67,
-        53,
-        68,
-        24,
-        70
-      ]
-    },
-    {
-      "name": "Jesse Derry",
-      "pos": "LM",
-      "ovr": 68,
-      "stats": [
-        76,
-        65,
-        63,
-        71,
-        28,
-        53
-      ]
-    },
-    {
-      "name": "Salvador Blopa",
-      "pos": "RM",
-      "ovr": 67,
-      "stats": [
-        84,
-        63,
-        59,
-        64,
-        39,
-        70
-      ]
-    },
-    {
-      "name": "Flávio Gonçalves",
-      "pos": "CAM",
-      "ovr": 66,
-      "stats": [
-        72,
-        57,
-        63,
-        70,
-        39,
-        44
-      ]
-    },
-    {
-      "name": "Eduardo Felicíssimo",
-      "pos": "CDM",
-      "ovr": 64,
-      "stats": [
-        59,
-        37,
-        54,
-        60,
-        66,
-        63
-      ]
-    }
-  ]
+ "game": "EA SPORTS FC 27",
+ "source": "fcratings.com/clubs/sporting-cp-237 (ratings EA SPORTS FC 27)",
+ "updated": "2026-12-03",
+ "players": [
+  {
+   "name": "Rodrigo Zalazar",
+   "pos": "CAM/CM/RW",
+   "ovr": 82,
+   "stats": [
+    82,
+    83,
+    80,
+    82,
+    66,
+    76
+   ]
+  },
+  {
+   "name": "Pedro Gonçalves",
+   "pos": "LM/CAM/LW",
+   "ovr": 82,
+   "stats": [
+    72,
+    82,
+    82,
+    83,
+    63,
+    68
+   ]
+  },
+  {
+   "name": "Luis Javier Suárez",
+   "pos": "ST",
+   "ovr": 82,
+   "stats": [
+    83,
+    82,
+    69,
+    80,
+    42,
+    78
+   ]
+  },
+  {
+   "name": "Maximiliano Araújo",
+   "pos": "LM/LB/LW",
+   "ovr": 81,
+   "stats": [
+    85,
+    69,
+    76,
+    81,
+    71,
+    75
+   ]
+  },
+  {
+   "name": "Rui Silva",
+   "pos": "GK",
+   "ovr": 81,
+   "stats": [
+    82,
+    78,
+    77,
+    84,
+    31,
+    81
+   ]
+  },
+  {
+   "name": "Gonçalo Inácio",
+   "pos": "CB",
+   "ovr": 80,
+   "stats": [
+    76,
+    37,
+    71,
+    73,
+    81,
+    81
+   ]
+  },
+  {
+   "name": "Geny Catamo",
+   "pos": "RM/LM/RW/LW",
+   "ovr": 79,
+   "stats": [
+    92,
+    74,
+    69,
+    82,
+    64,
+    62
+   ]
+  },
+  {
+   "name": "Zeno Debast",
+   "pos": "CB/CDM/CM",
+   "ovr": 78,
+   "stats": [
+    70,
+    56,
+    76,
+    74,
+    78,
+    77
+   ]
+  },
+  {
+   "name": "Eduardo Quaresma",
+   "pos": "CB/RB",
+   "ovr": 78,
+   "stats": [
+    81,
+    54,
+    68,
+    74,
+    78,
+    75
+   ]
+  },
+  {
+   "name": "Daniel Bragança",
+   "pos": "CM/CAM/CDM",
+   "ovr": 77,
+   "stats": [
+    76,
+    71,
+    76,
+    79,
+    66,
+    63
+   ]
+  },
+  {
+   "name": "Altimira",
+   "pos": "CDM/CM",
+   "ovr": 77,
+   "stats": [
+    69,
+    65,
+    71,
+    73,
+    76,
+    77
+   ]
+  },
+  {
+   "name": "Fresneda",
+   "pos": "RB/RM",
+   "ovr": 76,
+   "stats": [
+    81,
+    51,
+    61,
+    75,
+    72,
+    72
+   ]
+  },
+  {
+   "name": "Fotis Ioannidis",
+   "pos": "ST",
+   "ovr": 76,
+   "stats": [
+    77,
+    75,
+    62,
+    77,
+    35,
+    77
+   ]
+  },
+  {
+   "name": "Nuno Santos",
+   "pos": "LM/LB/LW",
+   "ovr": 75,
+   "stats": [
+    73,
+    78,
+    74,
+    75,
+    69,
+    72
+   ]
+  },
+  {
+   "name": "Georgios Vagiannidis",
+   "pos": "RB/RM",
+   "ovr": 75,
+   "stats": [
+    81,
+    54,
+    70,
+    75,
+    70,
+    70
+   ]
+  },
+  {
+   "name": "Silas Andersen",
+   "pos": "CDM/CM",
+   "ovr": 74,
+   "stats": [
+    66,
+    55,
+    65,
+    66,
+    71,
+    84
+   ]
+  },
+  {
+   "name": "Issa Doumbia",
+   "pos": "CM/CDM",
+   "ovr": 73,
+   "stats": [
+    73,
+    68,
+    70,
+    73,
+    67,
+    77
+   ]
+  },
+  {
+   "name": "João Virgínia",
+   "pos": "GK",
+   "ovr": 72,
+   "stats": [
+    73,
+    74,
+    66,
+    75,
+    52,
+    70
+   ]
+  },
+  {
+   "name": "Luis Guilherme",
+   "pos": "LM/RM/CAM/LW",
+   "ovr": 72,
+   "stats": [
+    76,
+    63,
+    66,
+    76,
+    33,
+    57
+   ]
+  },
+  {
+   "name": "Ibrahima Ba",
+   "pos": "CB",
+   "ovr": 72,
+   "stats": [
+    64,
+    30,
+    45,
+    60,
+    70,
+    78
+   ]
+  },
+  {
+   "name": "Nestory Irankunda",
+   "pos": "RM/ST/LM/RW",
+   "ovr": 70,
+   "stats": [
+    92,
+    71,
+    63,
+    73,
+    43,
+    74
+   ]
+  },
+  {
+   "name": "João Simões",
+   "pos": "CM/CDM/CAM",
+   "ovr": 70,
+   "stats": [
+    72,
+    60,
+    69,
+    70,
+    61,
+    69
+   ]
+  },
+  {
+   "name": "Pedro Lima",
+   "pos": "CM/CAM/CDM",
+   "ovr": 69,
+   "stats": [
+    64,
+    54,
+    69,
+    70,
+    58,
+    62
+   ]
+  },
+  {
+   "name": "Diego Calai",
+   "pos": "GK",
+   "ovr": 68,
+   "stats": [
+    68,
+    65,
+    66,
+    70,
+    22,
+    70
+   ]
+  },
+  {
+   "name": "Rafael Nel",
+   "pos": "ST",
+   "ovr": 68,
+   "stats": [
+    76,
+    67,
+    53,
+    68,
+    24,
+    70
+   ]
+  },
+  {
+   "name": "Jesse Derry",
+   "pos": "LM/LW",
+   "ovr": 68,
+   "stats": [
+    76,
+    65,
+    63,
+    71,
+    28,
+    53
+   ]
+  },
+  {
+   "name": "Salvador Blopa",
+   "pos": "RM/RW/RB",
+   "ovr": 67,
+   "stats": [
+    84,
+    63,
+    59,
+    64,
+    39,
+    70
+   ]
+  },
+  {
+   "name": "Flávio Gonçalves",
+   "pos": "CAM/LW/CM/LM",
+   "ovr": 66,
+   "stats": [
+    72,
+    57,
+    63,
+    70,
+    39,
+    44
+   ]
+  },
+  {
+   "name": "Eduardo Felicíssimo",
+   "pos": "CDM/CM/CB",
+   "ovr": 64,
+   "stats": [
+    59,
+    37,
+    54,
+    60,
+    66,
+    63
+   ]
+  }
+ ]
 }
