@@ -1770,7 +1770,7 @@ function wallUI(){
    <div class="wall-form">
     <div class="panel pad">
      <div class="kick" style="margin-bottom:10px">A tua camisola</div>
-     <label class="wl">Nome<input class="inp" maxlength="13" value="${esc(st.name)}" oninput="wallSet('name',this.value.toUpperCase())" placeholder="O TEU NOME"></label>
+     <label class="wl">Nome<input class="inp" maxlength="13" value="${esc(st.name)}" oninput="wallSet('name',kitClean(this.value))" placeholder="O TEU NOME"></label>
      <label class="wl">Número<input class="inp" inputmode="numeric" maxlength="2" value="${esc(st.num)}" oninput="this.value=this.value.replace(/\D/g,'').slice(0,2);wallSet('num',this.value)"></label>
      <label class="wl">Ou escolhe um jogador<select class="inp" aria-label="Jogador" onchange="if(this.value){const [n,k]=this.value.split('|');wallSet('name',n);wallSet('num',k);render()}"><option value="">—</option>${players.map(p=>`<option value="${esc(kitName(p.name))}|${p.shirtNumber}">${p.shirtNumber} · ${esc(p.name)}</option>`).join('')}</select></label>
     </div>
@@ -1786,7 +1786,12 @@ function wallUI(){
     <div class="mut" style="font-size:11px;margin-top:8px;line-height:1.5">Imagem em alta resolução para o ecrã do telemóvel. Escolhe o equipamento, o nome e o número. As cores e a fonte seguem cada camisola.</div>
    </div></div>`;
 }
-function kitName(n){const w=(n||'').trim().split(/\s+/);return (w.length>1?w[w.length-1]:w[0]||'').toUpperCase()}
+/* nomes impressos nas camisolas 26/27, como na personalização "Jogador" da Loja Verde (lojaverde.sporting.pt, dez. 2026).
+   Exceção pedida: Andersen sem inicial. Jogadores sem camisola na Loja usam o apelido. */
+const KIT_NAMES={'Rui Silva':'RUI SILVA','Silas Andersen':'ANDERSEN','Sergi Altimira':'S. ALTIMIRA','Zeno Debast':'DEBAST','Fotis Ioannidis':'IOANNIDIS','João Simões':'J. SIMÕES','Rafael Nel':'NEL','Geny Catamo':'GENY','Nuno Santos':'NUNO SANTOS','Georgios Vagiannidis':'VAGIANNIDIS','Rodrigo Zalazar':'ZALAZAR','Moncef Zekri':'M. ZEKRI','Nestory Irankunda':'IRANKUNDA','Maxi Araújo':'M. ARAÚJO','Pedro Lima':'PEDRO LIMA','Iván Fresneda':'FRESNEDA','Gonçalo Inácio':'G. INÁCIO','Jesse Derry':'DERRY','Kaique Pereira':'KAIQUE P.','Luís Guilherme':'L. GUILHERME','Diego Callai':'D. CALLAI','Ibrahima Ba':'BA','Flávio Gonçalves':'FLAVIO G.','Eduardo Quaresma':'E. QUARESMA','Issa Doumbia':'I. DOUMBIA','Luis Suárez':'SUÁREZ','Francisco Silva':'FRANCISCO S.'};
+/* a fonte da camisola não tem letras com til: Õ/Ã/Ñ passam a O/A/N */
+const kitClean=t=>String(t||'').toUpperCase().replace(/[ÕÃÑ]/g,c=>({'Õ':'O','Ã':'A','Ñ':'N'})[c]);
+function kitName(n){if(KIT_NAMES[n])return kitClean(KIT_NAMES[n]);const w=(n||'').trim().split(/\s+/);return kitClean(w.length>1?w[w.length-1]:w[0]||'')}
 let WALL_FONT=null;
 async function wallFont(){if(WALL_FONT)return WALL_FONT;const r={letters:'Georgia',digits:'Georgia'};
   try{const f=new FontFace('LDKitL','url('+NB+'fonts/kit-letters.ttf)');await f.load();document.fonts.add(f);r.letters='LDKitL';r.kit=true}catch{try{const f=new FontFace('LDKitF','url('+NB+'fonts/Federant-Regular.ttf)');await f.load();document.fonts.add(f);r.letters='LDKitF'}catch{}}
