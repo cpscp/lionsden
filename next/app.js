@@ -166,6 +166,17 @@ let LAST_SCORES={};
 function snapshotScores(){const m={};IDX.fx.forEach(f=>{if(liveInfo(f).live||Math.abs(f.date*1000-Date.now())<6*3600e3)m[f.id]=scoreOf(f).join('-')});return m}
 let LAST_POLL=0,POLL_T=null;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-LAST_POLL>60000)poll()});
+/* atualização automática da app: ao voltar à app (e a cada 10 min) vê se há versão nova publicada e recarrega,
+   para não ser preciso fechar e abrir a app depois de cada atualização */
+const APP_V=(document.querySelector('script[src*="app.min.js"]')?.src.match(/[?&]v=([a-f0-9]+)/)||[])[1]||'';
+let VCHECK=0;
+async function checkAppVersion(){if(!APP_V||Date.now()-VCHECK<20000)return;VCHECK=Date.now();
+  try{const h=await fetch(location.pathname.replace(/[^/]*$/,'')+'?_v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');
+    const v=(h.match(/app\.min\.js\?v=([a-f0-9]+)/)||[])[1];
+    if(v&&v!==APP_V){const busy=document.querySelector('.sheet-wrap.open')||/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName||'');
+      if(busy){document.addEventListener('visibilitychange',()=>{if(!document.hidden)location.reload()},{once:true})}else location.reload()}}catch{}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAppVersion()});
+setInterval(()=>{if(!document.hidden)checkAppVersion()},600000);
 async function poll(){
   clearTimeout(POLL_T);LAST_POLL=Date.now();
   const live=liveMatch();
