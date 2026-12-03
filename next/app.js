@@ -907,10 +907,10 @@ async function hudBackground(x,W,H,o){const acc=o.acc||'#1df2a0',accA=o.accA||(a
   // linhas de varrimento
   x.fillStyle='rgba(255,255,255,.018)';for(let Y=0;Y<H;Y+=4)x.fillRect(0,Y,W,1);
   // cantos HUD
-  x.strokeStyle=accA(.75);x.lineWidth=4;[[40,40,1,1],[W-40,40,-1,1],[40,H-40,1,-1],[W-40,H-40,-1,-1]].forEach(([X,Y,a,b])=>{x.beginPath();x.moveTo(X,Y+b*70);x.lineTo(X,Y);x.lineTo(X+a*70,Y);x.stroke()});
+  x.strokeStyle=accA(.75);x.lineWidth=4;const ci=26,cl=60;[[ci,ci,1,1],[W-ci,ci,-1,1],[ci,H-ci,1,-1],[W-ci,H-ci,-1,-1]].forEach(([X,Y,a,b])=>{x.beginPath();x.moveTo(X,Y+b*cl);x.lineTo(X,Y);x.lineTo(X+a*cl,Y);x.stroke()});
   x.font='600 20px ui-monospace,Menlo,monospace';x.fillStyle=accA(.6);x.textAlign='left';
-  x.save();x.translate(58,H*.5);x.rotate(-Math.PI/2);x.textAlign='center';x.fillText(o.left||'',0,0);x.restore();
-  x.save();x.translate(W-58,H*.5);x.rotate(Math.PI/2);x.textAlign='center';x.fillText(o.right||'LIONSDEN.SYS',0,0);x.restore();
+  x.save();x.translate(46,H*.5);x.rotate(-Math.PI/2);x.textAlign='center';x.fillText(o.left||'',0,0);x.restore();
+  x.save();x.translate(W-46,H*.5);x.rotate(Math.PI/2);x.textAlign='center';x.fillText(o.right||'LIONSDEN.SYS',0,0);x.restore();
   // branding compacto, como o cabeçalho da app
   const logo=await tcLoadImg([NB+'logo.svg']);
   if(o.compact){// cabeçalho numa linha só (formato 1:1): marca e título à mesma escala
@@ -1264,7 +1264,7 @@ if(!SQ){
       x.fillStyle='rgba(3,12,8,.82)';x.beginPath();x.roundRect(cx-tw2/2,ny,tw2,ph,ph/2);x.fill();x.strokeStyle='rgba(29,242,160,.45)';x.lineWidth=2;x.stroke();
       x.fillStyle='#fff';x.fillText(nm,cx,ny+(SQ?ph/2+fs*.36:25))}
     x.textAlign='left'}
-  await hudLink(x,W,H,accA,SQ?H-28:H-128,SQ);
+  await hudLink(x,W,H,accA,SQ?H-36:H-128,SQ);
   const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],SQ?'o-meu-onze-quadrado.png':'o-meu-onze.png',{type:'image/png'});
   const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if((mode==='share'||iOS)&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'O meu onze do Sporting'});return}catch(e){if(e&&e.name==='AbortError')return}}
