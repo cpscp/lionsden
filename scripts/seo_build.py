@@ -56,6 +56,12 @@ SEASON = squad_doc.get("season") or ""
 FIX = (load("fixtures.json", {}) or {}).get("fixtures") or []
 ST = load("standings.json", {}) or {}
 NEWS = ((load("news.json", {}) or {}).get("items") or [])[:12]
+MD = {m.get("match_id"): m for m in ((load("match-details.json", {}) or {}).get("fixtures") or [])}
+H2H = ((load("h2h.json", {}) or {}).get("fixtures") or {})
+MAN = load("manual.json", {}) or {}
+TV = MAN.get("transmissions") or {}
+REFS = MAN.get("referees") or {}
+MOTM = MAN.get("man_of_the_match") or {}
 
 SCP_ID = 9768
 TEAM_LD = {"@type": "SportsTeam", "name": "Sporting CP", "alternateName": ["Sporting Clube de Portugal", "Sporting"],
@@ -95,8 +101,8 @@ def player_url(p):
 
 
 CSS = """:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#030907;color:#e9fff6;font:15px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-a{color:#1df2a0}header,main,footer{max-width:860px;margin:0 auto;padding:18px 20px}header{display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(29,242,160,.15)}
-header img{width:34px;height:34px}header b{letter-spacing:.14em}nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin-left:auto;font-size:13px}
+a{color:#1df2a0}header,main,footer{max-width:860px;margin:0 auto;padding:18px 20px}header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;border-bottom:1px solid rgba(29,242,160,.15)}
+header img{width:34px;height:34px}header b{letter-spacing:.14em}nav{display:flex;gap:16px;width:100%;overflow-x:auto;white-space:nowrap;font-size:13px;padding-bottom:2px;scrollbar-width:none}
 h1{font-size:28px;line-height:1.2;margin:18px 0 6px}h2{font-size:18px;margin:28px 0 8px;color:#1df2a0}p.lead{color:rgba(233,255,246,.72);margin:0 0 14px}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.07)}th{color:rgba(233,255,246,.55);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
 .cta{display:inline-block;margin:10px 0 4px;padding:11px 18px;border-radius:999px;background:#1df2a0;color:#03120c;font-weight:800;text-decoration:none}
@@ -104,27 +110,46 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .facts span{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(233,255,246,.55)}ul{padding-left:20px}
 footer{font-size:12px;color:rgba(233,255,246,.55);border-top:1px solid rgba(29,242,160,.15);margin-top:30px}.pimg{width:96px;height:96px;border-radius:50%;object-fit:cover;background:#0b1f17;float:right;margin:12px 0 10px 16px}"""
 
-NAV = [("/", "App"), ("/plantel/", "Plantel"), ("/jogos/", "Jogos"), ("/classificacao/", "Classificação"), ("/sobre/", "Sobre")]
+NAV = [("/", "App"), ("/jogos/", "Jogos"), ("/plantel/", "Plantel"), ("/classificacao/", "Classificação"), ("/mercado/", "Mercado"), ("/modalidades/", "Modalidades"), ("/estadio/", "Estádio"), ("/sobre/", "Sobre")]
+NAV_EN = [("/", "App"), ("/en/fixtures/", "Fixtures"), ("/en/squad/", "Squad"), ("/en/standings/", "Standings"), ("/en/", "About")]
+DISCLAIMER_EN = ("Lion's Den is a free, unofficial fan app, not affiliated with Sporting Clube de Portugal. "
+                 "Data from FotMob, Transfermarkt, Liga Portugal and other sources listed in the app.")
+MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def fdate_en(ts, with_time=True):
+    d = dt.datetime.fromtimestamp(ts, LIS)
+    return f"{d.day} {MONTHS_EN[d.month-1]} {d.year}" + (f", {d:%H:%M}" if with_time else "")
+
+
 DISCLAIMER = ("A Lion's Den é uma app de adeptos, gratuita e não oficial, sem ligação ao Sporting Clube de Portugal. "
               "Dados de FotMob, Transfermarkt, Liga Portugal e outras fontes indicadas na app.")
 
 
-def page(path, title, desc, body, ld=None, app_hash="#/inicio", og_img=None):
+def page(path, title, desc, body, ld=None, app_hash="#/inicio", og_img=None, lang="pt-PT", alt=None):
     url = BASE + path
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
-    nav = "".join(f'<a href="{h}">{t}</a>' for h, t in NAV)
+    en = lang.startswith("en")
+    nav = "".join(f'<a href="{h}">{t}</a>' for h, t in (NAV_EN if en else NAV))
+    alts = ""
+    if alt:
+        pt_, en_ = (alt, path) if en else (path, alt)
+        alts = f'<link rel="alternate" hreflang="pt-PT" href="{BASE}{pt_}"><link rel="alternate" hreflang="en" href="{BASE}{en_}"><link rel="alternate" hreflang="x-default" href="{BASE}{pt_}">'
+    cta = "Open in the Lion's Den app" if en else "Abrir na app Lion's Den"
+    disc = DISCLAIMER_EN if en else DISCLAIMER
+    upd = f"Updated {fdate_en(NOW.timestamp())} (Lisbon time)." if en else f"Atualizado a {fdate(NOW.timestamp())} (hora de Lisboa)."
     return f"""<!doctype html>
-<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">
 <meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#030907">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Lion's Den"><meta property="og:locale" content="pt_PT">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Lion's Den"><meta property="og:locale" content="{'en_GB' if en else 'pt_PT'}">{alts}
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
 <meta property="og:image" content="{og_img or BASE + '/assets/og.png'}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/next/logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/next/icon-192.png"><link rel="manifest" href="/manifest.json">
 <style>{CSS}</style>{lds}</head><body>
 <header><a href="/"><img src="/next/logo.svg" alt="Lion's Den"></a><b>LION'S DEN</b><nav>{nav}</nav></header>
-<main>{body}<p><a class="cta" href="/{app_hash}">Abrir na app Lion's Den</a></p></main>
-<footer><p>{e(DISCLAIMER)}</p><p>Atualizado a {fdate(NOW.timestamp())} (hora de Lisboa).</p></footer></body></html>
+<main>{body}<p><a class="cta" href="/{app_hash}">{cta}</a></p></main>
+<footer><p>{e(disc)}</p><p>{upd}</p></footer></body></html>
 """
 
 
@@ -171,8 +196,112 @@ def fx_rows(lst):
     out = []
     for f in lst:
         t, comp = fx_line(f)
-        out.append(f'<tr><td>{fdate(f["date"])}</td><td><a href="/#/jogo/{f["id"]}">{e(t)}</a></td><td>{e(comp)}</td><td>{e((f.get("venue") or {}).get("name") or "")}</td></tr>')
+        out.append(f'<tr><td>{fdate(f["date"])}</td><td><a href="{match_url(f)}">{e(t)}</a></td><td>{e(comp)}</td><td>{e((f.get("venue") or {}).get("name") or "")}</td></tr>')
     return "".join(out)
+
+
+STAT_PT = {"Ball possession": "Posse de bola", "Expected goals (xG)": "Golos esperados (xG)", "Total shots": "Remates", "Shots on target": "Remates à baliza",
+           "Big chances": "Grandes oportunidades", "Accurate passes": "Passes certos", "Corner kicks": "Cantos", "Fouls committed": "Faltas",
+           "Offsides": "Foras de jogo", "Yellow cards": "Cartões amarelos", "Red cards": "Cartões vermelhos"}
+
+
+def match_url(f):
+    d = dt.datetime.fromtimestamp(f["date"], LIS).date().isoformat()
+    return f"/jogos/{slug(f['home']['name'])}-vs-{slug(f['away']['name'])}-{d}/"
+
+
+def ref_name(f, md):
+    r = (md or {}).get("event", {}).get("referee") or f.get("referee") or REFS.get(str(f["id"]))
+    return (r.get("name") if isinstance(r, dict) else r) or None
+
+
+def match_page(f):
+    md = MD.get(f["id"])
+    fin = (f.get("status") or {}).get("short") == "finished"
+    g = f.get("goals") or {}
+    hn, an = f["home"]["name"], f["away"]["name"]
+    comp = COMP.get((f.get("competition") or {}).get("name"), (f.get("competition") or {}).get("name") or "")
+    rnd = (f.get("competition") or {}).get("round") or ""
+    venue = ((md or {}).get("event", {}).get("venue") or {}).get("name") or (f.get("venue") or {}).get("name") or ""
+    when = fdate(f["date"])
+    ref = ref_name(f, md)
+    tv = TV.get(str(f["id"]))
+    score = f"{g.get('home')}–{g.get('away')}" if fin and g.get("home") is not None else None
+    d_short = fdate(f["date"], False)
+    if score:
+        title = f"{hn} {score} {an} ({d_short}): golos, onzes e estatísticas | Lion's Den"
+        h1 = f"{hn} {score} {an}"
+        lead = f"Resultado final do {hn} vs {an} ({comp}{', ' + rnd if rnd else ''}), jogado a {when} no {venue or 'estádio a confirmar'}."
+    else:
+        title = f"{hn} vs {an} ({d_short}): hora, canal, árbitro e antevisão | Lion's Den"
+        h1 = f"{hn} vs {an}"
+        lead = f"{comp}{', ' + rnd if rnd else ''}: {hn} recebe o {an} a {when} (hora de Lisboa), no {venue or 'estádio a confirmar'}."
+    facts = [("Data e hora", when), ("Competição", comp + (f" · {rnd}" if rnd else "")), ("Estádio", venue), ("Árbitro", ref), ("Transmissão", tv)]
+    if score:
+        ht = f.get("half_time") or {}
+        if ht.get("home") is not None:
+            facts.append(("Intervalo", f"{ht['home']}–{ht['away']}"))
+        att = (md or {}).get("event", {}).get("attendance")
+        if att:
+            facts.append(("Espectadores", f"{att:,}".replace(",", " ")))
+        mm = MOTM.get(str(f["id"]))
+        if mm:
+            facts.append(("Homem do jogo", mm.get("name")))
+    body = f"<h1>{e(h1)}</h1><p class=\"lead\">{e(lead)}</p><div class=\"facts\">" + "".join(f"<div><span>{k}</span>{e(v)}</div>" for k, v in facts if v) + "</div>"
+    inc = ((md or {}).get("incidents") or {}).get("incidents") or []
+    goals = [i for i in inc if i.get("incidentType") == "goal"]
+    if goals:
+        body += "<h2>Golos</h2><ul>" + "".join(f"<li>{i.get('time')}' — {e((i.get('player') or {}).get('name') or i.get('description'))} ({e(hn if i.get('isHome') else an)})</li>" for i in goals) + "</ul>"
+    reds = [i for i in inc if i.get("incidentType") == "card" and "red" in str(i.get("cardType")).lower()]
+    if reds:
+        body += "<h2>Expulsões</h2><ul>" + "".join(f"<li>{i.get('time')}' — {e((i.get('player') or {}).get('name'))} ({e(hn if i.get('isHome') else an)})</li>" for i in reds) + "</ul>"
+    lu = (md or {}).get("lineups") or {}
+    if (lu.get("home") or {}).get("players"):
+        body += "<h2>Onzes iniciais</h2>"
+        for side in ("home", "away"):
+            t = lu.get(side) or {}
+            ps = t.get("players") or []
+            st_ = [x for x in ps if not x.get("substitute")]
+            su = [x for x in ps if x.get("substitute")]
+            body += (f"<h3>{e(t.get('name'))}" + (f" ({e(t.get('formation'))})" if t.get("formation") else "") + "</h3>"
+                     + (f"<p>Treinador: {e(t.get('coach'))}</p>" if t.get("coach") else "")
+                     + "<table><tr><th>N.º</th><th>Jogador</th><th>Nota</th></tr>"
+                     + "".join(f"<tr><td>{e(x.get('shirtNumber'))}</td><td>{e((x.get('player') or {}).get('name'))}</td><td>{e((x.get('statistics') or {}).get('rating') or '—')}</td></tr>" for x in st_)
+                     + "</table>" + (f"<p>Suplentes: {e(', '.join((x.get('player') or {}).get('name') or '' for x in su))}.</p>" if su else ""))
+    stats = []
+    for blk in ((md or {}).get("statistics") or {}).get("statistics") or []:
+        if blk.get("period") != "ALL":
+            continue
+        for grp in blk.get("groups") or []:
+            for it in grp.get("statisticsItems") or []:
+                if it.get("name") in STAT_PT and it["name"] not in [x[0] for x in stats]:
+                    stats.append((it["name"], it.get("home"), it.get("away")))
+    if stats:
+        order = list(STAT_PT)
+        stats.sort(key=lambda x: order.index(x[0]))
+        body += f"<h2>Estatísticas</h2><table><tr><th>{e(hn)}</th><th></th><th>{e(an)}</th></tr>" + "".join(
+            f"<tr><td>{e(h)}{'%' if n == 'Ball possession' and '%' not in str(h) else ''}</td><td>{STAT_PT[n]}</td><td>{e(a_)}{'%' if n == 'Ball possession' and '%' not in str(a_) else ''}</td></tr>" for n, h, a_ in stats) + "</table>"
+    hh = H2H.get(str(f["id"])) or {}
+    if hh.get("matches"):
+        body += "<h2>Últimos confrontos</h2><ul>" + "".join(
+            f"<li>{e(m.get('date', '')[:10])}: {e(m.get('home'))} {m.get('home_score')}–{m.get('away_score')} {e(m.get('away'))} ({e(COMP.get(m.get('competition'), m.get('competition') or ''))})</li>" for m in hh["matches"][:6]) + "</ul>"
+        if hh.get("total"):
+            body += f"<p>Em {hh['total']} jogos: {hh.get('home_wins', 0)} vitórias do {e(hn)}, {hh.get('draws', 0)} empates e {hh.get('away_wins', 0)} vitórias do {e(an)}.</p>"
+    others = [x for x in fx if x is not f]
+    prev_ = [x for x in fx if x["date"] < f["date"]][-1:] ; next_ = [x for x in fx if x["date"] > f["date"]][:1]
+    nav_ = " · ".join(f'<a href="{match_url(x)}">{lbl}: {e(fx_name(x))}</a>' for lbl, lst in (("Jogo anterior", prev_), ("Jogo seguinte", next_)) for x in lst)
+    body += f"<p>{nav_}</p>" if nav_ else ""
+    body += "<p>Na app tens o match center ao vivo com momentum, mapa de remates e notas de todos os jogadores.</p>"
+    ev = event_ld(f)
+    ev["url"] = BASE + match_url(f)
+    if fin:
+        ev["eventStatus"] = "https://schema.org/EventScheduled"
+        ev["description"] = f"Resultado final: {hn} {score} {an}." if score else ""
+    if ref:
+        ev["referee"] = {"@type": "Person", "name": ref}
+    desc = lead + (f" Árbitro: {ref}." if ref else "") + (f" Transmissão: {tv}." if tv else "") + (" Golos, onzes, notas e estatísticas." if score else "")
+    write(match_url(f).strip("/") + "/index.html",
+          page(match_url(f), title, desc, body, [crumbs([("Lion's Den", "/"), ("Jogos", "/jogos/"), (fx_name(f), match_url(f))]), ev], f"#/jogo/{f['id']}"))
 
 
 TH_FX = "<tr><th>Data</th><th>Jogo</th><th>Competição</th><th>Estádio</th></tr>"
@@ -183,7 +312,10 @@ jogos_body = (f"<h1>Jogos do Sporting CP {e(SEASON)}: calendário e resultados</
               + (f"<h2>Resultados</h2><table>{TH_FX}{fx_rows(list(reversed(done)))}</table>" if done else ""))
 write("jogos/index.html", page("/jogos/", f"Jogos do Sporting {SEASON}: calendário e resultados | Lion's Den",
                                f"Calendário e resultados do Sporting CP em {SEASON}: próximo jogo, horários, competições e estádios. Match center ao vivo na app Lion's Den.",
-                               jogos_body, [crumbs([("Lion's Den", "/"), ("Jogos", "/jogos/")])] + [event_ld(f) for f in upcoming[:10]], "#/jogos"))
+                               jogos_body, [crumbs([("Lion's Den", "/"), ("Jogos", "/jogos/")])] + [event_ld(f) for f in upcoming[:10]], "#/jogos", alt="/en/fixtures/"))
+
+for f_ in fx:
+    match_page(f_)
 
 # ---------- classificação ----------
 tbl = ST.get("table") or []
@@ -197,7 +329,7 @@ write("classificacao/index.html", page("/classificacao/", f"Classificação da {
                                        f"Tabela classificativa da {comp_name} {SEASON} atualizada. {cls_lead}",
                                        f"<h1>Classificação da {e(comp_name)} {e(SEASON)}</h1><p class=\"lead\">{cls_lead}</p>"
                                        f"<table><tr><th>#</th><th>Equipa</th><th>J</th><th>V</th><th>E</th><th>D</th><th>Golos</th><th>Pts</th></tr>{rows}</table>",
-                                       [crumbs([("Lion's Den", "/"), ("Classificação", "/classificacao/")])], "#/classificacao"))
+                                       [crumbs([("Lion's Den", "/"), ("Classificação", "/classificacao/")])], "#/classificacao", alt="/en/standings/"))
 
 # ---------- plantel e jogadores ----------
 by_pos = {k: sorted([p for p in SQUAD if p.get("position") == k], key=lambda p: p.get("shirtNumber") or 999) for k in POS_ORDER}
@@ -217,7 +349,7 @@ if COACH:
     team_ld["coach"] = {"@type": "Person", "name": COACH}
 write("plantel/index.html", page("/plantel/", f"Plantel do Sporting CP {SEASON}: jogadores, números e estatísticas | Lion's Den",
                                  f"Plantel completo do Sporting CP em {SEASON}: guarda-redes, defesas, médios e avançados, com números, nacionalidades, jogos e golos.",
-                                 pl_body, [crumbs([("Lion's Den", "/"), ("Plantel", "/plantel/")]), team_ld], "#/clube"))
+                                 pl_body, [crumbs([("Lion's Den", "/"), ("Plantel", "/plantel/")]), team_ld], "#/clube", alt="/en/squad/"))
 
 for p in SQUAD:
     s = p.get("stats") or {}
@@ -261,7 +393,104 @@ for p in SQUAD:
     write(f"plantel/{slug(p['name'])}/index.html",
           page(player_url(p), f"{p['name']} — Sporting CP {SEASON}: estatísticas e perfil | Lion's Den", desc, body,
                [crumbs([("Lion's Den", "/"), ("Plantel", "/plantel/"), (p["name"], player_url(p))]), pld], f"#/jogador/{p.get('fotmob_id')}",
-               og_img=photo(p)))
+               og_img=photo(p), alt=f"/en/squad/{slug(p['name'])}/"))
+
+# ---------- modalidades ----------
+MODS = [m for m in ((load("modalidades.json", {}) or {}).get("sports") or []) if m.get("fixtures") or m.get("results") or m.get("standings")]
+
+
+def iso_ts(x):
+    try:
+        return dt.datetime.fromisoformat(str(x).replace("Z", "+00:00")).timestamp()
+    except Exception:
+        return None
+
+
+def mod_url(m):
+    return f"/modalidades/{m['key']}/"
+
+
+for m in MODS:
+    lab = m["label"]
+    up = sorted([x for x in m.get("fixtures") or [] if (iso_ts(x.get("date")) or 0) > NOW.timestamp() - 3 * 3600], key=lambda x: x["date"])
+    res = sorted(m.get("results") or [], key=lambda x: x.get("date") or "", reverse=True)
+    stt = m.get("standings") or {}
+    body = f"<h1>Sporting CP {e(lab)} {e(SEASON)}: jogos, resultados e classificação</h1><p class=\"lead\">Calendário, resultados e classificação do {e(lab.lower())} do Sporting CP na época {e(SEASON)}.</p>"
+    if up:
+        body += "<h2>Próximos jogos</h2><table><tr><th>Data</th><th>Jogo</th><th>Competição</th><th>Local</th></tr>" + "".join(
+            f"<tr><td>{fdate(iso_ts(x['date']))}</td><td>{'Sporting CP vs ' + e(x.get('opponent')) if x.get('home_away') == 'casa' else e(x.get('opponent')) + ' vs Sporting CP'}</td><td>{e(x.get('competition'))}</td><td>{e(x.get('venue') or '')}</td></tr>" for x in up[:15]) + "</table>"
+    if res:
+        body += "<h2>Resultados</h2><table><tr><th>Data</th><th>Jogo</th><th>Competição</th></tr>" + "".join(
+            f"<tr><td>{fdate(iso_ts(x.get('date_iso') or x['date']), False)}</td><td>{e(x.get('home'))} {x.get('home_score')}–{x.get('away_score')} {e(x.get('away'))}</td><td>{e(x.get('competition'))}</td></tr>" for x in res[:20]) + "</table>"
+    if stt.get("rows"):
+        body += f"<h2>Classificação · {e(stt.get('competition') or '')}</h2><table><tr><th>#</th><th>Equipa</th><th>J</th><th>V</th><th>E</th><th>D</th><th>Pts</th></tr>" + "".join(
+            f'<tr{" style=\"color:#1df2a0;font-weight:700\"" if r.get("sporting") else ""}><td>{r.get("pos")}</td><td>{e(r.get("team"))}</td><td>{r.get("played")}</td><td>{r.get("won")}</td><td>{r.get("drawn")}</td><td>{r.get("lost")}</td><td><b>{r.get("points")}</b></td></tr>' for r in stt["rows"]) + "</table>"
+    srow = next((r for r in stt.get("rows") or [] if r.get("sporting")), None)
+    desc = f"{lab} do Sporting CP {SEASON}: próximos jogos, resultados" + (f" e classificação ({srow['pos']}.º lugar, {srow['points']} pontos)" if srow else "") + "."
+    write(mod_url(m).strip("/") + "/index.html", page(mod_url(m), f"Sporting {lab} {SEASON}: jogos, resultados e classificação | Lion's Den", desc, body,
+                                                     [crumbs([("Lion's Den", "/"), ("Modalidades", "/modalidades/"), (lab, mod_url(m))])], "#/modalidades"))
+write("modalidades/index.html", page("/modalidades/", f"Modalidades do Sporting CP {SEASON}: futsal, andebol, hóquei, basquetebol e voleibol | Lion's Den",
+                                     f"Jogos, resultados e classificações das modalidades do Sporting CP em {SEASON}: " + ", ".join(m["label"].lower() for m in MODS) + ".",
+                                     f"<h1>Modalidades do Sporting CP {e(SEASON)}</h1><p class=\"lead\">O ecletismo do Sporting: calendário, resultados e classificações de cada modalidade.</p><ul>"
+                                     + "".join(f'<li><a href="{mod_url(m)}">{e(m["label"])}</a></li>' for m in MODS) + "</ul>",
+                                     [crumbs([("Lion's Den", "/"), ("Modalidades", "/modalidades/")])], "#/modalidades"))
+
+# ---------- mercado ----------
+MER = load("mercado.json", {}) or {}
+
+
+def eur(v):
+    if v in (None, "", 0):
+        return "—"
+    v = float(v)
+    return (f"{v/1e6:.1f} M€".replace(".0 M€", " M€").replace(".", ",")) if v >= 1e6 else f"{v/1e3:.0f} mil €"
+
+
+if MER.get("ins") or MER.get("outs"):
+    sm = MER.get("summary") or {}
+    def trow(x):
+        return (f"<tr><td>{e(x.get('name'))}</td><td>{e((x.get('club') or {}).get('name'))}</td><td>{e(x.get('type') or '')}</td>"
+                f"<td>{eur(x.get('fee'))}</td><td>{fdate(iso_ts(x['date'] + 'T12:00:00+00:00'), False) if x.get('date') else ''}</td></tr>")
+    TH = "<tr><th>Jogador</th><th>Clube</th><th>Tipo</th><th>Valor</th><th>Data</th></tr>"
+    body = (f"<h1>Mercado de transferências do Sporting CP {e(MER.get('season') or SEASON)}</h1>"
+            f"<p class=\"lead\">Entradas, saídas, valores e rumores do Sporting CP. Investimento: {eur(sm.get('spent'))}; vendas: {eur(sm.get('received'))}; saldo: {eur(sm.get('balance'))}.</p>"
+            + (f"<h2>Entradas</h2><table>{TH}{''.join(trow(x) for x in MER.get('ins') or [])}</table>" if MER.get("ins") else "")
+            + (f"<h2>Saídas</h2><table>{TH}{''.join(trow(x) for x in MER.get('outs') or [])}</table>" if MER.get("outs") else ""))
+    rum = MER.get("rumors") or []
+    if rum:
+        body += "<h2>Rumores</h2><ul>" + "".join(
+            f"<li>{e(r.get('player'))} — {'saída' if r.get('direction') == 'saida' else 'entrada'}" + (f" ({e(', '.join(r.get('clubs') or []))})" if r.get("clubs") else "")
+            + (f": <a href=\"{e(r['articles'][0].get('url'))}\" rel=\"noopener nofollow\">{e(r['articles'][0].get('title'))}</a> ({e(r['articles'][0].get('source'))})" if r.get("articles") else "") + "</li>" for r in rum[:15]) + "</ul>"
+    body += "<p>Valores e datas: Transfermarkt e comunicados à CMVM. Rumores: notícias da imprensa desportiva, com a fonte indicada.</p>"
+    write("mercado/index.html", page("/mercado/", f"Mercado do Sporting {MER.get('season') or SEASON}: transferências, entradas, saídas e rumores | Lion's Den",
+                                     f"Todas as transferências do Sporting CP em {MER.get('season') or SEASON}: entradas, saídas, valores e rumores. Saldo do mercado: {eur(sm.get('balance'))}.",
+                                     body, [crumbs([("Lion's Den", "/"), ("Mercado", "/mercado/")])], "#/mercado"))
+
+# ---------- estádio ----------
+GATES = []
+try:
+    js = open(os.path.join(ROOT, "next", "app.js"), encoding="utf-8").read()
+    mm = re.search(r"const GATES=(\[\[.*?\]\]);", js, re.S)
+    if mm:
+        GATES = json.loads(mm.group(1).replace("'", '"'))
+except Exception:
+    GATES = []
+home_next = [f for f in upcoming if is_scp(f["home"])][:5]
+body = ("<h1>Estádio José Alvalade: portas, setores, acessos e próximos jogos</h1>"
+        "<p class=\"lead\">O Estádio José Alvalade (Alvalade XXI), casa do Sporting CP desde 2003, em Lisboa. Guia de portas e setores, como chegar e próximos jogos.</p>"
+        "<div class=\"facts\"><div><span>Lugares</span>52 095</div><div><span>Relvado</span>105×68 m</div><div><span>Inaugurado</span>2003</div></div>"
+        '<h2>Diagrama de setores</h2><p><img src="/assets/mapa-estadio-alvalade.svg?v=3" alt="Diagrama de setores do Estádio José Alvalade" style="width:100%;max-width:640px" loading="lazy"></p>'
+        + ("<h2>Portas e setores</h2><table><tr><th>Porta</th><th>Setores</th></tr>" + "".join(f"<tr><td>Porta {e(g)}</td><td>{e(sct)}</td></tr>" for g, sct in GATES) + "</table>" if GATES else "")
+        + "<h2>Como chegar</h2><ul><li>Metro: linhas Verde e Amarela, estação Campo Grande.</li><li>Autocarro: Terminal Rodoviário do Campo Grande (ligações urbanas, suburbanas e interurbanas).</li>"
+        "<li>Automóvel: 2.ª Circular, Eixo Norte-Sul, IC19 e CRIL, com acessos por Campo Grande ou Telheiras.</li></ul>"
+        + (f"<h2>Próximos jogos em Alvalade</h2><ul>{''.join(f'<li><a href=\"{match_url(f)}\">{e(fx_name(f))}</a> — {fdate(f[chr(100)+chr(97)+chr(116)+chr(101)])}</li>' for f in home_next)}</ul>" if home_next else "")
+        + '<p>Bilhetes: <a href="https://tickets.sporting.pt/pt" rel="noopener">tickets.sporting.pt</a>.</p>')
+stad_ld = {"@context": "https://schema.org", "@type": "StadiumOrArena", "name": "Estádio José Alvalade", "alternateName": "Alvalade XXI",
+           "address": {"@type": "PostalAddress", "addressLocality": "Lisboa", "addressCountry": "PT"}, "maximumAttendeeCapacity": 52095,
+           "sameAs": "https://pt.wikipedia.org/wiki/Est%C3%A1dio_Jos%C3%A9_Alvalade"}
+write("estadio/index.html", page("/estadio/", "Estádio José Alvalade: portas, setores, como chegar e próximos jogos | Lion's Den",
+                                 "Guia do Estádio José Alvalade (Sporting CP): diagrama de setores, que porta usar para cada setor, metro, autocarro e acessos de carro, e próximos jogos.",
+                                 body, [crumbs([("Lion's Den", "/"), ("Estádio", "/estadio/")]), stad_ld], "#/estadio"))
 
 # ---------- sobre ----------
 FAQ = [
@@ -289,6 +518,74 @@ write("sobre/index.html", page("/sobre/", "Lion's Den — app de adeptos do Spor
                                "A Lion's Den é a app de adeptos do Sporting CP: jogos ao vivo, match center, plantel, estatísticas, notícias, mercado, modalidades e Fan Zone. Gratuita.",
                                sobre_body, [crumbs([("Lion's Den", "/"), ("Sobre", "/sobre/")]), app_ld, faq_ld]))
 
+
+# ---------- English ----------
+POS_EN = {"GK": "Goalkeeper", "DF": "Defender", "MF": "Midfielder", "FW": "Forward"}
+FOOT_EN = {"right": "Right", "left": "Left", "both": "Both"}
+
+
+def fx_rows_en(lst):
+    out = []
+    for f in lst:
+        g = f.get("goals") or {}
+        fin = (f.get("status") or {}).get("short") == "finished" and g.get("home") is not None
+        t = f"{f['home']['name']} {g.get('home')}–{g.get('away')} {f['away']['name']}" if fin else fx_name(f)
+        out.append(f'<tr><td>{fdate_en(f["date"])}</td><td><a href="{match_url(f)}" hreflang="pt-PT">{e(t)}</a></td><td>{e((f.get("competition") or {}).get("name") or "")}</td><td>{e((f.get("venue") or {}).get("name") or "")}</td></tr>')
+    return "".join(out)
+
+
+TH_EN = "<tr><th>Date</th><th>Match</th><th>Competition</th><th>Stadium</th></tr>"
+body = (f"<h1>Sporting CP fixtures and results {e(SEASON)}</h1><p class=\"lead\">Full Sporting CP schedule for the {e(SEASON)} season: upcoming matches (Lisbon time) and every result. Live match centre, line-ups, stats and ratings in the Lion's Den app.</p>"
+        + (f"<h2>Next match</h2><p><b>{e(fx_name(nxt))}</b> — {e((nxt.get('competition') or {}).get('name'))}, {fdate_en(nxt['date'])}, {e((nxt.get('venue') or {}).get('name') or '')}.</p>" if nxt else "")
+        + (f"<h2>Upcoming matches</h2><table>{TH_EN}{fx_rows_en(upcoming[:20])}</table>" if upcoming else "")
+        + (f"<h2>Results</h2><table>{TH_EN}{fx_rows_en(list(reversed(done)))}</table>" if done else ""))
+write("en/fixtures/index.html", page("/en/fixtures/", f"Sporting CP fixtures & results {SEASON} | Lion's Den", f"Sporting CP {SEASON} fixtures and results: next match, kick-off times (Lisbon), competitions and stadiums. Live match centre in the Lion's Den app.",
+                                     body, [crumbs([("Lion's Den", "/en/"), ("Fixtures", "/en/fixtures/")])] + [event_ld(f) for f in upcoming[:10]], "#/jogos", lang="en", alt="/jogos/"))
+rows_en = "".join(f'<tr{" style=\"color:#1df2a0;font-weight:700\"" if (r.get("team") or {}).get("id") == SCP_ID else ""}><td>{r.get("position")}</td><td>{e((r.get("team") or {}).get("name"))}</td><td>{r.get("playedGames")}</td><td>{r.get("won")}</td><td>{r.get("draw")}</td><td>{r.get("lost")}</td><td>{r.get("goalsFor")}:{r.get("goalsAgainst")}</td><td><b>{r.get("points")}</b></td></tr>' for r in tbl)
+lead_en = f"Sporting CP are {scp_row['position']}{'st' if scp_row['position']==1 else 'nd' if scp_row['position']==2 else 'rd' if scp_row['position']==3 else 'th'} in the {comp_name} with {scp_row['points']} points from {scp_row['playedGames']} games." if scp_row else ""
+write("en/standings/index.html", page("/en/standings/", f"{comp_name} table {SEASON} — Sporting CP | Lion's Den", f"Up-to-date {comp_name} {SEASON} standings. {lead_en}",
+                                      f"<h1>{e(comp_name)} table {e(SEASON)}</h1><p class=\"lead\">{lead_en}</p><table><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Goals</th><th>Pts</th></tr>{rows_en}</table>",
+                                      [crumbs([("Lion's Den", "/en/"), ("Standings", "/en/standings/")])], "#/classificacao", lang="en", alt="/classificacao/"))
+body = f"<h1>Sporting CP squad {e(SEASON)}</h1><p class=\"lead\">Every Sporting CP player in {e(SEASON)}" + (f", managed by {e(COACH)}" if COACH else "") + ": shirt numbers, positions, nationalities and season stats.</p>"
+for k in POS_ORDER:
+    if not by_pos[k]:
+        continue
+    body += f"<h2>{POS_EN[k]}s</h2><table><tr><th>No.</th><th>Player</th><th>Nationality</th><th>Apps</th><th>Goals</th></tr>" + "".join(
+        f'<tr><td>{e(p.get("shirtNumber") or "—")}</td><td><a href="/en/squad/{slug(p["name"])}/">{e(p["name"])}</a></td><td>{e(p.get("nationality") or "")}</td><td>{(p.get("stats") or {}).get("matches", 0)}</td><td>{(p.get("stats") or {}).get("goals", 0)}</td></tr>' for p in by_pos[k]) + "</table>"
+write("en/squad/index.html", page("/en/squad/", f"Sporting CP squad {SEASON}: players, numbers & stats | Lion's Den", f"Full Sporting CP squad for {SEASON}: goalkeepers, defenders, midfielders and forwards with shirt numbers, nationalities, appearances and goals.",
+                                  body, [crumbs([("Lion's Den", "/en/"), ("Squad", "/en/squad/")]), team_ld], "#/clube", lang="en", alt="/plantel/"))
+for p in SQUAD:
+    st_ = p.get("stats") or {}
+    a_ = age(p.get("dateOfBirth"))
+    pos = POS_EN.get(p.get("position"), "")
+    facts = [("Number", p.get("shirtNumber")), ("Position", pos), ("Nationality", p.get("nationality")), ("Age", a_), ("Height", f"{p['height']/100:.2f} m" if p.get("height") else None),
+             ("Weight", f"{p['weight']} kg" if p.get("weight") else None), ("Preferred foot", FOOT_EN.get(p.get("foot"))), ("Apps", st_.get("matches")), ("Goals", st_.get("goals")),
+             ("Assists", st_.get("assists")), ("Minutes", st_.get("minutes"))]
+    fh = "".join(f"<div><span>{k}</span>{e(v)}</div>" for k, v in facts if v not in (None, ""))
+    comp_rows = "".join(f"<tr><td>{e(c)}</td><td>{v.get('matches', 0)}</td><td>{v.get('goals', 0)}</td><td>{v.get('assists', 0)}</td><td>{v.get('minutes', 0)}</td></tr>" for c, v in (st_.get("byCompetition") or {}).items())
+    desc = (f"{p['name']} — Sporting CP {pos.lower()}" + (f", no. {p['shirtNumber']}" if p.get("shirtNumber") else "") + (f", {p.get('nationality')}" if p.get("nationality") else "")
+            + (f", {a_} years old" if a_ else "") + f". {SEASON} stats: {st_.get('matches', 0)} apps, {st_.get('goals', 0)} goals, {st_.get('assists', 0)} assists.")
+    body = (f'<img class="pimg" src="{e(photo(p) or "")}" alt="{e(p["name"])}" loading="lazy"><h1>{e(p["name"])}</h1><p class="lead">{e(desc)}</p><div class="facts">{fh}</div>'
+            + (f"<h2>{e(SEASON)} by competition</h2><table><tr><th>Competition</th><th>Apps</th><th>Goals</th><th>Assists</th><th>Min.</th></tr>{comp_rows}</table>" if comp_rows else ""))
+    pld = {"@context": "https://schema.org", "@type": "Person", "name": p["name"], "jobTitle": "Footballer", "image": photo(p), "memberOf": {"@type": "SportsTeam", "name": "Sporting CP"},
+           "url": f"{BASE}/en/squad/{slug(p['name'])}/"}
+    write(f"en/squad/{slug(p['name'])}/index.html", page(f"/en/squad/{slug(p['name'])}/", f"{p['name']} — Sporting CP {SEASON} stats & profile | Lion's Den", desc, body,
+                                                        [crumbs([("Lion's Den", "/en/"), ("Squad", "/en/squad/"), (p["name"], f"/en/squad/{slug(p['name'])}/")]), pld],
+                                                        f"#/jogador/{p.get('fotmob_id')}", og_img=photo(p), lang="en", alt=player_url(p)))
+FAQ_EN = [("What is Lion's Den?", "Lion's Den is a Sporting CP fan app with live matches, match centre, line-ups, stats, squad, standings, transfers, news, other sports and a Fan Zone with predictions, Trading Cards and your own XI."),
+          ("Is Lion's Den the official Sporting CP app?", "No. It is a free, unofficial fan app, not affiliated with Sporting Clube de Portugal."),
+          ("Is it free?", "Yes, it is free: no subscriptions or payments."),
+          ("How do I install it on Android or iPhone?", "Open lionsdenscp.web.app in Chrome (Android) or Safari (iPhone) and choose \"Add to Home screen\"."),
+          ("Is it available in English?", "The app is in Portuguese (Portugal); these pages give English-speaking fans the key information about Sporting CP.")]
+body = ("<h1>Lion's Den — the Sporting CP fan app</h1><p class=\"lead\">Everything about Sporting CP in one app: live matches, squad, stats, news, transfers, other sports and the Fan Zone. Free and made by fans.</p>"
+        + (f"<h2>Next match</h2><p>{e(fx_name(nxt))} — {fdate_en(nxt['date'])} (Lisbon time), {e((nxt.get('venue') or {}).get('name') or '')}.</p>" if nxt else "")
+        + f"<p>{lead_en}</p>" + '<p><a href="/en/fixtures/">Fixtures & results</a> · <a href="/en/squad/">Squad</a> · <a href="/en/standings/">Standings</a></p>'
+        + "<h2>FAQ</h2>" + "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in FAQ_EN))
+faq_en_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ_EN]}
+app_en = dict(app_ld, description="Sporting CP fan app: live matches, match centre, squad, stats, news, transfers, other sports and Fan Zone.", inLanguage=["pt-PT", "en"])
+write("en/index.html", page("/en/", "Lion's Den — Sporting CP fan app: live matches, squad & stats", "Free Sporting CP fan app: live matches, match centre, results, squad, stats, news, transfers and Fan Zone. Android, iPhone and web.",
+                            body, [crumbs([("Lion's Den", "/en/")]), app_en, faq_en_ld], lang="en", alt="/"))
+
 # ---------- página principal: metadados, dados estruturados e resumo estático ----------
 idx_p = os.path.join(ROOT, "index.html")
 idx = open(idx_p, encoding="utf-8").read()
@@ -296,7 +593,7 @@ TITLE = "Lion's Den — App do Sporting CP: jogos ao vivo, plantel e estatístic
 DESC = ("App de adeptos do Sporting CP: jogos ao vivo, match center, resultados, plantel, estatísticas, notícias, mercado, "
         "modalidades e Fan Zone com palpites. Gratuita para Android, iPhone e web.")
 site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Lion's Den", "alternateName": "Lion's Den — Sporting CP", "url": BASE + "/", "inLanguage": "pt-PT"}
-head = (f'<!--seo-->\n<link rel="canonical" href="{BASE}/">\n<meta name="robots" content="index,follow,max-image-preview:large">\n'
+head = (f'<!--seo-->\n<link rel="preload" as="image" href="/assets/estadio2.webp" fetchpriority="high">\n<link rel="canonical" href="{BASE}/">\n<link rel="alternate" hreflang="pt-PT" href="{BASE}/"><link rel="alternate" hreflang="en" href="{BASE}/en/"><link rel="alternate" hreflang="x-default" href="{BASE}/">\n<meta name="robots" content="index,follow,max-image-preview:large">\n'
         f'<meta name="keywords" content="Sporting, Sporting CP, app Sporting, Sporting Clube de Portugal, Leões, Alvalade, jogos do Sporting, plantel do Sporting, resultados Sporting">\n'
         f'<meta property="og:type" content="website"><meta property="og:site_name" content="Lion\'s Den"><meta property="og:locale" content="pt_PT">\n'
         f'<meta property="og:title" content="{e(TITLE)}"><meta property="og:description" content="{e(DESC)}"><meta property="og:url" content="{BASE}/">\n'
@@ -317,16 +614,16 @@ summ = ["<h1>Lion's Den — a app de adeptos do Sporting CP</h1>",
         f"<p>{e(DESC)}</p>"]
 if nxt:
     t, c = fx_line(nxt)
-    summ.append(f"<h2>Próximo jogo do Sporting</h2><p>{e(t)} — {e(c)}, {fdate(nxt['date'])}, {e((nxt.get('venue') or {}).get('name') or '')}.</p>")
+    summ.append(f"<h2>Próximo jogo do Sporting</h2><p><a href=\"{match_url(nxt)}\">{e(t)}</a> — {e(c)}, {fdate(nxt['date'])}, {e((nxt.get('venue') or {}).get('name') or '')}.</p>")
 if last:
     t, c = fx_line(last)
-    summ.append(f"<h2>Último resultado</h2><p>{e(t)} ({e(c)}, {fdate(last['date'], False)}).</p>")
+    summ.append(f"<h2>Último resultado</h2><p><a href=\"{match_url(last)}\">{e(t)}</a> ({e(c)}, {fdate(last['date'], False)}).</p>")
 if scp_row:
     summ.append(f"<h2>Classificação</h2><p>{cls_lead} <a href=\"/classificacao/\">Ver tabela completa</a>.</p>")
 summ.append("<h2>Plantel</h2><p>" + ", ".join(f'<a href="{player_url(p)}">{e(p["name"])}</a>' for p in sorted(SQUAD, key=lambda p: p.get("shirtNumber") or 999)) + ".</p>")
 if NEWS:
     summ.append("<h2>Últimas notícias do Sporting</h2><ul>" + "".join(f'<li><a href="{e(n.get("url"))}" rel="noopener">{e(n.get("title"))}</a> ({e(n.get("source"))})</li>' for n in NEWS[:8]) + "</ul>")
-summ.append('<p><a href="/plantel/">Plantel</a> · <a href="/jogos/">Jogos e resultados</a> · <a href="/classificacao/">Classificação</a> · <a href="/sobre/">Sobre a app</a></p>')
+summ.append('<p><a href="/jogos/">Jogos e resultados</a> · <a href="/plantel/">Plantel</a> · <a href="/classificacao/">Classificação</a> · <a href="/mercado/">Mercado</a> · <a href="/modalidades/">Modalidades</a> · <a href="/estadio/">Estádio</a> · <a href="/sobre/">Sobre a app</a></p>')
 summ.append(f"<p><small>{e(DISCLAIMER)}</small></p>")
 static = '<div class="seo-static">' + "".join(summ) + "</div>"
 idx = re.sub(r'<main id="view"([^>]*)>[\s\S]*?</main>', lambda m: f'<main id="view"{m.group(1)}>{static}</main>', idx, count=1)
@@ -335,6 +632,9 @@ open(idx_p, "w", encoding="utf-8").write(idx)
 # ---------- sitemap, robots, llms ----------
 urls = [("/", "hourly", "1.0"), ("/sobre/", "weekly", "0.9"), ("/jogos/", "daily", "0.9"), ("/plantel/", "daily", "0.9"), ("/classificacao/", "daily", "0.8")]
 urls += [(player_url(p), "daily", "0.7") for p in SQUAD]
+urls += [("/en/", "weekly", "0.7"), ("/en/fixtures/", "daily", "0.6"), ("/en/squad/", "daily", "0.6"), ("/en/standings/", "daily", "0.5")] + [(f"/en/squad/{slug(p['name'])}/", "weekly", "0.4") for p in SQUAD]
+urls += [("/mercado/", "daily", "0.8"), ("/estadio/", "monthly", "0.7"), ("/modalidades/", "weekly", "0.7")] + [(mod_url(m), "daily", "0.6") for m in MODS]
+urls += [(match_url(f), "daily" if f in upcoming[:3] else "weekly", "0.8" if f in upcoming[:3] or f in done[-3:] else "0.6") for f in fx]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>\n" for u, c, pr in urls)
       + "</urlset>\n")
@@ -346,7 +646,9 @@ llms = [f"# Lion's Den — app de adeptos do Sporting CP", "",
         "## Páginas", f"- [Sobre a app]({BASE}/sobre/): o que é, funcionalidades e perguntas frequentes",
         f"- [Jogos e resultados]({BASE}/jogos/): calendário e resultados do Sporting CP {SEASON}",
         f"- [Plantel]({BASE}/plantel/): jogadores do Sporting CP {SEASON} com estatísticas",
-        f"- [Classificação]({BASE}/classificacao/): tabela da {comp_name}", "", "## Jogadores"]
+        f"- [Classificação]({BASE}/classificacao/): tabela da {comp_name}",
+        f"- [Mercado]({BASE}/mercado/): transferências, valores e rumores", f"- [Modalidades]({BASE}/modalidades/): futsal, andebol, hóquei em patins, basquetebol e voleibol",
+        f"- [Estádio José Alvalade]({BASE}/estadio/): portas, setores e acessos", "", "## Jogadores"]
 llms += [f"- [{p['name']}]({BASE}{player_url(p)}): {POS.get(p.get('position'), '')}, n.º {p.get('shirtNumber') or '—'}" for p in sorted(SQUAD, key=lambda p: p.get("shirtNumber") or 999)]
 if nxt:
     llms += ["", "## Próximo jogo", f"- {fx_line(nxt)[0]} — {fx_line(nxt)[1]}, {fdate(nxt['date'])} (hora de Portugal continental)"]

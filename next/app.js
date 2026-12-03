@@ -130,6 +130,8 @@ function backLink(fb){const prev=NAV.length>1?NAV[NAV.length-2]:fb;const n=prev.
   return `<a href="${fb}" class="link" onclick="return goBack('${fb}')">${fi('arrow-small-left')} ${NAV_LBL[n]||'Voltar'}</a>`}
 function originTab(){for(let i=NAV.length-1;i>=0;i--){const n=NAV[i].replace(/^#\/?/,'').split('/')[0]||'inicio';if(TOP_TABS.includes(n))return n}return null}
 let CUR='';
+/* imagens só carregam quando se aproximam do ecrã (as que já indicam loading mantêm-se) */
+const lazyImgs=s=>s.replace(/<img(?![^>]*\bloading=)/g,'<img loading="lazy" decoding="async"');
 function render(soft){
   const h=location.hash.replace(/^#\/?/,'')||'inicio';
   const [name,...args]=h.split('/');
@@ -139,7 +141,7 @@ function render(soft){
   $$('.dock a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
   const v=$('#view');
   const same=CUR===h;CUR=h;
-  const back=NAV_BACK;NAV_BACK=false;const doIt=()=>{const html=fn(...args.map(decodeURIComponent))||'';if(soft&&same&&window.Idiomorph){try{Idiomorph.morph(v,html,{morphStyle:'innerHTML'})}catch(e){v.innerHTML=html}}else v.innerHTML=html;afterRender(v);if(!same){const y=back?(NAV_SCROLL['#/'+h]||0):0;window.scrollTo({top:y,behavior:'instant'});if(back&&y)setTimeout(()=>window.scrollTo({top:y,behavior:'instant'}),80)}};
+  const back=NAV_BACK;NAV_BACK=false;const doIt=()=>{const html=lazyImgs(fn(...args.map(decodeURIComponent))||'');if(soft&&same&&window.Idiomorph){try{Idiomorph.morph(v,html,{morphStyle:'innerHTML'})}catch(e){v.innerHTML=html}}else v.innerHTML=html;afterRender(v);if(!same){const y=back?(NAV_SCROLL['#/'+h]||0):0;window.scrollTo({top:y,behavior:'instant'});if(back&&y)setTimeout(()=>window.scrollTo({top:y,behavior:'instant'}),80)}};
   if(!same&&!soft&&document.startViewTransition&&!document.body.classList.contains('calm'))document.startViewTransition(doIt);else doIt();
 }
 const AFTER=[];
@@ -305,8 +307,8 @@ function heroMatch(f,label){
    <div class="hero-meta" style="margin-top:14px">${f.venue?.name?`<span>${IC.pin}${esc(f.venue.name)}</span>`:''}${tv?`<span>${IC.tv}${esc(tv)}</span>`:''}</div>
   </a>`;
 }
-function venuePhoto(f){const n=norm(f.venue?.name||'');const map=[['alvalade','../assets/estadio1.png?v=3'],['municipal de braga','https://commons.wikimedia.org/wiki/Special:FilePath/Estadio%20Municipal%20de%20Braga.jpg'],['bollaert','https://commons.wikimedia.org/wiki/Special:FilePath/Stade%20Bollaert-Delelis.jpg'],['dragao','https://commons.wikimedia.org/wiki/Special:FilePath/Est%C3%A1dio%20do%20Drag%C3%A3o.jpg'],['da luz','https://commons.wikimedia.org/wiki/Special:FilePath/Est%C3%A1dio%20da%20Luz.jpg']];
-  const hit=map.find(([k])=>n.includes(k));return hit?hit[1]:(isHome(f)?'../assets/estadio1.png?v=3':'../assets/estadio3.png')}
+function venuePhoto(f){const n=norm(f.venue?.name||'');const map=[['alvalade','../assets/estadio1.webp?v=4'],['municipal de braga','https://commons.wikimedia.org/wiki/Special:FilePath/Estadio%20Municipal%20de%20Braga.jpg'],['bollaert','https://commons.wikimedia.org/wiki/Special:FilePath/Stade%20Bollaert-Delelis.jpg'],['dragao','https://commons.wikimedia.org/wiki/Special:FilePath/Est%C3%A1dio%20do%20Drag%C3%A3o.jpg'],['da luz','https://commons.wikimedia.org/wiki/Special:FilePath/Est%C3%A1dio%20da%20Luz.jpg']];
+  const hit=map.find(([k])=>n.includes(k));return hit?hit[1]:(isHome(f)?'../assets/estadio1.webp?v=4':'../assets/estadio3.webp')}
 function tickCountdowns(){
   $$('[data-count]').forEach(el=>{const s=Math.max(0,Number(el.dataset.count)-Date.now()/1000);const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=Math.floor(s%60);
     el.innerHTML=[[d,'dias'],[h,'horas'],[m,'min'],[x,'seg']].map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`).join('')});

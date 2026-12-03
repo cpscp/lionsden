@@ -390,7 +390,7 @@ kbd{font-family:var(--f-m);font-size:10px;color:var(--mut);border:1px solid var(
 .st-car .dots{display:flex;gap:6px}.st-car .dots i{width:6px;height:6px;border-radius:9px;background:rgba(255,255,255,.5);transition:.3s}.st-car .dots i.on{width:18px;background:var(--neon)}
 
 .nm-hero{background:radial-gradient(100% 130% at 15% 0%,#123d29 0%,#0a1710 48%,#0a100c 100%)}
-.nm-hero::before{content:"";position:absolute;inset:0;padding:0;border-radius:inherit;background:url('../assets/estadio2.png') center 18%/cover no-repeat;opacity:.13;pointer-events:none;z-index:0;-webkit-mask:linear-gradient(to bottom,#000 0%,#000 42%,transparent 78%);mask:linear-gradient(to bottom,#000 0%,#000 42%,transparent 78%)}
+.nm-hero::before{content:"";position:absolute;inset:0;padding:0;border-radius:inherit;background:url('../assets/estadio2.webp') center 18%/cover no-repeat;opacity:.13;pointer-events:none;z-index:0;-webkit-mask:linear-gradient(to bottom,#000 0%,#000 42%,transparent 78%);mask:linear-gradient(to bottom,#000 0%,#000 42%,transparent 78%)}
 .nm-hero::after{display:none}
 .nm-hero>*{position:relative;z-index:1}
 
@@ -852,7 +852,7 @@ kbd{font-family:var(--f-m);font-size:10px;color:var(--mut);border:1px solid var(
 .panel{border-width:0}
 .hero.has-bg,.nm-hero,.ppv{border:1px solid var(--line2)!important}
 /* próximo jogo: repõe a foto do estádio no fundo, no tom original */
-.nm-hero::before{content:"";position:absolute;inset:0;padding:0;border-radius:inherit;background:url('../assets/estadio2.png') center 18%/cover no-repeat;opacity:.13;pointer-events:none;z-index:0;-webkit-mask:linear-gradient(to bottom,#000 0%,#000 42%,transparent 78%);mask:linear-gradient(to bottom,#000 0%,#000 42%,transparent 78%);-webkit-mask-composite:source-over;mask-composite:add}
+.nm-hero::before{content:"";position:absolute;inset:0;padding:0;border-radius:inherit;background:url('../assets/estadio2.webp') center 18%/cover no-repeat;opacity:.13;pointer-events:none;z-index:0;-webkit-mask:linear-gradient(to bottom,#000 0%,#000 42%,transparent 78%);mask:linear-gradient(to bottom,#000 0%,#000 42%,transparent 78%);-webkit-mask-composite:source-over;mask-composite:add}
 
 /* ---- Trading Card: cartão impresso retro + foil hi-tech, com profundidade, giroscópio e verso em cartão ---- */
 .tc-wrap{perspective:1000px;display:flex;justify-content:center;padding:34px 0 4px}
