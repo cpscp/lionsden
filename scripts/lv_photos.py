@@ -12,7 +12,7 @@ OUT = os.path.join(ROOT, 'assets', 'players-lv')
 MAN = os.path.join(ROOT, 'data', 'player-lv.json')
 UA = {"User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/130 Mobile Safari/537.36"}
 PAGES = ["https://lojaverde.sporting.pt/", "https://lojaverde.sporting.pt/collections/shop-by-player-list"]
-MODEL = 'birefnet-general+fill'
+MODEL = 'birefnet-general+smartfill'
 RX = re.compile(r'cdn/shop/files/([a-z0-9-]+?)-sporting-(\d{4}-\d{2})(-festejo)?\.(jpg|jpeg|png|webp)\?v=(\d+)', re.I)
 
 
@@ -68,6 +68,13 @@ def main():
             url = d.get(kind)
             if url and (P.get(fid, {}).get(kind) != url or P.get(fid, {}).get('model') != MODEL or not os.path.exists(os.path.join(OUT, f'{fid}-{kind}.webp'))):
                 todo.append((fid, kind, url, d['season']))
+    # Se as páginas não responderem, reprocessa a partir dos URLs já conhecidos (o CDN das imagens continua acessível)
+    if not todo:
+        for fid, rec in P.items():
+            if rec.get('model') != MODEL:
+                for kind in ('base', 'festejo'):
+                    if rec.get(kind):
+                        todo.append((fid, kind, rec[kind], rec.get('season', '')))
     print('Loja Verde: fotos por processar:', len(todo))
     if check:
         with open(os.environ.get('GITHUB_OUTPUT', os.devnull), 'a') as fh:
