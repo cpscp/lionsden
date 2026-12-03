@@ -110,6 +110,21 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .facts span{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(233,255,246,.55)}ul{padding-left:20px}
 footer{font-size:12px;color:rgba(233,255,246,.55);border-top:1px solid rgba(29,242,160,.15);margin-top:30px}.pimg{width:96px;height:96px;border-radius:50%;object-fit:cover;background:#0b1f17;float:right;margin:12px 0 10px 16px}"""
 
+GA_ID = "G-6JDXD34N64"
+# Google Analytics só com consentimento (o mesmo da app: localStorage "ldn.consent")
+GA_SNIPPET = ("<script>(function(){var k='ldn.consent',c=null;try{c=JSON.parse(localStorage.getItem(k))}catch(e){}"
+              "function load(){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};"
+              "gtag('js',new Date());gtag('config','" + GA_ID + "',{allow_google_signals:false,allow_ad_personalization_signals:false});"
+              "var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=" + GA_ID + "';document.head.appendChild(s)}"
+              "window.ldnConsent=function(v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}var b=document.getElementById('cb');if(b)b.remove();if(v==='yes')load()};"
+              "if(c==='yes')load();else if(c==null)document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='cb';"
+              "d.innerHTML='<p><b>Estatísticas anónimas</b> (Google Analytics) para melhorar a Lion\\'s Den. Sem publicidade.</p><div><button onclick=\"ldnConsent(\\'no\\')\">Recusar</button><button class=\"y\" onclick=\"ldnConsent(\\'yes\\')\">Aceitar</button></div>';"
+              "document.body.appendChild(d)})})()</script>")
+CONSENT_CSS = ("#cb{position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;margin:0 auto;background:#07120d;border:1px solid rgba(29,242,160,.35);"
+               "border-radius:18px;padding:12px 14px;box-shadow:0 14px 40px rgba(0,0,0,.6);font-size:13px;z-index:9}#cb p{margin:0 0 10px}"
+               "#cb div{display:grid;grid-template-columns:1fr 1fr;gap:8px}#cb button{font:inherit;font-weight:700;padding:9px;border-radius:999px;border:1px solid rgba(29,242,160,.4);"
+               "background:transparent;color:#e9fff6;cursor:pointer}#cb .y{background:#1df2a0;color:#03120c;border:0}")
+
 NAV = [("/", "App"), ("/jogos/", "Jogos"), ("/plantel/", "Plantel"), ("/classificacao/", "Classificação"), ("/mercado/", "Mercado"), ("/modalidades/", "Modalidades"), ("/estadio/", "Estádio"), ("/sobre/", "Sobre")]
 NAV_EN = [("/", "App"), ("/en/fixtures/", "Fixtures"), ("/en/squad/", "Squad"), ("/en/standings/", "Standings"), ("/en/", "About")]
 DISCLAIMER_EN = ("Lion's Den is a free, unofficial fan app, not affiliated with Sporting Clube de Portugal. "
@@ -147,7 +162,7 @@ def page(path, title, desc, body, ld=None, app_hash="#/inicio", og_img=None, lan
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
 <meta property="og:image" content="{og_img or BASE + '/assets/og.png'}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/next/logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/next/icon-192.png"><link rel="manifest" href="/manifest.json">
-<style>{CSS}</style>{lds}</head><body>
+<style>{CSS}{CONSENT_CSS}</style>{lds}{GA_SNIPPET}</head><body>
 <header><a href="/"><img src="/next/logo.svg" alt="Lion's Den"></a><b>LION'S DEN</b><nav>{nav}</nav></header>
 <main>{body}<p><a class="cta" href="/{app_hash}">{cta}</a></p></main>
 <footer><p>{e(disc)}</p><p>{upd}</p></footer></body></html>

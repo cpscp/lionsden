@@ -1115,6 +1115,7 @@ route('definicoes',()=>`<div><div class="kick">App</div><div class="h1">Definiç
   <div class="li"><div><b>Alertas de golo</b><small>Notificação e vibração com a app aberta</small></div><button class="btn sm ${LS.get('alerts',false)?'ghost':''}" onclick="enableAlerts()">${LS.get('alerts',false)?'Ativos':'Ativar'}</button></div>
   <div class="li"><div><b>Modo calmo</b><small>Desliga o fundo animado e as transições</small></div><button class="btn sm ghost" onclick="LS.set('calm',!LS.get('calm',false));document.body.classList.toggle('calm',LS.get('calm',false));render()">${LS.get('calm',false)?'Ligado':'Desligado'}</button></div>
   <div class="li"><div><b>Dados da Fan Zone</b><small>Palpites, onze ideal e votos ficam só neste dispositivo</small></div><button class="btn sm ghost" onclick="if(confirm('Apagar palpites, onze ideal e votos deste dispositivo?')){Object.keys(localStorage).filter(k=>k.startsWith('ldn.')).forEach(k=>localStorage.removeItem(k));render()}">Apagar</button></div>
+  <div class="li"><div><b>Estatísticas de utilização</b><small>Dados anónimos de utilização (Google Analytics) para melhorar a app. Sem publicidade.</small></div><button class="btn sm ${LS.get('consent',null)==='yes'?'':'ghost'}" onclick="consentSet(LS.get('consent',null)==='yes'?'no':'yes')">${LS.get('consent',null)==='yes'?'Ligadas':'Desligadas'}</button></div>
   <div class="li"><div><b>Atalho de pesquisa</b><small>Ctrl/⌘ + K em qualquer ecrã</small></div><kbd>⌘K</kbd></div>
  </div>
  <div class="panel pad sec"><div class="kick">Fontes</div><p class="sub" style="margin:8px 0 0;line-height:1.6">FotMob (jogos, estatísticas, momentum, remates), Transfermarkt (valores e transferências), Sporting.pt, Record, A Bola, O Jogo, Federação de Patinagem, 365Scores e Flashscore (modalidades). Dados atualizados automaticamente a cada 10 minutos.</p></div>
@@ -2284,6 +2285,60 @@ async function ppStory(mid,mode){
     const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
     if(mode==='save')toast('<b>Imagem guardada</b> nas Transferências');vibrate(20)},'image/png');
 }
+/* ===== Parte 8b: estatísticas de utilização (Google Analytics 4) =====
+   Só carrega depois de o utilizador aceitar (RGPD / CNPD). Sem consentimento não é enviado nada.
+   Páginas da app → page_view com caminho virtual /a/<rota>; ações-chave → eventos. */
+const GA_ID='G-6JDXD34N64';
+let GA_ON=false;
+const gaConsent=()=>LS.get('consent',null); // 'yes' | 'no' | null
+function gaLoad(){
+  if(GA_ON||gaConsent()!=='yes')return;GA_ON=true;
+  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+  gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  gtag('js',new Date());
+  gtag('config',GA_ID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});
+  gtag('set','user_properties',{display_mode:isStandaloneGA()?'app':'browser'});
+  const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
+  gaPage();
+}
+const isStandaloneGA=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const GA_TITLES={inicio:'Início',jogos:'Jogos',jogo:'Jogo',clube:'Plantel',jogador:'Jogador',classificacao:'Classificação',noticias:'Notícias',stats:'Stats',fan:'Fan Zone',
+  mercado:'Mercado',modalidades:'Modalidades',estadio:'Estádio',tv:'TV',fontes:'Fontes',definicoes:'Definições',treinador:'Treinador'};
+let GA_LAST='';
+function gaPage(){
+  if(!GA_ON)return;const r=location.hash.replace(/^#\/?/,'')||'inicio';if(r===GA_LAST)return;GA_LAST=r;
+  const name=r.split('/')[0];let title=GA_TITLES[name]||name;
+  try{if(name==='jogo'){const f=IDX.fx.find(x=>String(x.id)===r.split('/')[1]);if(f)title=`Jogo · ${f.home.name} vs ${f.away.name}`}
+      if(name==='jogador'){const p=IDX.pByFid[r.split('/')[1]];if(p)title=`Jogador · ${p.name}`}}catch(e){}
+  gtag('event','page_view',{page_location:location.origin+'/a/'+r,page_title:title+" · Lion's Den"});
+}
+function track(ev,params){if(GA_ON)try{gtag('event',ev,params||{})}catch(e){}}
+window.addEventListener('hashchange',()=>setTimeout(gaPage,50));
+
+// ações-chave: envolve as funções existentes sem lhes mexer
+function gaWrap(name,fn){const o=window[name];if(typeof o!=='function'||o._ga)return;const w=function(...a){try{fn(...a)}catch(e){}return o.apply(this,a)};w._ga=1;window[name]=w}
+gaWrap('savePred',id=>track('prediction',{match_id:String(id)}));
+gaWrap('tcExport',(fid,mode)=>track('trading_card_export',{card:fid==='fan'?'adepto':(IDX.pByFid[String(fid)]?.name||String(fid)),mode,side:typeof TC_SIDE!=='undefined'?TC_SIDE:''}));
+gaWrap('exportXI',mode=>track('onze_export',{mode:mode||'share',format:typeof XI_FMT!=='undefined'?XI_FMT:''}));
+gaWrap('wallSave',()=>track('wallpaper_save'));
+gaWrap('fbGoogle',()=>track('login',{method:'google'}));
+gaWrap('fbEmail',mode=>track(mode==='criar'?'sign_up':'login',{method:'email'}));
+gaWrap('installApp',()=>track('install_click',{native_prompt:typeof INSTALL_EVT!=='undefined'&&!!INSTALL_EVT}));
+gaWrap('shareNews',()=>track('share',{content_type:'news'}));
+gaWrap('openPalette',()=>track('search_open'));
+window.addEventListener('appinstalled',()=>track('app_installed'));
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="http"]');if(!a||a.host===location.host)return;track('click_outbound',{link_domain:a.host,link_url:a.href.slice(0,100)})},true);
+
+// aviso de consentimento: aparece uma vez, alguns segundos depois de a app abrir
+function consentSet(v){LS.set('consent',v);$('#consentBar')?.remove();if(v==='yes')gaLoad();else{GA_ON=false;
+  // apaga os cookies do Analytics se existirem
+  document.cookie.split(';').map(c=>c.trim().split('=')[0]).filter(n=>/^_ga/.test(n)).forEach(n=>{document.cookie=`${n}=; Max-Age=0; path=/; domain=.${location.hostname}`;document.cookie=`${n}=; Max-Age=0; path=/`})}
+  if(location.hash.startsWith('#/definicoes'))render()}
+function consentBar(){if(gaConsent()||$('#consentBar'))return;const d=document.createElement('div');d.id='consentBar';d.className='consent-bar';
+  d.innerHTML=`<div><b>${fi('stats')}<span>Ajuda-nos a melhorar a app</span></b><small>Estatísticas de utilização anónimas (Google Analytics): que páginas são vistas e de onde vêm as visitas. Sem publicidade. Podes mudar nas Definições.</small></div>
+   <div class="consent-btns"><button class="btn ghost sm" onclick="consentSet('no')">Recusar</button><button class="btn sm" onclick="consentSet('yes')">Aceitar</button></div>`;
+  document.body.appendChild(d)}
+if(gaConsent()==='yes')setTimeout(gaLoad,1200);else if(!gaConsent())setTimeout(consentBar,4000);
 /* ---- arranque ---- */
 function softRender(){if(document.querySelector('.sheet-wrap.open,.palette-wrap.open')||document.activeElement?.matches('input,select,textarea'))return;document.body.classList.add('no-anim');render(true);requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove('no-anim')))}
 (async function boot(){
