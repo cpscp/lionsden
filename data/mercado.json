@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-03T01:09:41.456593+00:00",
+  "_updated_at": "2026-12-03T01:24:01.031719+00:00",
   "season": "2026/27",
   "summary": {
     "spent": 123276316,
@@ -653,7 +653,7 @@
           "title": "Mariana Machado: «Sporting e Benfica? A minha mãe até escondeu a proposta»",
           "url": "https://www.record.pt/modalidades/atletismo/detalhe/mariana-machado-sporting-e-benfica-a-minha-mae-ate-escondeu-a-proposta",
           "source": "Record",
-          "published": 1796260179
+          "published": 1796261038
         },
         {
           "title": "Mariana Machado: «Sporting e Benfica? Tentam constantemente, a minha mãe até escondeu propostas»",
@@ -662,7 +662,7 @@
           "published": 1796116200
         }
       ],
-      "updated": 1796260179
+      "updated": 1796261038
     },
     {
       "player": "Rui Silva",
@@ -704,6 +704,7 @@
       "player": "Gonçalo Inácio",
       "direction": "saida",
       "clubs": [
+        "Milan",
         "Manchester United"
       ],
       "articles": [
@@ -744,8 +745,8 @@
       "player": "Iván Fresneda",
       "direction": "saida",
       "clubs": [
-        "Arsenal",
-        "Barcelona"
+        "Barcelona",
+        "Arsenal"
       ],
       "articles": [
         {
@@ -820,18 +821,48 @@
       "updated": 1795897440
     },
     {
+      "player": "Flávio Gonçalves",
+      "direction": "saida",
+      "clubs": [
+        "Manchester United"
+      ],
+      "articles": [
+        {
+          "title": "Sporting: Imprensa inglesa aponta Flávio Gonçalves a uma transferência para o Manchester United",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQS2JEUUtTVUdSWU8xR2FIMW5BQTF1T2oxbWFsXzhub3dPNlNFbXpaZkxMOUFIVnNNNDdXMEg1TW9mSWRYVkNkazBBeG52dzFvbXFOWHE4djVENVdwa0NDMHRGZ044OUV0QUd5aXd5RGZmUklUQTVGZVFyX2JKNjFERTFlU2Q5N0RZZzVGNWhJaDBKdXlWcFo3THJjbHVXY3FFcjZBZmwxdEJ0Tzk3RC1ZZUdyZ2ZBT2E1MG9QSlBZUC1zbVZxTWY3eXFWQjdOVkFH?oc=5",
+          "source": "Bola na Rede",
+          "published": 1795733241
+        }
+      ],
+      "updated": 1795733241
+    },
+    {
+      "player": "Quenda",
+      "direction": "entrada",
+      "clubs": [],
+      "articles": [
+        {
+          "title": "Geração de 2007: os quatro talentos que o Sporting quer potenciar após venda de Quenda",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNMjBlR1diam1hTkZYeEtqRGdmeV9UTmxLR1NiaTNtUVJPMUVWUnRyLVlRYnM0eHZDZ3lUb2tud0NqaUNIN0NNNVdqTWp6d2JWZy0xT0dDZ1NWX3ZmYVVISHZobGowU3g5OE80dFVfdnJmSEdMczJRdGxYYkxqZzEwS2ljbUVvX21fMlRfX3ZvN0tVVGlGSktpeHgzSnZjQ1ZMOFl5Z3RYeVRhTDJ6eURfTXdyb3hMLVV2WWlkZ0xWaVpHVHJ3eHFSYlVyMzU4bWJw?oc=5",
+          "source": "A Bola",
+          "published": 1795420800
+        }
+      ],
+      "updated": 1795420800
+    },
+    {
       "player": "Geny Catamo",
       "direction": "saida",
       "clubs": [],
       "articles": [
         {
           "title": "Geny Catamo volta a agitar o mercado de inverno mesmo antes de arrancar",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSHcyNlZmUzNJRnVEQmZtd252TnM0UlE3ZzVJN0FfM2J2Vm56TVI2Nk5adURBdnppem1FQjZxbHFmVi1OV1htMldVSVFtczhQUGpZdGpNRlh5ZlM5Z00yWFRFMEpzMDh3RlBiU0VVNGtxOGFXeG9nSHVVd2hncXVaS3hTVzlwNUtBRmdyNHl1VnZ1V3VyZWgwZA?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOQUJueHRMX3ZfSUZ5NjY2WTdySFdJWGJiU09kUFNoaW9vZlA5SWUweUxFZElZdTRsbV9FYks3dXRzR0lYMU80alk5RlE5MjZGUnd0TXg2SHd5b2Z3bnV2ejRuVWxYRjliZ2gxLTJEV0tsOG9OV1k1YWlQLVVlU0V6S3AxRHU4d2FHQjFpSUd0MjdWRVUtYlY4VVEzM18?oc=5",
           "source": "MZNews",
-          "published": 1795161600
+          "published": 1795176563
         }
       ],
-      "updated": 1795161600
+      "updated": 1795176563
     },
     {
       "player": "Rodrigo Zalazar",
@@ -927,9 +958,9 @@
         },
         {
           "title": "Empresário de Doumbia revela interesse de clube italiano no médio do Sporting: «Entrou em contacto comigo»",
-          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOS3N6cDJmWDVFVzRqZ1FkRDVrT1dOM0RnNlRraG04dkwxUkdyMlJkeW51MkdoVkJmUTljSDgxclVSZzBGdEVKbkJVOHlLMURITHlaYkVPUlU3VFZjU09MdmFoTDV0enhzX2gtVW9KNzBtdHQ2UGptSXRheUpVODBtSGJTbFAxeHF0aTJJVGk4WXlwS1VmNkVScF9yVm1UZ01vMk1RQ09WRk5ZeS1GOTlvNmN0allxTEdqOWt1aFh2VDBLZ2xhbmJWMWRra3Q0NEt2LUdfNElNY0szNUNGbVBESldtdFM3Zw?oc=5",
-          "source": "SAPO",
-          "published": 1794556800
+          "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNRjRXbktENml2R3VOdkZoX0I0TGRZbEs3TDJCVWlWRWtkcXoxQlg1dktZVU1uQklQUXhNQTVkMGFCX2x3WHdWNndwdnFieUUzZnA5Nll2YzQxa1l0YU9FWmtrNzZGRDE5MVRPNFVnMkFqMURQWTFzQ1Jsakx6ZG84c1VRNE9PeG1hNEVPcHJsV09KZzlvenM3ZDV6NENVYTZSZ1pNN2syTTJsVkI1UlZYNkhQVS01QVNsSXZPb3UxUl9SMUY4Q1VaVEs0ZjZBTWJ6ejJzVDEtOUxpdjc5Z2xmS2dYaEVTLTFickZCOUMyLUs4aUtmaVlNRU5CYzVBWGVvRmpOQ0JOSUk1WV9G0gGHAkFVX3lxTE85a2M5SFZnOG9jVUcyVjJDTllKMWVOaUk3TVU3Y19fNDgzSThMdERTdWVGV3dwRzNrUXotTktiWXlTd3VLWnJNMDBvYkNjeVA0eUM4ZnRZRVh5YmxWbU41ZVBrWm9OTzlDeC1ic2ZfcUxuQmF5T1NnSHFGeTB4SjdqdVgxeW1PY0syNjdMdmRJVWtXSXd3NEFnWThwM3EtWjYtLVdBRjQ3NVdEQm9PY2FrcHI1WDU0WEU2Z3RkVjlMQXF0ZnI1SzdtQ01henBoM24xSjZWQXNGRFJEZm1FRnk2bXh2OUZBMmZzdHNJd0hvV1BwTWM0U1FTdmpnckgtaGtQMHExNl9V?oc=5",
+          "source": "Record",
+          "published": 1794596672
         },
         {
           "title": "Empresário de Doumbia revela interesse de clube italiano no médio do Sporting",
