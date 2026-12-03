@@ -667,6 +667,7 @@ function tcEA(p){const L=D['ea-ratings']?.players||[];const n=norm(p.name),pt=n.
 function tcHonours(p){const H=D.manual?.season_honours;if(!H)return null;const n=norm(p.name);const x=(H.players||[]).find(z=>String(z.fotmob_id||'')===String(p.fotmob_id)||norm(z.name)===n);return x?{season:H.season,list:x.honours||[]}:null}
 function tcTrophies(p){return (p.sportingTrophies||[]).reduce((t,x)=>t+(x.seasons||[]).length,0)}
 function tcData(p){
+  if(p.fan)return p.fan;
   const a=ana(p),g=posGroup(p.position),gk=g==='GR',defs=gk?TC_ATTR_GK:TC_ATTR_OUT;
   const pool=IDX.squad.filter(q=>(posGroup(q.position)==='GR')===gk).map(q=>ana(q)).filter(x=>x&&x.minutes>=270);
   const attrs=defs.map(([k,l,fs])=>{
@@ -693,6 +694,13 @@ function tcCut(p){const L=D['player-lv']?.players?.[String(p.fotmob_id)];const v
   if(L?.festejo)return {src:`../assets/players-lv/${p.fotmob_id}-festejo.webp${v}`,full:1};
   if(L?.base)return {src:`../assets/players-lv/${p.fotmob_id}-base.webp${v}`,full:1};
   return {src:photoHD(p.fotmob_id),full:0}}
+/* badges de conquistas (Legend) e prémios (Holo), por baixo do overall */
+const TC_TRO_AB={'Liga Portugal':['LIGA','Campeonato Nacional'],'Taça de Portugal':['TAÇA','Taça de Portugal'],'League Cup':['TL','Taça da Liga'],'Super Cup':['SUP','Supertaça'],'Supertaça':['SUP','Supertaça'],'Taça da Liga':['TL','Taça da Liga']};
+function tcHonAb(h){return /marcador/i.test(h)?'BOTA':/onze do ano|equipa do ano/i.test(h)?'XI':/jovem|revela/i.test(h)?'JOV':/jogador|mvp/i.test(h)?'MVP':/guarda-redes/i.test(h)?'GR':'TOP'}
+function tcBadges(p,d){if(d.badges)return d.badges;const out=[];
+  if(d.hon)d.hon.list.forEach(h=>out.push({t:tcHonAb(h),ti:h,k:'h'}));
+  if(d.legend)(p.sportingTrophies||[]).map(t=>{const a=TC_TRO_AB[t.name]||[String(t.name).slice(0,4).toUpperCase(),t.name],n=(t.seasons||[]).length;return {t:a[0],n,ti:`${a[1]} ×${n}`,k:'g'}}).sort((a,b)=>b.n-a.n).forEach(b=>out.push(b));
+  return out.slice(0,5)}
 const TC_TIER=d=>d.legend?'LEGEND':d.holo?'HOLO':'BASE';
 const TC_POS={GR:'GR',DEF:'DEF',MED:'MED',AV:'AV'};
 function tcCardHTML(p){const d=tcData(p),pos=TC_POS[d.g]||d.g;
@@ -703,8 +711,9 @@ function tcCardHTML(p){const d=tcData(p),pos=TC_POS[d.g]||d.g;
     <div class="tc-stock"></div>
     <div class="tc-win"><div class="tc-hoops"></div><div class="tc-burst"></div><div class="tc-dots"></div><div class="tc-hud"><i></i><i></i><i></i><i></i></div>
      <div class="tc-code">SCP·26/27·${esc(String(p.shirtNumber??'00').padStart(2,'0'))}</div></div>
-    <img class="tc-player ${d.cut.full?'full':'bust'}" src="${esc(d.cut.src)}" alt="" onerror="this.onerror=null;this.className='tc-player bust';this.src='${esc(d.hd)}'">
+    <img class="tc-player ${d.cut.fan?'fanph':d.cut.logo?'fanlogo':d.cut.full?'full':'bust'}" src="${esc(d.cut.src)}" alt="" onerror="this.onerror=null;this.className='tc-player bust';this.src='${esc(d.hd)}'">
     <div class="tc-chip-ovr"><b>${d.ovr??'—'}</b><span>${pos}</span><small>OVR</small></div>
+    ${(d.legend||d.holo)&&tcBadges(p,d).length?`<div class="tc-badges">${tcBadges(p,d).map(b=>`<span class="tc-badge ${b.k==='g'?'g':'h'}" title="${esc(b.ti)}">${esc(b.t)}${b.n>1?`<sup>${b.n}</sup>`:''}</span>`).join('')}</div>`:''}
     <img class="tc-crest" src="../assets/crests/${SPORTING_ID}-w.png" onerror="this.onerror=null;this.src='../assets/crests/${SPORTING_ID}.png'" alt="">
     <div class="tc-plate"><div class="tc-plate-in">${first?`<small>${esc(first)}</small>`:''}<b>${esc(last)}</b></div><em>${esc(p.shirtNumber??'')}</em></div>
     <div class="tc-mini">${top3.map(x=>`<span><b>${x.v}</b>${x.k}</span>`).join('')}</div>
@@ -713,9 +722,9 @@ function tcCardHTML(p){const d=tcData(p),pos=TC_POS[d.g]||d.g;
    </div>
    <div class="tc-face tc-back">
     <div class="tc-cream">
-     <div class="tc-bh"><div><small>Nº ${esc(p.shirtNumber??'—')} · ${pos} · ${esc(natPT(p.nationality)||'')}</small><b>${esc(p.name)}</b></div><div class="tc-bovr"><b>${d.ovr??'—'}</b><span>OVR</span></div></div>
-     <table class="tc-tbl"><tr><th>Época</th><th>Clube</th><th>J</th><th>G</th><th>A</th></tr><tr><td>26/27</td><td>Sporting</td><td>${p.stats?.matches??'—'}</td><td>${p.stats?.goals??'—'}</td><td>${p.stats?.assists??'—'}</td></tr>
-      ${(p.careerStats||[]).filter(r=>r.season!=='2026/27').slice(0,3).map(r=>`<tr><td>${esc(String(r.season).replace(/^20/,'').replace('/20','/'))}</td><td>${esc(String(r.club).replace(/\s*\(.*\)|\s*\[.*\]/g,''))}</td><td>${r.matches??'—'}</td><td>${r.goals??'—'}</td><td>${r.assists??'—'}</td></tr>`).join('')}</table>
+     <div class="tc-bh"><div><small>Nº ${esc(p.shirtNumber||'—')} · ${pos} · ${esc(p.fan?'Adepto':natPT(p.nationality)||'')}</small><b>${esc(p.name)}</b></div><div class="tc-bovr"><b>${d.ovr??'—'}</b><span>OVR</span></div></div>
+     ${d.rows?`<table class="tc-tbl"><tr><th>Adepto</th><th style="text-align:right">26/27</th></tr>${d.rows.map(r=>`<tr><td>${esc(r[0])}</td><td style="text-align:right">${esc(String(r[1]))}</td></tr>`).join('')}</table>`:`<table class="tc-tbl"><tr><th>Época</th><th>Clube</th><th>J</th><th>G</th><th>A</th></tr><tr><td>26/27</td><td>Sporting</td><td>${p.stats?.matches??'—'}</td><td>${p.stats?.goals??'—'}</td><td>${p.stats?.assists??'—'}</td></tr>
+      ${(p.careerStats||[]).filter(r=>r.season!=='2026/27').slice(0,3).map(r=>`<tr><td>${esc(String(r.season).replace(/^20/,'').replace('/20','/'))}</td><td>${esc(String(r.club).replace(/\s*\(.*\)|\s*\[.*\]/g,''))}</td><td>${r.matches??'—'}</td><td>${r.goals??'—'}</td><td>${r.assists??'—'}</td></tr>`).join('')}</table>`}
      <div class="tc-bars">${d.attrs.map(x=>`<div><span>${x.k}</span><i>${Array.from({length:10},(_,j)=>`<u class="${(x.v??0)>=40+j*5.5?'on':''}"></u>`).join('')}</i><b>${x.v??'—'}</b></div>`).join('')}</div>
      <div class="tc-traits">${d.legend?`<span class="g">${fi('crown')} ${d.tro} troféus pelo Sporting</span>`:''}${d.hon?d.hon.list.map(h=>`<span class="h">${fi('trophy')} ${esc(h)}</span>`).join(''):''}${d.traits.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
      <div class="tc-foot"><span>LION'S DEN · TRADING CARD 26/27</span><span>${TC_TIER(d)}</span></div>
@@ -768,7 +777,11 @@ async function tcDrawFront(x,p,cx,cy,cw){const d=tcData(p),gold=d.legend,holo=d.
   // jogador
   const im=await tcLoadImg([d.cut.src,d.hd]);
   const plateY=cy+ch-b-ch*.2;
-  if(im){const full=d.cut.full&&im.width<im.height;const ph=full?wh*.8:ww*.95*im.height/im.width,pw=ph*im.width/im.height,px=cx+(cw-pw)/2,py=plateY+ch*.06-ph;
+  if(im&&d.cut.fan){// foto do adepto: preenche a janela e desvanece para o fundo
+    const fh=plateY+ch*.04-wy,sc=Math.max(ww/im.width,fh/im.height),dw=im.width*sc,dh=im.height*sc;x.save();rr(wx,wy,ww,fh,14);x.clip();x.drawImage(im,wx+(ww-dw)/2,wy+(fh-dh)*.2,dw,dh);
+    const fg=x.createLinearGradient(0,wy+fh*.62,0,wy+fh);fg.addColorStop(0,'rgba(3,38,26,0)');fg.addColorStop(1,gold?'#0f0b03':'#03261a');x.fillStyle=fg;x.fillRect(wx,wy,ww,fh);x.restore()}
+  else if(im&&d.cut.logo){const s2=ww*.46;x.save();x.shadowColor='rgba(29,242,160,.45)';x.shadowBlur=50;x.drawImage(im,cx+(cw-s2)/2,plateY-s2-ch*.08,s2,s2);x.restore()}
+  else if(im){const full=d.cut.full&&im.width<im.height;const ph=full?wh*.8:ww*.95*im.height/im.width,pw=ph*im.width/im.height,px=cx+(cw-pw)/2,py=plateY+ch*.06-ph;
     x.save();rr(cx,cy-60,cw,ch+60-b*.6,R);x.clip();x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=40;x.shadowOffsetY=16;x.drawImage(im,px,py,pw,ph);x.restore()}
   // placa do nome
   const ny=cy+ch-b-ch*.2;x.save();x.beginPath();x.moveTo(cx+b-6,ny+30);x.lineTo(cx+cw-b+6,ny);x.lineTo(cx+cw-b+6,ny+ch*.13);x.lineTo(cx+b-6,ny+ch*.13+16);x.closePath();
@@ -781,6 +794,13 @@ async function tcDrawFront(x,p,cx,cy,cw){const d=tcData(p),gold=d.legend,holo=d.
   // OVR
   rr(wx+24,wy+24,150,180,22);x.fillStyle='rgba(3,12,8,.78)';x.fill();x.lineWidth=3;x.strokeStyle=gold?'#e9c46a':'#1df2a0';x.stroke();
   x.fillStyle='#fff';x.textAlign='center';x.font='900 96px Inter';x.fillText(String(d.ovr??'—'),wx+99,wy+124);x.font='900 34px Inter';x.fillStyle=gold?'#e9c46a':'#1df2a0';x.fillText(pos,wx+99,wy+166);x.font='700 18px Inter';x.fillStyle='rgba(255,255,255,.6)';x.fillText('OVR',wx+99,wy+192);
+  if(gold||holo||d.holo){let by=wy+262;for(const bd of tcBadges(p,d)){const bx=wx+99,r=36;
+      x.save();x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=14;x.shadowOffsetY=5;x.beginPath();x.arc(bx,by,r+7,0,7);x.fillStyle='rgba(3,12,8,.85)';x.fill();x.restore();
+      x.beginPath();x.arc(bx,by,r+4,0,7);x.lineWidth=4;x.strokeStyle=gold?'#e9c46a':'#7df3ff';x.stroke();
+      let bg=x.createRadialGradient(bx-r*.3,by-r*.35,2,bx,by,r);if(bd.k==='g'){bg.addColorStop(0,'#fff6d6');bg.addColorStop(.5,'#e9c46a');bg.addColorStop(1,'#9c7a2c')}else{bg.addColorStop(0,'#ffffff');bg.addColorStop(.45,'#bff4ff');bg.addColorStop(.75,'#d8b4ff');bg.addColorStop(1,'#ffb3dc')}
+      x.beginPath();x.arc(bx,by,r,0,7);x.fillStyle=bg;x.fill();x.fillStyle='#07130d';x.textAlign='center';x.font=`900 ${bd.t.length>3?20:24}px Inter`;x.fillText(bd.t,bx,by+8);
+      if(bd.n>1){x.beginPath();x.arc(bx+r*.82,by-r*.72,17,0,7);x.fillStyle='#03100a';x.fill();x.lineWidth=2.5;x.strokeStyle=gold?'#e9c46a':'#7df3ff';x.stroke();x.fillStyle=gold?'#e9c46a':'#7df3ff';x.font='900 18px Inter';x.fillText(String(bd.n),bx+r*.82,by-r*.72+6)}
+      by+=96}}
   const crest=await tcLoadImg([`../assets/crests/${SPORTING_ID}-w.png`,`../assets/crests/${SPORTING_ID}.png`]);if(crest)x.drawImage(crest,wx+ww-130,wy+28,100,100);
   // raridade + atributos
   const tier=TC_TIER(d);x.font='900 24px Inter';const tw=x.measureText(tier).width+64;rr(wx+24,wy+wh-60,tw,42,21);x.fillStyle=gold?'#e9c46a':holo?'#c792ff':'#dfe6e2';x.fill();x.fillStyle='#07130d';x.textAlign='left';x.fillText(tier,wx+54,wy+wh-31);
@@ -799,16 +819,19 @@ async function tcDrawBack(x,p,cx,cy,cw){const d=tcData(p),pos=TC_POS[d.g]||d.g;
   x.save();x.shadowColor='rgba(0,0,0,.65)';x.shadowBlur=70;x.shadowOffsetY=30;rr(0,0,W2,H2,R);x.fillStyle=cream;x.fill();x.restore();
   rr(22,22,W2-44,H2-44,14);x.lineWidth=5;x.strokeStyle=ink;x.stroke();
   rr(46,46,W2-92,140,10);x.fillStyle=ink;x.fill();
-  x.fillStyle=cream;x.textAlign='left';x.font='800 24px Inter';x.globalAlpha=.85;x.fillText(`Nº ${p.shirtNumber??'—'} · ${pos} · ${natPT(p.nationality)||''}`.toUpperCase(),76,96);x.globalAlpha=1;
+  x.fillStyle=cream;x.textAlign='left';x.font='800 24px Inter';x.globalAlpha=.85;x.fillText(`Nº ${p.shirtNumber||'—'} · ${pos} · ${p.fan?'Adepto':natPT(p.nationality)||''}`.toUpperCase(),76,96);x.globalAlpha=1;
   x.font='900 46px Inter';x.fillText(String(p.name).toUpperCase(),76,152,W2-300);
   rr(W2-190,66,118,100,12);x.fillStyle=cream;x.fill();x.fillStyle=ink;x.textAlign='center';x.font='900 58px Inter';x.fillText(String(d.ovr??'—'),W2-131,128);x.font='800 18px Inter';x.fillText('OVR',W2-131,154);
   // tabela
-  let y=240;const cols=[76,210,520,600,680];x.font='800 20px Inter';x.textAlign='left';['ÉPOCA','CLUBE'].forEach((t,i)=>x.fillText(t,cols[i],y));x.textAlign='right';['J','G','A'].forEach((t,i)=>x.fillText(t,cols[i+2]+40,y));
+  let y=240;const cols=[76,210,520,600,680];
+  if(d.rows){x.font='800 20px Inter';x.textAlign='left';x.fillStyle=ink;x.fillText('ADEPTO',76,y);x.textAlign='right';x.fillText('26/27',W2-76,y);x.fillRect(66,y+12,W2-132,3);y+=50;x.font='600 24px ui-monospace,Menlo,monospace';
+    d.rows.forEach(r=>{x.textAlign='left';x.fillText(String(r[0]).toUpperCase(),76,y);x.textAlign='right';x.fillText(String(r[1]),W2-76,y);x.setLineDash([6,6]);x.strokeStyle='rgba(11,74,49,.35)';x.lineWidth=1.5;x.beginPath();x.moveTo(66,y+14);x.lineTo(W2-66,y+14);x.stroke();x.setLineDash([]);y+=46});
+  }else{x.font='800 20px Inter';x.textAlign='left';['ÉPOCA','CLUBE'].forEach((t,i)=>x.fillText(t,cols[i],y));x.textAlign='right';['J','G','A'].forEach((t,i)=>x.fillText(t,cols[i+2]+40,y));
   x.fillRect(66,y+12,W2-132,3);y+=50;
   const rows=[['26/27','Sporting',p.stats?.matches,p.stats?.goals,p.stats?.assists],...(p.careerStats||[]).filter(r=>r.season!=='2026/27').slice(0,4).map(r=>[String(r.season).replace(/^20/,'').replace('/20','/'),String(r.club).replace(/\s*\(.*\)|\s*\[.*\]/g,''),r.matches,r.goals,r.assists])];
   x.font='600 24px ui-monospace,Menlo,monospace';
   rows.forEach(r=>{x.textAlign='left';x.fillText(r[0],cols[0],y);x.fillText(String(r[1]).slice(0,18),cols[1],y);x.textAlign='right';[2,3,4].forEach(i=>x.fillText(String(r[i]??'—'),cols[i]+40,y));
-    x.setLineDash([6,6]);x.strokeStyle='rgba(11,74,49,.35)';x.lineWidth=1.5;x.beginPath();x.moveTo(66,y+14);x.lineTo(W2-66,y+14);x.stroke();x.setLineDash([]);y+=46});
+    x.setLineDash([6,6]);x.strokeStyle='rgba(11,74,49,.35)';x.lineWidth=1.5;x.beginPath();x.moveTo(66,y+14);x.lineTo(W2-66,y+14);x.stroke();x.setLineDash([]);y+=46});}
   // atributos em blocos
   y+=20;d.attrs.forEach(a=>{x.textAlign='left';x.font='800 24px Inter';x.fillStyle=ink;x.fillText(a.k,76,y+18);
     for(let j=0;j<10;j++){x.fillStyle=(a.v??0)>=40+j*5.5?ink:'rgba(11,74,49,.14)';x.fillRect(170+j*48,y,42,20)}
@@ -878,7 +901,7 @@ async function tcCanvas(p,side='front'){
   return cv;
 }
 let TC_SIDE='front';
-async function tcExport(fid,mode){const p=IDX.pByFid[String(fid)];if(!p)return;toast('<b>A preparar a imagem…</b>','',1200);
+async function tcExport(fid,mode){const p=fid==='fan'?fanCardP():IDX.pByFid[String(fid)];if(!p)return;toast('<b>A preparar a imagem…</b>','',1200);
   const cv=await tcCanvas(p,TC_SIDE);cv.toBlob(async b=>{const fn=`trading-card-${shortName(p.name)}-${TC_SIDE}.png`.toLowerCase().replace(/[^a-z0-9.\-]+/g,'-');const file=new File([b],fn,{type:'image/png'});
     const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
     if(mode==='share'||iOS){if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Trading Card · '+p.name});return}catch(e){if(e&&e.name==='AbortError')return}}
@@ -1054,11 +1077,50 @@ function predPoints(f,pr){
 function savePred(id){const h=+$('#pH').textContent,a=+$('#pA').textContent,sc=$('#pS')?.value||'';LS.set('pred.'+id,{h,a,scorer:sc,at:Date.now()});vibrate(30);toast('<span style="font-size:22px;color:var(--neon)">'+fi('check')+'</span><div><b>Palpite guardado</b><div class="sub">Boa sorte, leão!</div></div>');render()}
 function stepPred(el,d){const b=$(el);b.textContent=Math.max(0,Math.min(15,+b.textContent+d))}
 let FAN_TAB='palpite';
-route('fan',()=>{
-  const nx=nextMatch();
-  const hist=IDX.fx.filter(f=>LS.get('pred.'+f.id,null)&&finished(f));
+function fanStats(){const hist=IDX.fx.filter(f=>LS.get('pred.'+f.id,null)&&finished(f));
   const total=hist.reduce((s,f)=>s+(predPoints(f,LS.get('pred.'+f.id))||0),0),exact=hist.filter(f=>predPoints(f,LS.get('pred.'+f.id))>=3).length;
   const lvl=total>=40?['Lenda de Alvalade','b-gold','crown','var(--gold)']:total>=20?['Rugido Verde','b-neon','paw-claws','var(--neon)']:total>=8?['Leão de Bancada','b-blue','paw','#61c9ff']:['Leão Novato','b-mut','lion','var(--neon)'];
+  return {hist,total,exact,lvl}}
+/* ---- A tua Trading Card (adepto) ---- */
+const FC_LAB={out:[['VEL','Velocidade'],['REM','Remate'],['PAS','Passe'],['DRI','Drible'],['DEF','Defesa'],['FÍS','Físico']],gk:[['MER','Mergulho'],['MÃO','Mãos'],['PON','Pontapé'],['REF','Reflexos'],['VEL','Velocidade'],['POS','Posicionamento']]};
+const FC_UNLOCK={holo:20,legend:40};
+function fcGet(){return {name:'',num:'',pos:'MED',attrs:[72,72,72,72,72,72],since:'',tier:'base',photo:null,...LS.get('fancard',{})}}
+function fcSet(k,v,re=true){const c=fcGet();c[k]=v;try{localStorage.setItem('ldn.fancard',JSON.stringify(c))}catch(e){if(k==='photo'){toast('<b>Foto demasiado grande</b><div class="sub">Experimenta outra imagem.</div>');return}}if(re)render()}
+function fanCardP(){const c=fcGet(),st=fanStats(),gk=c.pos==='GR',lab=gk?FC_LAB.gk:FC_LAB.out;
+  const attrs=lab.map(([k,l],i)=>({k,l,v:Math.max(40,Math.min(99,+c.attrs[i]||70))}));
+  const ovr=Math.round(attrs.reduce((s,a)=>s+a.v,0)/attrs.length);
+  const tier=c.tier==='legend'&&st.total>=FC_UNLOCK.legend?'legend':c.tier==='holo'&&st.total>=FC_UNLOCK.holo?'holo':'base';
+  const lvAb={'Leão Novato':'NOV','Leão de Bancada':'BAN','Rugido Verde':'RUG','Lenda de Alvalade':'LEN'};
+  const badges=[{t:lvAb[st.lvl[0]]||'LV',ti:st.lvl[0],k:tier==='legend'?'g':'h'},...(st.exact?[{t:'EXA',n:st.exact,ti:`${st.exact} palpites exatos`,k:tier==='legend'?'g':'h'}]:[]),...(c.since?[{t:String(c.since).slice(-2),ti:'Sócio desde '+c.since,k:tier==='legend'?'g':'h'}]:[])];
+  const logo=NB+'logo.svg',name=(c.name||'').trim()||'O Teu Nome';
+  const d={g:c.pos,ovr,attrs,legend:tier==='legend',holo:tier==='holo',hon:null,tro:0,traits:[st.lvl[0]],badges,
+    cut:c.photo?{src:c.photo,fan:1}:{src:logo,full:0,logo:1},hd:logo,
+    rows:[['Nível',st.lvl[0]],['Pontos Fan Zone',st.total],['Palpites',st.hist.length],['Palpites exatos',st.exact],['Sócio desde',c.since||'—']]};
+  return {fotmob_id:'fan',name,shirtNumber:c.num===''?'':c.num,position:c.pos,fan:d}}
+function fcPhoto(inp){const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+    const M=640,sc=Math.min(1,M/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);
+    cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);fcSet('photo',cv.toDataURL('image/jpeg',.82))};im.src=r.result};r.readAsDataURL(f)}
+function fcAttr(i,v,re){const c=fcGet();c.attrs[i]=+v;LS.set('fancard',c);const o=document.getElementById('fcv'+i);if(o)o.textContent=v;if(re)render()}
+function fanCardUI(){const c=fcGet(),st=fanStats(),p=fanCardP(),gk=c.pos==='GR',lab=gk?FC_LAB.gk:FC_LAB.out;
+  const tiers=[['base','Base',0],['holo','Holo',FC_UNLOCK.holo],['legend','Legend',FC_UNLOCK.legend]];
+  return `${tcCardHTML(p)}
+  <div class="tc-actions"><div class="seg tc-side">${[['front','Frente'],['back','Verso'],['both','Ambas']].map(([k,l])=>`<button class="${TC_SIDE===k?'on':''}" onclick="TC_SIDE='${k}';this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">${l}</button>`).join('')}</div>
+  <div class="grid2" style="margin-top:10px"><button class="btn" onclick="tcExport('fan','share')">${fi('arrow-up-right-from-square')} Partilhar</button><button class="btn ghost" onclick="tcExport('fan','save')">${fi('camera')} Guardar imagem</button></div></div>
+  <div class="panel pad sec fc-form" style="margin-top:14px">
+   <div class="kick">Cria a tua carta</div>
+   <div><label>Nome na carta</label><input class="inp" maxlength="24" value="${esc(c.name)}" placeholder="Ex.: Carlos Pereira" onchange="fcSet('name',this.value)"></div>
+   <div class="grid2"><div><label>Número</label><input class="inp" type="number" min="0" max="99" inputmode="numeric" value="${esc(String(c.num))}" placeholder="Ex.: 7" onchange="fcSet('num',this.value===''?'':String(Math.max(0,Math.min(99,Math.round(+this.value)))))"></div>
+    <div><label>Sócio desde</label><input class="inp" type="number" min="1906" max="${new Date().getFullYear()}" inputmode="numeric" value="${esc(String(c.since||''))}" placeholder="Opcional" onchange="fcSet('since',this.value&&+this.value>=1906&&+this.value<=${new Date().getFullYear()}?String(Math.round(+this.value)):'')"></div></div>
+   <div><label>Posição</label><div class="chips">${['GR','DEF','MED','AV'].map(g=>`<button class="chip ${c.pos===g?'on':''}" onclick="fcSet('pos','${g}')">${g}</button>`).join('')}</div></div>
+   <div><label>Foto</label><div class="grid2"><label class="btn ghost" style="margin:0;text-transform:none;letter-spacing:0;font-size:13px;color:inherit;cursor:pointer">${fi('camera')} ${c.photo?'Trocar foto':'Escolher foto'}<input type="file" accept="image/*" hidden onchange="fcPhoto(this)"></label>${c.photo?`<button class="btn ghost" onclick="fcSet('photo',null)">Remover foto</button>`:'<div></div>'}</div></div>
+   <div><label>Atributos · Overall ${p.fan.ovr}</label><div style="display:grid;gap:8px">${lab.map(([k,l],i)=>`<div class="fc-attr"><span title="${l}">${k}</span><input type="range" min="40" max="99" value="${p.fan.attrs[i].v}" oninput="fcAttr(${i},this.value)" onchange="fcAttr(${i},this.value,1)"><b id="fcv${i}">${p.fan.attrs[i].v}</b></div>`).join('')}</div></div>
+   <div><label>Raridade</label><div class="chips">${tiers.map(([k,l,n])=>{const ok=st.total>=n;return `<button class="chip ${c.tier===k&&ok?'on':''} ${ok?'':'lock'}" ${ok?`onclick="fcSet('tier','${k}')"`:`onclick="toast('<b>${l} bloqueada</b><div class=\'sub\'>Desbloqueia com ${n} pontos nos palpites (tens ${st.total}).</div>')"`}>${l}${ok?'':` · ${n} pts`}</button>`}).join('')}</div>
+    <div class="mut" style="font-size:11.5px;margin-top:8px;line-height:1.5">Holo desbloqueia com ${FC_UNLOCK.holo} pontos e Legend com ${FC_UNLOCK.legend} pontos nos palpites. As cartas Holo e Legend mostram os teus badges: nível de adepto, palpites exatos e ano de sócio.</div></div>
+   <div class="mut" style="font-size:11px">A carta e a foto ficam guardadas só neste dispositivo.</div>
+  </div>`}
+route('fan',()=>{
+  const nx=nextMatch();
+  const {hist,total,exact,lvl}=fanStats();
   let body='';
   if(FAN_TAB==='palpite'){
     if(!nx)body='<div class="panel empty">Sem próximo jogo agendado.</div>';
@@ -1081,6 +1143,7 @@ route('fan',()=>{
      <div class="mut" style="font-size:11px;margin-top:10px;text-align:center">Toca numa posição para escolher o jogador. Fica guardado neste dispositivo.</div>`;
   }
   if(FAN_TAB==='wall'){body=wallUI()}
+  if(FAN_TAB==='carta'){body=fanCardUI()}
   if(FAN_TAB==='ranking'){body=rankingUI()}
   if(FAN_TAB==='passaporte'){body=passportUI()}
   if(FAN_TAB==='voto'){
@@ -1096,7 +1159,7 @@ route('fan',()=>{
   return `<div><div class="kick">Comunidade</div><div class="h1">Fan Zone</div></div>
   <div class="panel pad sec" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(120deg,rgba(29,242,160,.16),rgba(97,201,255,.06))"><div><span class="badge ${lvl[1]}">${fi(lvl[2],"margin-right:5px")}${lvl[0]}</span><div class="num" style="font-size:32px;font-weight:700;margin-top:6px">${total} <span class="mut" style="font-size:14px">pontos</span></div><div class="sub">${hist.length} palpites · ${exact} exatos</div></div><div style="font-size:46px;color:${lvl[3]};filter:drop-shadow(0 0 20px rgba(29,242,160,.5))">${fi(lvl[2])}</div></div>
   ${accountCard()}
-  <div class="tabs">${[['palpite','Palpite'],['ranking','Classificação'],['passaporte','Passaporte'],['onze','Onze ideal'],['voto','Homem do jogo'],['wall','Wallpaper']].map(([k,l])=>`<button class="${FAN_TAB===k?'on':''}" onclick="FAN_TAB='${k}';render()">${l}</button>`).join('')}</div>${body}
+  <div class="tabs">${[['palpite','Palpite'],['ranking','Classificação'],['passaporte','Passaporte'],['onze','Onze ideal'],['carta','A tua carta'],['voto','Homem do jogo'],['wall','Wallpaper']].map(([k,l])=>`<button class="${FAN_TAB===k?'on':''}" onclick="FAN_TAB='${k}';render()">${l}</button>`).join('')}</div>${body}
 `;
 });
 function pickXI(i){

@@ -968,3 +968,18 @@ body.no-anim *,body.no-anim *::before,body.no-anim *::after{animation:none!impor
 
 /* painel por baixo da carta: sem desfoque de fundo (no Android desenhava-o retangular por baixo dos cantos) */
 .tc-info{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#0b1913;margin-bottom:8px}
+/* Trading Card — badges de conquistas/prémios por baixo do overall */
+.tc-badges{position:absolute;z-index:3;left:9%;width:21%;top:calc(8% + 74px);display:flex;flex-direction:column;align-items:center;gap:7px;transform:translateZ(78px);pointer-events:none}
+.tc-badge{position:relative;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:8.5px;font-weight:900;letter-spacing:.02em;color:#07130d;box-shadow:0 0 0 2px rgba(3,12,8,.85),0 0 0 3.5px var(--acc),0 4px 10px rgba(0,0,0,.5)}
+.tc-badge.g{background:radial-gradient(circle at 35% 30%,#fff6d6,#e9c46a 50%,#9c7a2c)}
+.tc-badge.h{background:radial-gradient(circle at 35% 30%,#fff,#bff4ff 40%,#d8b4ff 70%,#ffb3dc);background-size:160% 160%;background-position:calc(50% + var(--px)*30%) calc(50% + var(--py)*30%)}
+.tc-badge sup{position:absolute;right:-6px;top:-5px;min-width:15px;height:15px;padding:0 3px;border-radius:8px;background:#03100a;border:1.5px solid var(--acc);color:var(--acc);font-size:8.5px;line-height:12px;text-align:center;font-weight:900}
+/* carta do adepto: foto própria dentro da janela */
+.tc-player.fanph{left:5%;top:5%;bottom:auto;width:90%;height:72%;translate:none;object-fit:cover;object-position:50% 22%;border-radius:10px 10px 0 0;filter:none;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent);transform:translateZ(30px)}
+.fc-form{display:grid;gap:12px}
+.fc-form label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut,rgba(233,255,246,.6));margin-bottom:6px}
+.fc-attr{display:grid;grid-template-columns:44px 1fr 30px;align-items:center;gap:10px;font-weight:800;font-size:13px}
+.fc-attr input{width:100%;accent-color:var(--neon)}
+.fc-attr b{text-align:right;font-variant-numeric:tabular-nums;color:var(--neon)}
+.chip.lock{opacity:.45}
+.tc-player.fanlogo{bottom:33%;width:46%;filter:drop-shadow(0 0 18px rgba(29,242,160,.45))}
