@@ -2276,8 +2276,13 @@ function softRender(){if(document.querySelector('.sheet-wrap.open,.palette-wrap.
     // já está no ecrã: vai buscar tudo em paralelo e só atualiza (sem piscar) se algo mudou
     const n=await loadAll(FILES);LAST_SCORES=snapshotScores();updateLivePill();if(n)softRender();
   }else{
-    await loadAll(CORE);LAST_SCORES=snapshotScores();updateLivePill();render();
-    loadAll(FILES.filter(f=>!CORE.includes(f))).then(n=>{if(n)softRender()});
+    // primeira visita: na página inicial basta o essencial para o primeiro ecrã; o resto chega logo a seguir
+    const home=!location.hash||/^#\/?(inicio)?$/.test(location.hash);
+    const FIRST=home?['fixtures','standings','squad','manual','team-stats','player-photos','venues','mercado','fan-leaderboard']:CORE;
+    await loadAll(FIRST);LAST_SCORES=snapshotScores();updateLivePill();render();
+    const rest=()=>loadAll(FILES.filter(f=>!FIRST.includes(f))).then(n=>{if(n)softRender()});
+    // deixa o browser pintar o primeiro ecrã antes de descarregar e processar o resto
+    if(home)requestAnimationFrame(()=>setTimeout(rest,0));else rest();
   }
   if('serviceWorker' in navigator)setTimeout(()=>navigator.serviceWorker.register('/sw-v7.js',{scope:'/'}).catch(()=>{}),1500);
   POLL_T=setTimeout(poll,liveMatch()?45000:300000);
