@@ -686,7 +686,7 @@ function tcCardHTML(p){const d=tcData(p),pos=TC_POS[d.g]||d.g;
      <div class="tc-code">SCP·26/27·${esc(String(p.shirtNumber??'00').padStart(2,'0'))}</div></div>
     <img class="tc-player ${d.cut.full?'full':'bust'}" src="${esc(d.cut.src)}" alt="" onerror="this.onerror=null;this.className='tc-player bust';this.src='${esc(d.hd)}'">
     <div class="tc-chip-ovr"><b>${d.ovr??'—'}</b><span>${pos}</span><small>OVR</small></div>
-    <img class="tc-crest" src="../assets/crests/${SPORTING_ID}.png" alt="">
+    <img class="tc-crest" src="../assets/crests/${SPORTING_ID}-w.png" onerror="this.onerror=null;this.src='../assets/crests/${SPORTING_ID}.png'" alt="">
     <div class="tc-plate"><div class="tc-plate-in">${first?`<small>${esc(first)}</small>`:''}<b>${esc(last)}</b></div><em>${esc(p.shirtNumber??'')}</em></div>
     <div class="tc-mini">${top3.map(x=>`<span><b>${x.v}</b>${x.k}</span>`).join('')}</div>
     <div class="tc-rar"><i></i>${TC_TIER(d)}</div>
@@ -713,7 +713,8 @@ window.addEventListener('deviceorientation',e=>{const el=document.getElementById
   tcSet(el,Math.min(1,Math.max(0,.5+e.gamma/50)),Math.min(1,Math.max(0,.5+((e.beta||45)-45)/50)))},{passive:true});
 function tcBlock(p){const d=tcData(p);
   return `${tcCardHTML(p)}
-  <div class="grid2" style="margin-top:14px"><button class="btn" onclick="tcExport('${p.fotmob_id}','share')">${fi('arrow-up-right-from-square')} Partilhar</button><button class="btn ghost" onclick="tcExport('${p.fotmob_id}','save')">${fi('camera')} Guardar imagem</button></div>
+  <div class="tc-actions"><div class="seg tc-side">${[['front','Frente'],['back','Verso'],['both','Ambas']].map(([k,l])=>`<button class="${TC_SIDE===k?'on':''}" onclick="TC_SIDE='${k}';this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">${l}</button>`).join('')}</div>
+  <div class="grid2" style="margin-top:10px"><button class="btn" onclick="tcExport('${p.fotmob_id}','share')">${fi('arrow-up-right-from-square')} Partilhar</button><button class="btn ghost" onclick="tcExport('${p.fotmob_id}','save')">${fi('camera')} Guardar imagem</button></div></div>
   <div class="panel pad sec" style="margin-top:14px"><div class="kick" style="margin-bottom:8px">Como é calculado</div>
    <div class="mut" style="font-size:12.5px;line-height:1.6"><b>Overall ${d.ovr??'—'}</b>: nota média FotMob${d.a?.rating?` (${fmt1(d.a.rating,2)} em ${d.a.ratedMatches} jogos)`:''} nos jogos oficiais desta época${d.prov?' — provisório, poucos jogos':''}.<br>
    <b>Atributos</b>: posição relativa no plantel em métricas reais por 90 minutos (${d.attrs.map(x=>x.l.toLowerCase()).join(', ')}), entre jogadores com pelo menos 270 minutos.<br>
@@ -721,12 +722,10 @@ function tcBlock(p){const d=tcData(p);
 }
 /* exportação em imagem (1080×1350), como o onze e o passaporte */
 async function tcLoadImg(srcs){for(const s of srcs){try{const im=await new Promise((ok,ko)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=ko;i.src=new URL(s,location.href).href});return im}catch(e){}}return null}
-async function tcCanvas(p){
-  const d=tcData(p),W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
-  try{await Promise.all([document.fonts.load('900 120px Inter'),document.fonts.load('800 40px Inter')])}catch{}
-  const gold=d.legend,holo=d.holo&&!gold,pos=TC_POS[d.g]||d.g;
-  let bg=x.createRadialGradient(W*.2,0,40,W*.5,H*.4,H);bg.addColorStop(0,'#123d29');bg.addColorStop(.55,'#07130d');bg.addColorStop(1,'#030907');x.fillStyle=bg;x.fillRect(0,0,W,H);
-  const cw=800,ch=Math.round(cw*88/63),cx=(W-cw)/2,cy=(H-ch)/2-6,R=34;
+function tcGrainPattern(x){const c=document.createElement('canvas');c.width=c.height=160;const g=c.getContext('2d'),id=g.createImageData(160,160);
+  for(let i=0;i<id.data.length;i+=4){const v=200+Math.random()*55;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255}g.putImageData(id,0,0);return x.createPattern(c,'repeat')}
+async function tcDrawFront(x,p,cx,cy,cw){const d=tcData(p),gold=d.legend,holo=d.holo&&!gold,pos=TC_POS[d.g]||d.g;
+  x.save();x.translate(cx,cy);x.scale(cw/800,cw/800);cx=0;cy=0;cw=800;const ch=Math.round(cw*88/63),R=34;
   const rr=(X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
   x.save();x.shadowColor='rgba(0,0,0,.65)';x.shadowBlur=70;x.shadowOffsetY=30;rr(cx,cy,cw,ch,R);x.fillStyle='#eee';x.fill();x.restore();
   // cartão (borda impressa / foil)
@@ -746,7 +745,8 @@ async function tcCanvas(p){
   x.restore();
   // jogador
   const im=await tcLoadImg([d.cut.src,d.hd]);
-  if(im){const full=d.cut.full&&im.width<im.height;const ph=full?wh*.9:ww*.95*im.height/im.width,pw=ph*im.width/im.height,px=cx+(cw-pw)/2,py=full?wy+wh-ph+wh*.02:wy+wh-ph;
+  const plateY=cy+ch-b-ch*.2;
+  if(im){const full=d.cut.full&&im.width<im.height;const ph=full?wh*.8:ww*.95*im.height/im.width,pw=ph*im.width/im.height,px=cx+(cw-pw)/2,py=plateY+ch*.06-ph;
     x.save();rr(cx,cy-60,cw,ch+60-b*.6,R);x.clip();x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=40;x.shadowOffsetY=16;x.drawImage(im,px,py,pw,ph);x.restore()}
   // placa do nome
   const ny=cy+ch-b-ch*.2;x.save();x.beginPath();x.moveTo(cx+b-6,ny+30);x.lineTo(cx+cw-b+6,ny);x.lineTo(cx+cw-b+6,ny+ch*.13);x.lineTo(cx+b-6,ny+ch*.13+16);x.closePath();
@@ -755,11 +755,11 @@ async function tcCanvas(p){
   const nm=String(shortName(p.name)||'').trim().split(/\s+/),last=nm.length>1?nm.slice(1).join(' '):nm[0],first=nm.length>1?nm[0]:'';
   x.save();x.translate(cx+b+30,ny+ch*.105);x.transform(1,0,-.18,1,0,0);x.fillStyle='#fff';x.font='900 84px Inter';x.textAlign='left';x.fillText(last.toUpperCase(),0,0,cw*.68);
   if(first){x.font='800 30px Inter';x.fillStyle=gold?'#e9c46a':'#1df2a0';x.fillText(first.toUpperCase(),4,-78)}x.restore();
-  x.font='900 120px Inter';x.textAlign='right';x.lineWidth=3;x.strokeStyle=gold?'rgba(233,196,106,.85)':'rgba(29,242,160,.85)';x.strokeText(String(p.shirtNumber??''),cx+cw-b-26,ny+ch*.115);
+  x.font='900 120px Inter';x.textAlign='right';x.fillStyle=gold?'rgba(233,196,106,.9)':'rgba(29,242,160,.9)';x.fillText(String(p.shirtNumber??''),cx+cw-b-26,ny+ch*.115);
   // OVR
   rr(wx+24,wy+24,150,180,22);x.fillStyle='rgba(3,12,8,.78)';x.fill();x.lineWidth=3;x.strokeStyle=gold?'#e9c46a':'#1df2a0';x.stroke();
   x.fillStyle='#fff';x.textAlign='center';x.font='900 96px Inter';x.fillText(String(d.ovr??'—'),wx+99,wy+124);x.font='900 34px Inter';x.fillStyle=gold?'#e9c46a':'#1df2a0';x.fillText(pos,wx+99,wy+166);x.font='700 18px Inter';x.fillStyle='rgba(255,255,255,.6)';x.fillText('OVR',wx+99,wy+192);
-  const crest=await tcLoadImg([`../assets/crests/${SPORTING_ID}.png`]);if(crest)x.drawImage(crest,wx+ww-130,wy+28,100,100);
+  const crest=await tcLoadImg([`../assets/crests/${SPORTING_ID}-w.png`,`../assets/crests/${SPORTING_ID}.png`]);if(crest)x.drawImage(crest,wx+ww-130,wy+28,100,100);
   // raridade + atributos
   const tier=TC_TIER(d);x.font='900 24px Inter';const tw=x.measureText(tier).width+64;rr(wx+24,wy+wh-60,tw,42,21);x.fillStyle=gold?'#e9c46a':holo?'#c792ff':'#dfe6e2';x.fill();x.fillStyle='#07130d';x.textAlign='left';x.fillText(tier,wx+54,wy+wh-31);
   const top3=d.attrs.filter(a=>a.v!=null).sort((a,b2)=>b2.v-a.v).slice(0,3);x.textAlign='right';let ax=wx+ww-24;
@@ -768,12 +768,52 @@ async function tcCanvas(p){
   if(holo||gold){x.save();rr(cx,cy,cw,ch,R);x.clip();x.globalCompositeOperation='overlay';let hl=x.createLinearGradient(cx,cy,cx+cw,cy+ch);
     (gold?['rgba(255,240,180,0)','rgba(255,240,180,.5)','rgba(255,240,180,0)','rgba(255,220,120,.35)','rgba(255,240,180,0)']:['rgba(160,255,255,0)','rgba(97,201,255,.45)','rgba(199,146,255,.4)','rgba(255,154,213,.4)','rgba(255,226,122,.4)','rgba(160,255,255,0)']).forEach((c,i,a)=>hl.addColorStop(i/(a.length-1),c));
     x.fillStyle=hl;x.fillRect(cx,cy,cw,ch);x.restore()}
-  x.save();rr(cx,cy,cw,ch,R);x.clip();const id=x.getImageData(cx,cy,cw,ch),px=id.data;for(let i=0;i<px.length;i+=4){const n=(Math.random()-.5)*14;px[i]+=n;px[i+1]+=n;px[i+2]+=n}x.putImageData(id,cx,cy);x.restore();
+  x.save();rr(cx,cy,cw,ch,R);x.clip();x.fillStyle=tcGrainPattern(x);x.globalCompositeOperation='multiply';x.globalAlpha=.5;x.fillRect(cx,cy,cw,ch);x.restore();
+  x.restore();
+}
+async function tcDrawBack(x,p,cx,cy,cw){const d=tcData(p),pos=TC_POS[d.g]||d.g;
+  x.save();x.translate(cx,cy);x.scale(cw/800,cw/800);const W2=800,H2=Math.round(800*88/63),R=34,ink='#0b4a31',cream='#efe6cf';
+  const rr=(X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
+  x.save();x.shadowColor='rgba(0,0,0,.65)';x.shadowBlur=70;x.shadowOffsetY=30;rr(0,0,W2,H2,R);x.fillStyle=cream;x.fill();x.restore();
+  rr(22,22,W2-44,H2-44,14);x.lineWidth=5;x.strokeStyle=ink;x.stroke();
+  rr(46,46,W2-92,140,10);x.fillStyle=ink;x.fill();
+  x.fillStyle=cream;x.textAlign='left';x.font='800 24px Inter';x.globalAlpha=.85;x.fillText(`Nº ${p.shirtNumber??'—'} · ${pos} · ${natPT(p.nationality)||''}`.toUpperCase(),76,96);x.globalAlpha=1;
+  x.font='900 46px Inter';x.fillText(String(p.name).toUpperCase(),76,152,W2-300);
+  rr(W2-190,66,118,100,12);x.fillStyle=cream;x.fill();x.fillStyle=ink;x.textAlign='center';x.font='900 58px Inter';x.fillText(String(d.ovr??'—'),W2-131,128);x.font='800 18px Inter';x.fillText('OVR',W2-131,154);
+  // tabela
+  let y=240;const cols=[76,210,520,600,680];x.font='800 20px Inter';x.textAlign='left';['ÉPOCA','CLUBE'].forEach((t,i)=>x.fillText(t,cols[i],y));x.textAlign='right';['J','G','A'].forEach((t,i)=>x.fillText(t,cols[i+2]+40,y));
+  x.fillRect(66,y+12,W2-132,3);y+=50;
+  const rows=[['26/27','Sporting',p.stats?.matches,p.stats?.goals,p.stats?.assists],...(p.careerStats||[]).filter(r=>r.season!=='2026/27').slice(0,4).map(r=>[String(r.season).replace(/^20/,'').replace('/20','/'),String(r.club).replace(/\s*\(.*\)|\s*\[.*\]/g,''),r.matches,r.goals,r.assists])];
+  x.font='600 24px ui-monospace,Menlo,monospace';
+  rows.forEach(r=>{x.textAlign='left';x.fillText(r[0],cols[0],y);x.fillText(String(r[1]).slice(0,18),cols[1],y);x.textAlign='right';[2,3,4].forEach(i=>x.fillText(String(r[i]??'—'),cols[i]+40,y));
+    x.setLineDash([6,6]);x.strokeStyle='rgba(11,74,49,.35)';x.lineWidth=1.5;x.beginPath();x.moveTo(66,y+14);x.lineTo(W2-66,y+14);x.stroke();x.setLineDash([]);y+=46});
+  // atributos em blocos
+  y+=20;d.attrs.forEach(a=>{x.textAlign='left';x.font='800 24px Inter';x.fillStyle=ink;x.fillText(a.k,76,y+18);
+    for(let j=0;j<10;j++){x.fillStyle=(a.v??0)>=40+j*5.5?ink:'rgba(11,74,49,.14)';x.fillRect(170+j*48,y,42,20)}
+    x.textAlign='right';x.font='700 24px ui-monospace,Menlo,monospace';x.fillStyle=ink;x.fillText(String(a.v??'—'),W2-70,y+18);y+=44});
+  // traits
+  y+=18;const chips=[...(d.legend?[d.tro+' TROFÉUS PELO SPORTING']:[]),...(d.hon?d.hon.list.map(h=>h.toUpperCase()):[]),...d.traits.map(t=>t.toUpperCase())];
+  x.font='800 20px Inter';let cx2=76;chips.forEach((c,i)=>{const w=x.measureText(c).width+30;if(cx2+w>W2-70){cx2=76;y+=50}rr(cx2,y,w,38,5);
+    const filled=d.hon&&i>=(d.legend?1:0)&&i<(d.legend?1:0)+d.hon.list.length;if(d.legend&&i===0){x.fillStyle='#b08a33';x.fill();x.fillStyle='#fff8e2'}else if(filled){x.fillStyle=ink;x.fill();x.fillStyle=cream}else{x.lineWidth=2.5;x.strokeStyle=ink;x.stroke();x.fillStyle=ink}
+    x.textAlign='center';x.fillText(c,cx2+w/2,y+26);cx2+=w+12});
+  x.fillStyle=ink;x.fillRect(66,H2-92,W2-132,3);x.font='700 18px ui-monospace,Menlo,monospace';x.textAlign='left';x.fillText("LION'S DEN · TRADING CARD 26/27",76,H2-58);x.textAlign='right';x.fillText(TC_TIER(d),W2-76,H2-58);
+  x.save();rr(0,0,W2,H2,R);x.clip();x.fillStyle=tcGrainPattern(x);x.globalCompositeOperation='multiply';x.globalAlpha=.45;x.fillRect(0,0,W2,H2);x.restore();
+  x.restore();
+}
+async function tcCanvas(p,side='front'){
+  try{await Promise.all([document.fonts.load('900 120px Inter'),document.fonts.load('800 40px Inter')])}catch{}
+  const both=side==='both',W=both?2000:1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  let bg=x.createRadialGradient(W*.2,0,40,W*.5,H*.4,H);bg.addColorStop(0,'#123d29');bg.addColorStop(.55,'#07130d');bg.addColorStop(1,'#030907');x.fillStyle=bg;x.fillRect(0,0,W,H);
+  const cw=both?820:800,ch=Math.round(cw*88/63),cy=(H-ch)/2-6;
+  if(both){await tcDrawFront(x,p,(W/2-cw)/2+30,cy,cw);await tcDrawBack(x,p,W/2+(W/2-cw)/2-30,cy,cw)}
+  else if(side==='back')await tcDrawBack(x,p,(W-cw)/2,cy,cw);
+  else await tcDrawFront(x,p,(W-cw)/2,cy,cw);
   x.font='800 26px Inter';x.fillStyle='rgba(233,255,246,.55)';x.textAlign='center';x.fillText("LION'S DEN",W/2,H-22);
   return cv;
 }
+let TC_SIDE='front';
 async function tcExport(fid,mode){const p=IDX.pByFid[String(fid)];if(!p)return;toast('<b>A preparar a imagem…</b>','',1200);
-  const cv=await tcCanvas(p);cv.toBlob(async b=>{const fn=`trading-card-${shortName(p.name)}.png`.toLowerCase().replace(/[^a-z0-9.\-]+/g,'-');const file=new File([b],fn,{type:'image/png'});
+  const cv=await tcCanvas(p,TC_SIDE);cv.toBlob(async b=>{const fn=`trading-card-${shortName(p.name)}-${TC_SIDE}.png`.toLowerCase().replace(/[^a-z0-9.\-]+/g,'-');const file=new File([b],fn,{type:'image/png'});
     const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
     if(mode==='share'||iOS){if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Trading Card · '+p.name});return}catch(e){if(e&&e.name==='AbortError')return}}
       if(mode==='share')toast('<b>Este browser não deixa partilhar diretamente</b><div class="sub">A imagem foi guardada — publica-a a partir da galeria.</div>')}
