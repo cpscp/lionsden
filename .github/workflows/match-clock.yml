@@ -63,6 +63,7 @@ jobs:
           relaunch=0
           while :; do
             if [ $(date +%s) -ge $end ]; then relaunch=1; break; fi
+            git checkout -q -- . 2>/dev/null || true
             git pull -q --rebase origin main || { git rebase --abort 2>/dev/null; git reset -q --hard origin/main; }
             read -r state secs < <(python3 scripts/match_window.py)
             echo "$(date -u +%H:%M:%S) estado=$state ${secs:-}"
@@ -82,6 +83,7 @@ jobs:
             git add data/fixtures.json data/match-details.json data/match-extra.json
             if ! git diff --cached --quiet; then
               git commit -q -m 'dados: jogo em direto'
+              git checkout -q -- . 2>/dev/null || true   # descarta o resto (status.json), senão o rebase falha
               if git push -q origin HEAD:main || { git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main; }; then
                 gh workflow run firebase-hosting-main.yml --ref main || echo "deploy falhou"
               fi

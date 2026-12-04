@@ -40,6 +40,7 @@ jobs:
             exit 0
           fi
           git commit -m 'dados: refresh de jogos em direto'
+          git checkout -q -- . 2>/dev/null || true
           git fetch origin main
           if ! git rebase origin/main; then
             git checkout --theirs -- data/fixtures.json data/match-details.json || true
