@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-04T00:14:08.147814+00:00",
+  "_updated_at": "2026-12-04T07:47:53.055037+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -607,6 +607,22 @@
         }
       ],
       "results": [
+        {
+          "sport": "andebol",
+          "sport_label": "Andebol",
+          "date": "2026-12-03T19:45:00+00:00",
+          "competition": "Liga dos Campeões",
+          "home": "Sporting CP",
+          "away": "Barcelona",
+          "home_score": 32,
+          "away_score": 33,
+          "sporting_home": true,
+          "outcome": "D",
+          "date_iso": "2026-12-03T19:45:00Z",
+          "source": "365scores",
+          "id": 4901803,
+          "competition_id": 542
+        },
         {
           "sport": "andebol",
           "sport_label": "Andebol",
@@ -1240,6 +1256,17 @@
               "played": true
             },
             {
+              "date": "2026-12-03T19:45:00+00:00",
+              "stage": "",
+              "home": "Sporting CP",
+              "away": "Barcelona",
+              "home_score": 32,
+              "away_score": 33,
+              "sporting_home": true,
+              "outcome": "D",
+              "played": true
+            },
+            {
               "date": "2026-12-10T19:45:00.000Z",
               "stage": "Grupo II · Fase Principal · Jornada 4",
               "home": "Kielce",
@@ -1288,7 +1315,7 @@
           "last": "2027-03-03T17:45:00.000Z"
         }
       ],
-      "news_count": 22
+      "news_count": 23
     },
     {
       "key": "hoquei-em-patins",
@@ -3456,7 +3483,7 @@
           "last": "2026-11-11T19:30:00+00:00"
         }
       ],
-      "news_count": 20
+      "news_count": 19
     },
     {
       "key": "voleibol-feminino",
@@ -3984,6 +4011,16 @@
   ],
   "news": [
     {
+      "title": "Ricardo Candeias: \"Fizemos um excelente jogo\"",
+      "summary": "Técnico adjunto do Sporting CP na reacção ao encontro dos Leões frente ao FC Barcelona [32-33]",
+      "url": "https://sporting.pt/noticias/ricardo-candeias-fizemos-um-excelente-jogo",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796344334911-Vz193kWQ.webp",
+      "published": "2026-12-04T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
       "title": "Campeão europeu pelo Sporting troca judo pela aviação",
       "summary": "Aos 27 anos, judoca olímpico João Fernando quer cumprir outro sonho de criança",
       "url": "https://www.abola.pt/noticias/campeao-europeu-pelo-sporting-troca-judo-pela-aviacao-2026120322365399381",
@@ -4055,23 +4092,13 @@
     },
     {
       "title": "Leão vence com demasiada folga | Sporting bate Oeiras em hóquei em patins - O Jogo",
-      "summary": "Sporting bateu de forma robusta o Oeiras, o que não traduziu a réplica dos visitantes",
+      "summary": "URL Source: https://www.ojogo.pt/modalidades/artigo/leao-vence-com-demasiada-folga-sporting-bate-oeiras-em-hoquei-em-patins/18154409",
       "url": "https://www.ojogo.pt/modalidades/artigo/leao-vence-com-demasiada-folga-sporting-bate-oeiras-em-hoquei-em-patins/18154409",
-      "image": "https://staticx.noticiasilimitadas.pt/oj/1d15e008-bf42-42b5-81bc-8ee8485588b0_1200x675.jpg",
+      "image": null,
       "published": "2026-12-01T23:15:00Z",
       "sport": "hoquei-em-patins",
       "sport_label": "Hóquei em Patins",
       "source": "O Jogo"
-    },
-    {
-      "title": "Sporting sofreu para vencer Ala Gondomar e Benfica cumpre na receção ao Leixões para o campeonato de voleibol",
-      "summary": "Candidatos continuam nos primeiros lugares da prova",
-      "url": "https://www.record.pt/modalidades/voleibol/amp/sporting-sofreu-para-vencer-ala-gondomar-e-benfica-cumpre-na-rececao-ao-leixoes-para-o-campeonato-de-voleibol",
-      "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-01-20-39-27-2478826.png",
-      "published": "2026-12-01T21:16:03Z",
-      "sport": "voleibol",
-      "sport_label": "Voleibol",
-      "source": "Record"
     },
     {
       "title": "A lei do mais forte",
