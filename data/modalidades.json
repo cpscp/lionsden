@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-04T08:06:26.827034+00:00",
+  "_updated_at": "2026-12-04T16:30:10.952487+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -9,14 +9,14 @@
         {
           "sport": "futsal",
           "sport_label": "Futsal",
-          "date": "2026-12-12T18:00:00.000Z",
-          "competition": "Liga Portugal · Fase regular, Jornada 10",
-          "opponent": "UP Venda Nova",
+          "date": "2026-12-12T18:00:00Z",
+          "competition": "Liga Placard · Jornada 10",
+          "opponent": "Venda Nova",
           "home_away": "casa",
-          "venue": "Pavilhão João Rocha",
+          "venue": "",
           "labels": [],
           "tickets": null,
-          "source": "Sporting.pt"
+          "source": "Flashscore"
         },
         {
           "sport": "futsal",
@@ -443,7 +443,7 @@
         ],
         "computed": true
       },
-      "news_count": 22
+      "news_count": 23
     },
     {
       "key": "andebol",
@@ -1948,7 +1948,7 @@
           "last": "2027-02-25T20:00:00.000Z"
         }
       ],
-      "news_count": 22
+      "news_count": 21
     },
     {
       "key": "basquetebol",
@@ -1994,10 +1994,10 @@
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
           "date": "2026-12-12T16:00:00.000Z",
-          "competition": "Campeonato Portugal · Fase regular, Jornada 11",
-          "opponent": "AD Sanjoanense",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 10",
+          "opponent": "UD Oliveirense",
           "home_away": "fora",
-          "venue": "Pavilhão Municipal Paulo Pinto",
+          "venue": "Simoldes Arena",
           "labels": [],
           "tickets": null,
           "source": "Sporting.pt"
@@ -2913,7 +2913,7 @@
           "last": "2026-12-23T19:30:00.000Z"
         }
       ],
-      "news_count": 21
+      "news_count": 22
     },
     {
       "key": "basquetebol-feminino",
@@ -3483,7 +3483,7 @@
           "last": "2026-11-11T19:30:00+00:00"
         }
       ],
-      "news_count": 19
+      "news_count": 20
     },
     {
       "key": "voleibol-feminino",
@@ -4021,6 +4021,36 @@
       "source": "Sporting.pt"
     },
     {
+      "title": "Tiago Rodrigues: \"Temos de respeitar o adversário\"",
+      "summary": "Sporting CP recebe TFK Beitar Riga, sábado, às 20h00, na 2.ª mão dos oitavos-de-final da UEFA Futsal Champions League",
+      "url": "https://sporting.pt/noticias/tiago-rodrigues-temos-de-respeitar-o-adversario-e-respeitarmo-nos-a-nos",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796376346198-TFK_Beitar_x_Sporting_CP-290.webp",
+      "published": "2026-12-04T12:00:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Yoisbel Galeno: \"Jogar a 100 por cento, com a confiança que trazemos da prova\"",
+      "summary": "VC Viana é o adversário do Sporting CP, sábado, às 17h00, para a Liga, em Viana do Castelo",
+      "url": "https://sporting.pt/noticias/yoisbel-galeno-jogar-a-100-com-a-confianca-que-trazemos-da-prova",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796377920477-9Mwd4WAw.webp",
+      "published": "2026-12-04T12:00:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Diogo Ventura: \"Toda a vontade de vencer\"",
+      "summary": "Clássico de basquetebol este sábado, às 15h00, no João Rocha",
+      "url": "https://sporting.pt/noticias/diogo-ventura-toda-a-vontade-de-vencer",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796384418511--Hv4Yxhw.webp",
+      "published": "2026-12-04T12:00:00Z",
+      "sport": "basquetebol",
+      "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
       "title": "Campeão europeu pelo Sporting troca judo pela aviação",
       "summary": "Aos 27 anos, judoca olímpico João Fernando quer cumprir outro sonho de criança",
       "url": "https://www.abola.pt/noticias/campeao-europeu-pelo-sporting-troca-judo-pela-aviacao-2026120322365399381",
@@ -4033,7 +4063,7 @@
     {
       "title": "Grandes com saídas tranquilas na abertura da Taça de Portugal de hóquei em patins",
       "summary": "Sporting vai a Sesimbra, Barcelos a Vale de Cambra, FC Porto a Coruche e Benfica a Valença",
-      "url": "https://www.ojogo.pt/modalidades/artigo/grandes-com-saidas-tranquilas-na-abertura-da-taca-de-portugal-de-hoquei-em-patins/18155210",
+      "url": "https://www-ojogo-pt.translate.goog/modalidades/artigo/grandes-com-saidas-tranquilas-na-abertura-da-taca-de-portugal-de-hoquei-em-patins/18155210?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
       "image": "https://staticx.noticiasilimitadas.pt/oj/73d82a81-bb33-4558-8835-5f2a0c96c2d0_1200x675.jpg",
       "published": "2026-12-03T21:21:00Z",
       "sport": "hoquei-em-patins",
@@ -4089,16 +4119,6 @@
       "sport": "atletismo",
       "sport_label": "Atletismo",
       "source": "Sporting.pt"
-    },
-    {
-      "title": "Leão vence com demasiada folga | Sporting bate Oeiras em hóquei em patins - O Jogo",
-      "summary": "Sporting bateu de forma robusta o Oeiras, o que não traduziu a réplica dos visitantes",
-      "url": "https://www.ojogo.pt/modalidades/artigo/leao-vence-com-demasiada-folga-sporting-bate-oeiras-em-hoquei-em-patins/18154409",
-      "image": "https://staticx.noticiasilimitadas.pt/oj/1d15e008-bf42-42b5-81bc-8ee8485588b0_1200x675.jpg",
-      "published": "2026-12-01T23:15:00Z",
-      "sport": "hoquei-em-patins",
-      "sport_label": "Hóquei em Patins",
-      "source": "O Jogo"
     },
     {
       "title": "A lei do mais forte",
@@ -5188,26 +5208,6 @@
       "published": "2026-11-07T12:00:00Z",
       "sport": "basquetebol-feminino",
       "sport_label": "Basquetebol Feminino",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Gilda Correia: \"Foi um jogo equilibrado\"",
-      "summary": "Técnica reagiu ao triunfo sobre o GDESSA",
-      "url": "https://sporting.pt/noticias/gilda-correia-foi-um-jogo-equilibrado",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794057221051-SM1_0006.webp",
-      "published": "2026-11-07T12:00:00Z",
-      "sport": "basquetebol-feminino",
-      "sport_label": "Basquetebol Feminino",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Domínio total",
-      "summary": "Leões do basquetebol com vitória expressiva",
-      "url": "https://sporting.pt/noticias/dominio-total",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794069360158-SM1_0678.webp",
-      "published": "2026-11-07T12:00:00Z",
-      "sport": "basquetebol",
-      "sport_label": "Basquetebol",
       "source": "Sporting.pt"
     }
   ],
