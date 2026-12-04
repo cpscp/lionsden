@@ -1,19 +1,11 @@
 {
-  "_updated_at": "2026-12-04T21:05:29.350700+00:00",
+  "_updated_at": "2026-12-04T22:35:46.485339+00:00",
   "fixtures": {
     "6106275": {
       "home": {
         "id": 8686,
         "name": "Roma",
         "form": [
-          {
-            "result": "L",
-            "score": "3 - 2",
-            "date": "2026-11-03T20:00:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Manchester United",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "3 - 0",
@@ -45,6 +37,14 @@
             "competition": "Serie A",
             "opponent": "Monza",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "1 - 0",
+            "date": "2026-12-04T19:45:00.000Z",
+            "competition": "Serie A",
+            "opponent": "Bologna",
+            "match_id": null
           }
         ],
         "table": {
@@ -58,14 +58,6 @@
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 1",
-            "date": "2026-11-03T17:45:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Shakhtar Donetsk",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "1 - 0",
@@ -96,6 +88,14 @@
             "date": "2026-11-29T20:30:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "FC Porto",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 2",
+            "date": "2026-12-04T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Marítimo",
             "match_id": null
           }
         ],
@@ -132,7 +132,7 @@
         "away_wins": 2,
         "total": 2
       },
-      "updated_at": "2026-12-04T21:05:13.589100+00:00"
+      "updated_at": "2026-12-04T22:35:33.793921+00:00"
     },
     "5887702": {
       "home": {
@@ -193,14 +193,6 @@
         "form": [
           {
             "result": "W",
-            "score": "0 - 1",
-            "date": "2026-11-03T17:45:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Shakhtar Donetsk",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "1 - 0",
             "date": "2026-11-07T20:30:00.000Z",
             "competition": "Liga Portugal",
@@ -230,11 +222,19 @@
             "competition": "Liga Portugal",
             "opponent": "FC Porto",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 2",
+            "date": "2026-12-04T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Marítimo",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 12,
+          "played": 13,
           "points": 24,
           "name": "Sporting CP"
         }
@@ -283,21 +283,13 @@
         "away_wins": 19,
         "total": 25
       },
-      "updated_at": "2026-12-04T21:05:13.982074+00:00"
+      "updated_at": "2026-12-04T22:35:33.891589+00:00"
     },
     "6739522": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 1",
-            "date": "2026-11-03T17:45:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Shakhtar Donetsk",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "1 - 0",
@@ -329,12 +321,20 @@
             "competition": "Liga Portugal",
             "opponent": "FC Porto",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 2",
+            "date": "2026-12-04T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Marítimo",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
           "played": 13,
-          "points": 24,
+          "points": 27,
           "name": "Sporting CP"
         }
       },
@@ -392,21 +392,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-04T21:05:14.371421+00:00"
+      "updated_at": "2026-12-04T22:35:33.991382+00:00"
     },
     "5887716": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 1",
-            "date": "2026-11-03T17:45:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Shakhtar Donetsk",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "1 - 0",
@@ -438,11 +430,19 @@
             "competition": "Liga Portugal",
             "opponent": "FC Porto",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 2",
+            "date": "2026-12-04T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Marítimo",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 12,
+          "played": 13,
           "points": 24,
           "name": "Sporting CP"
         }
@@ -543,7 +543,7 @@
         "away_wins": 5,
         "total": 24
       },
-      "updated_at": "2026-12-04T21:05:14.517697+00:00"
+      "updated_at": "2026-12-04T22:35:34.090757+00:00"
     },
     "5887724": {
       "home": {
@@ -604,14 +604,6 @@
         "form": [
           {
             "result": "W",
-            "score": "0 - 1",
-            "date": "2026-11-03T17:45:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Shakhtar Donetsk",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "1 - 0",
             "date": "2026-11-07T20:30:00.000Z",
             "competition": "Liga Portugal",
@@ -641,11 +633,19 @@
             "competition": "Liga Portugal",
             "opponent": "FC Porto",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 2",
+            "date": "2026-12-04T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Marítimo",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 12,
+          "played": 13,
           "points": 24,
           "name": "Sporting CP"
         }
@@ -694,21 +694,13 @@
         "away_wins": 13,
         "total": 46
       },
-      "updated_at": "2026-12-04T21:05:14.910328+00:00"
+      "updated_at": "2026-12-04T22:35:34.185194+00:00"
     },
     "5887734": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 1",
-            "date": "2026-11-03T17:45:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Shakhtar Donetsk",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "1 - 0",
@@ -740,11 +732,19 @@
             "competition": "Liga Portugal",
             "opponent": "FC Porto",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 2",
+            "date": "2026-12-04T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Marítimo",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 12,
+          "played": 13,
           "points": 24,
           "name": "Sporting CP"
         }
@@ -845,21 +845,13 @@
         "away_wins": 2,
         "total": 17
       },
-      "updated_at": "2026-12-04T21:05:15.056104+00:00"
+      "updated_at": "2026-12-04T22:35:34.288674+00:00"
     },
     "5985969": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 1",
-            "date": "2026-11-03T17:45:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Shakhtar Donetsk",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "1 - 0",
@@ -891,12 +883,20 @@
             "competition": "Liga Portugal",
             "opponent": "FC Porto",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 2",
+            "date": "2026-12-04T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Marítimo",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
           "played": 13,
-          "points": 24,
+          "points": 27,
           "name": "Sporting CP"
         }
       },
@@ -996,21 +996,13 @@
         "away_wins": 2,
         "total": 18
       },
-      "updated_at": "2026-12-04T21:05:15.200013+00:00"
+      "updated_at": "2026-12-04T22:35:34.382265+00:00"
     },
     "5887735": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 1",
-            "date": "2026-11-03T17:45:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Shakhtar Donetsk",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "1 - 0",
@@ -1042,11 +1034,19 @@
             "competition": "Liga Portugal",
             "opponent": "FC Porto",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 2",
+            "date": "2026-12-04T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Marítimo",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 12,
+          "played": 13,
           "points": 24,
           "name": "Sporting CP"
         }
@@ -1147,21 +1147,13 @@
         "away_wins": 0,
         "total": 7
       },
-      "updated_at": "2026-12-04T21:05:15.600900+00:00"
+      "updated_at": "2026-12-04T22:35:34.478593+00:00"
     },
     "6106278": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 1",
-            "date": "2026-11-03T17:45:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Shakhtar Donetsk",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "1 - 0",
@@ -1192,6 +1184,14 @@
             "date": "2026-11-29T20:30:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "FC Porto",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 2",
+            "date": "2026-12-04T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Marítimo",
             "match_id": null
           }
         ],
@@ -1280,7 +1280,7 @@
         "away_wins": 2,
         "total": 2
       },
-      "updated_at": "2026-12-04T21:05:17.008226+00:00"
+      "updated_at": "2026-12-04T22:35:34.964421+00:00"
     },
     "5887752": {
       "home": {
@@ -1329,7 +1329,7 @@
           }
         ],
         "table": {
-          "position": 14,
+          "position": 15,
           "played": 12,
           "points": 10,
           "name": "Vitória de Guimarães"
@@ -1339,14 +1339,6 @@
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 1",
-            "date": "2026-11-03T17:45:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Shakhtar Donetsk",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "1 - 0",
@@ -1378,11 +1370,19 @@
             "competition": "Liga Portugal",
             "opponent": "FC Porto",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 2",
+            "date": "2026-12-04T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Marítimo",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 12,
+          "played": 13,
           "points": 24,
           "name": "Sporting CP"
         }
@@ -1431,7 +1431,7 @@
         "away_wins": 22,
         "total": 36
       },
-      "updated_at": "2026-12-04T21:05:18.558949+00:00"
+      "updated_at": "2026-12-04T22:35:35.470329+00:00"
     },
     "6106255": {
       "home": {
@@ -1492,14 +1492,6 @@
         "form": [
           {
             "result": "W",
-            "score": "0 - 1",
-            "date": "2026-11-03T17:45:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Shakhtar Donetsk",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "1 - 0",
             "date": "2026-11-07T20:30:00.000Z",
             "competition": "Liga Portugal",
@@ -1528,6 +1520,14 @@
             "date": "2026-11-29T20:30:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "FC Porto",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 2",
+            "date": "2026-12-04T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Marítimo",
             "match_id": null
           }
         ],
@@ -1582,7 +1582,7 @@
         "away_wins": 3,
         "total": 6
       },
-      "updated_at": "2026-12-04T21:05:19.235529+00:00"
+      "updated_at": "2026-12-04T22:35:36.316026+00:00"
     },
     "5887760": {
       "home": {
@@ -1643,14 +1643,6 @@
         "form": [
           {
             "result": "W",
-            "score": "0 - 1",
-            "date": "2026-11-03T17:45:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Shakhtar Donetsk",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "1 - 0",
             "date": "2026-11-07T20:30:00.000Z",
             "competition": "Liga Portugal",
@@ -1680,11 +1672,19 @@
             "competition": "Liga Portugal",
             "opponent": "FC Porto",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 2",
+            "date": "2026-12-04T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Marítimo",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 12,
+          "played": 13,
           "points": 24,
           "name": "Sporting CP"
         }
@@ -1733,21 +1733,13 @@
         "away_wins": 4,
         "total": 5
       },
-      "updated_at": "2026-12-04T21:05:19.982771+00:00"
+      "updated_at": "2026-12-04T22:35:36.954039+00:00"
     },
     "5887769": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 1",
-            "date": "2026-11-03T17:45:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Shakhtar Donetsk",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "1 - 0",
@@ -1779,11 +1771,19 @@
             "competition": "Liga Portugal",
             "opponent": "FC Porto",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 2",
+            "date": "2026-12-04T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Marítimo",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 12,
+          "played": 13,
           "points": 24,
           "name": "Sporting CP"
         }
@@ -1847,7 +1847,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-04T21:05:20.757120+00:00"
+      "updated_at": "2026-12-04T22:35:37.458690+00:00"
     },
     "5887778": {
       "home": {
@@ -1908,14 +1908,6 @@
         "form": [
           {
             "result": "W",
-            "score": "0 - 1",
-            "date": "2026-11-03T17:45:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Shakhtar Donetsk",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "1 - 0",
             "date": "2026-11-07T20:30:00.000Z",
             "competition": "Liga Portugal",
@@ -1945,11 +1937,19 @@
             "competition": "Liga Portugal",
             "opponent": "FC Porto",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 2",
+            "date": "2026-12-04T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Marítimo",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 12,
+          "played": 13,
           "points": 24,
           "name": "Sporting CP"
         }
@@ -1961,21 +1961,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-04T21:05:21.403305+00:00"
+      "updated_at": "2026-12-04T22:35:38.000813+00:00"
     },
     "5887784": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 1",
-            "date": "2026-11-03T17:45:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Shakhtar Donetsk",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "1 - 0",
@@ -2007,11 +1999,19 @@
             "competition": "Liga Portugal",
             "opponent": "FC Porto",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 2",
+            "date": "2026-12-04T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Marítimo",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 12,
+          "played": 13,
           "points": 24,
           "name": "Sporting CP"
         }
@@ -2075,7 +2075,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-04T21:05:22.729736+00:00"
+      "updated_at": "2026-12-04T22:35:38.546939+00:00"
     },
     "5887796": {
       "home": {
@@ -2136,14 +2136,6 @@
         "form": [
           {
             "result": "W",
-            "score": "0 - 1",
-            "date": "2026-11-03T17:45:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Shakhtar Donetsk",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "1 - 0",
             "date": "2026-11-07T20:30:00.000Z",
             "competition": "Liga Portugal",
@@ -2173,11 +2165,19 @@
             "competition": "Liga Portugal",
             "opponent": "FC Porto",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 2",
+            "date": "2026-12-04T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Marítimo",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 12,
+          "played": 13,
           "points": 24,
           "name": "Sporting CP"
         }
@@ -2189,21 +2189,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-04T21:05:23.406167+00:00"
+      "updated_at": "2026-12-04T22:35:39.866886+00:00"
     },
     "5887800": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 1",
-            "date": "2026-11-03T17:45:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Shakhtar Donetsk",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "1 - 0",
@@ -2235,11 +2227,19 @@
             "competition": "Liga Portugal",
             "opponent": "FC Porto",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 2",
+            "date": "2026-12-04T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Marítimo",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 12,
+          "played": 13,
           "points": 24,
           "name": "Sporting CP"
         }
@@ -2303,7 +2303,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-04T21:05:24.243454+00:00"
+      "updated_at": "2026-12-04T22:35:40.471113+00:00"
     },
     "5887814": {
       "home": {
@@ -2364,14 +2364,6 @@
         "form": [
           {
             "result": "W",
-            "score": "0 - 1",
-            "date": "2026-11-03T17:45:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Shakhtar Donetsk",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "1 - 0",
             "date": "2026-11-07T20:30:00.000Z",
             "competition": "Liga Portugal",
@@ -2401,11 +2393,19 @@
             "competition": "Liga Portugal",
             "opponent": "FC Porto",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 2",
+            "date": "2026-12-04T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Marítimo",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 12,
+          "played": 13,
           "points": 24,
           "name": "Sporting CP"
         }
@@ -2417,21 +2417,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-04T21:05:25.016923+00:00"
+      "updated_at": "2026-12-04T22:35:41.850172+00:00"
     },
     "5887819": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 1",
-            "date": "2026-11-03T17:45:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Shakhtar Donetsk",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "1 - 0",
@@ -2463,11 +2455,19 @@
             "competition": "Liga Portugal",
             "opponent": "FC Porto",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 2",
+            "date": "2026-12-04T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Marítimo",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 12,
+          "played": 13,
           "points": 24,
           "name": "Sporting CP"
         }
@@ -2518,7 +2518,7 @@
           }
         ],
         "table": {
-          "position": 15,
+          "position": 16,
           "played": 12,
           "points": 9,
           "name": "Casa Pia AC"
@@ -2531,7 +2531,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-04T21:05:25.690076+00:00"
+      "updated_at": "2026-12-04T22:35:42.326148+00:00"
     },
     "5887832": {
       "home": {
@@ -2592,14 +2592,6 @@
         "form": [
           {
             "result": "W",
-            "score": "0 - 1",
-            "date": "2026-11-03T17:45:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Shakhtar Donetsk",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "1 - 0",
             "date": "2026-11-07T20:30:00.000Z",
             "competition": "Liga Portugal",
@@ -2629,11 +2621,19 @@
             "competition": "Liga Portugal",
             "opponent": "FC Porto",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 2",
+            "date": "2026-12-04T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Marítimo",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 12,
+          "played": 13,
           "points": 24,
           "name": "Sporting CP"
         }
@@ -2645,21 +2645,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-04T21:05:26.371950+00:00"
+      "updated_at": "2026-12-04T22:35:43.504817+00:00"
     },
     "5887840": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 1",
-            "date": "2026-11-03T17:45:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Shakhtar Donetsk",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "1 - 0",
@@ -2691,11 +2683,19 @@
             "competition": "Liga Portugal",
             "opponent": "FC Porto",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 2",
+            "date": "2026-12-04T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Marítimo",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 12,
+          "played": 13,
           "points": 24,
           "name": "Sporting CP"
         }
@@ -2759,21 +2759,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-04T21:05:27.152164+00:00"
+      "updated_at": "2026-12-04T22:35:45.160633+00:00"
     },
     "5887851": {
       "home": {
         "id": 10212,
         "name": "Marítimo",
         "form": [
-          {
-            "result": "L",
-            "score": "5 - 0",
-            "date": "2026-10-23T19:45:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Vitória de Guimarães",
-            "match_id": null
-          },
           {
             "result": "L",
             "score": "2 - 1",
@@ -2805,12 +2797,20 @@
             "competition": "Liga Portugal",
             "opponent": "Nacional",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "3 - 2",
+            "date": "2026-12-04T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Sporting CP",
+            "match_id": null
           }
         ],
         "table": {
-          "position": 16,
-          "played": 11,
-          "points": 8,
+          "position": 14,
+          "played": 12,
+          "points": 11,
           "name": "Marítimo"
         }
       },
@@ -2818,14 +2818,6 @@
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 1",
-            "date": "2026-11-03T17:45:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Shakhtar Donetsk",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "1 - 0",
@@ -2857,11 +2849,19 @@
             "competition": "Liga Portugal",
             "opponent": "FC Porto",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 2",
+            "date": "2026-12-04T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Marítimo",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 12,
+          "played": 13,
           "points": 24,
           "name": "Sporting CP"
         }
@@ -2873,21 +2873,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-04T21:05:28.268756+00:00"
+      "updated_at": "2026-12-04T22:35:46.099368+00:00"
     },
     "5887855": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 1",
-            "date": "2026-11-03T17:45:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Shakhtar Donetsk",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "1 - 0",
@@ -2919,11 +2911,19 @@
             "competition": "Liga Portugal",
             "opponent": "FC Porto",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 2",
+            "date": "2026-12-04T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Marítimo",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 12,
+          "played": 13,
           "points": 24,
           "name": "Sporting CP"
         }
@@ -2987,7 +2987,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-04T21:05:28.658014+00:00"
+      "updated_at": "2026-12-04T22:35:46.194172+00:00"
     },
     "5887869": {
       "home": {
@@ -3048,14 +3048,6 @@
         "form": [
           {
             "result": "W",
-            "score": "0 - 1",
-            "date": "2026-11-03T17:45:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Shakhtar Donetsk",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "1 - 0",
             "date": "2026-11-07T20:30:00.000Z",
             "competition": "Liga Portugal",
@@ -3085,11 +3077,19 @@
             "competition": "Liga Portugal",
             "opponent": "FC Porto",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 2",
+            "date": "2026-12-04T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Marítimo",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 12,
+          "played": 13,
           "points": 24,
           "name": "Sporting CP"
         }
@@ -3101,21 +3101,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-04T21:05:29.050808+00:00"
+      "updated_at": "2026-12-04T22:35:46.292605+00:00"
     },
     "5887877": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 1",
-            "date": "2026-11-03T17:45:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Shakhtar Donetsk",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "1 - 0",
@@ -3147,11 +3139,19 @@
             "competition": "Liga Portugal",
             "opponent": "FC Porto",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 2",
+            "date": "2026-12-04T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Marítimo",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 12,
+          "played": 13,
           "points": 24,
           "name": "Sporting CP"
         }
@@ -3215,7 +3215,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-04T21:05:29.196557+00:00"
+      "updated_at": "2026-12-04T22:35:46.387437+00:00"
     },
     "5887887": {
       "home": {
@@ -3276,14 +3276,6 @@
         "form": [
           {
             "result": "W",
-            "score": "0 - 1",
-            "date": "2026-11-03T17:45:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Shakhtar Donetsk",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "1 - 0",
             "date": "2026-11-07T20:30:00.000Z",
             "competition": "Liga Portugal",
@@ -3313,11 +3305,19 @@
             "competition": "Liga Portugal",
             "opponent": "FC Porto",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 2",
+            "date": "2026-12-04T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Marítimo",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 12,
+          "played": 13,
           "points": 24,
           "name": "Sporting CP"
         }
@@ -3329,7 +3329,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-04T21:05:29.350683+00:00"
+      "updated_at": "2026-12-04T22:35:46.485310+00:00"
     }
   },
   "source": "FotMob · current standings · team form · match H2H",

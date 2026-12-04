@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-04T21:07:24.979851+00:00",
+  "_updated_at": "2026-12-04T22:37:23.344325+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -14974,15 +14974,15 @@
         },
         {
           "m": 22,
-          "v": 24
+          "v": 30
         },
         {
           "m": 23,
-          "v": 49
+          "v": 54
         },
         {
           "m": 24,
-          "v": 33
+          "v": 38
         },
         {
           "m": 25,
@@ -15010,15 +15010,15 @@
         },
         {
           "m": 31,
-          "v": 100
+          "v": 62
         },
         {
           "m": 32,
-          "v": 100
+          "v": 71
         },
         {
           "m": 33,
-          "v": 100
+          "v": 81
         },
         {
           "m": 34,
@@ -15051,6 +15051,210 @@
         {
           "m": 41,
           "v": 19
+        },
+        {
+          "m": 42,
+          "v": 24
+        },
+        {
+          "m": 43,
+          "v": 3
+        },
+        {
+          "m": 44,
+          "v": 0
+        },
+        {
+          "m": 45,
+          "v": 0
+        },
+        {
+          "m": 45.5,
+          "v": 1
+        },
+        {
+          "m": 46,
+          "v": -5
+        },
+        {
+          "m": 47,
+          "v": 16
+        },
+        {
+          "m": 48,
+          "v": 57
+        },
+        {
+          "m": 49,
+          "v": 57
+        },
+        {
+          "m": 50,
+          "v": 41
+        },
+        {
+          "m": 51,
+          "v": 16
+        },
+        {
+          "m": 52,
+          "v": 49
+        },
+        {
+          "m": 53,
+          "v": 54
+        },
+        {
+          "m": 54,
+          "v": 33
+        },
+        {
+          "m": 55,
+          "v": 5
+        },
+        {
+          "m": 56,
+          "v": 16
+        },
+        {
+          "m": 57,
+          "v": 33
+        },
+        {
+          "m": 58,
+          "v": 38
+        },
+        {
+          "m": 59,
+          "v": 22
+        },
+        {
+          "m": 60,
+          "v": 73
+        },
+        {
+          "m": 61,
+          "v": 68
+        },
+        {
+          "m": 62,
+          "v": 62
+        },
+        {
+          "m": 63,
+          "v": 3
+        },
+        {
+          "m": 64,
+          "v": 3
+        },
+        {
+          "m": 65,
+          "v": -5
+        },
+        {
+          "m": 66,
+          "v": 8
+        },
+        {
+          "m": 67,
+          "v": 8
+        },
+        {
+          "m": 68,
+          "v": 5
+        },
+        {
+          "m": 69,
+          "v": -5
+        },
+        {
+          "m": 70,
+          "v": -5
+        },
+        {
+          "m": 71,
+          "v": 5
+        },
+        {
+          "m": 72,
+          "v": 11
+        },
+        {
+          "m": 73,
+          "v": 11
+        },
+        {
+          "m": 74,
+          "v": 11
+        },
+        {
+          "m": 75,
+          "v": -22
+        },
+        {
+          "m": 76,
+          "v": -22
+        },
+        {
+          "m": 77,
+          "v": -22
+        },
+        {
+          "m": 78,
+          "v": 0
+        },
+        {
+          "m": 79,
+          "v": 5
+        },
+        {
+          "m": 80,
+          "v": 0
+        },
+        {
+          "m": 81,
+          "v": 11
+        },
+        {
+          "m": 82,
+          "v": 5
+        },
+        {
+          "m": 83,
+          "v": 22
+        },
+        {
+          "m": 84,
+          "v": 5
+        },
+        {
+          "m": 85,
+          "v": 5
+        },
+        {
+          "m": 86,
+          "v": -24
+        },
+        {
+          "m": 87,
+          "v": -14
+        },
+        {
+          "m": 88,
+          "v": 14
+        },
+        {
+          "m": 89,
+          "v": 24
+        },
+        {
+          "m": 90,
+          "v": 14
+        },
+        {
+          "m": 90.5,
+          "v": -62
         }
       ],
       "shots": [
@@ -15099,7 +15303,7 @@
           "minAdded": null,
           "isOnTarget": true,
           "isBlocked": true,
-          "expectedGoals": 0.02184668555855751,
+          "expectedGoals": 0.019752897322177887,
           "shotType": "RightFoot",
           "situation": "ThrowInSetPiece",
           "isOwnGoal": false,
@@ -15116,7 +15320,7 @@
           "minAdded": null,
           "isOnTarget": true,
           "isBlocked": true,
-          "expectedGoals": 0.06366177648305893,
+          "expectedGoals": 0.1422991007566452,
           "shotType": "LeftFoot",
           "situation": "RegularPlay",
           "isOwnGoal": false,
@@ -15195,13 +15399,13 @@
           "teamId": 9768,
           "playerId": 1031656,
           "playerName": "Maxi Araújo",
-          "x": 99.97413793140001,
-          "y": 48.34471337309999,
+          "x": 98.24561403470001,
+          "y": 47.714140124400004,
           "min": 23,
           "minAdded": null,
           "isOnTarget": true,
           "isBlocked": false,
-          "expectedGoals": 0.04273318871855736,
+          "expectedGoals": 0.08443249762058258,
           "shotType": "LeftFoot",
           "situation": "RegularPlay",
           "isOwnGoal": false,
@@ -15359,28 +15563,334 @@
           "situation": "RegularPlay",
           "isOwnGoal": false,
           "period": "FirstHalf"
+        },
+        {
+          "eventType": "Goal",
+          "teamId": 10212,
+          "playerId": 937982,
+          "playerName": "Vladan Danilović",
+          "x": 94,
+          "y": 34,
+          "min": 45,
+          "minAdded": 0,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.7884,
+          "shotType": "RightFoot",
+          "situation": "Penalty",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 10212,
+          "playerId": 1437469,
+          "playerName": "Martín Tejón",
+          "x": 80.68300970960001,
+          "y": 45.6122292954,
+          "min": 45,
+          "minAdded": 8,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.049077898263931274,
+          "shotType": "RightFoot",
+          "situation": "FreeKick",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 9768,
+          "playerId": 1691190,
+          "playerName": "Flávio Gonçalves",
+          "x": 93,
+          "y": 35.6775,
+          "min": 48,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.04432655870914459,
+          "shotType": "Header",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 9768,
+          "playerId": 792303,
+          "playerName": "Luis Suárez",
+          "x": 101.3017241382,
+          "y": 47.2937579586,
+          "min": 52,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.05044085532426834,
+          "shotType": "LeftFoot",
+          "situation": "FastBreak",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "Goal",
+          "teamId": 9768,
+          "playerId": 1458757,
+          "playerName": "Luís Guilherme",
+          "x": 75.840291264,
+          "y": 4.2635071115,
+          "min": 54,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.015353715978562832,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "Goal",
+          "teamId": 9768,
+          "playerId": 1031656,
+          "playerName": "Maxi Araújo",
+          "x": 96.605263157,
+          "y": 39.292857143999996,
+          "min": 60,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.09118812531232834,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 10212,
+          "playerId": 363485,
+          "playerName": "Igor Julião",
+          "x": 79.8946601952,
+          "y": 26.516562500000003,
+          "min": 68,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.024907348677515984,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 10212,
+          "playerId": 1422964,
+          "playerName": "Samuel Bamba",
+          "x": 94.675438595,
+          "y": 30.72125,
+          "min": 69,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.05422252044081688,
+          "shotType": "RightFoot",
+          "situation": "FromCorner",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 9768,
+          "playerId": 1327214,
+          "playerName": "Nestory Irankunda",
+          "x": 86.0308823524,
+          "y": 48.695031844599995,
+          "min": 82,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.05639102682471275,
+          "shotType": "RightFoot",
+          "situation": "FreeKick",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 10212,
+          "playerId": 522771,
+          "playerName": "Paulo Henrique",
+          "x": 72.57427184720001,
+          "y": 50.166369424900005,
+          "min": 84,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.011035948060452938,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 10212,
+          "playerId": 520450,
+          "playerName": "Maxime Dominguez",
+          "x": 77.4169902928,
+          "y": 32.39875,
+          "min": 86,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.013962470926344395,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 9768,
+          "playerId": 792303,
+          "playerName": "Luis Suárez",
+          "x": 97.6666666661,
+          "y": 27.446428571,
+          "min": 88,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.03212175890803337,
+          "shotType": "Header",
+          "situation": "SetPiece",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 9768,
+          "playerId": 792303,
+          "playerName": "Luis Suárez",
+          "x": 95.8333333322,
+          "y": 28.875238094000004,
+          "min": 88,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.06607003509998322,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 10212,
+          "playerId": 950504,
+          "playerName": "Mons Bassouamina",
+          "x": 97.7631578942,
+          "y": 31.48375,
+          "min": 90,
+          "minAdded": 1,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.20275157690048218,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 10212,
+          "playerId": 522771,
+          "playerName": "Paulo Henrique",
+          "x": 71.56067961439999,
+          "y": 48.7650955389,
+          "min": 90,
+          "minAdded": 2,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.015353715978562832,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 10212,
+          "playerId": 1521007,
+          "playerName": "Maurice Boakye",
+          "x": 96.0263157884,
+          "y": 18.043821658,
+          "min": 90,
+          "minAdded": 3,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.014190059155225754,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 10212,
+          "playerId": 1238148,
+          "playerName": "Simo Bouzaidi",
+          "x": 90.3,
+          "y": 33.466249999999995,
+          "min": 90,
+          "minAdded": 4,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.1331036239862442,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 9768,
+          "playerId": 1327214,
+          "playerName": "Nestory Irankunda",
+          "x": 85.81617647,
+          "y": 44.2810191037,
+          "min": 90,
+          "minAdded": 4,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.09495318681001663,
+          "shotType": "RightFoot",
+          "situation": "FastBreak",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
         }
       ],
       "homeTeamId": 9768,
       "awayTeamId": 10212,
       "live": {
         "started": true,
-        "finished": false,
-        "liveTime": "45‎’‎",
-        "score": "1 - 1",
+        "finished": true,
+        "liveTime": null,
+        "score": "3 - 2",
         "teams": [
           {
             "id": 9768,
-            "score": 1
+            "score": 3
           },
           {
             "id": 10212,
-            "score": 1
+            "score": 2
           }
         ]
       },
-      "final": false,
-      "updated": 1796418444
+      "final": true,
+      "updated": 1796423843
     }
   }
 }

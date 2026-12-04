@@ -1,32 +1,23 @@
 {
-  "_updated_at": "2026-12-04T21:05:39.239156+00:00",
+  "_updated_at": "2026-12-04T22:35:53.897002+00:00",
   "season": "2026/27",
   "team": {
-    "matches": 23,
-    "wins": 16,
+    "matches": 24,
+    "wins": 17,
     "draws": 4,
     "losses": 3,
-    "goals": 57,
-    "goals_against": 22,
+    "goals": 60,
+    "goals_against": 24,
     "clean_sheets": 9,
     "form": [
       "W",
       "W",
       "W",
-      "W",
       "D",
-      "L"
+      "L",
+      "W"
     ],
     "recent_matches": [
-      {
-        "date": "2026-10-30",
-        "competition": "Liga Portugal",
-        "venue": "Fora",
-        "result": "W",
-        "gf": 2,
-        "ga": 0,
-        "opponent": "Casa Pia AC"
-      },
       {
         "date": "2026-11-03",
         "competition": "Champions League",
@@ -71,12 +62,21 @@
         "gf": 0,
         "ga": 2,
         "opponent": "FC Porto"
+      },
+      {
+        "date": "2026-12-04",
+        "competition": "Liga Portugal",
+        "venue": "Casa",
+        "result": "W",
+        "gf": 3,
+        "ga": 2,
+        "opponent": "Marítimo"
       }
     ],
-    "points": 52,
-    "win_rate": 69.6,
-    "goals_per_match": 2.48,
-    "goals_against_per_match": 0.96
+    "points": 55,
+    "win_rate": 70.8,
+    "goals_per_match": 2.5,
+    "goals_against_per_match": 1.0
   },
   "source": "Sporting CP fixture feed"
 }

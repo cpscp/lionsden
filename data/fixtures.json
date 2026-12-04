@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-04T21:07:39.016205+00:00",
+  "_updated_at": "2026-12-04T22:37:39.727790+00:00",
   "team_id": 9768,
   "fixtures": [
     {
@@ -937,8 +937,8 @@
       "kickoff_date": "2026-12-04",
       "kickoff_local_time": "20:15",
       "status": {
-        "short": "live",
-        "long": "Em direto"
+        "short": "finished",
+        "long": "Terminado"
       },
       "referee": "Luís Godinho",
       "venue": {
@@ -962,8 +962,8 @@
         "name": "Marítimo"
       },
       "goals": {
-        "home": null,
-        "away": null
+        "home": 3,
+        "away": 2
       },
       "half_time": {
         "home": null,

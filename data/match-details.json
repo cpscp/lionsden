@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-04T21:06:15.959787+00:00",
+  "_updated_at": "2026-12-04T22:36:24.497679+00:00",
   "fixtures": [
     {
       "match_id": 5789079,
@@ -27354,6 +27354,1432 @@
         },
         "awayManager": {
           "name": "Paulo Fonseca"
+        }
+      }
+    },
+    {
+      "match_id": 5887698,
+      "source_match_id": 5887698,
+      "source": "FotMob",
+      "event": {
+        "referee": {
+          "name": "Luís Godinho"
+        },
+        "attendance": null,
+        "venue": {
+          "name": "Estádio José Alvalade",
+          "city": "Lisboa"
+        },
+        "homeScore": {
+          "current": "3"
+        },
+        "awayScore": {
+          "current": "2"
+        }
+      },
+      "lineups": {
+        "home": {
+          "id": 9768,
+          "name": "Sporting CP",
+          "formation": "4-3-3",
+          "coach": "Paulo Fonseca",
+          "players": [
+            {
+              "player": {
+                "name": "Kaique Pereira",
+                "shortName": "Kaique Pereira",
+                "id": 1320169
+              },
+              "shirtNumber": "30",
+              "position": "",
+              "substitute": false,
+              "horizontalLayout": {
+                "x": 0.1,
+                "y": 0.5,
+                "height": 0.25,
+                "width": 0.2
+              },
+              "statistics": {
+                "rating": 7.2
+              }
+            },
+            {
+              "player": {
+                "name": "Iván Fresneda",
+                "shortName": "Iván Fresneda",
+                "id": 1325998
+              },
+              "shirtNumber": "22",
+              "position": "",
+              "substitute": false,
+              "horizontalLayout": {
+                "x": 0.357,
+                "y": 0.875,
+                "height": 0.25,
+                "width": 0.257
+              },
+              "statistics": {
+                "rating": 6.8
+              }
+            },
+            {
+              "player": {
+                "name": "Eduardo Quaresma",
+                "shortName": "Eduardo Quaresma",
+                "id": 1156380
+              },
+              "shirtNumber": "72",
+              "position": "",
+              "substitute": false,
+              "horizontalLayout": {
+                "x": 0.357,
+                "y": 0.625,
+                "height": 0.25,
+                "width": 0.257
+              },
+              "statistics": {
+                "rating": 5.1
+              }
+            },
+            {
+              "player": {
+                "name": "Gonçalo Inácio",
+                "shortName": "Gonçalo Inácio",
+                "id": 1165710
+              },
+              "shirtNumber": "25",
+              "position": "",
+              "substitute": false,
+              "horizontalLayout": {
+                "x": 0.357,
+                "y": 0.375,
+                "height": 0.25,
+                "width": 0.257
+              },
+              "statistics": {
+                "rating": 7.1
+              }
+            },
+            {
+              "player": {
+                "name": "Maxi Araújo",
+                "shortName": "Maxi Araújo",
+                "id": 1031656
+              },
+              "shirtNumber": "20",
+              "position": "",
+              "substitute": false,
+              "horizontalLayout": {
+                "x": 0.357,
+                "y": 0.125,
+                "height": 0.25,
+                "width": 0.257
+              },
+              "statistics": {
+                "rating": 8.6
+              }
+            },
+            {
+              "player": {
+                "name": "Silas Andersen",
+                "shortName": "Silas Andersen",
+                "id": 1425101
+              },
+              "shirtNumber": "4",
+              "position": "",
+              "substitute": false,
+              "horizontalLayout": {
+                "x": 0.613,
+                "y": 0.79,
+                "height": 0.25,
+                "width": 0.257
+              },
+              "statistics": {
+                "rating": 8.1
+              }
+            },
+            {
+              "player": {
+                "name": "Sergi Altimira",
+                "shortName": "Sergi Altimira",
+                "id": 1310480
+              },
+              "shirtNumber": "5",
+              "position": "",
+              "substitute": false,
+              "horizontalLayout": {
+                "x": 0.613,
+                "y": 0.5,
+                "height": 0.25,
+                "width": 0.257
+              },
+              "statistics": {
+                "rating": 8.7
+              }
+            },
+            {
+              "player": {
+                "name": "João Simões",
+                "shortName": "João Simões",
+                "id": 1663855
+              },
+              "shirtNumber": "8",
+              "position": "",
+              "substitute": false,
+              "horizontalLayout": {
+                "x": 0.613,
+                "y": 0.21,
+                "height": 0.25,
+                "width": 0.257
+              },
+              "statistics": {
+                "rating": 7.5
+              }
+            },
+            {
+              "player": {
+                "name": "Luís Guilherme",
+                "shortName": "Luís Guilherme",
+                "id": 1458757
+              },
+              "shirtNumber": "31",
+              "position": "",
+              "substitute": false,
+              "horizontalLayout": {
+                "x": 0.87,
+                "y": 0.79,
+                "height": 0.25,
+                "width": 0.257
+              },
+              "statistics": {
+                "rating": 9.2
+              }
+            },
+            {
+              "player": {
+                "name": "Luis Suárez",
+                "shortName": "Luis Suárez",
+                "id": 792303
+              },
+              "shirtNumber": "97",
+              "position": "",
+              "substitute": false,
+              "horizontalLayout": {
+                "x": 0.87,
+                "y": 0.5,
+                "height": 0.25,
+                "width": 0.257
+              },
+              "statistics": {
+                "rating": 7
+              }
+            },
+            {
+              "player": {
+                "name": "Flávio Gonçalves",
+                "shortName": "Flávio Gonçalves",
+                "id": 1691190
+              },
+              "shirtNumber": "58",
+              "position": "",
+              "substitute": false,
+              "horizontalLayout": {
+                "x": 0.87,
+                "y": 0.21,
+                "height": 0.25,
+                "width": 0.257
+              },
+              "statistics": {
+                "rating": 7.2
+              }
+            },
+            {
+              "player": {
+                "name": "Pedro Lima",
+                "shortName": "Pedro Lima",
+                "id": 1459257
+              },
+              "shirtNumber": "21",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": 7.3
+              }
+            },
+            {
+              "player": {
+                "name": "Nestory Irankunda",
+                "shortName": "Nestory Irankunda",
+                "id": 1327214
+              },
+              "shirtNumber": "19",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": 6.7
+              }
+            },
+            {
+              "player": {
+                "name": "Ibrahima Ba",
+                "shortName": "Ibrahima Ba",
+                "id": 1609327
+              },
+              "shirtNumber": "55",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": null
+              }
+            },
+            {
+              "player": {
+                "name": "Geny Catamo",
+                "shortName": "Geny Catamo",
+                "id": 1088753
+              },
+              "shirtNumber": "10",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": null
+              }
+            },
+            {
+              "player": {
+                "name": "Rui Silva",
+                "shortName": "Rui Silva",
+                "id": 361717
+              },
+              "shirtNumber": "1",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": null
+              }
+            },
+            {
+              "player": {
+                "name": "Georgios Vagiannidis",
+                "shortName": "Georgios Vagiannidis",
+                "id": 1119687
+              },
+              "shirtNumber": "13",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": null
+              }
+            },
+            {
+              "player": {
+                "name": "Zeno Debast",
+                "shortName": "Zeno Debast",
+                "id": 1232172
+              },
+              "shirtNumber": "6",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": null
+              }
+            },
+            {
+              "player": {
+                "name": "Eduardo Felicíssimo",
+                "shortName": "Eduardo Felicíssimo",
+                "id": 1648470
+              },
+              "shirtNumber": "73",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": null
+              }
+            },
+            {
+              "player": {
+                "name": "Issa Doumbia",
+                "shortName": "Issa Doumbia",
+                "id": 1339345
+              },
+              "shirtNumber": "77",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": null
+              }
+            },
+            {
+              "player": {
+                "name": "Jesse Derry",
+                "shortName": "Jesse Derry",
+                "id": 1526704
+              },
+              "shirtNumber": "28",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": null
+              }
+            },
+            {
+              "player": {
+                "name": "Rafael Nel",
+                "shortName": "Rafael Nel",
+                "id": 1525416
+              },
+              "shirtNumber": "9",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": null
+              }
+            },
+            {
+              "player": {
+                "name": "Rodrigo Zalazar",
+                "shortName": "Rodrigo Zalazar",
+                "id": 1070776
+              },
+              "shirtNumber": "17",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": null
+              }
+            }
+          ]
+        },
+        "away": {
+          "id": 10212,
+          "name": "Marítimo",
+          "formation": "5-4-1",
+          "coach": "Mitchell van der Gaag",
+          "players": [
+            {
+              "player": {
+                "name": "Francisco Vieites",
+                "shortName": "Francisco Vieites",
+                "id": 930288
+              },
+              "shirtNumber": "30",
+              "position": "",
+              "substitute": false,
+              "horizontalLayout": {
+                "x": 0.1,
+                "y": 0.5,
+                "height": 0.195,
+                "width": 0.2
+              },
+              "statistics": {
+                "rating": 6.5
+              }
+            },
+            {
+              "player": {
+                "name": "Igor Julião",
+                "shortName": "Igor Julião",
+                "id": 363485
+              },
+              "shirtNumber": "2",
+              "position": "",
+              "substitute": false,
+              "horizontalLayout": {
+                "x": 0.357,
+                "y": 0.695,
+                "height": 0.195,
+                "width": 0.257
+              },
+              "statistics": {
+                "rating": 5.6
+              }
+            },
+            {
+              "player": {
+                "name": "Gábor Szalai",
+                "shortName": "Gábor Szalai",
+                "id": 1289171
+              },
+              "shirtNumber": "22",
+              "position": "",
+              "substitute": false,
+              "horizontalLayout": {
+                "x": 0.357,
+                "y": 0.5,
+                "height": 0.195,
+                "width": 0.257
+              },
+              "statistics": {
+                "rating": 5.4
+              }
+            },
+            {
+              "player": {
+                "name": "Paulo Henrique",
+                "shortName": "Paulo Henrique",
+                "id": 522771
+              },
+              "shirtNumber": "23",
+              "position": "",
+              "substitute": false,
+              "horizontalLayout": {
+                "x": 0.357,
+                "y": 0.305,
+                "height": 0.195,
+                "width": 0.257
+              },
+              "statistics": {
+                "rating": 5.9
+              }
+            },
+            {
+              "player": {
+                "name": "Tomás Tavares",
+                "shortName": "Tomás Tavares",
+                "id": 976003
+              },
+              "shirtNumber": "15",
+              "position": "",
+              "substitute": false,
+              "horizontalLayout": {
+                "x": 0.371,
+                "y": 0.89,
+                "height": 0.195,
+                "width": 0.243
+              },
+              "statistics": {
+                "rating": 5.9
+              }
+            },
+            {
+              "player": {
+                "name": "Nilton Varela",
+                "shortName": "Nilton Varela",
+                "id": 1097853
+              },
+              "shirtNumber": "5",
+              "position": "",
+              "substitute": false,
+              "horizontalLayout": {
+                "x": 0.371,
+                "y": 0.11,
+                "height": 0.195,
+                "width": 0.243
+              },
+              "statistics": {
+                "rating": 7
+              }
+            },
+            {
+              "player": {
+                "name": "Samuel Bamba",
+                "shortName": "Samuel Bamba",
+                "id": 1422964
+              },
+              "shirtNumber": "27",
+              "position": "",
+              "substitute": false,
+              "horizontalLayout": {
+                "x": 0.613,
+                "y": 0.875,
+                "height": 0.195,
+                "width": 0.243
+              },
+              "statistics": {
+                "rating": 6.9
+              }
+            },
+            {
+              "player": {
+                "name": "Rodrigo Andrade",
+                "shortName": "Rodrigo Andrade",
+                "id": 1285510
+              },
+              "shirtNumber": "6",
+              "position": "",
+              "substitute": false,
+              "horizontalLayout": {
+                "x": 0.613,
+                "y": 0.625,
+                "height": 0.195,
+                "width": 0.257
+              },
+              "statistics": {
+                "rating": 6.4
+              }
+            },
+            {
+              "player": {
+                "name": "Vladan Danilović",
+                "shortName": "Vladan Danilović",
+                "id": 937982
+              },
+              "shirtNumber": "18",
+              "position": "",
+              "substitute": false,
+              "horizontalLayout": {
+                "x": 0.613,
+                "y": 0.375,
+                "height": 0.195,
+                "width": 0.257
+              },
+              "statistics": {
+                "rating": 7
+              }
+            },
+            {
+              "player": {
+                "name": "Martín Tejón",
+                "shortName": "Martín Tejón",
+                "id": 1437469
+              },
+              "shirtNumber": "10",
+              "position": "",
+              "substitute": false,
+              "horizontalLayout": {
+                "x": 0.613,
+                "y": 0.125,
+                "height": 0.195,
+                "width": 0.243
+              },
+              "statistics": {
+                "rating": 5.9
+              }
+            },
+            {
+              "player": {
+                "name": "Adrián Butzke",
+                "shortName": "Adrián Butzke",
+                "id": 1102246
+              },
+              "shirtNumber": "17",
+              "position": "",
+              "substitute": false,
+              "horizontalLayout": {
+                "x": 0.87,
+                "y": 0.5,
+                "height": 0.195,
+                "width": 0.257
+              },
+              "statistics": {
+                "rating": 6.1
+              }
+            },
+            {
+              "player": {
+                "name": "Maurice Boakye",
+                "shortName": "Maurice Boakye",
+                "id": 1521007
+              },
+              "shirtNumber": "90",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": 5.9
+              }
+            },
+            {
+              "player": {
+                "name": "Maxime Dominguez",
+                "shortName": "Maxime Dominguez",
+                "id": 520450
+              },
+              "shirtNumber": "8",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": 7.1
+              }
+            },
+            {
+              "player": {
+                "name": "Simo Bouzaidi",
+                "shortName": "Simo Bouzaidi",
+                "id": 1238148
+              },
+              "shirtNumber": "11",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": 6.1
+              }
+            },
+            {
+              "player": {
+                "name": "Israel Isaac Ayuma",
+                "shortName": "Israel Isaac Ayuma",
+                "id": 1670286
+              },
+              "shirtNumber": "66",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": null
+              }
+            },
+            {
+              "player": {
+                "name": "Mons Bassouamina",
+                "shortName": "Mons Bassouamina",
+                "id": 950504
+              },
+              "shirtNumber": "12",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": null
+              }
+            },
+            {
+              "player": {
+                "name": "Alfonso Pastor",
+                "shortName": "Alfonso Pastor",
+                "id": 1119163
+              },
+              "shirtNumber": "13",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": null
+              }
+            },
+            {
+              "player": {
+                "name": "Goncalo Tabuaco",
+                "shortName": "Goncalo Tabuaco",
+                "id": 1285780
+              },
+              "shirtNumber": "1",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": null
+              }
+            },
+            {
+              "player": {
+                "name": "Nathanael Ogbeta",
+                "shortName": "Nathanael Ogbeta",
+                "id": 950660
+              },
+              "shirtNumber": "3",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": null
+              }
+            },
+            {
+              "player": {
+                "name": "Francisco Silva",
+                "shortName": "Francisco Silva",
+                "id": 1902399
+              },
+              "shirtNumber": "16",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": null
+              }
+            },
+            {
+              "player": {
+                "name": "Nelio Batista",
+                "shortName": "Nelio Batista",
+                "id": 1872929
+              },
+              "shirtNumber": "68",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": null
+              }
+            },
+            {
+              "player": {
+                "name": "Bryan Limbombe",
+                "shortName": "Bryan Limbombe",
+                "id": 1067744
+              },
+              "shirtNumber": "35",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": null
+              }
+            }
+          ]
+        }
+      },
+      "incidents": {
+        "incidents": [
+          {
+            "incidentType": "goal",
+            "time": 21,
+            "player": {
+              "id": 1458757,
+              "name": "Luís Guilherme",
+              "profileUrl": "/players/1458757/luis-guilherme"
+            },
+            "isHome": true,
+            "description": "Luís Guilherme",
+            "swap": [],
+            "cardType": ""
+          },
+          {
+            "incidentType": "goal",
+            "time": 35,
+            "player": {
+              "id": 1325998,
+              "name": "Iván Fresneda",
+              "profileUrl": "/players/1325998/ivan-fresneda"
+            },
+            "isHome": false,
+            "description": "Iván Fresneda",
+            "swap": [],
+            "cardType": ""
+          },
+          {
+            "incidentType": "card",
+            "time": 44,
+            "player": {
+              "id": 1165710,
+              "name": "Gonçalo Inácio",
+              "profileUrl": "/players/1165710/goncalo-inacio"
+            },
+            "isHome": true,
+            "description": "Gonçalo Inácio",
+            "swap": [],
+            "cardType": "yellow"
+          },
+          {
+            "incidentType": "goal",
+            "time": 45,
+            "player": {
+              "id": 937982,
+              "name": "Vladan Danilović",
+              "profileUrl": "/players/937982/vladan-danilovic"
+            },
+            "isHome": false,
+            "description": "Vladan Danilović",
+            "swap": [],
+            "cardType": ""
+          },
+          {
+            "incidentType": "card",
+            "time": 45,
+            "player": {
+              "id": 1156380,
+              "name": "Eduardo Quaresma",
+              "profileUrl": "/players/1156380/eduardo-quaresma"
+            },
+            "isHome": true,
+            "description": "Eduardo Quaresma",
+            "swap": [],
+            "cardType": "red"
+          },
+          {
+            "incidentType": "card",
+            "time": 46,
+            "player": {
+              "id": 1437469,
+              "name": "Martín Tejón",
+              "profileUrl": "/players/1437469/martin-tejon"
+            },
+            "isHome": false,
+            "description": "Martín Tejón",
+            "swap": [],
+            "cardType": "yellow"
+          },
+          {
+            "incidentType": "goal",
+            "time": 54,
+            "player": {
+              "id": 1458757,
+              "name": "Luís Guilherme",
+              "profileUrl": "/players/1458757/luis-guilherme"
+            },
+            "isHome": true,
+            "description": "Luís Guilherme",
+            "swap": [],
+            "cardType": ""
+          },
+          {
+            "incidentType": "substitution",
+            "time": 56,
+            "player": {
+              "id": null,
+              "profileUrl": ""
+            },
+            "isHome": true,
+            "description": "Substitution",
+            "swap": [
+              {
+                "name": "Pedro Lima",
+                "id": "1459257",
+                "profileUrl": "/players/1459257/pedro-lima"
+              },
+              {
+                "name": "João Simões",
+                "id": "1663855",
+                "profileUrl": "/players/1663855/joao-simoes"
+              }
+            ],
+            "cardType": ""
+          },
+          {
+            "incidentType": "goal",
+            "time": 60,
+            "player": {
+              "id": 1031656,
+              "name": "Maxi Araújo",
+              "profileUrl": "/players/1031656/maxi-araujo"
+            },
+            "isHome": true,
+            "description": "Maxi Araújo",
+            "swap": [],
+            "cardType": ""
+          },
+          {
+            "incidentType": "substitution",
+            "time": 61,
+            "player": {
+              "id": null,
+              "profileUrl": ""
+            },
+            "isHome": false,
+            "description": "Substitution",
+            "swap": [
+              {
+                "name": "Maurice Boakye",
+                "id": "1521007",
+                "profileUrl": "/players/1521007/maurice-boakye"
+              },
+              {
+                "name": "Adrián Butzke",
+                "id": "1102246",
+                "profileUrl": "/players/1102246/adrian-butzke"
+              }
+            ],
+            "cardType": ""
+          },
+          {
+            "incidentType": "card",
+            "time": 62,
+            "player": {
+              "id": 1285510,
+              "name": "Rodrigo Andrade",
+              "profileUrl": "/players/1285510/rodrigo-andrade"
+            },
+            "isHome": false,
+            "description": "Rodrigo Andrade",
+            "swap": [],
+            "cardType": "yellow"
+          },
+          {
+            "incidentType": "card",
+            "time": 70,
+            "player": {
+              "id": 1289171,
+              "name": "Gábor Szalai",
+              "profileUrl": "/players/1289171/gabor-szalai"
+            },
+            "isHome": false,
+            "description": "Gábor Szalai",
+            "swap": [],
+            "cardType": "yellow"
+          },
+          {
+            "incidentType": "substitution",
+            "time": 73,
+            "player": {
+              "id": null,
+              "profileUrl": ""
+            },
+            "isHome": false,
+            "description": "Substitution",
+            "swap": [
+              {
+                "name": "Maxime Dominguez",
+                "id": "520450",
+                "profileUrl": "/players/520450/maxime-dominguez"
+              },
+              {
+                "name": "Tomás Tavares",
+                "id": "976003",
+                "profileUrl": "/players/976003/tomas-tavares"
+              }
+            ],
+            "cardType": ""
+          },
+          {
+            "incidentType": "substitution",
+            "time": 73,
+            "player": {
+              "id": null,
+              "profileUrl": ""
+            },
+            "isHome": false,
+            "description": "Substitution",
+            "swap": [
+              {
+                "name": "Simo Bouzaidi",
+                "id": "1238148",
+                "profileUrl": "/players/1238148/simo-bouzaidi"
+              },
+              {
+                "name": "Rodrigo Andrade",
+                "id": "1285510",
+                "profileUrl": "/players/1285510/rodrigo-andrade"
+              }
+            ],
+            "cardType": ""
+          },
+          {
+            "incidentType": "card",
+            "time": 73,
+            "player": {
+              "id": 1422964,
+              "name": "Samuel Bamba",
+              "profileUrl": "/players/1422964/samuel-bamba"
+            },
+            "isHome": false,
+            "description": "Samuel Bamba",
+            "swap": [],
+            "cardType": "yellow"
+          },
+          {
+            "incidentType": "card",
+            "time": 75,
+            "player": {
+              "id": 937982,
+              "name": "Vladan Danilović",
+              "profileUrl": "/players/937982/vladan-danilovic"
+            },
+            "isHome": false,
+            "description": "Vladan Danilović",
+            "swap": [],
+            "cardType": "yellow"
+          },
+          {
+            "incidentType": "substitution",
+            "time": 78,
+            "player": {
+              "id": null,
+              "profileUrl": ""
+            },
+            "isHome": true,
+            "description": "Substitution",
+            "swap": [
+              {
+                "name": "Nestory Irankunda",
+                "id": "1327214",
+                "profileUrl": "/players/1327214/nestory-irankunda"
+              },
+              {
+                "name": "Flávio Gonçalves",
+                "id": "1691190",
+                "profileUrl": "/players/1691190/flavio-goncalves"
+              }
+            ],
+            "cardType": ""
+          },
+          {
+            "incidentType": "card",
+            "time": 81,
+            "player": {
+              "id": 363485,
+              "name": "Igor Julião",
+              "profileUrl": "/players/363485/igor-juliao"
+            },
+            "isHome": false,
+            "description": "Igor Julião",
+            "swap": [],
+            "cardType": "yellow"
+          },
+          {
+            "incidentType": "substitution",
+            "time": 82,
+            "player": {
+              "id": null,
+              "profileUrl": ""
+            },
+            "isHome": false,
+            "description": "Substitution",
+            "swap": [
+              {
+                "name": "Israel Isaac Ayuma",
+                "id": "1670286",
+                "profileUrl": "/players/1670286/israel-isaac-ayuma"
+              },
+              {
+                "name": "Samuel Bamba",
+                "id": "1422964",
+                "profileUrl": "/players/1422964/samuel-bamba"
+              }
+            ],
+            "cardType": ""
+          },
+          {
+            "incidentType": "substitution",
+            "time": 82,
+            "player": {
+              "id": null,
+              "profileUrl": ""
+            },
+            "isHome": false,
+            "description": "Substitution",
+            "swap": [
+              {
+                "name": "Mons Bassouamina",
+                "id": "950504",
+                "profileUrl": "/players/950504/mons-bassouamina"
+              },
+              {
+                "name": "Vladan Danilović",
+                "id": "937982",
+                "profileUrl": "/players/937982/vladan-danilovic"
+              }
+            ],
+            "cardType": ""
+          },
+          {
+            "incidentType": "substitution",
+            "time": 88,
+            "player": {
+              "id": null,
+              "profileUrl": ""
+            },
+            "isHome": true,
+            "description": "Substitution",
+            "swap": [
+              {
+                "name": "Ibrahima Ba",
+                "id": "1609327",
+                "profileUrl": "/players/1609327/ibrahima-ba"
+              },
+              {
+                "name": "Luis Suárez",
+                "id": "792303",
+                "profileUrl": "/players/792303/luis-suarez"
+              }
+            ],
+            "cardType": ""
+          },
+          {
+            "incidentType": "substitution",
+            "time": 88,
+            "player": {
+              "id": null,
+              "profileUrl": ""
+            },
+            "isHome": true,
+            "description": "Substitution",
+            "swap": [
+              {
+                "name": "Geny Catamo",
+                "id": "1088753",
+                "profileUrl": "/players/1088753/geny-catamo"
+              },
+              {
+                "name": "Luís Guilherme",
+                "id": "1458757",
+                "profileUrl": "/players/1458757/luis-guilherme"
+              }
+            ],
+            "cardType": ""
+          }
+        ]
+      },
+      "statistics": {
+        "statistics": [
+          {
+            "period": "ALL",
+            "groups": [
+              {
+                "groupName": "FotMob",
+                "statisticsItems": [
+                  {
+                    "name": "Ball possession",
+                    "home": 67,
+                    "away": 33
+                  },
+                  {
+                    "name": "Expected goals (xG)",
+                    "home": "1.52",
+                    "away": "1.47"
+                  },
+                  {
+                    "name": "Total shots",
+                    "home": 23,
+                    "away": 12
+                  },
+                  {
+                    "name": "Shots on target",
+                    "home": 7,
+                    "away": 2
+                  },
+                  {
+                    "name": "Touches in opposition box",
+                    "home": 24,
+                    "away": 11
+                  },
+                  {
+                    "name": "Big chances",
+                    "home": 2,
+                    "away": 1
+                  },
+                  {
+                    "name": "Big chances missed",
+                    "home": 1,
+                    "away": 0
+                  },
+                  {
+                    "name": "Accurate passes",
+                    "home": "432 (87%)",
+                    "away": "179 (76%)"
+                  },
+                  {
+                    "name": "Yellow cards",
+                    "home": 1,
+                    "away": 6
+                  },
+                  {
+                    "name": "Corners",
+                    "home": 6,
+                    "away": 5
+                  },
+                  {
+                    "name": "Shots",
+                    "home": null,
+                    "away": null
+                  },
+                  {
+                    "name": "Total shots",
+                    "home": 23,
+                    "away": 12
+                  },
+                  {
+                    "name": "Shots off target",
+                    "home": 9,
+                    "away": 2
+                  },
+                  {
+                    "name": "Shots on target",
+                    "home": 7,
+                    "away": 2
+                  },
+                  {
+                    "name": "Blocked shots",
+                    "home": 7,
+                    "away": 8
+                  },
+                  {
+                    "name": "Hit woodwork",
+                    "home": 1,
+                    "away": 0
+                  },
+                  {
+                    "name": "Shots inside box",
+                    "home": 12,
+                    "away": 5
+                  },
+                  {
+                    "name": "Shots outside box",
+                    "home": 11,
+                    "away": 7
+                  },
+                  {
+                    "name": "Expected goals (xG)",
+                    "home": null,
+                    "away": null
+                  },
+                  {
+                    "name": "Expected goals (xG)",
+                    "home": "1.52",
+                    "away": "1.47"
+                  },
+                  {
+                    "name": "xG open play",
+                    "home": "1.06",
+                    "away": "0.56"
+                  },
+                  {
+                    "name": "xG set play",
+                    "home": "0.46",
+                    "away": "0.12"
+                  },
+                  {
+                    "name": "xG non-penalty",
+                    "home": "1.52",
+                    "away": "0.68"
+                  },
+                  {
+                    "name": "xG on target (xGOT)",
+                    "home": "2.30",
+                    "away": "0.84"
+                  },
+                  {
+                    "name": "Passes",
+                    "home": null,
+                    "away": null
+                  },
+                  {
+                    "name": "Passes",
+                    "home": 494,
+                    "away": 237
+                  },
+                  {
+                    "name": "Accurate passes",
+                    "home": "432 (87%)",
+                    "away": "179 (76%)"
+                  },
+                  {
+                    "name": "Own half",
+                    "home": 216,
+                    "away": 84
+                  },
+                  {
+                    "name": "Opposition half",
+                    "home": 216,
+                    "away": 95
+                  },
+                  {
+                    "name": "Accurate long balls",
+                    "home": "21 (55%)",
+                    "away": "21 (47%)"
+                  },
+                  {
+                    "name": "Accurate crosses",
+                    "home": "5 (21%)",
+                    "away": "2 (14%)"
+                  },
+                  {
+                    "name": "Throws",
+                    "home": 14,
+                    "away": 19
+                  },
+                  {
+                    "name": "Touches in opposition box",
+                    "home": 24,
+                    "away": 11
+                  },
+                  {
+                    "name": "Offsides",
+                    "home": 4,
+                    "away": 1
+                  },
+                  {
+                    "name": "Defence",
+                    "home": null,
+                    "away": null
+                  },
+                  {
+                    "name": "Tackles",
+                    "home": 17,
+                    "away": 13
+                  },
+                  {
+                    "name": "Interceptions",
+                    "home": 7,
+                    "away": 8
+                  },
+                  {
+                    "name": "Blocks",
+                    "home": 8,
+                    "away": 7
+                  },
+                  {
+                    "name": "Clearances",
+                    "home": 28,
+                    "away": 22
+                  },
+                  {
+                    "name": "Keeper saves",
+                    "home": 1,
+                    "away": 4
+                  },
+                  {
+                    "name": "Duels",
+                    "home": null,
+                    "away": null
+                  },
+                  {
+                    "name": "Duels won",
+                    "home": 56,
+                    "away": 44
+                  },
+                  {
+                    "name": "Ground duels won",
+                    "home": "43 (61%)",
+                    "away": "28 (39%)"
+                  },
+                  {
+                    "name": "Aerial duels won",
+                    "home": "13 (45%)",
+                    "away": "16 (55%)"
+                  },
+                  {
+                    "name": "Successful dribbles",
+                    "home": "11 (55%)",
+                    "away": "7 (37%)"
+                  },
+                  {
+                    "name": "Discipline",
+                    "home": null,
+                    "away": null
+                  },
+                  {
+                    "name": "Yellow cards",
+                    "home": 1,
+                    "away": 6
+                  },
+                  {
+                    "name": "Red cards",
+                    "home": 1,
+                    "away": 0
+                  },
+                  {
+                    "name": "Fouls committed",
+                    "home": 8,
+                    "away": 15
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "managers": {
+        "homeManager": {
+          "name": "Paulo Fonseca"
+        },
+        "awayManager": {
+          "name": "Mitchell van der Gaag"
         }
       }
     }
