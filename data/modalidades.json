@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-04T16:30:10.952487+00:00",
+  "_updated_at": "2026-12-04T21:03:04.790199+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -1315,7 +1315,7 @@
           "last": "2027-03-03T17:45:00.000Z"
         }
       ],
-      "news_count": 23
+      "news_count": 24
     },
     {
       "key": "hoquei-em-patins",
@@ -1948,7 +1948,7 @@
           "last": "2027-02-25T20:00:00.000Z"
         }
       ],
-      "news_count": 21
+      "news_count": 22
     },
     {
       "key": "basquetebol",
@@ -4011,14 +4011,14 @@
   ],
   "news": [
     {
-      "title": "Ricardo Candeias: \"Fizemos um excelente jogo\"",
-      "summary": "Técnico adjunto do Sporting CP na reacção ao encontro dos Leões frente ao FC Barcelona [32-33]",
-      "url": "https://sporting.pt/noticias/ricardo-candeias-fizemos-um-excelente-jogo",
-      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796344334911-Vz193kWQ.webp",
-      "published": "2026-12-04T12:00:00Z",
-      "sport": "andebol",
-      "sport_label": "Andebol",
-      "source": "Sporting.pt"
+      "title": "Edo Bosch vai poder estar no banco na visita do Sporting a Barcelos para o campeonato de hóquei em patins",
+      "summary": "Tribunal Central Administrativo Sul (TCAS) aceitou a providência cautelar do técnico",
+      "url": "https://www.record.pt/modalidades/hoquei-em-patins/amp/edo-bosch-vai-poder-estar-no-banco-na-visita-do-sporting-a-barcelos-para-o-campeonato-de-hoquei-em-patins",
+      "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-04-19-27-02-2479444-im-639320093627452910.jpg",
+      "published": "2026-12-04T19:34:59Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
+      "source": "Record"
     },
     {
       "title": "Tiago Rodrigues: \"Temos de respeitar o adversário\"",
@@ -4048,6 +4048,16 @@
       "published": "2026-12-04T12:00:00Z",
       "sport": "basquetebol",
       "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "INFORMAÇÃO REFERENTE À DESLOCAÇÃO PARA O DÉRBI DE ANDEBOL",
+      "summary": "Domingo, às 21h00, no Pavilhão n.º 2 da Luz",
+      "url": "https://sporting.pt/noticias/informacao-referente-a-deslocacao-para-o-derbi-de-andebol",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796403842867-Zn9U8u4A.webp",
+      "published": "2026-12-04T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
       "source": "Sporting.pt"
     },
     {
@@ -4085,6 +4095,16 @@
       "summary": "Equipa de andebol do Sporting CP perdeu frente ao FC Barcelona por 32-33, num jogo em que tudo fez por merecer muito melhor sorte",
       "url": "https://sporting.pt/noticias/leoes-cairam-de-pe-frente-ao-campeao-europeu",
       "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796337252027-Fg-3SRew.webp",
+      "published": "2026-12-03T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Ricardo Candeias: \"Fizemos um excelente jogo\"",
+      "summary": "Técnico adjunto do Sporting CP na reacção ao encontro dos Leões frente ao FC Barcelona [32-33]",
+      "url": "https://sporting.pt/noticias/ricardo-candeias-fizemos-um-excelente-jogo",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796344334911-Vz193kWQ.webp",
       "published": "2026-12-03T12:00:00Z",
       "sport": "andebol",
       "sport_label": "Andebol",
@@ -5188,26 +5208,6 @@
       "published": "2026-11-07T12:00:00Z",
       "sport": "hoquei-em-patins",
       "sport_label": "Hóquei em Patins",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Jéssica Carriel: \"Ultrapassar esta fase menos boa com uma vitória\"",
-      "summary": "Leoas do voleibol recebem o Leixões SC este domingo, às 15h00",
-      "url": "https://sporting.pt/noticias/jessica-carriel-ultrapassar-esta-fase-menos-boa-com-uma-vitoria",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794003363390-ES_6afIA.webp",
-      "published": "2026-11-07T12:00:00Z",
-      "sport": "voleibol-feminino",
-      "sport_label": "Voleibol Feminino",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Cinco vitórias consecutivas",
-      "summary": "Leoas do basquetebol superaram GDESSA por 64-52",
-      "url": "https://sporting.pt/noticias/cinco-vitorias-consecutivas",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794056106791-SM1_0297.webp",
-      "published": "2026-11-07T12:00:00Z",
-      "sport": "basquetebol-feminino",
-      "sport_label": "Basquetebol Feminino",
       "source": "Sporting.pt"
     }
   ],

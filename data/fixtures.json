@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-04T08:09:48.182699+00:00",
+  "_updated_at": "2026-12-04T21:07:39.016205+00:00",
   "team_id": 9768,
   "fixtures": [
     {
@@ -937,17 +937,16 @@
       "kickoff_date": "2026-12-04",
       "kickoff_local_time": "20:15",
       "status": {
-        "short": "scheduled",
-        "long": "Agendado"
+        "short": "live",
+        "long": "Em direto"
       },
-      "referee": "Luis Godinho",
+      "referee": "Luís Godinho",
       "venue": {
         "name": "Estádio José Alvalade",
         "city": "Lisboa",
-        "lat": 38.761207228,
-        "lon": -9.160875678,
-        "capacity": 52095.0,
-        "country": "Portugal"
+        "lat": 38.761207,
+        "lon": -9.160876,
+        "capacity": null
       },
       "competition": {
         "name": "Liga Portugal",
@@ -1274,9 +1273,10 @@
       "venue": {
         "name": "Estádio José Alvalade",
         "city": "Lisboa",
-        "lat": 38.761207,
-        "lon": -9.160876,
-        "capacity": null
+        "lat": 38.761207228,
+        "lon": -9.160875678,
+        "capacity": 52095.0,
+        "country": "Portugal"
       },
       "competition": {
         "name": "Liga Portugal",

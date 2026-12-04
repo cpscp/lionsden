@@ -49,14 +49,14 @@
           "tla": null,
           "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9768.png"
         },
-        "playedGames": 12,
+        "playedGames": 13,
         "won": 7,
         "draw": 3,
-        "lost": 2,
+        "lost": 3,
         "points": 24,
-        "goalsFor": 24,
-        "goalsAgainst": 13,
-        "goalDifference": 11
+        "goalsFor": 25,
+        "goalsAgainst": 15,
+        "goalDifference": 10
       },
       {
         "position": 4,
@@ -241,6 +241,24 @@
       {
         "position": 14,
         "team": {
+          "id": 10212,
+          "name": "Marítimo",
+          "shortName": "Marítimo",
+          "tla": null,
+          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/10212.png"
+        },
+        "playedGames": 12,
+        "won": 3,
+        "draw": 2,
+        "lost": 7,
+        "points": 11,
+        "goalsFor": 12,
+        "goalsAgainst": 24,
+        "goalDifference": -12
+      },
+      {
+        "position": 15,
+        "team": {
           "id": 7844,
           "name": "Vitória de Guimarães",
           "shortName": "Vitória de Guimarães",
@@ -257,7 +275,7 @@
         "goalDifference": -1
       },
       {
-        "position": 15,
+        "position": 16,
         "team": {
           "id": 212821,
           "name": "Casa Pia AC",
@@ -273,24 +291,6 @@
         "goalsFor": 7,
         "goalsAgainst": 21,
         "goalDifference": -14
-      },
-      {
-        "position": 16,
-        "team": {
-          "id": 10212,
-          "name": "Marítimo",
-          "shortName": "Marítimo",
-          "tla": null,
-          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/10212.png"
-        },
-        "playedGames": 11,
-        "won": 2,
-        "draw": 2,
-        "lost": 7,
-        "points": 8,
-        "goalsFor": 10,
-        "goalsAgainst": 23,
-        "goalDifference": -13
       },
       {
         "position": 17,

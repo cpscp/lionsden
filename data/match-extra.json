@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-04T16:30:12.287235+00:00",
+  "_updated_at": "2026-12-04T21:07:24.979851+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -14885,6 +14885,502 @@
       },
       "final": true,
       "updated": 1796057999
+    },
+    "5887698": {
+      "momentum": [
+        {
+          "m": 1,
+          "v": 11
+        },
+        {
+          "m": 2,
+          "v": 84
+        },
+        {
+          "m": 3,
+          "v": 100
+        },
+        {
+          "m": 4,
+          "v": 100
+        },
+        {
+          "m": 5,
+          "v": 84
+        },
+        {
+          "m": 6,
+          "v": 68
+        },
+        {
+          "m": 7,
+          "v": 3
+        },
+        {
+          "m": 8,
+          "v": 0
+        },
+        {
+          "m": 9,
+          "v": 0
+        },
+        {
+          "m": 10,
+          "v": 11
+        },
+        {
+          "m": 11,
+          "v": 35
+        },
+        {
+          "m": 12,
+          "v": 41
+        },
+        {
+          "m": 13,
+          "v": 41
+        },
+        {
+          "m": 14,
+          "v": 16
+        },
+        {
+          "m": 15,
+          "v": -49
+        },
+        {
+          "m": 16,
+          "v": -38
+        },
+        {
+          "m": 17,
+          "v": -33
+        },
+        {
+          "m": 18,
+          "v": 27
+        },
+        {
+          "m": 19,
+          "v": 16
+        },
+        {
+          "m": 20,
+          "v": 19
+        },
+        {
+          "m": 21,
+          "v": 30
+        },
+        {
+          "m": 22,
+          "v": 24
+        },
+        {
+          "m": 23,
+          "v": 49
+        },
+        {
+          "m": 24,
+          "v": 33
+        },
+        {
+          "m": 25,
+          "v": 54
+        },
+        {
+          "m": 26,
+          "v": 38
+        },
+        {
+          "m": 27,
+          "v": 92
+        },
+        {
+          "m": 28,
+          "v": 76
+        },
+        {
+          "m": 29,
+          "v": 71
+        },
+        {
+          "m": 30,
+          "v": 22
+        },
+        {
+          "m": 31,
+          "v": 100
+        },
+        {
+          "m": 32,
+          "v": 100
+        },
+        {
+          "m": 33,
+          "v": 100
+        },
+        {
+          "m": 34,
+          "v": 52
+        },
+        {
+          "m": 35,
+          "v": 33
+        },
+        {
+          "m": 36,
+          "v": 16
+        },
+        {
+          "m": 37,
+          "v": 5
+        },
+        {
+          "m": 38,
+          "v": 5
+        },
+        {
+          "m": 39,
+          "v": 0
+        },
+        {
+          "m": 40,
+          "v": 16
+        },
+        {
+          "m": 41,
+          "v": 19
+        }
+      ],
+      "shots": [
+        {
+          "eventType": "Miss",
+          "teamId": 9768,
+          "playerId": 1156380,
+          "playerName": "Eduardo Quaresma",
+          "x": 101.0172413796,
+          "y": 40.133333334,
+          "min": 4,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.08306077867746353,
+          "shotType": "Header",
+          "situation": "FromCorner",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1310480,
+          "playerName": "Sergi Altimira",
+          "x": 73.4752427208,
+          "y": 37.12625,
+          "min": 12,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.018365511670708656,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 10212,
+          "playerId": 976003,
+          "playerName": "Tomás Tavares",
+          "x": 85.279411764,
+          "y": 24.955625,
+          "min": 14,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.02184668555855751,
+          "shotType": "RightFoot",
+          "situation": "ThrowInSetPiece",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 10212,
+          "playerId": 1422964,
+          "playerName": "Samuel Bamba",
+          "x": 86.4602941172,
+          "y": 35.0675,
+          "min": 15,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.06366177648305893,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1458757,
+          "playerName": "Luís Guilherme",
+          "x": 95.35087719170001,
+          "y": 18.674394906699998,
+          "min": 16,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.030350573360919952,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 9768,
+          "playerId": 792303,
+          "playerName": "Luis Suárez",
+          "x": 97.1842105256,
+          "y": 43.650445855,
+          "min": 20,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.07934378832578659,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "Goal",
+          "teamId": 9768,
+          "playerId": 1458757,
+          "playerName": "Luís Guilherme",
+          "x": 87.426470588,
+          "y": 30.291999999999998,
+          "min": 21,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.08804351091384888,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1663855,
+          "playerName": "João Simões",
+          "x": 86.99705882319999,
+          "y": 34.38125,
+          "min": 23,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.08202338218688965,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1031656,
+          "playerName": "Maxi Araújo",
+          "x": 99.97413793140001,
+          "y": 48.34471337309999,
+          "min": 23,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.04273318871855736,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1310480,
+          "playerName": "Sergi Altimira",
+          "x": 84.62475728160001,
+          "y": 24.5597452279,
+          "min": 23,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.05609622970223427,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1663855,
+          "playerName": "João Simões",
+          "x": 85.17205882280001,
+          "y": 40.889761905,
+          "min": 23,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.03446130082011223,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "Post",
+          "teamId": 9768,
+          "playerId": 1425101,
+          "playerName": "Silas Andersen",
+          "x": 101.3017241382,
+          "y": 33.61875,
+          "min": 27,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.24060676991939545,
+          "shotType": "Header",
+          "situation": "FromCorner",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1663855,
+          "playerName": "João Simões",
+          "x": 96.79824561320001,
+          "y": 31.1025,
+          "min": 31,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.18204864859580994,
+          "shotType": "Header",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1325998,
+          "playerName": "Iván Fresneda",
+          "x": 83.2733009712,
+          "y": 22.6680254818,
+          "min": 33,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.01302074734121561,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1031656,
+          "playerName": "Maxi Araújo",
+          "x": 90.5,
+          "y": 37.12625,
+          "min": 33,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.028237665072083473,
+          "shotType": "RightFoot",
+          "situation": "FromCorner",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "Goal",
+          "teamId": 9768,
+          "playerId": 1325998,
+          "playerName": "Iván Fresneda",
+          "x": 2.844827586,
+          "y": 29.379523808000002,
+          "min": 35,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": null,
+          "shotType": "Header",
+          "situation": "SetPiece",
+          "isOwnGoal": true,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 792303,
+          "playerName": "Luis Suárez",
+          "x": 79.782038836,
+          "y": 36.66875,
+          "min": 39,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.024369601160287857,
+          "shotType": "RightFoot",
+          "situation": "SetPiece",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1310480,
+          "playerName": "Sergi Altimira",
+          "x": 86.13823529359999,
+          "y": 34.533750000000005,
+          "min": 40,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.03402736783027649,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        }
+      ],
+      "homeTeamId": 9768,
+      "awayTeamId": 10212,
+      "live": {
+        "started": true,
+        "finished": false,
+        "liveTime": "45‎’‎",
+        "score": "1 - 1",
+        "teams": [
+          {
+            "id": 9768,
+            "score": 1
+          },
+          {
+            "id": 10212,
+            "score": 1
+          }
+        ]
+      },
+      "final": false,
+      "updated": 1796418444
     }
   }
 }
