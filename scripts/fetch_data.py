@@ -8459,16 +8459,16 @@ def fetch_mercado_and_player_extras():
             records[key] = {"name": top["name"], "club": (top.get("club") or {}).get("name"), "year": int((top.get("date") or "2026")[:4]),
                             "fee": top["fee"], "note": top.get("feeNote"), "source": "Transfermarkt"}
     squad_names = [p.get("name") for p in players] + [x.get("name") for x in out_rows if x.get("type") == "Empréstimo"]
-    rumors = _rumors_from_news(squad_names, previous.get("rumors"))
+    rumors = []  # secção Rumores removida da app (dez. 2026); _rumors_from_news fica disponível
     loan_club = {x.get("name"): (x.get("club") or {}).get("name") for x in out_rows if x.get("type") == "Empréstimo"}
     for r in rumors:
         if not r.get("clubs") and loan_club.get(r.get("player")):
             r["clubs"] = [loan_club[r["player"]]]  # emprestado: o rumor é sobre a compra pelo clube atual
     write_json("mercado.json", {
-        "season": "2026/27", "summary": summary, "records": records, "ins": in_rows, "outs": out_rows, "rumors": rumors, "players": player_rows,
-        "source": "Transfermarkt (transferências, valores de mercado, lesões); imprensa (rumores); percentagens de passe: comunicados e imprensa",
+        "season": "2026/27", "summary": summary, "records": records, "ins": in_rows, "outs": out_rows, "players": player_rows,
+        "source": "Transfermarkt (transferências, valores de mercado, lesões); percentagens de passe: comunicados e imprensa",
     })
-    print(f"Mercado: {len(in_rows)} entradas, {len(out_rows)} saídas, {len(rumors)} rumores, {len(player_rows)} jogadores com valor.")
+    print(f"Mercado: {len(in_rows)} entradas, {len(out_rows)} saídas, {len(player_rows)} jogadores com valor.")
 
 
 def fetch_player_analysis():

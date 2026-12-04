@@ -469,17 +469,12 @@ if MER.get("ins") or MER.get("outs"):
                 f"<td>{eur(x.get('fee'))}</td><td>{fdate(iso_ts(x['date'] + 'T12:00:00+00:00'), False) if x.get('date') else ''}</td></tr>")
     TH = "<tr><th>Jogador</th><th>Clube</th><th>Tipo</th><th>Valor</th><th>Data</th></tr>"
     body = (f"<h1>Mercado de transferências do Sporting CP {e(MER.get('season') or SEASON)}</h1>"
-            f"<p class=\"lead\">Entradas, saídas, valores e rumores do Sporting CP. Investimento: {eur(sm.get('spent'))}; vendas: {eur(sm.get('received'))}; saldo: {eur(sm.get('balance'))}.</p>"
+            f"<p class=\"lead\">Entradas, saídas e valores do Sporting CP. Investimento: {eur(sm.get('spent'))}; vendas: {eur(sm.get('received'))}; saldo: {eur(sm.get('balance'))}.</p>"
             + (f"<h2>Entradas</h2><table>{TH}{''.join(trow(x) for x in MER.get('ins') or [])}</table>" if MER.get("ins") else "")
             + (f"<h2>Saídas</h2><table>{TH}{''.join(trow(x) for x in MER.get('outs') or [])}</table>" if MER.get("outs") else ""))
-    rum = MER.get("rumors") or []
-    if rum:
-        body += "<h2>Rumores</h2><ul>" + "".join(
-            f"<li>{e(r.get('player'))} — {'saída' if r.get('direction') == 'saida' else 'entrada'}" + (f" ({e(', '.join(r.get('clubs') or []))})" if r.get("clubs") else "")
-            + (f": <a href=\"{e(r['articles'][0].get('url'))}\" rel=\"noopener nofollow\">{e(r['articles'][0].get('title'))}</a> ({e(r['articles'][0].get('source'))})" if r.get("articles") else "") + "</li>" for r in rum[:15]) + "</ul>"
-    body += "<p>Valores e datas: Transfermarkt e comunicados à CMVM. Rumores: notícias da imprensa desportiva, com a fonte indicada.</p>"
-    write("mercado/index.html", page("/mercado/", f"Mercado do Sporting {MER.get('season') or SEASON}: transferências, entradas, saídas e rumores | Lion's Den",
-                                     f"Todas as transferências do Sporting CP em {MER.get('season') or SEASON}: entradas, saídas, valores e rumores. Saldo do mercado: {eur(sm.get('balance'))}.",
+    body += "<p>Valores e datas: Transfermarkt e comunicados à CMVM.</p>"
+    write("mercado/index.html", page("/mercado/", f"Mercado do Sporting {MER.get('season') or SEASON}: transferências, entradas e saídas | Lion's Den",
+                                     f"Todas as transferências do Sporting CP em {MER.get('season') or SEASON}: entradas, saídas e valores. Saldo do mercado: {eur(sm.get('balance'))}.",
                                      body, [crumbs([("Lion's Den", "/"), ("Mercado", "/mercado/")])], "#/mercado"))
 
 # ---------- estádio ----------
@@ -663,7 +658,7 @@ llms = [f"# Lion's Den — app de adeptos do Sporting CP", "",
         f"- [Jogos e resultados]({BASE}/jogos/): calendário e resultados do Sporting CP {SEASON}",
         f"- [Plantel]({BASE}/plantel/): jogadores do Sporting CP {SEASON} com estatísticas",
         f"- [Classificação]({BASE}/classificacao/): tabela da {comp_name}",
-        f"- [Mercado]({BASE}/mercado/): transferências, valores e rumores", f"- [Modalidades]({BASE}/modalidades/): futsal, andebol, hóquei em patins, basquetebol e voleibol",
+        f"- [Mercado]({BASE}/mercado/): transferências e valores", f"- [Modalidades]({BASE}/modalidades/): futsal, andebol, hóquei em patins, basquetebol e voleibol",
         f"- [Estádio José Alvalade]({BASE}/estadio/): portas, setores e acessos", "", "## Jogadores"]
 llms += [f"- [{p['name']}]({BASE}{player_url(p)}): {POS.get(p.get('position'), '')}, n.º {p.get('shirtNumber') or '—'}" for p in sorted(SQUAD, key=lambda p: p.get("shirtNumber") or 999)]
 if nxt:
