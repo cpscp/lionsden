@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-03T18:49:25.845871+00:00",
+  "_updated_at": "2026-12-04T00:14:08.147814+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -449,20 +449,6 @@
       "key": "andebol",
       "label": "Andebol",
       "fixtures": [
-        {
-          "sport": "andebol",
-          "sport_label": "Andebol",
-          "date": "2026-12-03T19:45:00Z",
-          "competition": "Liga dos Campeões EHF - Grupo II - Fase Principal · Jornada 3",
-          "opponent": "FC Barcelona",
-          "home_away": "casa",
-          "venue": "Pavilhão João Rocha",
-          "labels": [
-            "Sporting TV"
-          ],
-          "tickets": null,
-          "source": "manual"
-        },
         {
           "sport": "andebol",
           "sport_label": "Andebol",
@@ -1104,7 +1090,7 @@
             "rows": [
               {
                 "pos": 1,
-                "team": "SC Magdeburg",
+                "team": "Barcelona",
                 "sporting": false,
                 "played": 3,
                 "won": 3,
@@ -1114,22 +1100,22 @@
               },
               {
                 "pos": 2,
-                "team": "Barcelona",
+                "team": "SC Magdeburg",
                 "sporting": false,
-                "played": 2,
-                "won": 2,
+                "played": 3,
+                "won": 3,
                 "drawn": 0,
                 "lost": 0,
-                "points": 4.0
+                "points": 6.0
               },
               {
                 "pos": 3,
                 "team": "Sporting CP",
                 "sporting": true,
-                "played": 2,
+                "played": 3,
                 "won": 1,
                 "drawn": 0,
-                "lost": 1,
+                "lost": 2,
                 "points": 2.0
               },
               {
@@ -1254,15 +1240,6 @@
               "played": true
             },
             {
-              "date": "2026-12-03T19:45:00Z",
-              "stage": "Grupo II · Fase Principal · Jornada 3",
-              "home": "Sporting CP",
-              "away": "FC Barcelona",
-              "sporting_home": true,
-              "venue": "Pavilhão João Rocha",
-              "played": false
-            },
-            {
               "date": "2026-12-10T19:45:00.000Z",
               "stage": "Grupo II · Fase Principal · Jornada 4",
               "home": "Kielce",
@@ -1311,7 +1288,7 @@
           "last": "2027-03-03T17:45:00.000Z"
         }
       ],
-      "news_count": 21
+      "news_count": 22
     },
     {
       "key": "hoquei-em-patins",
@@ -1944,7 +1921,7 @@
           "last": "2027-02-25T20:00:00.000Z"
         }
       ],
-      "news_count": 21
+      "news_count": 22
     },
     {
       "key": "basquetebol",
@@ -1990,10 +1967,10 @@
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
           "date": "2026-12-12T16:00:00.000Z",
-          "competition": "Campeonato Portugal · Fase regular, Jornada 10",
-          "opponent": "UD Oliveirense",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 11",
+          "opponent": "AD Sanjoanense",
           "home_away": "fora",
-          "venue": "Simoldes Arena",
+          "venue": "Pavilhão Municipal Paulo Pinto",
           "labels": [],
           "tickets": null,
           "source": "Sporting.pt"
@@ -3994,7 +3971,7 @@
       "fixtures": [],
       "results": [],
       "standings": null,
-      "news_count": 1
+      "news_count": 2
     },
     {
       "key": "ginastica",
@@ -4007,6 +3984,26 @@
   ],
   "news": [
     {
+      "title": "Campeão europeu pelo Sporting troca judo pela aviação",
+      "summary": "Aos 27 anos, judoca olímpico João Fernando quer cumprir outro sonho de criança",
+      "url": "https://www.abola.pt/noticias/campeao-europeu-pelo-sporting-troca-judo-pela-aviacao-2026120322365399381",
+      "image": "https://sportal365images.com/process/smp-images-production/abola.pt/03122026/3d890e1e-35f9-4c94-ab3c-2fd741974a26.jpg?operations=crop(0:1:1168:658),autocrop(1200:630)",
+      "published": "2026-12-03T22:46:00Z",
+      "sport": "judo",
+      "sport_label": "Judo",
+      "source": "A Bola"
+    },
+    {
+      "title": "Grandes com saídas tranquilas na abertura da Taça de Portugal de hóquei em patins",
+      "summary": "Sporting vai a Sesimbra, Barcelos a Vale de Cambra, FC Porto a Coruche e Benfica a Valença",
+      "url": "https://www-ojogo-pt.translate.goog/modalidades/artigo/grandes-com-saidas-tranquilas-na-abertura-da-taca-de-portugal-de-hoquei-em-patins/18155210?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
+      "image": "https://staticx.noticiasilimitadas.pt/oj/73d82a81-bb33-4558-8835-5f2a0c96c2d0_1200x675.jpg",
+      "published": "2026-12-03T21:21:00Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
+      "source": "O Jogo"
+    },
+    {
       "title": "Bilhetes para o clássico de Hóquei em Patins frente ao FC Porto",
       "summary": "Ingressos disponíveis a partir de 4 de Dezembro, às 16h00",
       "url": "https://sporting.pt/noticias/bilhetes-para-o-classico-de-hoquei-em-patins-frente-ao-fc-porto",
@@ -4014,6 +4011,16 @@
       "published": "2026-12-03T12:00:00Z",
       "sport": "hoquei-em-patins",
       "sport_label": "Hóquei em Patins",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Leões ‘caíram de pé’ frente ao Campeão Europeu",
+      "summary": "Equipa de andebol do Sporting CP perdeu frente ao FC Barcelona por 32-33, num jogo em que tudo fez por merecer muito melhor sorte",
+      "url": "https://sporting.pt/noticias/leoes-cairam-de-pe-frente-ao-campeao-europeu",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796337252027-Fg-3SRew.webp",
+      "published": "2026-12-03T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
       "source": "Sporting.pt"
     },
     {
@@ -5174,36 +5181,6 @@
       "published": "2026-11-07T12:00:00Z",
       "sport": "basquetebol",
       "sport_label": "Basquetebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Bernardo Pires: \"Estamos a tentar estabelecer novos processos\"",
-      "summary": "Reacção à vitória da equipa de basquetebol",
-      "url": "https://sporting.pt/noticias/bernardo-pires-estamos-a-tentar-estabelecer-novos-processos",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794070569103-SM1_0616.webp",
-      "published": "2026-11-07T12:00:00Z",
-      "sport": "basquetebol",
-      "sport_label": "Basquetebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Falsa partida, mas vitória no final",
-      "summary": "Bicampeões Nacionais de voleibol venceram Castêlo da Maia GC por 3-1",
-      "url": "https://sporting.pt/noticias/falsa-partida-mas-vitoria-no-final",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794081776837-SM2_5501.webp",
-      "published": "2026-11-07T12:00:00Z",
-      "sport": "voleibol",
-      "sport_label": "Voleibol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "João Coelho: \"Satisfeito com a coragem dos jovens que entraram hoje\"",
-      "summary": "Treinador falou depois do triunfo sobre o Castêlo da Maia GC",
-      "url": "https://sporting.pt/noticias/joao-coelho-satisfeito-com-a-coragem-dos-jovens-que-entraram-hoje",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794082332088-SM1_1148.webp",
-      "published": "2026-11-07T12:00:00Z",
-      "sport": "voleibol",
-      "sport_label": "Voleibol",
       "source": "Sporting.pt"
     }
   ],
