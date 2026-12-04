@@ -1,0 +1,91 @@
+name: Relógio de jogo
+# O GitHub atrasa muito os "schedule" (num jogo de 4/12/2026 só houve UMA
+# atualização durante os 90 minutos). Este relógio fica acordado durante os
+# jogos do Sporting e atualiza o resultado, marcadores, cartões, substituições
+# e estatísticas (FotMob) a cada ~1 min, publicando logo no Firebase.
+# Fora dos jogos verifica e termina em segundos. É lançado pelo "Relógio de
+# notícias" a cada ~25 min; o cron é só rede de segurança.
+# Repositório público: sem custos.
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+
+jobs:
+  clock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Só um relógio de cada vez
+        id: guard
+        run: |
+          n=$(gh run list --workflow match-clock.yml --json databaseId,status -q "[.[] | select((.status==\"in_progress\" or .status==\"queued\") and .databaseId != ${{ github.run_id }})] | length")
+          echo "outros=$n" >> "$GITHUB_OUTPUT"
+          [ "$n" = "0" ] || echo "Já há um relógio de jogo ativo — termina."
+
+      - uses: actions/checkout@v4
+        if: steps.guard.outputs.outros == '0'
+        with:
+          fetch-depth: 0
+
+      - name: Há jogo nas próximas horas?
+        if: steps.guard.outputs.outros == '0'
+        id: window
+        run: |
+          python3 scripts/match_window.py > state.txt; cat state.txt
+          echo "state=$(cut -d' ' -f1 state.txt)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        if: steps.window.outputs.state != 'none' && steps.guard.outputs.outros == '0'
+        with:
+          python-version: '3.12'
+
+      - run: pip install -r scripts/requirements.txt
+        if: steps.window.outputs.state != 'none' && steps.guard.outputs.outros == '0'
+
+      - name: Acompanhar o jogo
+        if: steps.window.outputs.state != 'none' && steps.guard.outputs.outros == '0'
+        env:
+          LIONS_DEN_MODE: live
+        run: |
+          set -u
+          git config user.name 'lions-den-live'
+          git config user.email 'actions@github.com'
+          end=$(( $(date +%s) + 330*60 ))
+          relaunch=0
+          while :; do
+            if [ $(date +%s) -ge $end ]; then relaunch=1; break; fi
+            git pull -q --rebase origin main || { git rebase --abort 2>/dev/null; git reset -q --hard origin/main; }
+            read -r state secs < <(python3 scripts/match_window.py)
+            echo "$(date -u +%H:%M:%S) estado=$state ${secs:-}"
+            case "$state" in
+              none) break ;;
+              soon)
+                # acorda 10 min antes do apito (onzes e ficha do jogo)
+                s=$(( secs - 600 )); [ $s -gt 1500 ] && s=1500; [ $s -lt 30 ] && s=30
+                sleep $s; continue ;;
+              done)
+                # jogo terminou há >20 min: pós-jogo completo (onzes, notas, stats, resumo) e termina
+                gh workflow run refresh-data.yml --ref main || true
+                break ;;
+            esac
+            python scripts/fetch_data.py > live.log 2>&1 || true
+            grep -E "Live FotMob|Match extra|warning" live.log | tail -5 || true
+            git add data/fixtures.json data/match-details.json data/match-extra.json
+            if ! git diff --cached --quiet; then
+              git commit -q -m 'dados: jogo em direto'
+              if git push -q origin HEAD:main || { git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main; }; then
+                gh workflow run firebase-hosting-main.yml --ref main || echo "deploy falhou"
+              fi
+            fi
+            sleep 50
+          done
+          if [ $relaunch = 1 ]; then gh workflow run match-clock.yml --ref main; fi

@@ -1352,6 +1352,157 @@ def fetch_sofascore_fixtures():
     })
     print(f"Sofascore: {len(normalized)} Sporting fixtures written.")
 
+def fotmob_match_detail(f, raw=None):
+    """matchDetails da FotMob no formato de match-details.json (onzes, eventos, estatísticas)."""
+    raw = raw if raw is not None else fotmob_get("/api/data/matchDetails", {"matchId": f.get("id")})
+    content = raw.get("content") or {}
+    facts = content.get("matchFacts") or {}
+    info = facts.get("infoBox") or {}
+    lineup_raw = content.get("lineup") or {}
+    teams = lineup_raw.get("lineups") or lineup_raw.get("lineup") or []
+    if not teams:
+        for key in ("homeTeam", "awayTeam"):
+            if isinstance(lineup_raw.get(key), dict):
+                teams.append(lineup_raw[key])
+
+    home_id = int((f.get("home") or {}).get("id") or 0)
+    def flatten_players(value):
+        out = []
+        if isinstance(value, list):
+            for item in value:
+                if isinstance(item, list):
+                    out.extend(flatten_players(item))
+                elif isinstance(item, dict):
+                    out.append(item)
+        return out
+
+    def norm_player(p, substitute=False):
+        performance = p.get("performance") if isinstance(p.get("performance"), dict) else {}
+        rating = performance.get("rating")
+        if rating is None:
+            rating = p.get("rating")
+        return {
+            "player": {
+                "name": clean(p.get("name")),
+                "shortName": clean(p.get("shortName") or p.get("name")),
+                "id": p.get("id")
+            },
+            "shirtNumber": p.get("shirtNumber") or p.get("shirt") or p.get("jerseyNumber"),
+            "position": clean(p.get("positionStringShort") or p.get("position") or p.get("role") or ""),
+            "substitute": substitute,
+            "horizontalLayout": p.get("horizontalLayout"),
+            "statistics": {"rating": rating}
+        }
+
+    def norm_team(t):
+        starters = flatten_players(t.get("starters") or t.get("players") or [])
+        bench = flatten_players(t.get("subs") or t.get("bench") or [])
+        coach = t.get("coach") or []
+        coach_name = ""
+        if isinstance(coach, list) and coach and isinstance(coach[0], dict):
+            coach_name = clean(coach[0].get("name"))
+        elif isinstance(coach, dict):
+            coach_name = clean(coach.get("name"))
+        return {
+            "id": t.get("teamId") or t.get("id"),
+            "name": clean(t.get("teamName") or t.get("name")),
+            "formation": clean(t.get("formation") or t.get("lineup")),
+            "coach": coach_name,
+            "players": [norm_player(p, False) for p in starters if clean(p.get("name"))] + [norm_player(p, True) for p in bench if clean(p.get("name"))]
+        }
+
+    home_lu = None
+    away_lu = None
+    for t in teams:
+        nt = norm_team(t)
+        tid = int(nt.get("id") or 0)
+        if tid == home_id:
+            home_lu = nt
+        elif not away_lu:
+            away_lu = nt
+    if home_lu is None and teams:
+        home_lu = norm_team(teams[0])
+    if away_lu is None and len(teams) > 1:
+        away_lu = norm_team(teams[1])
+
+    raw_events = ((facts.get("events") or {}).get("events") or [])
+    incidents_norm = []
+    def extract_card_type(e):
+        candidates = [
+            e.get("cardType"), e.get("card"), e.get("cardTypeName"),
+            e.get("cardDescription"), e.get("bookingType")
+        ]
+        for c in candidates:
+            if isinstance(c, dict):
+                c = c.get("type") or c.get("name") or c.get("text") or c.get("description")
+            c = clean(c)
+            if c:
+                n = zz_norm(c)
+                if "second" in n and "yellow" in n: return "second_yellow"
+                if "red" in n: return "red"
+                if "yellow" in n: return "yellow"
+        return ""
+    for e in raw_events:
+        et = clean(e.get("type")).lower()
+        if et in {"goal", "card", "substitution"}:
+            incidents_norm.append({
+                "incidentType": et,
+                "time": e.get("time"),
+                "player": e.get("player") or {},
+                "isHome": e.get("isHome"),
+                "description": clean(e.get("nameStr") or e.get("type")),
+                "swap": e.get("swap") or [],
+                "cardType": extract_card_type(e) if et == "card" else ""
+            })
+
+    stats_all = (((content.get("stats") or {}).get("Periods") or {}).get("All") or {})
+    stats_items = []
+    for group in stats_all.get("stats") or []:
+        for item in group.get("stats") or []:
+            if isinstance(item, dict):
+                vals = item.get("stats") or [None, None]
+                stats_items.append({
+                    "name": clean(item.get("title")),
+                    "home": vals[0] if len(vals) > 0 else None,
+                    "away": vals[1] if len(vals) > 1 else None
+                })
+
+    referee = info.get("Referee")
+    if isinstance(referee, dict):
+        referee = referee.get("text") or referee.get("name")
+    stadium = info.get("Stadium")
+    if isinstance(stadium, dict):
+        stadium_name = stadium.get("name")
+        stadium_city = stadium.get("city")
+    else:
+        stadium_name, stadium_city = stadium, ""
+
+    event_header = raw.get("header") or {}
+    score_parts = clean((event_header.get("status") or {}).get("scoreStr")).split("-")
+    event_obj = {
+        "referee": {"name": clean(referee)} if referee else None,
+        "attendance": info.get("Attendance"),
+        "venue": {"name": clean(stadium_name), "city": clean(stadium_city)}
+    }
+    if len(score_parts) == 2:
+        event_obj["homeScore"] = {"current": score_parts[0].strip()}
+        event_obj["awayScore"] = {"current": score_parts[1].strip()}
+
+    return {
+        "match_id": f.get("id"),
+        "source_match_id": f.get("id"),
+        "source": "FotMob",
+        "event": event_obj,
+        "lineups": {"home": home_lu or {"players": []}, "away": away_lu or {"players": []}},
+        "incidents": {"incidents": incidents_norm},
+        "statistics": {"statistics": [{"period": "ALL", "groups": [{"groupName": "FotMob", "statisticsItems": stats_items}]}]},
+        "managers": {
+            "homeManager": {"name": clean((home_lu or {}).get("coach") or "")},
+            "awayManager": {"name": clean((away_lu or {}).get("coach") or "")}
+        }
+    }
+
+
 def fetch_sofascore_match_details():
     """Fetch detailed data for every finished Sporting first-team match in the current feed."""
     fixtures = (safe_existing("fixtures.json") or {}).get("fixtures", [])
@@ -1463,153 +1614,7 @@ def fetch_sofascore_match_details():
         print("SofaScore unavailable; falling back to FotMob matchDetails.")
         for f in sorted(finished, key=lambda x: x.get("date") or 0):
             try:
-                raw = fotmob_get("/api/data/matchDetails", {"matchId": f.get("id")})
-                content = raw.get("content") or {}
-                facts = content.get("matchFacts") or {}
-                info = facts.get("infoBox") or {}
-                lineup_raw = content.get("lineup") or {}
-                teams = lineup_raw.get("lineups") or lineup_raw.get("lineup") or []
-                if not teams:
-                    for key in ("homeTeam", "awayTeam"):
-                        if isinstance(lineup_raw.get(key), dict):
-                            teams.append(lineup_raw[key])
-
-                home_id = int((f.get("home") or {}).get("id") or 0)
-                def flatten_players(value):
-                    out = []
-                    if isinstance(value, list):
-                        for item in value:
-                            if isinstance(item, list):
-                                out.extend(flatten_players(item))
-                            elif isinstance(item, dict):
-                                out.append(item)
-                    return out
-
-                def norm_player(p, substitute=False):
-                    performance = p.get("performance") if isinstance(p.get("performance"), dict) else {}
-                    rating = performance.get("rating")
-                    if rating is None:
-                        rating = p.get("rating")
-                    return {
-                        "player": {
-                            "name": clean(p.get("name")),
-                            "shortName": clean(p.get("shortName") or p.get("name")),
-                            "id": p.get("id")
-                        },
-                        "shirtNumber": p.get("shirtNumber") or p.get("shirt") or p.get("jerseyNumber"),
-                        "position": clean(p.get("positionStringShort") or p.get("position") or p.get("role") or ""),
-                        "substitute": substitute,
-                        "horizontalLayout": p.get("horizontalLayout"),
-                        "statistics": {"rating": rating}
-                    }
-
-                def norm_team(t):
-                    starters = flatten_players(t.get("starters") or t.get("players") or [])
-                    bench = flatten_players(t.get("subs") or t.get("bench") or [])
-                    coach = t.get("coach") or []
-                    coach_name = ""
-                    if isinstance(coach, list) and coach and isinstance(coach[0], dict):
-                        coach_name = clean(coach[0].get("name"))
-                    elif isinstance(coach, dict):
-                        coach_name = clean(coach.get("name"))
-                    return {
-                        "id": t.get("teamId") or t.get("id"),
-                        "name": clean(t.get("teamName") or t.get("name")),
-                        "formation": clean(t.get("formation") or t.get("lineup")),
-                        "coach": coach_name,
-                        "players": [norm_player(p, False) for p in starters if clean(p.get("name"))] + [norm_player(p, True) for p in bench if clean(p.get("name"))]
-                    }
-
-                home_lu = None
-                away_lu = None
-                for t in teams:
-                    nt = norm_team(t)
-                    tid = int(nt.get("id") or 0)
-                    if tid == home_id:
-                        home_lu = nt
-                    elif not away_lu:
-                        away_lu = nt
-                if home_lu is None and teams:
-                    home_lu = norm_team(teams[0])
-                if away_lu is None and len(teams) > 1:
-                    away_lu = norm_team(teams[1])
-
-                raw_events = ((facts.get("events") or {}).get("events") or [])
-                incidents_norm = []
-                def extract_card_type(e):
-                    candidates = [
-                        e.get("cardType"), e.get("card"), e.get("cardTypeName"),
-                        e.get("cardDescription"), e.get("bookingType")
-                    ]
-                    for c in candidates:
-                        if isinstance(c, dict):
-                            c = c.get("type") or c.get("name") or c.get("text") or c.get("description")
-                        c = clean(c)
-                        if c:
-                            n = zz_norm(c)
-                            if "second" in n and "yellow" in n: return "second_yellow"
-                            if "red" in n: return "red"
-                            if "yellow" in n: return "yellow"
-                    return ""
-                for e in raw_events:
-                    et = clean(e.get("type")).lower()
-                    if et in {"goal", "card", "substitution"}:
-                        incidents_norm.append({
-                            "incidentType": et,
-                            "time": e.get("time"),
-                            "player": e.get("player") or {},
-                            "isHome": e.get("isHome"),
-                            "description": clean(e.get("nameStr") or e.get("type")),
-                            "swap": e.get("swap") or [],
-                            "cardType": extract_card_type(e) if et == "card" else ""
-                        })
-
-                stats_all = (((content.get("stats") or {}).get("Periods") or {}).get("All") or {})
-                stats_items = []
-                for group in stats_all.get("stats") or []:
-                    for item in group.get("stats") or []:
-                        if isinstance(item, dict):
-                            vals = item.get("stats") or [None, None]
-                            stats_items.append({
-                                "name": clean(item.get("title")),
-                                "home": vals[0] if len(vals) > 0 else None,
-                                "away": vals[1] if len(vals) > 1 else None
-                            })
-
-                referee = info.get("Referee")
-                if isinstance(referee, dict):
-                    referee = referee.get("text") or referee.get("name")
-                stadium = info.get("Stadium")
-                if isinstance(stadium, dict):
-                    stadium_name = stadium.get("name")
-                    stadium_city = stadium.get("city")
-                else:
-                    stadium_name, stadium_city = stadium, ""
-
-                event_header = raw.get("header") or {}
-                score_parts = clean((event_header.get("status") or {}).get("scoreStr")).split("-")
-                event_obj = {
-                    "referee": {"name": clean(referee)} if referee else None,
-                    "attendance": info.get("Attendance"),
-                    "venue": {"name": clean(stadium_name), "city": clean(stadium_city)}
-                }
-                if len(score_parts) == 2:
-                    event_obj["homeScore"] = {"current": score_parts[0].strip()}
-                    event_obj["awayScore"] = {"current": score_parts[1].strip()}
-
-                details.append({
-                    "match_id": f.get("id"),
-                    "source_match_id": f.get("id"),
-                    "source": "FotMob",
-                    "event": event_obj,
-                    "lineups": {"home": home_lu or {"players": []}, "away": away_lu or {"players": []}},
-                    "incidents": {"incidents": incidents_norm},
-                    "statistics": {"statistics": [{"period": "ALL", "groups": [{"groupName": "FotMob", "statisticsItems": stats_items}]}]},
-                    "managers": {
-                        "homeManager": {"name": clean((home_lu or {}).get("coach") or "")},
-                        "awayManager": {"name": clean((away_lu or {}).get("coach") or "")}
-                    }
-                })
+                details.append(fotmob_match_detail(f))
             except Exception as e:
                 print("FotMob match detail fallback warning:", f.get("id"), e)
 
@@ -8619,6 +8624,7 @@ def fetch_match_extras():
     prev = safe_existing("match-extra.json") or {}
     store = prev.get("matches") or {}
     now = int(_t.time())
+    live_raw = []
     todo = []
     for f in fixtures:
         st = (f.get("status") or {}).get("short")
@@ -8654,8 +8660,72 @@ def fetch_match_extras():
                      "score": status.get("scoreStr"), "teams": [{"id": t.get("id"), "score": t.get("score")} for t in teams]},
             "final": bool(status.get("finished")), "updated": now,
         }
+        if status.get("started") and now - int(f.get("date") or 0) < 4 * 3600:
+            live_raw.append((f, raw, status, teams))
     write_json("match-extra.json", {"source": "FotMob", "matches": store})
     print(f"Match extra: {len(todo)} jogos atualizados, {len(store)} guardados.")
+    if os.environ.get("LIONS_DEN_MODE") == "live" and live_raw:
+        _live_details_from_fotmob(live_raw)
+
+
+def _live_details_from_fotmob(live_raw):
+    """Durante o jogo (e até 4h depois): resultado, estado, marcadores, cartões,
+    substituições, onzes e estatísticas a partir da FotMob. A SofaScore bloqueia
+    os IPs do GitHub (403), por isso o modo live não pode depender dela."""
+    fx_doc = safe_existing("fixtures.json") or {}
+    fixtures = fx_doc.get("fixtures") or []
+    by_id = {str(x.get("id")): x for x in fixtures}
+    det_doc = safe_existing("match-details.json") or {}
+    details = {str(d.get("match_id")): d for d in (det_doc.get("fixtures") or []) if d.get("match_id") is not None}
+    fx_changed = det_changed = False
+    for f, raw, status, teams in live_raw:
+        mid = str(f.get("id"))
+        fx = by_id.get(mid)
+        if fx is not None:
+            sc = {}
+            for t in teams:
+                try:
+                    sc[int(t.get("id") or 0)] = int(t.get("score"))
+                except (TypeError, ValueError):
+                    pass
+            hid, aid = int((fx.get("home") or {}).get("id") or 0), int((fx.get("away") or {}).get("id") or 0)
+            goals = {"home": sc.get(hid), "away": sc.get(aid)}
+            if goals["home"] is None and len(teams) == 2:
+                try:
+                    goals = {"home": int(teams[0].get("score")), "away": int(teams[1].get("score"))}
+                except (TypeError, ValueError):
+                    goals = fx.get("goals") or {}
+            short = "finished" if status.get("finished") else "live"
+            new_status = {"short": short, "long": "Terminado" if short == "finished" else "Em direto"}
+            if short == "live" and (status.get("liveTime") or {}).get("short"):
+                new_status["elapsed"] = (status.get("liveTime") or {}).get("short")
+            if fx.get("goals") != goals or (fx.get("status") or {}) != new_status:
+                fx["goals"], fx["status"] = goals, new_status
+                fx_changed = True
+        try:
+            d = fotmob_match_detail(f, raw)
+        except Exception as e:
+            print("Live FotMob detail warning:", mid, e)
+            continue
+        old = details.get(mid) or {}
+        # nunca trocar dados mais ricos por vazios (p.ex. onzes ainda não publicados)
+        if not ((d.get("lineups") or {}).get("home") or {}).get("players") and old.get("lineups"):
+            d["lineups"] = old["lineups"]
+        if not ((d.get("statistics") or {}).get("statistics") or [{}])[0].get("groups", [{}])[0].get("statisticsItems") and old.get("statistics"):
+            d["statistics"] = old["statistics"]
+        for k in ("average_positions", "sofascore_id"):
+            if old.get(k) and k not in d:
+                d[k] = old[k]
+        if d != old:
+            details[mid] = d
+            det_changed = True
+    if fx_changed:
+        fx_doc["fixtures"] = fixtures
+        write_json("fixtures.json", fx_doc)
+    if det_changed:
+        det_doc["fixtures"] = list(details.values())
+        write_json("match-details.json", det_doc)
+    print(f"Live FotMob: {len(live_raw)} jogo(s); resultado {'atualizado' if fx_changed else 'igual'}, detalhes {'atualizados' if det_changed else 'iguais'}.")
 
 
 def _rel_to_ts(text, now):

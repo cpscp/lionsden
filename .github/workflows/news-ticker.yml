@@ -32,6 +32,8 @@ jobs:
         run: |
           end=$(( $(date +%s) + 335*60 ))
           while [ $(date +%s) -lt $end ]; do
+            # jogos do Sporting: o "Relógio de jogo" verifica e, se houver jogo, fica a acompanhá-lo
+            gh workflow run match-clock.yml --ref main || echo "relógio de jogo: dispatch falhou"
             if gh workflow run update-news.yml --ref main; then
               # a atualização demora ~3 min; depois publica no Firebase
               sleep 300
