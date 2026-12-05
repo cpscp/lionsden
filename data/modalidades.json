@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-05T20:45:31.414482+00:00",
+  "_updated_at": "2026-12-05T21:34:46.485479+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -2682,16 +2682,6 @@
           },
           {
             "pos": 5,
-            "team": "Basket De Queluz",
-            "sporting": false,
-            "played": 8,
-            "won": 5,
-            "drawn": 0,
-            "lost": 3,
-            "points": 13.0
-          },
-          {
-            "pos": 6,
             "team": "SC Braga",
             "sporting": false,
             "played": 9,
@@ -2701,17 +2691,37 @@
             "points": 13.0
           },
           {
-            "pos": 7,
-            "team": "CD Povoa",
+            "pos": 6,
+            "team": "UD Oliveirense",
             "sporting": false,
             "played": 8,
-            "won": 4,
+            "won": 5,
             "drawn": 0,
-            "lost": 4,
-            "points": 12.0
+            "lost": 3,
+            "points": 13.0
+          },
+          {
+            "pos": 7,
+            "team": "Basket De Queluz",
+            "sporting": false,
+            "played": 8,
+            "won": 5,
+            "drawn": 0,
+            "lost": 3,
+            "points": 13.0
           },
           {
             "pos": 8,
+            "team": "CD Povoa",
+            "sporting": false,
+            "played": 9,
+            "won": 4,
+            "drawn": 0,
+            "lost": 5,
+            "points": 13.0
+          },
+          {
+            "pos": 9,
             "team": "Vitória Sport Clube",
             "sporting": false,
             "played": 9,
@@ -2721,7 +2731,7 @@
             "points": 12.0
           },
           {
-            "pos": 9,
+            "pos": 10,
             "team": "CAB Madeira",
             "sporting": false,
             "played": 9,
@@ -2729,16 +2739,6 @@
             "drawn": 0,
             "lost": 6,
             "points": 12.0
-          },
-          {
-            "pos": 10,
-            "team": "UD Oliveirense",
-            "sporting": false,
-            "played": 7,
-            "won": 4,
-            "drawn": 0,
-            "lost": 3,
-            "points": 11.0
           },
           {
             "pos": 11,
@@ -3140,6 +3140,22 @@
         {
           "sport": "voleibol",
           "sport_label": "Voleibol",
+          "date": "2026-12-05T17:00:00+00:00",
+          "competition": "Liga Una Seguros",
+          "home": "VC Viana/Casa Peixoto",
+          "away": "Sporting CP",
+          "home_score": 1,
+          "away_score": 3,
+          "sporting_home": false,
+          "outcome": "V",
+          "date_iso": "2026-12-05T17:00:00Z",
+          "source": "365scores",
+          "id": 4856324,
+          "competition_id": 5747
+        },
+        {
+          "sport": "voleibol",
+          "sport_label": "Voleibol",
           "date": "2026-12-01T18:30:00+00:00",
           "competition": "Liga Una Seguros",
           "home": "Sporting CP",
@@ -3499,7 +3515,7 @@
           "last": "2026-11-11T19:30:00+00:00"
         }
       ],
-      "news_count": 21
+      "news_count": 23
     },
     {
       "key": "voleibol-feminino",
@@ -3915,6 +3931,16 @@
           },
           {
             "pos": 8,
+            "team": "Vilacondense",
+            "sporting": false,
+            "played": 10,
+            "won": 4,
+            "drawn": 0,
+            "lost": 6,
+            "points": 11.0
+          },
+          {
+            "pos": 9,
             "team": "Vitoria SC",
             "sporting": false,
             "played": 9,
@@ -3924,7 +3950,7 @@
             "points": 10.0
           },
           {
-            "pos": 9,
+            "pos": 10,
             "team": "AA São Mamede",
             "sporting": false,
             "played": 9,
@@ -3932,16 +3958,6 @@
             "drawn": 0,
             "lost": 6,
             "points": 10.0
-          },
-          {
-            "pos": 10,
-            "team": "Vilacondense",
-            "sporting": false,
-            "played": 9,
-            "won": 3,
-            "drawn": 0,
-            "lost": 6,
-            "points": 8.0
           },
           {
             "pos": 11,
@@ -3957,10 +3973,10 @@
             "pos": 12,
             "team": "CD Fiães",
             "sporting": false,
-            "played": 9,
+            "played": 10,
             "won": 0,
             "drawn": 0,
-            "lost": 9,
+            "lost": 10,
             "points": 0.0
           }
         ]
@@ -4026,6 +4042,16 @@
     }
   ],
   "news": [
+    {
+      "title": "Sporting continua invicto no campeonato de voleibol e Benfica sofre primeira derrota",
+      "summary": "Na nona jornada do campeonato nacional de voleibol, o bicampeão venceu em Viana (3-1) e equipa da Luz acabou por perder na negra (3-2) em casa do Sp. Espinho.",
+      "url": "https://www-ojogo-pt.translate.goog/modalidades/artigo/sporting-continua-invicto-no-campeonato-e-benfica-sofre-primeira-derrota/18155900?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
+      "image": "https://staticx.noticiasilimitadas.pt/oj/fbfadbce-1f45-4b88-9ad6-ca922696dbaa_1200x675.jpg",
+      "published": "2026-12-05T19:45:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "O Jogo"
+    },
     {
       "title": "Sporting-FC Porto: acompanhe o clássico de basquetebol - O Jogo",
       "summary": "No clássico da jornada nove do campeonato de basquetebol, o FC Porto levou a melhor sobre o Sporting, no João Rocha",
@@ -4101,6 +4127,16 @@
       "summary": "Triunfo da equipa de voleibol do Sporting CP por 1-3 em casa da VC Viana",
       "url": "https://sporting.pt/noticias/mais-tres-pontos-para-os-bicampeoes-nacionais-em-viana-do-castelo",
       "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796499869651-_Qq3AEjA.webp",
+      "published": "2026-12-05T12:00:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "João Coelho: \"Capacidade de dar a volta e ser afirmativos é muito positiva\"",
+      "summary": "Técnico de voleibol do Sporting CP no rescaldo ao triunfo Leonino por 1-3 em casa do VC Viana",
+      "url": "https://sporting.pt/noticias/joao-coelho-capacidade-de-dar-a-volta-e-ser-afirmativos-e-muito-positiva",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796503907933-SM1_1148.webp",
       "published": "2026-12-05T12:00:00Z",
       "sport": "voleibol",
       "sport_label": "Voleibol",
@@ -5204,26 +5240,6 @@
       "published": "2026-11-11T12:00:00Z",
       "sport": "basquetebol",
       "sport_label": "Basquetebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Leões entram no Campeonato com o patim direito",
-      "summary": "Sporting CP venceu Candelária SC por 5-0 na primeira jornada do Nacional de hóquei em patins",
-      "url": "https://sporting.pt/noticias/leoes-entram-no-campeonato-com-o-patim-direito",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794407968652-JL2_1727_1_.webp",
-      "published": "2026-11-10T12:00:00Z",
-      "sport": "hoquei-em-patins",
-      "sport_label": "Hóquei em Patins",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Edo Bosch: \"Resultado peca por escasso\"",
-      "summary": "Análise do treinador da equipa de hóquei em patins do Sporting CP ao arranque vitorioso no Campeonato",
-      "url": "https://sporting.pt/noticias/edo-bosch-resultado-peca-por-escasso",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794351176152-JL2_1390_1_1_.webp",
-      "published": "2026-11-10T12:00:00Z",
-      "sport": "hoquei-em-patins",
-      "sport_label": "Hóquei em Patins",
       "source": "Sporting.pt"
     }
   ],
