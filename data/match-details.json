@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-05T08:10:12.488271+00:00",
+  "_updated_at": "2026-12-05T18:26:59.538475+00:00",
   "fixtures": [
     {
       "match_id": 5789079,
@@ -48,7 +48,9 @@
             "isHome": true,
             "description": "Geny Catamo",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -61,7 +63,9 @@
             "isHome": false,
             "description": "Camilo Durán",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -74,7 +78,9 @@
             "isHome": true,
             "description": "Daniel Bragança",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -87,7 +93,9 @@
             "isHome": true,
             "description": "Ricardo Mangas",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -100,7 +108,9 @@
             "isHome": true,
             "description": "Daniel Bragança",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           }
         ]
       },
@@ -220,7 +230,9 @@
             "isHome": true,
             "description": "Issa Doumbia",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -233,7 +245,9 @@
             "isHome": true,
             "description": "Sergi Altimira",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -246,7 +260,9 @@
             "isHome": true,
             "description": "Silas Andersen",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -259,7 +275,9 @@
             "isHome": true,
             "description": "Rodrigo Zalazar",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": true
           },
           {
             "incidentType": "goal",
@@ -272,7 +290,9 @@
             "isHome": true,
             "description": "Maxi Araújo",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -285,7 +305,9 @@
             "isHome": true,
             "description": "Geny Catamo",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -298,7 +320,9 @@
             "isHome": true,
             "description": "Fotis Ioannidis",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           }
         ]
       },
@@ -432,7 +456,9 @@
             "isHome": true,
             "description": "Rafael Nel",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -445,7 +471,9 @@
             "isHome": true,
             "description": "Jesse Derry",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           }
         ]
       },
@@ -1212,7 +1240,9 @@
             "isHome": false,
             "description": "Igor Jesus",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -1225,7 +1255,9 @@
             "isHome": true,
             "description": "Gonçalo Inácio",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -1248,7 +1280,9 @@
                 "profileUrl": "/players/361717/rui-silva"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -1271,7 +1305,9 @@
                 "profileUrl": "/players/1119687/georgios-vagiannidis"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -1294,7 +1330,9 @@
                 "profileUrl": "/players/1165710/goncalo-inacio"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -1307,7 +1345,9 @@
             "isHome": true,
             "description": "Issa Doumbia",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -1330,7 +1370,9 @@
                 "profileUrl": "/players/899701/fotis-ioannidis"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -1353,7 +1395,9 @@
                 "profileUrl": "/players/1425101/silas-andersen"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -1376,7 +1420,9 @@
                 "profileUrl": "/players/1088753/geny-catamo"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -1389,7 +1435,9 @@
             "isHome": true,
             "description": "Rafael Nel",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -1412,7 +1460,9 @@
                 "profileUrl": "/players/1070776/rodrigo-zalazar"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -1435,7 +1485,9 @@
                 "profileUrl": "/players/1031656/maxi-araujo"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -1458,7 +1510,9 @@
                 "profileUrl": "/players/1339345/issa-doumbia"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -1471,7 +1525,9 @@
             "isHome": true,
             "description": "Rafael Nel",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           }
         ]
       },
@@ -2348,7 +2404,9 @@
             "isHome": false,
             "description": "Rodrigo Zalazar",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -2361,7 +2419,9 @@
             "isHome": true,
             "description": "Eddy Doué",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -2374,7 +2434,9 @@
             "isHome": false,
             "description": "Fotis Ioannidis",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -2397,7 +2459,9 @@
                 "profileUrl": "/players/899701/fotis-ioannidis"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -2420,7 +2484,9 @@
                 "profileUrl": "/players/1691190/flavio-goncalves"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -2443,7 +2509,9 @@
                 "profileUrl": "/players/1797326/santiago-serra"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -2456,7 +2524,9 @@
             "isHome": false,
             "description": "Luis Suárez",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -2469,7 +2539,9 @@
             "isHome": true,
             "description": "Leandro Antonetti",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -2492,7 +2564,9 @@
                 "profileUrl": "/players/1413926/max-scholze"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -2515,7 +2589,9 @@
                 "profileUrl": "/players/957122/ianis-stoica"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -2538,7 +2614,9 @@
                 "profileUrl": "/players/1088753/geny-catamo"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -2561,7 +2639,9 @@
                 "profileUrl": "/players/1119687/georgios-vagiannidis"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -2584,7 +2664,9 @@
                 "profileUrl": "/players/1339345/issa-doumbia"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -2597,7 +2679,9 @@
             "isHome": true,
             "description": "Beni Souza",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -2620,7 +2704,9 @@
                 "profileUrl": "/players/1362632/leandro-antonetti"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -2643,7 +2729,9 @@
                 "profileUrl": "/players/1187131/abraham-marcus"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -2656,7 +2744,9 @@
             "isHome": false,
             "description": "Jesse Derry",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -2669,7 +2759,9 @@
             "isHome": true,
             "description": "Beni Souza",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           }
         ]
       },
@@ -3732,7 +3824,9 @@
             "isHome": true,
             "description": "Flávio Gonçalves",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -3745,7 +3839,9 @@
             "isHome": true,
             "description": "Fotis Ioannidis",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -3758,7 +3854,9 @@
             "isHome": true,
             "description": "Sergi Altimira",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -3771,7 +3869,9 @@
             "isHome": false,
             "description": "Thiago Balieiro",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -3784,7 +3884,9 @@
             "isHome": false,
             "description": "Óscar Rivas",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -3797,7 +3899,9 @@
             "isHome": true,
             "description": "Sergi Altimira",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -3820,7 +3924,9 @@
                 "profileUrl": "/players/1692879/oumar-camara"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -3843,7 +3949,9 @@
                 "profileUrl": "/players/1282445/maga"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -3866,7 +3974,9 @@
                 "profileUrl": "/players/1372284/beni"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -3879,7 +3989,9 @@
             "isHome": true,
             "description": "Geny Catamo",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -3892,7 +4004,9 @@
             "isHome": false,
             "description": "Miguel Nogueira",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -3915,7 +4029,9 @@
                 "profileUrl": "/players/1691190/flavio-goncalves"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -3938,7 +4054,9 @@
                 "profileUrl": "/players/1088753/geny-catamo"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -3951,7 +4069,9 @@
             "isHome": false,
             "description": "Samu",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -3964,7 +4084,9 @@
             "isHome": false,
             "description": "Alioune Ndoye",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -3977,7 +4099,9 @@
             "isHome": true,
             "description": "Eduardo Quaresma",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -4000,7 +4124,9 @@
                 "profileUrl": "/players/899701/fotis-ioannidis"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -4023,7 +4149,9 @@
                 "profileUrl": "/players/1413628/goncalo-nogueira"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -4036,7 +4164,9 @@
             "isHome": false,
             "description": "Gustavo Silva",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -4059,7 +4189,9 @@
                 "profileUrl": "/players/1119687/georgios-vagiannidis"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -4082,7 +4214,9 @@
                 "profileUrl": "/players/667952/samu"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -4095,7 +4229,9 @@
             "isHome": true,
             "description": "Gonçalo Inácio",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           }
         ]
       },
@@ -5172,7 +5308,9 @@
             "isHome": true,
             "description": "Maxi Araújo",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -5185,7 +5323,9 @@
             "isHome": false,
             "description": "Yaya Bojang",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -5198,7 +5338,9 @@
             "isHome": true,
             "description": "Geny Catamo",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -5211,7 +5353,9 @@
             "isHome": false,
             "description": "Davy Gui",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -5224,7 +5368,9 @@
             "isHome": true,
             "description": "Matheus Mendes",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": true,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -5247,7 +5393,9 @@
                 "profileUrl": "/players/1402324/vivaldo-semedo"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -5270,7 +5418,9 @@
                 "profileUrl": "/players/1578180/rayan-lucas"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -5283,7 +5433,9 @@
             "isHome": true,
             "description": "Luis Suárez",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -5306,7 +5458,9 @@
                 "profileUrl": "/players/1524671/francisco-chissumba"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -5329,7 +5483,9 @@
                 "profileUrl": "/players/1088753/geny-catamo"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -5352,7 +5508,9 @@
                 "profileUrl": "/players/1691190/flavio-goncalves"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -5365,7 +5523,9 @@
             "isHome": false,
             "description": "Marco Essimi",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -5388,7 +5548,9 @@
                 "profileUrl": "/players/1459547/ian-luccas"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -5411,7 +5573,9 @@
                 "profileUrl": "/players/1232172/zeno-debast"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -5434,7 +5598,9 @@
                 "profileUrl": "/players/1707494/davy-gui"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -5457,7 +5623,9 @@
                 "profileUrl": "/players/792303/luis-suarez"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -5480,7 +5648,9 @@
                 "profileUrl": "/players/1070776/rodrigo-zalazar"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -5493,7 +5663,9 @@
             "isHome": false,
             "description": "Lucas Figueiredo",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           }
         ]
       },
@@ -6570,7 +6742,9 @@
             "isHome": false,
             "description": "Flávio Gonçalves",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -6583,7 +6757,9 @@
             "isHome": false,
             "description": "Geny Catamo",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -6596,7 +6772,9 @@
             "isHome": false,
             "description": "Luis Suárez",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -6609,7 +6787,9 @@
             "isHome": false,
             "description": "Luis Suárez",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -6622,7 +6802,9 @@
             "isHome": false,
             "description": "Luis Suárez",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -6635,7 +6817,9 @@
             "isHome": true,
             "description": "Tamás Nikitscher",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -6658,7 +6842,9 @@
                 "profileUrl": "/players/1339345/issa-doumbia"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -6681,7 +6867,9 @@
                 "profileUrl": "/players/1691190/flavio-goncalves"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -6704,7 +6892,9 @@
                 "profileUrl": "/players/1088753/geny-catamo"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -6727,7 +6917,9 @@
                 "profileUrl": "/players/1693611/diogo-bezerra"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -6750,7 +6942,9 @@
                 "profileUrl": "/players/1204394/tamas-nikitscher"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -6773,7 +6967,9 @@
                 "profileUrl": "/players/1067806/dario-spikic"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -6796,7 +6992,9 @@
                 "profileUrl": "/players/1070776/rodrigo-zalazar"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -6819,7 +7017,9 @@
                 "profileUrl": "/players/914964/marios-vrousai"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -6842,7 +7042,9 @@
                 "profileUrl": "/players/1611573/jalen-blesa"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -6865,7 +7067,9 @@
                 "profileUrl": "/players/792303/luis-suarez"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           }
         ]
       },
@@ -7900,7 +8104,9 @@
             "isHome": true,
             "description": "Maxi Araújo",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -7913,7 +8119,9 @@
             "isHome": true,
             "description": "Sergi Altimira",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -7926,7 +8134,9 @@
             "isHome": true,
             "description": "Luis Suárez",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": true
           },
           {
             "incidentType": "substitution",
@@ -7949,7 +8159,9 @@
                 "profileUrl": "/players/756255/leo-santos"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -7962,7 +8174,9 @@
             "isHome": false,
             "description": "Markus Gustav Jensen",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -7975,7 +8189,9 @@
             "isHome": true,
             "description": "Flávio Gonçalves",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -7998,7 +8214,9 @@
                 "profileUrl": "/players/1536269/pablo-ruan"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -8021,7 +8239,9 @@
                 "profileUrl": "/players/1367941/markus-gustav-jensen"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -8044,7 +8264,9 @@
                 "profileUrl": "/players/1070776/rodrigo-zalazar"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -8067,7 +8289,9 @@
                 "profileUrl": "/players/1088753/geny-catamo"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -8090,7 +8314,9 @@
                 "profileUrl": "/players/792303/luis-suarez"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -8113,7 +8339,9 @@
                 "profileUrl": "/players/1178054/stavros-gavriel"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -8136,7 +8364,9 @@
                 "profileUrl": "/players/1031656/maxi-araujo"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -8159,7 +8389,9 @@
                 "profileUrl": "/players/1088053/miguel-baeza"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -8182,7 +8414,9 @@
                 "profileUrl": "/players/1310480/sergi-altimira"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           }
         ]
       },
@@ -9231,7 +9465,9 @@
             "isHome": false,
             "description": "Gonçalo Inácio",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": true,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -9244,7 +9480,9 @@
             "isHome": true,
             "description": "Sergi Altimira",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -9257,7 +9495,9 @@
             "isHome": true,
             "description": "Geny Catamo",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -9270,7 +9510,9 @@
             "isHome": true,
             "description": "Luis Suárez",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -9283,7 +9525,9 @@
             "isHome": false,
             "description": "Eren Elmalı",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -9296,7 +9540,9 @@
             "isHome": true,
             "description": "Luis Suárez",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": true
           },
           {
             "incidentType": "substitution",
@@ -9319,7 +9565,9 @@
                 "profileUrl": "/players/530859/leroy-sane"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -9332,7 +9580,9 @@
             "isHome": true,
             "description": "Rodrigo Zalazar",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -9355,7 +9605,9 @@
                 "profileUrl": "/players/1504343/aleksey-batrakov"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -9378,7 +9630,9 @@
                 "profileUrl": "/players/1070776/rodrigo-zalazar"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -9401,7 +9655,9 @@
                 "profileUrl": "/players/792303/luis-suarez"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -9424,7 +9680,9 @@
                 "profileUrl": "/players/1339345/issa-doumbia"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -9437,7 +9695,9 @@
             "isHome": false,
             "description": "Deniz Gül",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -9450,7 +9710,9 @@
             "isHome": false,
             "description": "Okan Buruk",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -9473,7 +9735,9 @@
                 "profileUrl": "/players/1119687/georgios-vagiannidis"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -9496,7 +9760,9 @@
                 "profileUrl": "/players/1156380/eduardo-quaresma"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -9519,7 +9785,9 @@
                 "profileUrl": "/players/902710/gabriel-sara"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -9542,7 +9810,9 @@
                 "profileUrl": "/players/845991/yunus-akgun"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -9565,7 +9835,9 @@
                 "profileUrl": "/players/592909/lucas-torreira"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -9578,7 +9850,9 @@
             "isHome": false,
             "description": "Ismail Jakobs",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           }
         ]
       },
@@ -10685,7 +10959,9 @@
             "isHome": true,
             "description": "Gil Dias",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -10708,7 +10984,9 @@
                 "profileUrl": "/players/566467/gil-dias"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -10731,7 +11009,9 @@
                 "profileUrl": "/players/1169353/georgios-koutsias"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -10754,7 +11034,9 @@
                 "profileUrl": "/players/1458757/luis-guilherme"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -10777,7 +11059,9 @@
                 "profileUrl": "/players/1691190/flavio-goncalves"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -10790,7 +11074,9 @@
             "isHome": false,
             "description": "Geny Catamo",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -10813,7 +11099,9 @@
                 "profileUrl": "/players/1339345/issa-doumbia"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -10836,7 +11124,9 @@
                 "profileUrl": "/players/1088753/geny-catamo"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -10849,7 +11139,9 @@
             "isHome": true,
             "description": "Sorriso",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -10862,7 +11154,9 @@
             "isHome": true,
             "description": "Carlos Carvalhal",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -10875,7 +11169,9 @@
             "isHome": false,
             "description": "Luis Suárez",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": true
           },
           {
             "incidentType": "substitution",
@@ -10898,7 +11194,9 @@
                 "profileUrl": "/players/1477586/marcos-pena"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -10921,7 +11219,9 @@
                 "profileUrl": "/players/1257305/sorriso"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -10934,7 +11234,9 @@
             "isHome": false,
             "description": "Luis Suárez",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -10947,7 +11249,9 @@
             "isHome": true,
             "description": "Roméo Beney",
             "swap": [],
-            "cardType": "red"
+            "cardType": "red",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -10960,7 +11264,9 @@
             "isHome": false,
             "description": "Nestory Irankunda",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -10973,7 +11279,9 @@
             "isHome": true,
             "description": "Gonçalo Inácio",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": true,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -10986,7 +11294,9 @@
             "isHome": false,
             "description": "Iván Fresneda",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           }
         ]
       },
@@ -12063,7 +12373,9 @@
             "isHome": true,
             "description": "Gonçalo Inácio",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -12076,7 +12388,9 @@
             "isHome": true,
             "description": "Luis Suárez",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -12089,7 +12403,9 @@
             "isHome": false,
             "description": "Espen van Ee",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -12102,7 +12418,9 @@
             "isHome": false,
             "description": "Javi Sánchez",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -12125,7 +12443,9 @@
                 "profileUrl": "/players/1664552/mateo-flores"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -12138,7 +12458,9 @@
             "isHome": false,
             "description": "José Fontán",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -12151,7 +12473,9 @@
             "isHome": true,
             "description": "Zeno Debast",
             "swap": [],
-            "cardType": "red"
+            "cardType": "red",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -12174,7 +12498,9 @@
                 "profileUrl": "/players/1327214/nestory-irankunda"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -12197,7 +12523,9 @@
                 "profileUrl": "/players/1526602/espen-van-ee"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -12210,7 +12538,9 @@
             "isHome": true,
             "description": "Luis Suárez",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -12223,7 +12553,9 @@
             "isHome": false,
             "description": "Pedro Santos",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -12246,7 +12578,9 @@
                 "profileUrl": "/players/1070776/rodrigo-zalazar"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -12269,7 +12603,9 @@
                 "profileUrl": "/players/1139353/alfonso-trezza"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -12282,7 +12618,9 @@
             "isHome": true,
             "description": "Eduardo Quaresma",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -12295,7 +12633,9 @@
             "isHome": false,
             "description": "José Fontán",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": true
           },
           {
             "incidentType": "substitution",
@@ -12318,7 +12658,9 @@
                 "profileUrl": "/players/683761/javi-sanchez"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -12341,7 +12683,9 @@
                 "profileUrl": "/players/1339345/issa-doumbia"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -12364,7 +12708,9 @@
                 "profileUrl": "/players/792303/luis-suarez"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -12387,7 +12733,9 @@
                 "profileUrl": "/players/1027396/barbero"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -12400,7 +12748,9 @@
             "isHome": false,
             "description": "Dylan Nandín",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -12413,7 +12763,9 @@
             "isHome": false,
             "description": "Brian Mansilla",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -12426,7 +12778,9 @@
             "isHome": true,
             "description": "Maxi Araújo",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -12439,7 +12793,9 @@
             "isHome": true,
             "description": "Gonçalo Inácio",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           }
         ]
       },
@@ -13516,7 +13872,9 @@
             "isHome": true,
             "description": "Rui Silva",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": true,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -13539,7 +13897,9 @@
                 "profileUrl": "/players/1425101/silas-andersen"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -13562,7 +13922,9 @@
                 "profileUrl": "/players/1119687/georgios-vagiannidis"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -13585,7 +13947,9 @@
                 "profileUrl": "/players/899701/fotis-ioannidis"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -13608,7 +13972,9 @@
                 "profileUrl": "/players/1235068/denis-huseinbasic"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -13631,7 +13997,9 @@
                 "profileUrl": "/players/1173684/gabriel-silva"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -13644,7 +14012,9 @@
             "isHome": false,
             "description": "Luis Suárez",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -13657,7 +14027,9 @@
             "isHome": false,
             "description": "Bernardo Fontes",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": true,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -13680,7 +14052,9 @@
                 "profileUrl": "/players/37549/joao-moutinho"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -13703,7 +14077,9 @@
                 "profileUrl": "/players/1159237/pau-victor"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -13726,7 +14102,9 @@
                 "profileUrl": "/players/1327214/nestory-irankunda"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -13739,7 +14117,9 @@
             "isHome": false,
             "description": "Rodrigo Zalazar",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -13762,7 +14142,9 @@
                 "profileUrl": "/players/1070776/rodrigo-zalazar"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -13785,7 +14167,9 @@
                 "profileUrl": "/players/1348741/adrian-bajrami"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -13798,7 +14182,9 @@
             "isHome": true,
             "description": "Sergio Barcia",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -13811,7 +14197,9 @@
             "isHome": false,
             "description": "Flávio Gonçalves",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           }
         ]
       },
@@ -14888,7 +15276,9 @@
             "isHome": false,
             "description": "Luis Suárez",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -14911,7 +15301,9 @@
                 "profileUrl": "/players/1406419/franjo-ivanovic"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -14934,7 +15326,9 @@
                 "profileUrl": "/players/1276626/samson-baidoo"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -14957,7 +15351,9 @@
                 "profileUrl": "/players/1088753/geny-catamo"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -14980,7 +15376,9 @@
                 "profileUrl": "/players/1002617/saud-abdulhamid"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -15003,7 +15401,9 @@
                 "profileUrl": "/players/1334534/junior-kadile"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -15016,7 +15416,9 @@
             "isHome": true,
             "description": "Michaël Cuisance",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -15039,7 +15441,9 @@
                 "profileUrl": "/players/1663855/joao-simoes"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -15062,7 +15466,9 @@
                 "profileUrl": "/players/1327214/nestory-irankunda"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -15075,7 +15481,9 @@
             "isHome": false,
             "description": "Issa Doumbia",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -15098,7 +15506,9 @@
                 "profileUrl": "/players/688830/amadou-haidara"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -15111,7 +15521,9 @@
             "isHome": true,
             "description": "Florian Thauvin",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -15134,7 +15546,9 @@
                 "profileUrl": "/players/1339345/issa-doumbia"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -15157,7 +15571,9 @@
                 "profileUrl": "/players/792303/luis-suarez"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           }
         ]
       },
@@ -16250,7 +16666,9 @@
             "isHome": true,
             "description": "Luis Suárez",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": true
           },
           {
             "incidentType": "goal",
@@ -16263,7 +16681,9 @@
             "isHome": false,
             "description": "Christoph Lang",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -16276,7 +16696,9 @@
             "isHome": false,
             "description": "Christoph Lang",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -16289,7 +16711,9 @@
             "isHome": false,
             "description": "Sascha Horvath",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -16312,7 +16736,9 @@
                 "profileUrl": "/players/1156883/lukas-jungwirth"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -16325,7 +16751,9 @@
             "isHome": false,
             "description": "Saša Kalajdžić",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -16338,7 +16766,9 @@
             "isHome": true,
             "description": "Issa Doumbia",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -16361,7 +16791,9 @@
                 "profileUrl": "/players/1232205/christoph-lang"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -16384,7 +16816,9 @@
                 "profileUrl": "/players/426726/sascha-horvath"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -16397,7 +16831,9 @@
             "isHome": true,
             "description": "João Simões",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -16420,7 +16856,9 @@
                 "profileUrl": "/players/1663855/joao-simoes"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -16433,7 +16871,9 @@
             "isHome": false,
             "description": "Kryštof Daněk",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -16446,7 +16886,9 @@
             "isHome": false,
             "description": "Saša Kalajdžić",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -16469,7 +16911,9 @@
                 "profileUrl": "/players/1327214/nestory-irankunda"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -16492,7 +16936,9 @@
                 "profileUrl": "/players/1088753/geny-catamo"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -16515,7 +16961,9 @@
                 "profileUrl": "/players/1339345/issa-doumbia"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -16538,7 +16986,9 @@
                 "profileUrl": "/players/858198/sasa-kalajdzic"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -16561,7 +17011,9 @@
                 "profileUrl": "/players/1029360/kasper-jorgensen"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -16574,7 +17026,9 @@
             "isHome": true,
             "description": "Luis Suárez",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -16587,7 +17041,9 @@
             "isHome": false,
             "description": "Tobias Schützenauer",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -16600,7 +17056,9 @@
             "isHome": false,
             "description": "Kryštof Daněk",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           }
         ]
       },
@@ -17707,7 +18165,9 @@
             "isHome": false,
             "description": "Luís Silva",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -17720,7 +18180,9 @@
             "isHome": false,
             "description": "Cihan Kahraman",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -17733,7 +18195,9 @@
             "isHome": false,
             "description": "João Guilherme",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -17746,7 +18210,9 @@
             "isHome": true,
             "description": "Issa Doumbia",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -17759,7 +18225,9 @@
             "isHome": false,
             "description": "Nils Mortimer Moreno",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -17782,7 +18250,9 @@
                 "profileUrl": "/players/1458757/luis-guilherme"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -17805,7 +18275,9 @@
                 "profileUrl": "/players/1691190/flavio-goncalves"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -17818,7 +18290,9 @@
             "isHome": true,
             "description": "Luis Suárez",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -17841,7 +18315,9 @@
                 "profileUrl": "/players/942377/nils-mortimer-moreno"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -17864,7 +18340,9 @@
                 "profileUrl": "/players/726551/cihan-kahraman"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -17877,7 +18355,9 @@
             "isHome": false,
             "description": "João Guilherme",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -17900,7 +18380,9 @@
                 "profileUrl": "/players/1325998/ivan-fresneda"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -17923,7 +18405,9 @@
                 "profileUrl": "/players/1327214/nestory-irankunda"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -17946,7 +18430,9 @@
                 "profileUrl": "/players/1310480/sergi-altimira"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -17969,7 +18455,9 @@
                 "profileUrl": "/players/929680/andre-clovis"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -17992,7 +18480,9 @@
                 "profileUrl": "/players/1641845/joao-guilherme"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -18005,7 +18495,9 @@
             "isHome": true,
             "description": "Maxi Araújo",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -18018,7 +18510,9 @@
             "isHome": false,
             "description": "Alejandro Mestanza",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           }
         ]
       },
@@ -19067,7 +19561,9 @@
             "isHome": false,
             "description": "Rafael Fernandes",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -19080,7 +19576,9 @@
             "isHome": true,
             "description": "Pedro Lima",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -19103,7 +19601,9 @@
                 "profileUrl": "/players/950504/mons-bassouamina"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -19126,7 +19626,9 @@
                 "profileUrl": "/players/1521007/maurice-boakye"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -19139,7 +19641,9 @@
             "isHome": true,
             "description": "Pedro Lima",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -19162,7 +19666,9 @@
                 "profileUrl": "/players/1755850/moncef-zekri"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -19185,7 +19691,9 @@
                 "profileUrl": "/players/1526704/jesse-derry"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -19208,7 +19716,9 @@
                 "profileUrl": "/players/1285510/rodrigo-andrade"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -19231,7 +19741,9 @@
                 "profileUrl": "/players/1459257/pedro-lima"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -19254,7 +19766,9 @@
                 "profileUrl": "/players/899701/fotis-ioannidis"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -19277,7 +19791,9 @@
                 "profileUrl": "/players/1663855/joao-simoes"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -19300,7 +19816,9 @@
                 "profileUrl": "/players/1238148/simo-bouzaidi"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -19313,7 +19831,9 @@
             "isHome": false,
             "description": "Adrián Butzke",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           }
         ]
       },
@@ -20390,7 +20910,9 @@
             "isHome": true,
             "description": "David Sousa",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -20403,7 +20925,9 @@
             "isHome": false,
             "description": "Pedro Lima",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -20416,7 +20940,9 @@
             "isHome": true,
             "description": "Khaly",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -20429,7 +20955,9 @@
             "isHome": false,
             "description": "Silas Andersen",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -20452,7 +20980,9 @@
                 "profileUrl": "/players/1388078/mohamed-el-boukammiri"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -20475,7 +21005,9 @@
                 "profileUrl": "/players/1327214/nestory-irankunda"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -20498,7 +21030,9 @@
                 "profileUrl": "/players/1458757/luis-guilherme"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -20521,7 +21055,9 @@
                 "profileUrl": "/players/1425101/silas-andersen"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -20544,7 +21080,9 @@
                 "profileUrl": "/players/890500/lawrence-ofori"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -20567,7 +21105,9 @@
                 "profileUrl": "/players/1665354/benjamin-pauwels"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -20590,7 +21130,9 @@
                 "profileUrl": "/players/1459257/pedro-lima"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -20613,7 +21155,9 @@
                 "profileUrl": "/players/1192386/henrique-araujo"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -20636,7 +21180,9 @@
                 "profileUrl": "/players/1174305/david-sousa"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -20659,7 +21205,9 @@
                 "profileUrl": "/players/792303/luis-suarez"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -20672,7 +21220,9 @@
             "isHome": false,
             "description": "Maxi Araújo",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -20685,7 +21235,9 @@
             "isHome": false,
             "description": "Geny Catamo",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           }
         ]
       },
@@ -21762,7 +22314,9 @@
             "isHome": false,
             "description": "Issa Doumbia",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -21775,7 +22329,9 @@
             "isHome": false,
             "description": "Maxi Araújo",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -21798,7 +22354,9 @@
                 "profileUrl": "/players/728941/yegor-nazaryna"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -21821,7 +22379,9 @@
                 "profileUrl": "/players/1460572/gleiker-mendoza"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -21844,7 +22404,9 @@
                 "profileUrl": "/players/899701/fotis-ioannidis"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -21857,7 +22419,9 @@
             "isHome": true,
             "description": "Isaque",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -21880,7 +22444,9 @@
                 "profileUrl": "/players/1088753/geny-catamo"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -21903,7 +22469,9 @@
                 "profileUrl": "/players/1396465/marlon-gomes"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -21926,7 +22494,9 @@
                 "profileUrl": "/players/1031656/maxi-araujo"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -21949,7 +22519,9 @@
                 "profileUrl": "/players/1339345/issa-doumbia"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -21972,7 +22544,9 @@
                 "profileUrl": "/players/1503318/alisson-santana"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -21995,7 +22569,9 @@
                 "profileUrl": "/players/656667/mykola-matviyenko"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           }
         ]
       },
@@ -23112,7 +23688,9 @@
                 "profileUrl": "/players/1558824/songa-chipyoka"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -23135,7 +23713,9 @@
                 "profileUrl": "/players/1313374/leonardo-vonic"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -23148,7 +23728,9 @@
             "isHome": true,
             "description": "Luis Suárez",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -23171,7 +23753,9 @@
                 "profileUrl": "/players/1327214/nestory-irankunda"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -23194,7 +23778,9 @@
                 "profileUrl": "/players/1339345/issa-doumbia"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -23217,7 +23803,9 @@
                 "profileUrl": "/players/1458757/luis-guilherme"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -23240,7 +23828,9 @@
                 "profileUrl": "/players/1797925/landerson"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -23263,7 +23853,9 @@
                 "profileUrl": "/players/792303/luis-suarez"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -23286,7 +23878,9 @@
                 "profileUrl": "/players/1668273/guilherme-liberato"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -23309,7 +23903,9 @@
                 "profileUrl": "/players/1791693/alvaro-martinez"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           }
         ]
       },
@@ -24297,7 +24893,9 @@
             "isHome": true,
             "description": "Rafael Nel",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": true
           },
           {
             "incidentType": "substitution",
@@ -24334,7 +24932,9 @@
             "isHome": true,
             "description": "Nestory Irankunda",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -24382,7 +24982,9 @@
             "isHome": true,
             "description": "Geny Catamo",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -24419,7 +25021,9 @@
             "isHome": true,
             "description": "Nestory Irankunda",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -25408,7 +26012,9 @@
             "isHome": false,
             "description": "Senne Lammens",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -25421,7 +26027,9 @@
             "isHome": true,
             "description": "Luis Suárez",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": true
           },
           {
             "incidentType": "card",
@@ -25434,7 +26042,9 @@
             "isHome": false,
             "description": "Youri Tielemans",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -25447,7 +26057,9 @@
             "isHome": false,
             "description": "Bruno Fernandes",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": true
           },
           {
             "incidentType": "goal",
@@ -25460,7 +26072,9 @@
             "isHome": false,
             "description": "Bruno Fernandes",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -25473,7 +26087,9 @@
             "isHome": true,
             "description": "Eduardo Quaresma",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -25496,7 +26112,9 @@
                 "profileUrl": "/players/950830/joshua-zirkzee"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -25519,7 +26137,9 @@
                 "profileUrl": "/players/775539/noussair-mazraoui"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -25542,7 +26162,9 @@
                 "profileUrl": "/players/1088753/geny-catamo"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -25565,7 +26187,9 @@
                 "profileUrl": "/players/1339345/issa-doumbia"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -25588,7 +26212,9 @@
                 "profileUrl": "/players/1156380/eduardo-quaresma"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -25611,7 +26237,9 @@
                 "profileUrl": "/players/1070052/amad-diallo"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -25624,7 +26252,9 @@
             "isHome": true,
             "description": "Luis Suárez",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -25647,7 +26277,9 @@
                 "profileUrl": "/players/792303/luis-suarez"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -25660,7 +26292,9 @@
             "isHome": true,
             "description": "Nestory Irankunda",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -25683,7 +26317,9 @@
                 "profileUrl": "/players/923312/bryan-mbeumo"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -25706,7 +26342,9 @@
                 "profileUrl": "/players/422685/bruno-fernandes"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -25719,7 +26357,9 @@
             "isHome": false,
             "description": "Youri Tielemans",
             "swap": [],
-            "cardType": "red"
+            "cardType": "red",
+            "ownGoal": false,
+            "penalty": false
           }
         ]
       },
@@ -26826,7 +27466,9 @@
             "isHome": true,
             "description": "Gabriel Veiga",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -26839,7 +27481,9 @@
             "isHome": true,
             "description": "Samuel Aghehowa",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -26852,7 +27496,9 @@
             "isHome": true,
             "description": "Zaidu Sanusi",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -26875,7 +27521,9 @@
                 "profileUrl": "/players/1580427/william-gomes"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -26898,7 +27546,9 @@
                 "profileUrl": "/players/1070776/rodrigo-zalazar"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -26921,7 +27571,9 @@
                 "profileUrl": "/players/1339345/issa-doumbia"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -26944,7 +27596,9 @@
                 "profileUrl": "/players/1088753/geny-catamo"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -26957,7 +27611,9 @@
             "isHome": true,
             "description": "Jan Bednarek",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -26980,7 +27636,9 @@
                 "profileUrl": "/players/1116734/gabriel-veiga"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -27003,7 +27661,9 @@
                 "profileUrl": "/players/1414859/samuel-aghehowa"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -27026,7 +27686,9 @@
                 "profileUrl": "/players/1079056/zaidu-sanusi"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -27049,7 +27711,9 @@
                 "profileUrl": "/players/850356/pepe"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -27062,7 +27726,9 @@
             "isHome": false,
             "description": "Ibrahima Ba",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -27085,7 +27751,9 @@
                 "profileUrl": "/players/1031656/maxi-araujo"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           }
         ]
       },
@@ -27365,7 +28033,7 @@
         "referee": {
           "name": "Luís Godinho"
         },
-        "attendance": null,
+        "attendance": 30754,
         "venue": {
           "name": "Estádio José Alvalade",
           "city": "Lisboa"
@@ -28148,7 +28816,9 @@
             "isHome": true,
             "description": "Luís Guilherme",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -28161,7 +28831,9 @@
             "isHome": false,
             "description": "Iván Fresneda",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": true,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -28174,7 +28846,9 @@
             "isHome": true,
             "description": "Gonçalo Inácio",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -28187,7 +28861,9 @@
             "isHome": false,
             "description": "Vladan Danilović",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": true
           },
           {
             "incidentType": "card",
@@ -28200,7 +28876,9 @@
             "isHome": true,
             "description": "Eduardo Quaresma",
             "swap": [],
-            "cardType": "red"
+            "cardType": "red",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -28213,7 +28891,9 @@
             "isHome": false,
             "description": "Martín Tejón",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -28226,7 +28906,9 @@
             "isHome": true,
             "description": "Luís Guilherme",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -28249,7 +28931,9 @@
                 "profileUrl": "/players/1663855/joao-simoes"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "goal",
@@ -28262,7 +28946,9 @@
             "isHome": true,
             "description": "Maxi Araújo",
             "swap": [],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -28285,7 +28971,9 @@
                 "profileUrl": "/players/1102246/adrian-butzke"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -28298,7 +28986,9 @@
             "isHome": false,
             "description": "Rodrigo Andrade",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -28311,7 +29001,9 @@
             "isHome": false,
             "description": "Gábor Szalai",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -28334,7 +29026,9 @@
                 "profileUrl": "/players/976003/tomas-tavares"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -28357,7 +29051,9 @@
                 "profileUrl": "/players/1285510/rodrigo-andrade"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -28370,7 +29066,9 @@
             "isHome": false,
             "description": "Samuel Bamba",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -28383,7 +29081,9 @@
             "isHome": false,
             "description": "Vladan Danilović",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -28406,7 +29106,9 @@
                 "profileUrl": "/players/1691190/flavio-goncalves"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "card",
@@ -28419,7 +29121,9 @@
             "isHome": false,
             "description": "Igor Julião",
             "swap": [],
-            "cardType": "yellow"
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -28442,7 +29146,9 @@
                 "profileUrl": "/players/1422964/samuel-bamba"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -28465,7 +29171,9 @@
                 "profileUrl": "/players/937982/vladan-danilovic"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -28488,7 +29196,9 @@
                 "profileUrl": "/players/792303/luis-suarez"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           },
           {
             "incidentType": "substitution",
@@ -28511,7 +29221,9 @@
                 "profileUrl": "/players/1458757/luis-guilherme"
               }
             ],
-            "cardType": ""
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
           }
         ]
       },
