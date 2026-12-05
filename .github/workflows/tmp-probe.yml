@@ -1,0 +1,17 @@
+name: tmp-probe
+on: workflow_dispatch
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          B=https://lions-den-zerozero-proxy.lionsdenscp.workers.dev/push
+          curl -s $B/key; echo
+          curl -s -X POST $B/send -H 'Content-Type: application/json' -d '{}'; echo
+          T=$(curl -s -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=lionsden-push" | jq -r .value)
+          curl -s -X POST $B/stats -H "Authorization: Bearer $T" -H 'Content-Type: application/json' -d '{}'; echo
+          curl -s -X POST $B/subscribe -H 'Content-Type: application/json' -d '{"subscription":{"endpoint":"https://evil.example.com/x","keys":{"p256dh":"a","auth":"b"}}}'; echo
+          curl -s https://lions-den-zerozero-proxy.lionsdenscp.workers.dev/live | head -c 120; echo
