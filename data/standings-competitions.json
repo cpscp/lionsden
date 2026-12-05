@@ -18,8 +18,8 @@
         "draw": 1,
         "lost": 0,
         "points": 37,
-        "goalsFor": 29,
-        "goalsAgainst": 5,
+        "goalsFor": 31,
+        "goalsAgainst": 7,
         "goalDifference": 24
       },
       {
@@ -72,12 +72,30 @@
         "draw": 4,
         "lost": 2,
         "points": 25,
-        "goalsFor": 18,
-        "goalsAgainst": 8,
+        "goalsFor": 20,
+        "goalsAgainst": 10,
         "goalDifference": 10
       },
       {
         "position": 5,
+        "team": {
+          "id": 158085,
+          "name": "Arouca",
+          "shortName": "Arouca",
+          "tla": null,
+          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/158085.png"
+        },
+        "playedGames": 13,
+        "won": 6,
+        "draw": 4,
+        "lost": 3,
+        "points": 22,
+        "goalsFor": 13,
+        "goalsAgainst": 8,
+        "goalDifference": 5
+      },
+      {
+        "position": 6,
         "team": {
           "id": 9764,
           "name": "Gil Vicente",
@@ -92,24 +110,6 @@
         "points": 21,
         "goalsFor": 14,
         "goalsAgainst": 9,
-        "goalDifference": 5
-      },
-      {
-        "position": 6,
-        "team": {
-          "id": 158085,
-          "name": "Arouca",
-          "shortName": "Arouca",
-          "tla": null,
-          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/158085.png"
-        },
-        "playedGames": 12,
-        "won": 6,
-        "draw": 3,
-        "lost": 3,
-        "points": 21,
-        "goalsFor": 13,
-        "goalsAgainst": 8,
         "goalDifference": 5
       },
       {
@@ -139,11 +139,11 @@
           "tla": null,
           "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/10264.png"
         },
-        "playedGames": 12,
+        "playedGames": 13,
         "won": 5,
-        "draw": 3,
+        "draw": 4,
         "lost": 4,
-        "points": 18,
+        "points": 19,
         "goalsFor": 14,
         "goalsAgainst": 12,
         "goalDifference": 2
