@@ -1,3 +1,5 @@
+import {PushHub,handlePush} from "./push.js";
+export {PushHub};
 const ALLOWED_HOSTS=new Set(["www.zerozero.pt","zerozero.pt","www.zerozero.africa","zerozero.africa","www.zerozero.dk","zerozero.dk","www.zerozero.football","zerozero.football","www.zerozero.gr","zerozero.gr"]);
 const MIRROR_HOSTS=["www.zerozero.pt","www.zerozero.africa","www.zerozero.dk","www.zerozero.football","www.zerozero.gr"];
 const corsHeaders=()=>({"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET, OPTIONS","Access-Control-Allow-Headers":"Content-Type","Cache-Control":"no-store, no-cache, must-revalidate"});
@@ -209,7 +211,8 @@ async function handleSofa(url){
   return new Response(body,{status:r.status,headers:{...corsHeaders(),"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}});
 }
 
-export default{async fetch(request){
+export default{async fetch(request,env){
+  if(new URL(request.url).pathname.startsWith("/push/"))return handlePush(request,env);
   const headers=corsHeaders();
   if(request.method==="OPTIONS")return new Response(null,{headers});
   if(request.method!=="GET")return json({error:"method_not_allowed"},405);

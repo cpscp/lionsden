@@ -58,3 +58,34 @@ self.addEventListener("fetch", event => {
     return hit || net;
   })());
 });
+
+// Notificações push (golos, início e final dos jogos) — enviadas pelo Relógio de jogo
+self.addEventListener("push", event => {
+  let d = {};
+  try { d = event.data ? event.data.json() : {}; } catch { d = { title: "Lion's Den", body: event.data ? event.data.text() : "" }; }
+  event.waitUntil(self.registration.showNotification(d.title || "Lion's Den", {
+    body: d.body || "",
+    icon: "/icons/lions-den-pwa-512.png",
+    badge: "/icons/lions-den-pwa-512.png",
+    tag: d.tag || "ld",
+    renotify: true,
+    vibrate: d.kind === "goals" ? [120, 60, 120, 60, 300] : [80],
+    data: { url: d.url || "/" }
+  }));
+});
+
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+  const url = new URL((event.notification.data && event.notification.data.url) || "/", self.location.origin).href;
+  event.waitUntil((async () => {
+    const wins = await clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const w of wins) {
+      if (new URL(w.url).origin === self.location.origin) {
+        await w.focus();
+        try { await w.navigate(url); } catch { w.postMessage({ type: "open", url }); }
+        return;
+      }
+    }
+    await clients.openWindow(url);
+  })());
+});

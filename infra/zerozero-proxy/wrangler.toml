@@ -1,3 +1,12 @@
 name = "lions-den-zerozero-proxy"
 main = "src/index.js"
 compatibility_date = "2026-10-01"
+
+# Notificações push: subscrições e chaves VAPID num Durable Object (SQLite, plano gratuito)
+[[durable_objects.bindings]]
+name = "PUSH"
+class_name = "PushHub"
+
+[[migrations]]
+tag = "push-v1"
+new_sqlite_classes = ["PushHub"]

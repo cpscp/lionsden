@@ -15,6 +15,7 @@ on:
 permissions:
   actions: write
   contents: write
+  id-token: write   # token OIDC para pedir o envio das notificações push ao Worker
 
 jobs:
   clock:
@@ -80,7 +81,8 @@ jobs:
             esac
             python scripts/fetch_data.py > live.log 2>&1 || true
             grep -E "Live FotMob|Match extra|warning" live.log | tail -5 || true
-            git add data/fixtures.json data/match-details.json data/match-extra.json
+            python scripts/push_events.py || true
+            git add data/fixtures.json data/match-details.json data/match-extra.json data/push-state.json 2>/dev/null || git add data/fixtures.json data/match-details.json data/match-extra.json
             if ! git diff --cached --quiet; then
               git commit -q -m 'dados: jogo em direto'
               git checkout -q -- . 2>/dev/null || true   # descarta o resto (status.json), senão o rebase falha

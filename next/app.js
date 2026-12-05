@@ -159,16 +159,45 @@ window.addEventListener('hashchange',()=>render());
 
 /* ---- toasts e notificações ---- */
 function toast(html,cls='',ms=4500){const t=document.createElement('div');t.className='toast '+cls;t.innerHTML=html;$('#toasts').appendChild(t);setTimeout(()=>{t.style.transition='.4s';t.style.opacity='0';t.style.transform='translateY(-10px)';setTimeout(()=>t.remove(),400)},ms)}
-async function enableAlerts(){
-  if(!('Notification' in window)){toast('<b>Este navegador não suporta notificações.</b>');return}
-  const p=await Notification.requestPermission();LS.set('alerts',p==='granted');
-  toast(p==='granted'?'<b>Alertas de golo ativos</b><span class="mut">enquanto a app estiver aberta</span>':'<b>Notificações bloqueadas no navegador.</b>');render();
+const PUSH_API='https://lions-den-zerozero-proxy.lionsdenscp.workers.dev/push/';
+const b64uToBytes=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+const isIOSDev=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function alertsOn(){return !!LS.get('push',false)||!!LS.get('alerts',false)}
+async function pushSubscribe(){
+  const reg=await navigator.serviceWorker.ready;
+  const {publicKey}=await (await fetch(PUSH_API+'key',{cache:'no-store'})).json();
+  let sub=await reg.pushManager.getSubscription();
+  if(sub&&LS.get('pushKey','')!==publicKey){try{await sub.unsubscribe()}catch{}sub=null}
+  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uToBytes(publicKey)});
+  const r=await fetch(PUSH_API+'subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subscription:sub.toJSON(),prefs:{goals:true,match:true}})});
+  if(!r.ok)throw new Error('subscribe '+r.status);
+  LS.set('pushKey',publicKey);LS.set('push',true);
 }
+async function enableAlerts(){
+  if(alertsOn()){ // desligar
+    try{const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();
+      if(sub){fetch(PUSH_API+'unsubscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})}).catch(()=>{});await sub.unsubscribe()}}catch{}
+    LS.set('push',false);LS.set('alerts',false);toast('<b>Notificações desligadas</b>');render();return;
+  }
+  if(isIOSDev()&&!isStandalone()){toast('<b>No iPhone, instala primeiro a app</b><span class="mut">Partilhar → Adicionar ao ecrã principal. Depois ativa as notificações dentro da app.</span>','',9000);return}
+  if(!('Notification' in window)){toast('<b>Este navegador não suporta notificações.</b>');return}
+  const p=await Notification.requestPermission();
+  if(p!=='granted'){LS.set('alerts',false);toast('<b>Notificações bloqueadas no navegador.</b><span class="mut">Autoriza-as nas definições do site.</span>');render();return}
+  LS.set('alerts',true);
+  if('serviceWorker' in navigator&&'PushManager' in window){
+    try{await pushSubscribe();toast('<b>Notificações ativas</b><span class="mut">Golos, início e final dos jogos — mesmo com a app fechada</span>')}
+    catch(e){toast('<b>Alertas ativos com a app aberta</b><span class="mut">Não foi possível ativar as notificações com a app fechada neste navegador.</span>')}
+  }else toast('<b>Alertas de golo ativos</b><span class="mut">enquanto a app estiver aberta</span>');
+  render();
+}
+// mantém a subscrição válida (o navegador pode renová-la) — uma vez por dia
+setTimeout(async()=>{try{if(alertsOn()&&'PushManager' in window&&Notification.permission==='granted'&&(!LS.get('push',false)||Date.now()-LS.get('pushAt',0)>864e5)){await pushSubscribe();LS.set('pushAt',Date.now())}}catch{}},8000);
 function notifyGoal(f,scorerSide,h,a){
   const t=`${f.home?.name} ${h}–${a} ${f.away?.name}`;const ours=(scorerSide==='home')===isHome(f);
   toast(`<span style="font-size:26px">${fi(ours?'lion':'football')}</span><div><b>${ours?'GOLO DO SPORTING!':'Golo'}</b><div class="sub">${esc(t)}</div></div>`,'goal',8000);
   if(ours)vibrate([120,60,120,60,300]);
-  if(LS.get('alerts',false)&&Notification.permission==='granted'){try{new Notification(ours?'GOLO DO SPORTING!':'Golo',{body:t,icon:NB+'logo.svg',tag:'goal-'+f.id})}catch{}}
+  if(LS.get('alerts',false)&&!LS.get('push',false)&&Notification.permission==='granted'){try{new Notification(ours?'GOLO DO SPORTING!':'Golo',{body:t,icon:NB+'logo.svg',tag:'goal-'+f.id})}catch{}}
 }
 
 /* ---- polling ao vivo ---- */
@@ -522,7 +551,7 @@ route('jogo',id=>{
     body=`<div class="panel pad"><div class="count" data-count="${f.date}"></div></div>
     ${ctx?`<div class="grid2 sec" style="margin-top:12px"><div class="panel pad"><div class="kick">${esc(f.home?.name)}</div><div class="form" style="margin-top:10px">${fr('home')}</div></div><div class="panel pad"><div class="kick">${esc(f.away?.name)}</div><div class="form" style="margin-top:10px">${fr('away')}</div></div></div>`:''}
     <a href="#/fan" class="panel hover pad" style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><div><div class="kick neon">O teu palpite</div><div class="num" style="font-size:20px;font-weight:700;margin-top:3px">${pred?`${pred.h} – ${pred.a}`:'Ainda não fizeste'}</div></div><span class="btn sm">${pred?'Editar':'Prever'}</span></a>
-    <div class="panel pad" style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px"><div><div class="kick">Alertas de golo</div><div class="sub" style="margin-top:3px">Notificação e vibração a cada golo, com a app aberta.</div></div><button class="btn sm ${LS.get('alerts',false)?'ghost':''}" onclick="enableAlerts()">${LS.get('alerts',false)?'Ativos':'Ativar'}</button></div>`;
+    <div class="panel pad" style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px"><div><div class="kick">Notificações de jogo</div><div class="sub" style="margin-top:3px">Golos, início e final dos jogos do Sporting, mesmo com a app fechada.</div></div><button class="btn sm ${alertsOn()?'ghost':''}" onclick="${alertsOn()?'':'enableAlerts()'}">${alertsOn()?'Ativas':'Ativar'}</button></div>`;
     after(tickCountdowns);}
   return `${backLink('#/jogos')}
   <section class="panel mc-head" style="margin-top:10px">
@@ -1109,7 +1138,7 @@ route('noticias',()=>{
 /* ---- Definições ---- */
 route('definicoes',()=>`<div><div class="kick">App</div><div class="h1">Definições</div></div>
  <div class="panel pad sec" style="margin-top:14px">
-  <div class="li"><div><b>Alertas de golo</b><small>Notificação e vibração com a app aberta</small></div><button class="btn sm ${LS.get('alerts',false)?'ghost':''}" onclick="enableAlerts()">${LS.get('alerts',false)?'Ativos':'Ativar'}</button></div>
+  <div class="li"><div><b>Notificações de jogo</b><small>Golos, início e final, mesmo com a app fechada</small></div><button class="btn sm ${alertsOn()?'ghost':''}" onclick="enableAlerts()">${alertsOn()?'Desligar':'Ativar'}</button></div>
   <div class="li"><div><b>Modo calmo</b><small>Desliga o fundo animado e as transições</small></div><button class="btn sm ghost" onclick="LS.set('calm',!LS.get('calm',false));document.body.classList.toggle('calm',LS.get('calm',false));render()">${LS.get('calm',false)?'Ligado':'Desligado'}</button></div>
   <div class="li"><div><b>Dados da Fan Zone</b><small>Palpites, onze ideal e votos ficam só neste dispositivo</small></div><button class="btn sm ghost" onclick="if(confirm('Apagar palpites, onze ideal e votos deste dispositivo?')){Object.keys(localStorage).filter(k=>k.startsWith('ldn.')).forEach(k=>localStorage.removeItem(k));render()}">Apagar</button></div>
   <div class="li"><div><b>Estatísticas de utilização</b><small>Dados anónimos de utilização (Google Analytics) para melhorar a app. Sem publicidade.</small></div><button class="btn sm ${LS.get('consent',null)==='yes'?'':'ghost'}" onclick="consentSet(LS.get('consent',null)==='yes'?'no':'yes')">${LS.get('consent',null)==='yes'?'Ligadas':'Desligadas'}</button></div>
@@ -1391,7 +1420,6 @@ route('fontes',()=>`<div><div class="kick">Transparência</div><div class="h1">F
 let INSTALL_EVT=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL_EVT=e});
 window.addEventListener('appinstalled',()=>{INSTALL_EVT=null;closeSheet&&closeSheet();toast(`<b>${fi('check')} App instalada</b><div class="sub">Já tens a Lion's Den no ecrã principal.</div>`)});
-const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 async function installApp(){
   toggleFloat(false);
   if(isStandalone()){toast(`<b>${fi('check')} Já estás na app instalada</b>`);return}
