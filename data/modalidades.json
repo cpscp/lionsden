@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-05T08:07:09.249900+00:00",
+  "_updated_at": "2026-12-05T13:46:31.449613+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -1315,7 +1315,7 @@
           "last": "2027-03-03T17:45:00.000Z"
         }
       ],
-      "news_count": 24
+      "news_count": 25
     },
     {
       "key": "hoquei-em-patins",
@@ -2005,7 +2005,7 @@
         {
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
-          "date": "2026-12-16T19:30:00.000Z",
+          "date": "2026-12-16T18:30:00.000Z",
           "competition": "FIBA Europe Cup · Fase regular, Grupo C, Jornada 9",
           "opponent": "Ganja BC",
           "home_away": "casa",
@@ -2053,9 +2053,21 @@
         {
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
-          "date": "2026-12-29T19:30:00.000Z",
-          "competition": "Campeonato Portugal · Fase regular, Jornada 12",
-          "opponent": "SL Benfica",
+          "date": "2026-12-29T19:30:00+00:00",
+          "competition": "Liga Portuguesa · Fase regular",
+          "opponent": "Benfica",
+          "home_away": "casa",
+          "venue": "",
+          "labels": [],
+          "tickets": null,
+          "source": "365scores"
+        },
+        {
+          "sport": "basquetebol",
+          "sport_label": "Basquetebol",
+          "date": "2026-12-30T15:30:00.000Z",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 13",
+          "opponent": "GDR André Resende",
           "home_away": "casa",
           "venue": "Pavilhão João Rocha",
           "labels": [],
@@ -2066,8 +2078,8 @@
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
           "date": "2026-12-30T19:30:00.000Z",
-          "competition": "Campeonato Portugal · Fase regular, Jornada 13",
-          "opponent": "GDR André Resende",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 12",
+          "opponent": "SL Benfica",
           "home_away": "casa",
           "venue": "Pavilhão João Rocha",
           "labels": [],
@@ -2664,6 +2676,16 @@
           },
           {
             "pos": 6,
+            "team": "CAB Madeira",
+            "sporting": false,
+            "played": 9,
+            "won": 3,
+            "drawn": 0,
+            "lost": 6,
+            "points": 12.0
+          },
+          {
+            "pos": 7,
             "team": "CD Povoa",
             "sporting": false,
             "played": 8,
@@ -2673,7 +2695,7 @@
             "points": 12.0
           },
           {
-            "pos": 7,
+            "pos": 8,
             "team": "UD Oliveirense",
             "sporting": false,
             "played": 7,
@@ -2683,7 +2705,7 @@
             "points": 11.0
           },
           {
-            "pos": 8,
+            "pos": 9,
             "team": "Basket De Queluz",
             "sporting": false,
             "played": 7,
@@ -2693,7 +2715,7 @@
             "points": 11.0
           },
           {
-            "pos": 9,
+            "pos": 10,
             "team": "Vitória Sport Clube",
             "sporting": false,
             "played": 8,
@@ -2703,24 +2725,14 @@
             "points": 11.0
           },
           {
-            "pos": 10,
-            "team": "CAB Madeira",
-            "sporting": false,
-            "played": 8,
-            "won": 2,
-            "drawn": 0,
-            "lost": 6,
-            "points": 10.0
-          },
-          {
             "pos": 11,
             "team": "Portimonense",
             "sporting": false,
-            "played": 8,
+            "played": 9,
             "won": 1,
             "drawn": 0,
-            "lost": 7,
-            "points": 9.0
+            "lost": 8,
+            "points": 10.0
           },
           {
             "pos": 12,
@@ -2892,7 +2904,7 @@
               "played": false
             },
             {
-              "date": "2026-12-16T19:30:00.000Z",
+              "date": "2026-12-16T18:30:00.000Z",
               "stage": "Fase regular · Grupo C · Jornada 9",
               "home": "Sporting CP",
               "away": "Ganja BC",
@@ -2930,11 +2942,11 @@
         {
           "sport": "voleibol",
           "sport_label": "Voleibol",
-          "date": "2026-12-05T16:00:00.000Z",
+          "date": "2026-12-05T17:00:00.000Z",
           "competition": "Liga · Fase regular, Jornada 9",
           "opponent": "VC Viana",
           "home_away": "fora",
-          "venue": "Pavilhão Municipal Santa Maria Maior",
+          "venue": "Pavilhão Municipal José Natário",
           "labels": [],
           "tickets": null,
           "source": "Sporting.pt"
@@ -3002,14 +3014,14 @@
         {
           "sport": "voleibol",
           "sport_label": "Voleibol",
-          "date": "2027-01-06T18:00:00+00:00",
-          "competition": "CEV Cup · 1/32 de final",
-          "opponent": "VFB Friedrichshafen",
+          "date": "2027-01-06T18:00:00.000Z",
+          "competition": "Taça CEV · Dezasseis-avos-de-final, 2.ª mão",
+          "opponent": "VfB Friedrichshafen",
           "home_away": "fora",
-          "venue": "",
+          "venue": "SpaceTech Arena",
           "labels": [],
           "tickets": null,
-          "source": "365scores"
+          "source": "Sporting.pt"
         },
         {
           "sport": "voleibol",
@@ -3440,16 +3452,16 @@
               "played": false
             },
             {
-              "date": "2027-01-06T18:00:00+00:00",
-              "stage": "1/32 de final",
-              "home": "VFB Friedrichshafen",
+              "date": "2027-01-06T18:00:00.000Z",
+              "stage": "Dezasseis-avos-de-final · 2.ª mão",
+              "home": "VfB Friedrichshafen",
               "away": "Sporting CP",
               "sporting_home": false,
-              "venue": "",
+              "venue": "SpaceTech Arena",
               "played": false
             }
           ],
-          "last": "2027-01-06T18:00:00+00:00"
+          "last": "2027-01-06T18:00:00.000Z"
         },
         {
           "competition": "Liga dos Campeões",
@@ -4010,6 +4022,16 @@
     }
   ],
   "news": [
+    {
+      "title": "Ricardo Costa: \"É um jogo extremamente importante para nós\"",
+      "summary": "Equipa de andebol do Sporting CP defronta SL Benfica, domingo, a partir das 21h00, no Pavilhão da Luz",
+      "url": "https://sporting.pt/noticias/ricardo-costa-e-um-jogo-extremamente-importante-para-nos",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796466119301-SkEaqRGg.webp",
+      "published": "2026-12-05T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
     {
       "title": "Edo Bosch vai poder estar no banco na visita do Sporting a Barcelos para o campeonato de hóquei em patins",
       "summary": "Tribunal Central Administrativo Sul (TCAS) aceitou a providência cautelar do técnico",
@@ -5195,16 +5217,6 @@
       "summary": "Reviravolta sofrida na segunda parte decidiu dérbi (3-2)",
       "url": "https://sporting.pt/noticias/revalidacao-da-supertaca-escapou-em-santo-tirso",
       "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794059522727-KATS7129.webp",
-      "published": "2026-11-07T12:00:00Z",
-      "sport": "hoquei-em-patins",
-      "sport_label": "Hóquei em Patins",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Edo Bosch: \"É uma injustiça muito grande\"",
-      "summary": "Rescaldo da derrota na decisão da Supertaça",
-      "url": "https://sporting.pt/noticias/edo-bosch-e-uma-injustica-muito-grande",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794059348262-KPT_1191_1_.webp",
       "published": "2026-11-07T12:00:00Z",
       "sport": "hoquei-em-patins",
       "sport_label": "Hóquei em Patins",
