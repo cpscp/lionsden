@@ -398,7 +398,7 @@ kbd{font-family:var(--f-m);font-size:10px;color:var(--mut);border:1px solid var(
 
 .scorers{display:grid;grid-template-columns:1fr 70px 1fr;gap:6px;margin-top:4px;position:relative;z-index:1;font-size:12px}
 .scorers>div:first-child{text-align:center}.scorers>div:last-child{text-align:center}
-.sc-g{padding:2px 0;color:var(--sub)}.sc-g a{display:inline-flex;align-items:center;gap:5px;color:var(--txt);font-weight:600}
+.sc-g{padding:2px 0;color:var(--sub);display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:nowrap;line-height:1.2;min-width:0}.sc-g .sc-n,.sc-g a{display:inline-flex;align-items:center;gap:5px;color:var(--txt);font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sc-g .sc-n>svg,.sc-g .sc-n>i,.sc-g a>img,.sc-g a>span{flex:none}.sc-g .mut{white-space:nowrap}.sc-ag{font-size:.82em;font-weight:700;color:var(--txt);background:rgba(255,255,255,.08);border-radius:4px;padding:1px 4px;margin-left:2px}.sc-g a{display:inline-flex;align-items:center;gap:5px;color:var(--txt);font-weight:600}
 .motm-wrap{display:grid;gap:10px;margin-bottom:12px}@media(min-width:700px){.motm-wrap{grid-template-columns:1fr 1fr}}
 .motm{display:flex;gap:14px;align-items:center;background:linear-gradient(120deg,color-mix(in srgb,var(--mc) 16%,transparent),transparent)}
 .motm img{width:56px;height:56px;border-radius:16px;object-fit:cover;object-position:50% 12%;box-shadow:0 0 0 2px var(--mc);background:#0b2a1e}

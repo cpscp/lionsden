@@ -1640,9 +1640,10 @@ route('jogo',id=>{
   }
   const det=IDX.det[String(id)];
   // marcadores das duas equipas por baixo de cada emblema + homem do jogo
+  const isOwnGoal=g=>!!(g.ownGoal||g.isOwnGoal||/owngoal/i.test(g.incidentClass||'')||/own|autogolo/i.test(g.description||''));
   const allGoals=(det?.incidents?.incidents||[]).filter(i=>i.incidentType==='goal').sort((a,b)=>(+a.time||0)-(+b.time||0));
   if(allGoals.length){
-    const side=home=>allGoals.filter(g=>!!g.isHome===home).map(g=>{const us=home===isHome(f);const p=us?(playerByFid(g.player?.id)||playerByName(g.player?.name)):null;const nm=esc(shortName(g.player?.name||g.description));return `<div class="sc-g">${p?`<a href="${playerHref(p)}">${face(p,18,false)}${nm}</a>`:`${fi('football')} ${nm}`} <span class="mut">${esc(g.time)}'${/own|autogolo/i.test(g.description||'')?' (p.b.)':''}</span></div>`}).join('');
+    const side=home=>allGoals.filter(g=>!!g.isHome===home).map(g=>{const us=home===isHome(f);const p=us?(playerByFid(g.player?.id)||playerByName(g.player?.name)):null;const nm=esc(shortName(g.player?.name||g.description));return `<div class="sc-g">${p?`<a href="${playerHref(p)}">${face(p,18,false)}${nm}</a>`:`<span class="sc-n">${fi('football')}${nm}</span>`}<span class="mut">${esc(g.time)}'${(isOwnGoal(g)||(!us&&!!playerByFid(g.player?.id)))?' <b class="sc-ag" title="Autogolo">AG</b>':''}</span></div>`}).join('');
     h=h.replace('</section>\n  <div class="tabs">',`<div class="scorers"><div>${side(true)}</div><div></div><div>${side(false)}</div></div></section>\n  <div class="tabs">`);
   }
   if(finished(f)&&(t==null||t==='resumo')){

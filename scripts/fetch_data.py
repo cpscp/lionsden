@@ -1452,7 +1452,9 @@ def fotmob_match_detail(f, raw=None):
                 "isHome": e.get("isHome"),
                 "description": clean(e.get("nameStr") or e.get("type")),
                 "swap": e.get("swap") or [],
-                "cardType": extract_card_type(e) if et == "card" else ""
+                "cardType": extract_card_type(e) if et == "card" else "",
+                "ownGoal": bool(e.get("ownGoal") or e.get("isOwnGoal")) if et == "goal" else False,
+                "penalty": "pen" in str(e.get("goalDescription") or e.get("suffix") or "").lower() if et == "goal" else False
             })
 
     stats_all = (((content.get("stats") or {}).get("Periods") or {}).get("All") or {})
