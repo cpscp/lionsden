@@ -1,9 +1,9 @@
 {
-  "_updated_at": "2026-12-06T07:47:45.143046+00:00",
-  "mode": "news",
+  "_updated_at": "2026-12-06T07:59:32.517363+00:00",
+  "mode": "football",
   "errors": [],
   "sources": {
-    "football_api": false,
+    "football_api": true,
     "fbref": true,
     "news": true,
     "maps": true

@@ -79,24 +79,6 @@
       {
         "position": 5,
         "team": {
-          "id": 158085,
-          "name": "Arouca",
-          "shortName": "Arouca",
-          "tla": null,
-          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/158085.png"
-        },
-        "playedGames": 13,
-        "won": 6,
-        "draw": 4,
-        "lost": 3,
-        "points": 22,
-        "goalsFor": 13,
-        "goalsAgainst": 8,
-        "goalDifference": 5
-      },
-      {
-        "position": 6,
-        "team": {
           "id": 9764,
           "name": "Gil Vicente",
           "shortName": "Gil Vicente",
@@ -113,7 +95,43 @@
         "goalDifference": 5
       },
       {
+        "position": 6,
+        "team": {
+          "id": 158085,
+          "name": "Arouca",
+          "shortName": "Arouca",
+          "tla": null,
+          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/158085.png"
+        },
+        "playedGames": 13,
+        "won": 6,
+        "draw": 3,
+        "lost": 4,
+        "points": 21,
+        "goalsFor": 15,
+        "goalsAgainst": 11,
+        "goalDifference": 4
+      },
+      {
         "position": 7,
+        "team": {
+          "id": 10264,
+          "name": "Braga",
+          "shortName": "Braga",
+          "tla": null,
+          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/10264.png"
+        },
+        "playedGames": 13,
+        "won": 6,
+        "draw": 3,
+        "lost": 4,
+        "points": 21,
+        "goalsFor": 17,
+        "goalsAgainst": 14,
+        "goalDifference": 3
+      },
+      {
+        "position": 8,
         "team": {
           "id": 1786,
           "name": "Académico Viseu",
@@ -129,24 +147,6 @@
         "goalsFor": 16,
         "goalsAgainst": 15,
         "goalDifference": 1
-      },
-      {
-        "position": 8,
-        "team": {
-          "id": 10264,
-          "name": "Braga",
-          "shortName": "Braga",
-          "tla": null,
-          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/10264.png"
-        },
-        "playedGames": 13,
-        "won": 5,
-        "draw": 4,
-        "lost": 4,
-        "points": 19,
-        "goalsFor": 14,
-        "goalsAgainst": 12,
-        "goalDifference": 2
       },
       {
         "position": 9,

@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-05T20:47:42.277247+00:00",
+  "_updated_at": "2026-12-06T07:56:42.664216+00:00",
   "fixtures": {
     "6106275": {
       "home": {
@@ -132,7 +132,7 @@
         "away_wins": 2,
         "total": 2
       },
-      "updated_at": "2026-12-05T20:47:29.305443+00:00"
+      "updated_at": "2026-12-06T07:56:29.931176+00:00"
     },
     "5887702": {
       "home": {
@@ -181,7 +181,7 @@
           }
         ],
         "table": {
-          "position": 5,
+          "position": 6,
           "played": 12,
           "points": 21,
           "name": "Gil Vicente"
@@ -283,7 +283,7 @@
         "away_wins": 19,
         "total": 25
       },
-      "updated_at": "2026-12-05T20:47:29.457360+00:00"
+      "updated_at": "2026-12-06T07:56:30.065436+00:00"
     },
     "6739522": {
       "home": {
@@ -392,7 +392,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-05T20:47:29.607163+00:00"
+      "updated_at": "2026-12-06T07:56:30.415042+00:00"
     },
     "5887716": {
       "home": {
@@ -543,7 +543,7 @@
         "away_wins": 5,
         "total": 24
       },
-      "updated_at": "2026-12-05T20:47:29.756984+00:00"
+      "updated_at": "2026-12-06T07:56:30.558891+00:00"
     },
     "5887724": {
       "home": {
@@ -694,7 +694,7 @@
         "away_wins": 13,
         "total": 46
       },
-      "updated_at": "2026-12-05T20:47:29.904700+00:00"
+      "updated_at": "2026-12-06T07:56:30.696641+00:00"
     },
     "5887734": {
       "home": {
@@ -845,7 +845,7 @@
         "away_wins": 2,
         "total": 17
       },
-      "updated_at": "2026-12-05T20:47:30.053790+00:00"
+      "updated_at": "2026-12-06T07:56:30.838136+00:00"
     },
     "5985969": {
       "home": {
@@ -996,7 +996,7 @@
         "away_wins": 2,
         "total": 18
       },
-      "updated_at": "2026-12-05T20:47:30.446044+00:00"
+      "updated_at": "2026-12-06T07:56:30.983760+00:00"
     },
     "5887735": {
       "home": {
@@ -1147,7 +1147,7 @@
         "away_wins": 0,
         "total": 7
       },
-      "updated_at": "2026-12-05T20:47:30.600568+00:00"
+      "updated_at": "2026-12-06T07:56:31.117534+00:00"
     },
     "6106278": {
       "home": {
@@ -1208,14 +1208,6 @@
         "form": [
           {
             "result": "W",
-            "score": "1 - 2",
-            "date": "2026-11-08T20:00:00.000Z",
-            "competition": "LaLiga",
-            "opponent": "Atlético Madrid",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "3 - 2",
             "date": "2026-11-22T13:00:00.000Z",
             "competition": "LaLiga",
@@ -1244,6 +1236,14 @@
             "date": "2026-12-02T20:30:00.000Z",
             "competition": "LaLiga",
             "opponent": "Atlético Madrid",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "4 - 1",
+            "date": "2026-12-05T20:00:00.000Z",
+            "competition": "LaLiga",
+            "opponent": "Celta Vigo",
             "match_id": null
           }
         ],
@@ -1280,7 +1280,7 @@
         "away_wins": 2,
         "total": 2
       },
-      "updated_at": "2026-12-05T20:47:31.317640+00:00"
+      "updated_at": "2026-12-06T07:56:31.748353+00:00"
     },
     "5887752": {
       "home": {
@@ -1431,21 +1431,13 @@
         "away_wins": 22,
         "total": 36
       },
-      "updated_at": "2026-12-05T20:47:32.032237+00:00"
+      "updated_at": "2026-12-06T07:56:32.502663+00:00"
     },
     "6106255": {
       "home": {
         "id": 8456,
         "name": "Man City",
         "form": [
-          {
-            "result": "L",
-            "score": "3 - 1",
-            "date": "2026-11-07T17:30:00.000Z",
-            "competition": "Premier League",
-            "opponent": "Nottingham Forest",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "1 - 1",
@@ -1476,6 +1468,14 @@
             "date": "2026-12-02T19:30:00.000Z",
             "competition": "Premier League",
             "opponent": "Leeds United",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "1 - 1",
+            "date": "2026-12-05T20:00:00.000Z",
+            "competition": "Premier League",
+            "opponent": "Brentford",
             "match_id": null
           }
         ],
@@ -1582,7 +1582,7 @@
         "away_wins": 3,
         "total": 6
       },
-      "updated_at": "2026-12-05T20:47:32.759767+00:00"
+      "updated_at": "2026-12-06T07:56:33.108649+00:00"
     },
     "5887760": {
       "home": {
@@ -1733,7 +1733,7 @@
         "away_wins": 4,
         "total": 5
       },
-      "updated_at": "2026-12-05T20:47:33.375241+00:00"
+      "updated_at": "2026-12-06T07:56:33.702459+00:00"
     },
     "5887769": {
       "home": {
@@ -1847,7 +1847,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-05T20:47:34.771937+00:00"
+      "updated_at": "2026-12-06T07:56:34.322012+00:00"
     },
     "5887778": {
       "home": {
@@ -1961,7 +1961,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-05T20:47:35.386288+00:00"
+      "updated_at": "2026-12-06T07:56:34.852627+00:00"
     },
     "5887784": {
       "home": {
@@ -2075,21 +2075,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-05T20:47:36.909185+00:00"
+      "updated_at": "2026-12-06T07:56:35.369487+00:00"
     },
     "5887796": {
       "home": {
         "id": 158085,
         "name": "Arouca",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 1",
-            "date": "2026-10-24T17:00:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Alverca",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "1 - 0",
@@ -2121,12 +2113,20 @@
             "competition": "Liga Portugal",
             "opponent": "Rio Ave",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "3 - 2",
+            "date": "2026-12-05T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Braga",
+            "match_id": null
           }
         ],
         "table": {
-          "position": 6,
-          "played": 12,
-          "points": 21,
+          "position": 5,
+          "played": 13,
+          "points": 22,
           "name": "Arouca"
         }
       },
@@ -2189,7 +2189,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-05T20:47:37.577446+00:00"
+      "updated_at": "2026-12-06T07:56:36.003580+00:00"
     },
     "5887800": {
       "home": {
@@ -2249,14 +2249,6 @@
         "name": "Braga",
         "form": [
           {
-            "result": "D",
-            "score": "0 - 0",
-            "date": "2026-11-05T17:45:00.000Z",
-            "competition": "Conference League",
-            "opponent": "AGF",
-            "match_id": null
-          },
-          {
             "result": "W",
             "score": "0 - 1",
             "date": "2026-11-08T20:30:00.000Z",
@@ -2287,12 +2279,20 @@
             "competition": "Liga Portugal",
             "opponent": "Casa Pia AC",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 2",
+            "date": "2026-12-05T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Arouca",
+            "match_id": null
           }
         ],
         "table": {
           "position": 8,
-          "played": 12,
-          "points": 18,
+          "played": 13,
+          "points": 19,
           "name": "Braga"
         }
       },
@@ -2303,7 +2303,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-05T20:47:38.273179+00:00"
+      "updated_at": "2026-12-06T07:56:36.722965+00:00"
     },
     "5887814": {
       "home": {
@@ -2417,7 +2417,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-05T20:47:38.860104+00:00"
+      "updated_at": "2026-12-06T07:56:37.594027+00:00"
     },
     "5887819": {
       "home": {
@@ -2531,7 +2531,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-05T20:47:39.591478+00:00"
+      "updated_at": "2026-12-06T07:56:39.090272+00:00"
     },
     "5887832": {
       "home": {
@@ -2645,7 +2645,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-05T20:47:40.477175+00:00"
+      "updated_at": "2026-12-06T07:56:39.770739+00:00"
     },
     "5887840": {
       "home": {
@@ -2759,7 +2759,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-05T20:47:41.092035+00:00"
+      "updated_at": "2026-12-06T07:56:40.894384+00:00"
     },
     "5887851": {
       "home": {
@@ -2873,7 +2873,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-05T20:47:41.664523+00:00"
+      "updated_at": "2026-12-06T07:56:41.496247+00:00"
     },
     "5887855": {
       "home": {
@@ -2974,7 +2974,7 @@
           }
         ],
         "table": {
-          "position": 5,
+          "position": 6,
           "played": 12,
           "points": 21,
           "name": "Gil Vicente"
@@ -2987,7 +2987,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-05T20:47:41.812554+00:00"
+      "updated_at": "2026-12-06T07:56:41.842614+00:00"
     },
     "5887869": {
       "home": {
@@ -3101,7 +3101,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-05T20:47:41.961173+00:00"
+      "updated_at": "2026-12-06T07:56:42.185503+00:00"
     },
     "5887877": {
       "home": {
@@ -3215,7 +3215,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-05T20:47:42.126683+00:00"
+      "updated_at": "2026-12-06T07:56:42.530768+00:00"
     },
     "5887887": {
       "home": {
@@ -3329,7 +3329,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-05T20:47:42.277228+00:00"
+      "updated_at": "2026-12-06T07:56:42.664197+00:00"
     }
   },
   "source": "FotMob · current standings · team form · match H2H",

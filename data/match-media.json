@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-05T20:49:59.555750+00:00",
+  "_updated_at": "2026-12-06T07:59:32.243335+00:00",
   "source": "Imprensa (Record, O Jogo, A Bola, Sporting.pt) e canais oficiais no YouTube (Sporting CP, clubes adversários, Liga Portugal/VSPORTS)",
   "matches": {
     "5887666": {
@@ -909,9 +909,49 @@
           "published": 1796428185,
           "channel": "Sporting CP",
           "embed": true
+        },
+        {
+          "id": "QsjcVf8NV8U",
+          "title": "BACKSTAGE SPORTING | Sporting CP x CS Marítimo",
+          "url": "https://www.youtube.com/watch?v=QsjcVf8NV8U",
+          "thumbnail": "https://i.ytimg.com/vi/QsjcVf8NV8U/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLDKsCovCKJQXJmfuN3hA8HZyZ1mfA",
+          "kind": "Bastidores",
+          "published": 1796507958,
+          "channel": "Sporting CP",
+          "embed": true
         }
       ],
-      "yt_searched": 1796503785
+      "yt_searched": 1796543958
+    },
+    "5887625": {
+      "quotes": [],
+      "videos": [
+        {
+          "id": "AVUXukq4Rrs",
+          "title": "I Liga (#5) | Sporting 2-0 Nacional: Flash Interview L. Suárez",
+          "url": "https://www.youtube.com/watch?v=AVUXukq4Rrs",
+          "thumbnail": "https://i.ytimg.com/vi/AVUXukq4Rrs/hqdefault.jpg",
+          "kind": "Flash interview",
+          "published": 1788767958,
+          "channel": "Sport TV",
+          "verified": false,
+          "duration": "2:48",
+          "embed": false
+        },
+        {
+          "id": "0adGh_BrcHs",
+          "title": "Pós-jogo | Liga Portugal Betclic: Sporting CP 2-0 CD Nacional",
+          "url": "https://www.youtube.com/watch?v=0adGh_BrcHs",
+          "thumbnail": "https://i.ytimg.com/vi/0adGh_BrcHs/hqdefault.jpg",
+          "kind": "Pós-jogo",
+          "published": 1788767958,
+          "channel": "Sporting CP",
+          "verified": true,
+          "duration": "14:18",
+          "embed": true
+        }
+      ],
+      "yt_searched": 1796543958
     }
   },
   "yt_seen": {
@@ -996,6 +1036,7 @@
     "EuEk7IUQt_g": 1796425932,
     "KxIK11xSL9w": 1796433132,
     "si7z28nTcQg": 1791274332,
-    "R09xbokapQs": 1796428185
+    "R09xbokapQs": 1796428185,
+    "QsjcVf8NV8U": 1796507958
   }
 }
