@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-06T07:57:22.132745+00:00",
+  "_updated_at": "2026-12-06T20:49:59.256812+00:00",
   "fixtures": [
     {
       "match_id": 5789079,
@@ -28220,7 +28220,7 @@
                 "width": 0.257
               },
               "statistics": {
-                "rating": 9.2
+                "rating": 9.1
               }
             },
             {
@@ -28272,7 +28272,7 @@
               "substitute": true,
               "horizontalLayout": null,
               "statistics": {
-                "rating": 7.3
+                "rating": 7.2
               }
             },
             {
@@ -28453,7 +28453,7 @@
                 "width": 0.2
               },
               "statistics": {
-                "rating": 6.5
+                "rating": 6.6
               }
             },
             {
@@ -28605,7 +28605,7 @@
                 "width": 0.257
               },
               "statistics": {
-                "rating": 7
+                "rating": 7.2
               }
             },
             {
@@ -29242,8 +29242,8 @@
                   },
                   {
                     "name": "Expected goals (xG)",
-                    "home": "1.52",
-                    "away": "1.47"
+                    "home": "1.32",
+                    "away": "1.43"
                   },
                   {
                     "name": "Total shots",
@@ -29257,23 +29257,23 @@
                   },
                   {
                     "name": "Touches in opposition box",
-                    "home": 24,
-                    "away": 14
+                    "home": 23,
+                    "away": 15
                   },
                   {
                     "name": "Big chances",
-                    "home": 2,
+                    "home": 3,
                     "away": 1
                   },
                   {
                     "name": "Big chances missed",
-                    "home": 1,
+                    "home": 2,
                     "away": 0
                   },
                   {
                     "name": "Accurate passes",
                     "home": "432 (87%)",
-                    "away": "179 (75%)"
+                    "away": "180 (75%)"
                   },
                   {
                     "name": "Yellow cards",
@@ -29332,27 +29332,27 @@
                   },
                   {
                     "name": "Expected goals (xG)",
-                    "home": "1.52",
-                    "away": "1.47"
+                    "home": "1.32",
+                    "away": "1.43"
                   },
                   {
                     "name": "xG open play",
-                    "home": "1.06",
-                    "away": "0.56"
+                    "home": "0.89",
+                    "away": "0.50"
                   },
                   {
                     "name": "xG set play",
-                    "home": "0.46",
-                    "away": "0.12"
+                    "home": "0.43",
+                    "away": "0.14"
                   },
                   {
                     "name": "xG non-penalty",
-                    "home": "1.52",
-                    "away": "0.68"
+                    "home": "1.32",
+                    "away": "0.65"
                   },
                   {
                     "name": "xG on target (xGOT)",
-                    "home": "2.30",
+                    "home": "2.42",
                     "away": "0.84"
                   },
                   {
@@ -29363,17 +29363,17 @@
                   {
                     "name": "Passes",
                     "home": 494,
-                    "away": 238
+                    "away": 239
                   },
                   {
                     "name": "Accurate passes",
                     "home": "432 (87%)",
-                    "away": "179 (75%)"
+                    "away": "180 (75%)"
                   },
                   {
                     "name": "Own half",
                     "home": 216,
-                    "away": 83
+                    "away": 84
                   },
                   {
                     "name": "Opposition half",
@@ -29382,8 +29382,8 @@
                   },
                   {
                     "name": "Accurate long balls",
-                    "home": "21 (55%)",
-                    "away": "21 (46%)"
+                    "home": "21 (57%)",
+                    "away": "22 (48%)"
                   },
                   {
                     "name": "Accurate crosses",
@@ -29397,8 +29397,8 @@
                   },
                   {
                     "name": "Touches in opposition box",
-                    "home": 24,
-                    "away": 14
+                    "home": 23,
+                    "away": 15
                   },
                   {
                     "name": "Offsides",
@@ -29417,7 +29417,7 @@
                   },
                   {
                     "name": "Interceptions",
-                    "home": 7,
+                    "home": 6,
                     "away": 8
                   },
                   {
@@ -29443,12 +29443,12 @@
                   {
                     "name": "Duels won",
                     "home": 56,
-                    "away": 44
+                    "away": 45
                   },
                   {
                     "name": "Ground duels won",
-                    "home": "43 (61%)",
-                    "away": "28 (39%)"
+                    "home": "43 (60%)",
+                    "away": "29 (40%)"
                   },
                   {
                     "name": "Aerial duels won",
@@ -29458,7 +29458,7 @@
                   {
                     "name": "Successful dribbles",
                     "home": "11 (55%)",
-                    "away": "7 (39%)"
+                    "away": "8 (42%)"
                   },
                   {
                     "name": "Discipline",

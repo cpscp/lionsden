@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-06T07:55:41.380276+00:00",
+  "_updated_at": "2026-12-06T20:48:00.363616+00:00",
   "competition": "Primeira Liga",
   "season": "2026/27",
   "table": [
@@ -78,24 +78,6 @@
     {
       "position": 5,
       "team": {
-        "id": 9764,
-        "name": "Gil Vicente",
-        "shortName": "Gil Vicente",
-        "tla": null,
-        "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9764.png"
-      },
-      "playedGames": 12,
-      "won": 6,
-      "draw": 3,
-      "lost": 3,
-      "points": 21,
-      "goalsFor": 14,
-      "goalsAgainst": 9,
-      "goalDifference": 5
-    },
-    {
-      "position": 6,
-      "team": {
         "id": 158085,
         "name": "Arouca",
         "shortName": "Arouca",
@@ -109,6 +91,24 @@
       "points": 21,
       "goalsFor": 15,
       "goalsAgainst": 11,
+      "goalDifference": 4
+    },
+    {
+      "position": 6,
+      "team": {
+        "id": 9764,
+        "name": "Gil Vicente",
+        "shortName": "Gil Vicente",
+        "tla": null,
+        "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9764.png"
+      },
+      "playedGames": 13,
+      "won": 6,
+      "draw": 3,
+      "lost": 4,
+      "points": 21,
+      "goalsFor": 14,
+      "goalsAgainst": 10,
       "goalDifference": 4
     },
     {
@@ -138,11 +138,11 @@
         "tla": null,
         "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/1786.png"
       },
-      "playedGames": 12,
+      "playedGames": 13,
       "won": 6,
-      "draw": 2,
+      "draw": 3,
       "lost": 4,
-      "points": 20,
+      "points": 21,
       "goalsFor": 16,
       "goalsAgainst": 15,
       "goalDifference": 1
@@ -168,6 +168,42 @@
     {
       "position": 10,
       "team": {
+        "id": 1634,
+        "name": "Famalicão",
+        "shortName": "Famalicão",
+        "tla": null,
+        "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/1634.png"
+      },
+      "playedGames": 13,
+      "won": 3,
+      "draw": 5,
+      "lost": 5,
+      "points": 14,
+      "goalsFor": 15,
+      "goalsAgainst": 18,
+      "goalDifference": -3
+    },
+    {
+      "position": 11,
+      "team": {
+        "id": 1074320,
+        "name": "Estrela da Amadora",
+        "shortName": "Estrela da Amadora",
+        "tla": null,
+        "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/1074320.png"
+      },
+      "playedGames": 13,
+      "won": 3,
+      "draw": 5,
+      "lost": 5,
+      "points": 14,
+      "goalsFor": 19,
+      "goalsAgainst": 23,
+      "goalDifference": -4
+    },
+    {
+      "position": 12,
+      "team": {
         "id": 8348,
         "name": "Moreirense",
         "shortName": "Moreirense",
@@ -184,25 +220,7 @@
       "goalDifference": -7
     },
     {
-      "position": 11,
-      "team": {
-        "id": 1634,
-        "name": "Famalicão",
-        "shortName": "Famalicão",
-        "tla": null,
-        "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/1634.png"
-      },
-      "playedGames": 12,
-      "won": 3,
-      "draw": 4,
-      "lost": 5,
-      "points": 13,
-      "goalsFor": 15,
-      "goalsAgainst": 18,
-      "goalDifference": -3
-    },
-    {
-      "position": 12,
+      "position": 13,
       "team": {
         "id": 10214,
         "name": "Nacional",
@@ -220,24 +238,6 @@
       "goalDifference": -11
     },
     {
-      "position": 13,
-      "team": {
-        "id": 1074320,
-        "name": "Estrela da Amadora",
-        "shortName": "Estrela da Amadora",
-        "tla": null,
-        "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/1074320.png"
-      },
-      "playedGames": 12,
-      "won": 2,
-      "draw": 5,
-      "lost": 5,
-      "points": 11,
-      "goalsFor": 18,
-      "goalsAgainst": 23,
-      "goalDifference": -5
-    },
-    {
       "position": 14,
       "team": {
         "id": 7844,
@@ -246,11 +246,11 @@
         "tla": null,
         "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/7844.png"
       },
-      "playedGames": 12,
+      "playedGames": 13,
       "won": 2,
-      "draw": 4,
+      "draw": 5,
       "lost": 6,
-      "points": 10,
+      "points": 11,
       "goalsFor": 12,
       "goalsAgainst": 13,
       "goalDifference": -1
@@ -264,17 +264,35 @@
         "tla": null,
         "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/212821.png"
       },
-      "playedGames": 12,
+      "playedGames": 13,
       "won": 2,
-      "draw": 3,
+      "draw": 4,
       "lost": 7,
-      "points": 9,
-      "goalsFor": 7,
-      "goalsAgainst": 21,
+      "points": 10,
+      "goalsFor": 9,
+      "goalsAgainst": 23,
       "goalDifference": -14
     },
     {
       "position": 16,
+      "team": {
+        "id": 7841,
+        "name": "Rio Ave",
+        "shortName": "Rio Ave",
+        "tla": null,
+        "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/7841.png"
+      },
+      "playedGames": 13,
+      "won": 2,
+      "draw": 3,
+      "lost": 8,
+      "points": 9,
+      "goalsFor": 11,
+      "goalsAgainst": 26,
+      "goalDifference": -15
+    },
+    {
+      "position": 17,
       "team": {
         "id": 10212,
         "name": "Marítimo",
@@ -292,24 +310,6 @@
       "goalDifference": -14
     },
     {
-      "position": 17,
-      "team": {
-        "id": 7841,
-        "name": "Rio Ave",
-        "shortName": "Rio Ave",
-        "tla": null,
-        "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/7841.png"
-      },
-      "playedGames": 12,
-      "won": 2,
-      "draw": 2,
-      "lost": 8,
-      "points": 8,
-      "goalsFor": 9,
-      "goalsAgainst": 24,
-      "goalDifference": -15
-    },
-    {
       "position": 18,
       "team": {
         "id": 7842,
@@ -318,11 +318,11 @@
         "tla": null,
         "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/7842.png"
       },
-      "playedGames": 11,
+      "playedGames": 12,
       "won": 0,
-      "draw": 2,
+      "draw": 3,
       "lost": 9,
-      "points": 2,
+      "points": 3,
       "goalsFor": 6,
       "goalsAgainst": 23,
       "goalDifference": -17

@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-06T18:59:01.291771+00:00",
+  "_updated_at": "2026-12-06T20:47:03.676058+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -1315,25 +1315,12 @@
           "last": "2027-03-03T17:45:00.000Z"
         }
       ],
-      "news_count": 25
+      "news_count": 26
     },
     {
       "key": "hoquei-em-patins",
       "label": "Hóquei em Patins",
       "fixtures": [
-        {
-          "sport": "hoquei-em-patins",
-          "sport_label": "Hóquei em Patins",
-          "date": "2026-12-06T17:30:00Z",
-          "competition": "Campeonato Placard · Jornada 6",
-          "opponent": "OC Barcelos SAD",
-          "home_away": "fora",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "FPP",
-          "tv": "https://tv.fpp.pt/live?l=9960895B07BD4723826AA36AD712C8E6023015"
-        },
         {
           "sport": "hoquei-em-patins",
           "sport_label": "Hóquei em Patins",
@@ -1651,6 +1638,20 @@
         {
           "sport": "hoquei-em-patins",
           "sport_label": "Hóquei em Patins",
+          "date": "2026-12-06T17:30:00Z",
+          "competition": "Campeonato Placard · Jornada 6",
+          "home": "OC Barcelos SAD",
+          "away": "Sporting CP",
+          "home_score": 3,
+          "away_score": 2,
+          "sporting_home": false,
+          "outcome": "D",
+          "source": "FPP",
+          "tv": "https://tv.fpp.pt/live?l=9960895B07BD4723826AA36AD712C8E6023015"
+        },
+        {
+          "sport": "hoquei-em-patins",
+          "sport_label": "Hóquei em Patins",
           "date": "2026-12-01T15:00:00Z",
           "competition": "Campeonato Placard · Jornada 5",
           "home": "Sporting CP",
@@ -1710,6 +1711,19 @@
         "rows": [
           {
             "pos": 1,
+            "team": "OC Barcelos SAD",
+            "sporting": false,
+            "points": 16,
+            "played": 6,
+            "won": 5,
+            "drawn": 1,
+            "lost": 0,
+            "gf": 31,
+            "ga": 14,
+            "gd": 17
+          },
+          {
+            "pos": 2,
             "team": "UD Oliveirense / Simoldes",
             "sporting": false,
             "points": 16,
@@ -1722,7 +1736,7 @@
             "gd": 15
           },
           {
-            "pos": 2,
+            "pos": 3,
             "team": "FC Porto",
             "sporting": false,
             "points": 13,
@@ -1733,19 +1747,6 @@
             "gf": 25,
             "ga": 7,
             "gd": 18
-          },
-          {
-            "pos": 3,
-            "team": "OC Barcelos SAD",
-            "sporting": false,
-            "points": 13,
-            "played": 5,
-            "won": 4,
-            "drawn": 1,
-            "lost": 0,
-            "gf": 28,
-            "ga": 12,
-            "gd": 16
           },
           {
             "pos": 4,
@@ -1765,13 +1766,13 @@
             "team": "Sporting CP",
             "sporting": true,
             "points": 10,
-            "played": 4,
+            "played": 5,
             "won": 3,
             "drawn": 1,
-            "lost": 0,
-            "gf": 21,
-            "ga": 9,
-            "gd": 12
+            "lost": 1,
+            "gf": 23,
+            "ga": 12,
+            "gd": 11
           },
           {
             "pos": 6,
@@ -1948,7 +1949,7 @@
           "last": "2027-02-25T20:00:00.000Z"
         }
       ],
-      "news_count": 21
+      "news_count": 22
     },
     {
       "key": "basquetebol",
@@ -3658,6 +3659,22 @@
         {
           "sport": "voleibol-feminino",
           "sport_label": "Voleibol Feminino",
+          "date": "2026-12-06T15:00:00+00:00",
+          "competition": "Liga Solverde.Pt",
+          "home": "Sporting CP",
+          "away": "Fc Porto",
+          "home_score": 2,
+          "away_score": 3,
+          "sporting_home": true,
+          "outcome": "D",
+          "date_iso": "2026-12-06T15:00:00Z",
+          "source": "365scores",
+          "id": 4797707,
+          "competition_id": 8383
+        },
+        {
+          "sport": "voleibol-feminino",
+          "sport_label": "Voleibol Feminino",
           "date": "2026-11-29T18:00:00+00:00",
           "competition": "Liga Solverde.Pt",
           "home": "Vitoria SC",
@@ -3990,7 +4007,7 @@
           "last": "2026-11-04T19:30:00+00:00"
         }
       ],
-      "news_count": 21
+      "news_count": 23
     },
     {
       "key": "atletismo",
@@ -4019,19 +4036,29 @@
   ],
   "news": [
     {
-      "title": "Voleibol feminino: FC Porto bate Sporting no João Rocha após grande reviravolta",
-      "summary": "FC Porto esteve a perder 2-0, mas virou frente ao Sporting no Pavilhão João Rocha para 2-3, em jogo da 10.ª jornada do campeonato nacional de voleibol feminino",
-      "url": "https://www-ojogo-pt.translate.goog/modalidades/artigo/fc-porto-ganha-com-reviravolta/18156143?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
-      "image": "https://staticx.noticiasilimitadas.pt/oj/b1326823-53c9-466c-9073-71f81aa5c8aa_1200x675.jpg",
+      "title": "Direto: acompanhe o dérbi Benfica-Sporting no campeonato de andebol",
+      "summary": "Benfica recebe Sporting na 15.ª jornada do campeonato nacional de andebol",
+      "url": "https://www-ojogo-pt.translate.goog/modalidades/artigo/direto-acompanhe-o-derbi-benfica-sporting-no-campeonato-de-andebol/18156205?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
+      "image": "https://staticx.noticiasilimitadas.pt/image.webp?brand=oj&type=generate&guid=e141c152-0205-4734-9837-459a4971ce00&w=3840",
+      "published": "2026-12-06T20:42:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "O Jogo"
+    },
+    {
+      "title": "Voleibol feminino: FC Porto bate Sporting no João Rocha após reviravolta e segura liderança - O Jogo",
+      "summary": "Voleibol feminino: FC Porto bate Sporting no",
+      "url": "https://www.ojogo.pt/modalidades/artigo/fc-porto-ganha-com-reviravolta/18156143",
+      "image": null,
       "published": "2026-12-06T18:00:00Z",
       "sport": "voleibol-feminino",
       "sport_label": "Voleibol Feminino",
       "source": "O Jogo"
     },
     {
-      "title": "Voleibol feminino: FC Porto bate Sporting no João Rocha após reviravolta e segura liderança - O Jogo",
+      "title": "Voleibol feminino: FC Porto bate Sporting no João Rocha após grande reviravolta",
       "summary": "FC Porto esteve a perder 2-0, mas virou frente ao Sporting no Pavilhão João Rocha para 2-3, em jogo da 10.ª jornada do campeonato nacional de voleibol feminino",
-      "url": "https://www.ojogo.pt/modalidades/artigo/fc-porto-ganha-com-reviravolta/18156143",
+      "url": "https://www-ojogo-pt.translate.goog/modalidades/artigo/fc-porto-ganha-com-reviravolta/18156143?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
       "image": "https://staticx.noticiasilimitadas.pt/oj/b1326823-53c9-466c-9073-71f81aa5c8aa_1200x675.jpg",
       "published": "2026-12-06T18:00:00Z",
       "sport": "voleibol-feminino",
@@ -4059,6 +4086,36 @@
       "source": "Sporting.pt"
     },
     {
+      "title": "Leões do hóquei em patins derrotados em Barcelos",
+      "summary": "Desaire do Sporting CP por 3-2 em casa da equipa minhota, na 6.ª jornada do Campeonato",
+      "url": "https://sporting.pt/noticias/leoes-do-hoquei-em-patins-derrotados-em-barcelos",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796585545879-acR1Op7A.webp",
+      "published": "2026-12-06T12:00:00Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Leoas perdem Clássico na 'negra'",
+      "summary": "Desaire da equipa feminina de voleibol do Sporting CP por 2-3 frente ao FC Porto",
+      "url": "https://sporting.pt/noticias/leoas-perdem-classico-na-negra",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796586721233-uHJlX6og.webp",
+      "published": "2026-12-06T12:00:00Z",
+      "sport": "voleibol-feminino",
+      "sport_label": "Voleibol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Tiago Sineiro: \"Sabemos que temos de fazer coisas melhor\"",
+      "summary": "Rescaldo do treinador da equipa feminina de voleibol do Sporting CP ao Clássico deste domingo",
+      "url": "https://sporting.pt/noticias/tiago-sineiro-sabemos-que-temos-de-fazer-coisas-melhor",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796589235412--PXcfSIw.webp",
+      "published": "2026-12-06T12:00:00Z",
+      "sport": "voleibol-feminino",
+      "sport_label": "Voleibol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
       "title": "Futsal: Sporting goleia Beitar e defronta Benfica nos quartos da Liga dos Campeões - O Jogo",
       "summary": "Leões golearam o Beitar por 16-1, depois de já terem vencido por 18-2 na primeira mão, e vão defrontar o Benfica em fevereiro de 2027.",
       "url": "https://www.ojogo.pt/modalidades/artigo/futsal-sporting-goleia-beitar-e-defronta-benfica-nos-quartos-da-liga-dos-campeoes/18155949",
@@ -4070,9 +4127,9 @@
     },
     {
       "title": "Sporting continua invicto no campeonato de voleibol e Benfica sofre primeira derrota - O Jogo",
-      "summary": "Na nona jornada do campeonato nacional de voleibol, o bicampeão venceu em Viana (3-1) e equipa da Luz acabou por perder na negra (3-2) em casa do Sp. Espinho.",
+      "summary": "",
       "url": "https://www.ojogo.pt/modalidades/artigo/sporting-continua-invicto-no-campeonato-e-benfica-sofre-primeira-derrota/18155900",
-      "image": "https://staticx.noticiasilimitadas.pt/oj/fbfadbce-1f45-4b88-9ad6-ca922696dbaa_1200x675.jpg",
+      "image": null,
       "published": "2026-12-05T19:45:00Z",
       "sport": "voleibol",
       "sport_label": "Voleibol",
@@ -5176,46 +5233,6 @@
       "published": "2026-11-13T12:00:00Z",
       "sport": "basquetebol",
       "sport_label": "Basquetebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Diogo Barata: \"Vamos com a missão clara de ganhar\"",
-      "summary": "Leões rumam a casa da AD Valongo (sábado, 20h30)",
-      "url": "https://sporting.pt/noticias/diogo-barata-vamos-com-a-missao-clara-de-ganhar",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794589132448-JL2_1199_1_.webp",
-      "published": "2026-11-13T12:00:00Z",
-      "sport": "hoquei-em-patins",
-      "sport_label": "Hóquei em Patins",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Filipe Monteiro: \"Temos que entrar com o máximo foco\"",
-      "summary": "Leões do andebol viajam até Santo Tirso (sábado, 18h00)",
-      "url": "https://sporting.pt/noticias/filipe-monteiro-temos-que-entrar-com-o-maximo-foco",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794592377960-20261112_jpm-163_1_.webp",
-      "published": "2026-11-13T12:00:00Z",
-      "sport": "andebol",
-      "sport_label": "Andebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Bilhetes para o dérbi de hóquei em patins",
-      "summary": "Sporting CP recebe SL Benfica a 22 de Novembro",
-      "url": "https://sporting.pt/noticias/bilhetes-para-o-derbi-de-hoquei-em-patins",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794487610619-JL2_1228_1_.jpg.webp",
-      "published": "2026-11-12T12:00:00Z",
-      "sport": "hoquei-em-patins",
-      "sport_label": "Hóquei em Patins",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Regresso feliz aos triunfos",
-      "summary": "Leões venceram o CS Marítimo por 27-41",
-      "url": "https://sporting.pt/noticias/regresso-feliz-aos-triunfos",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794517379806-20261112_jpm-144.webp",
-      "published": "2026-11-12T12:00:00Z",
-      "sport": "andebol",
-      "sport_label": "Andebol",
       "source": "Sporting.pt"
     }
   ],

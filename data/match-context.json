@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-06T07:56:42.664216+00:00",
+  "_updated_at": "2026-12-06T20:49:12.085917+00:00",
   "fixtures": {
     "6106275": {
       "home": {
@@ -132,21 +132,13 @@
         "away_wins": 2,
         "total": 2
       },
-      "updated_at": "2026-12-06T07:56:29.931176+00:00"
+      "updated_at": "2026-12-06T20:48:56.569298+00:00"
     },
     "5887702": {
       "home": {
         "id": 9764,
         "name": "Gil Vicente",
         "form": [
-          {
-            "result": "L",
-            "score": "4 - 1",
-            "date": "2026-10-29T20:45:00.000Z",
-            "competition": "League Cup",
-            "opponent": "Benfica",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "0 - 0",
@@ -178,10 +170,18 @@
             "competition": "Liga Portugal",
             "opponent": "Estoril",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "1 - 0",
+            "date": "2026-12-06T15:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Estrela da Amadora",
+            "match_id": null
           }
         ],
         "table": {
-          "position": 6,
+          "position": 5,
           "played": 12,
           "points": 21,
           "name": "Gil Vicente"
@@ -283,7 +283,7 @@
         "away_wins": 19,
         "total": 25
       },
-      "updated_at": "2026-12-06T07:56:30.065436+00:00"
+      "updated_at": "2026-12-06T20:48:56.960167+00:00"
     },
     "6739522": {
       "home": {
@@ -392,7 +392,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-06T07:56:30.415042+00:00"
+      "updated_at": "2026-12-06T20:48:57.105653+00:00"
     },
     "5887716": {
       "home": {
@@ -452,14 +452,6 @@
         "name": "Estoril",
         "form": [
           {
-            "result": "D",
-            "score": "1 - 1",
-            "date": "2026-10-18T14:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "Salgueiros",
-            "match_id": null
-          },
-          {
             "result": "L",
             "score": "1 - 3",
             "date": "2026-10-25T15:30:00.000Z",
@@ -489,6 +481,14 @@
             "date": "2026-11-29T18:00:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Gil Vicente",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "0 - 0",
+            "date": "2026-12-06T18:00:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Vitória de Guimarães",
             "match_id": null
           }
         ],
@@ -543,7 +543,7 @@
         "away_wins": 5,
         "total": 24
       },
-      "updated_at": "2026-12-06T07:56:30.558891+00:00"
+      "updated_at": "2026-12-06T20:48:57.496797+00:00"
     },
     "5887724": {
       "home": {
@@ -694,7 +694,7 @@
         "away_wins": 13,
         "total": 46
       },
-      "updated_at": "2026-12-06T07:56:30.696641+00:00"
+      "updated_at": "2026-12-06T20:48:57.890092+00:00"
     },
     "5887734": {
       "home": {
@@ -845,7 +845,7 @@
         "away_wins": 2,
         "total": 17
       },
-      "updated_at": "2026-12-06T07:56:30.838136+00:00"
+      "updated_at": "2026-12-06T20:48:58.280271+00:00"
     },
     "5985969": {
       "home": {
@@ -946,9 +946,9 @@
           }
         ],
         "table": {
-          "position": 11,
-          "played": 12,
-          "points": 13,
+          "position": 10,
+          "played": 13,
+          "points": 14,
           "name": "Famalicão"
         }
       },
@@ -996,7 +996,7 @@
         "away_wins": 2,
         "total": 18
       },
-      "updated_at": "2026-12-06T07:56:30.983760+00:00"
+      "updated_at": "2026-12-06T20:48:58.428153+00:00"
     },
     "5887735": {
       "home": {
@@ -1057,14 +1057,6 @@
         "form": [
           {
             "result": "L",
-            "score": "0 - 2",
-            "date": "2026-10-24T14:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Casa Pia AC",
-            "match_id": null
-          },
-          {
-            "result": "L",
             "score": "2 - 1",
             "date": "2026-10-31T15:30:00.000Z",
             "competition": "Liga Portugal",
@@ -1093,6 +1085,14 @@
             "date": "2026-11-28T20:30:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Vitória de Guimarães",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "1 - 0",
+            "date": "2026-12-06T15:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Gil Vicente",
             "match_id": null
           }
         ],
@@ -1147,7 +1147,7 @@
         "away_wins": 0,
         "total": 7
       },
-      "updated_at": "2026-12-06T07:56:31.117534+00:00"
+      "updated_at": "2026-12-06T20:48:58.820643+00:00"
     },
     "6106278": {
       "home": {
@@ -1280,21 +1280,13 @@
         "away_wins": 2,
         "total": 2
       },
-      "updated_at": "2026-12-06T07:56:31.748353+00:00"
+      "updated_at": "2026-12-06T20:48:59.636949+00:00"
     },
     "5887752": {
       "home": {
         "id": 7844,
         "name": "Vitória de Guimarães",
         "form": [
-          {
-            "result": "W",
-            "score": "5 - 0",
-            "date": "2026-10-23T19:45:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Marítimo",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "0 - 0",
@@ -1325,6 +1317,14 @@
             "date": "2026-11-28T20:30:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Estrela da Amadora",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "0 - 0",
+            "date": "2026-12-06T18:00:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Estoril",
             "match_id": null
           }
         ],
@@ -1431,7 +1431,7 @@
         "away_wins": 22,
         "total": 36
       },
-      "updated_at": "2026-12-06T07:56:32.502663+00:00"
+      "updated_at": "2026-12-06T20:49:00.307319+00:00"
     },
     "6106255": {
       "home": {
@@ -1582,7 +1582,7 @@
         "away_wins": 3,
         "total": 6
       },
-      "updated_at": "2026-12-06T07:56:33.108649+00:00"
+      "updated_at": "2026-12-06T20:49:01.682971+00:00"
     },
     "5887760": {
       "home": {
@@ -1733,7 +1733,7 @@
         "away_wins": 4,
         "total": 5
       },
-      "updated_at": "2026-12-06T07:56:33.702459+00:00"
+      "updated_at": "2026-12-06T20:49:02.258757+00:00"
     },
     "5887769": {
       "home": {
@@ -1794,14 +1794,6 @@
         "form": [
           {
             "result": "L",
-            "score": "0 - 4",
-            "date": "2026-10-25T18:00:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Famalicão",
-            "match_id": null
-          },
-          {
-            "result": "L",
             "score": "2 - 1",
             "date": "2026-11-01T18:00:00.000Z",
             "competition": "Liga Portugal",
@@ -1831,6 +1823,14 @@
             "competition": "Liga Portugal",
             "opponent": "Arouca",
             "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "2 - 2",
+            "date": "2026-12-06T15:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Casa Pia AC",
+            "match_id": null
           }
         ],
         "table": {
@@ -1847,7 +1847,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-06T07:56:34.322012+00:00"
+      "updated_at": "2026-12-06T20:49:02.952315+00:00"
     },
     "5887778": {
       "home": {
@@ -1961,7 +1961,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-06T07:56:34.852627+00:00"
+      "updated_at": "2026-12-06T20:49:03.641866+00:00"
     },
     "5887784": {
       "home": {
@@ -2075,7 +2075,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-06T07:56:35.369487+00:00"
+      "updated_at": "2026-12-06T20:49:05.156884+00:00"
     },
     "5887796": {
       "home": {
@@ -2124,9 +2124,9 @@
           }
         ],
         "table": {
-          "position": 5,
+          "position": 6,
           "played": 13,
-          "points": 22,
+          "points": 21,
           "name": "Arouca"
         }
       },
@@ -2189,7 +2189,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-06T07:56:36.003580+00:00"
+      "updated_at": "2026-12-06T20:49:05.788187+00:00"
     },
     "5887800": {
       "home": {
@@ -2290,9 +2290,9 @@
           }
         ],
         "table": {
-          "position": 8,
+          "position": 7,
           "played": 13,
-          "points": 19,
+          "points": 21,
           "name": "Braga"
         }
       },
@@ -2303,7 +2303,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-06T07:56:36.722965+00:00"
+      "updated_at": "2026-12-06T20:49:06.480903+00:00"
     },
     "5887814": {
       "home": {
@@ -2352,7 +2352,7 @@
           }
         ],
         "table": {
-          "position": 7,
+          "position": 8,
           "played": 12,
           "points": 20,
           "name": "Académico Viseu"
@@ -2417,7 +2417,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-06T07:56:37.594027+00:00"
+      "updated_at": "2026-12-06T20:49:07.403206+00:00"
     },
     "5887819": {
       "home": {
@@ -2477,14 +2477,6 @@
         "name": "Casa Pia AC",
         "form": [
           {
-            "result": "W",
-            "score": "0 - 2",
-            "date": "2026-10-24T14:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Estrela da Amadora",
-            "match_id": null
-          },
-          {
             "result": "L",
             "score": "0 - 2",
             "date": "2026-10-30T20:15:00.000Z",
@@ -2515,6 +2507,14 @@
             "competition": "Liga Portugal",
             "opponent": "Braga",
             "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "2 - 2",
+            "date": "2026-12-06T15:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Rio Ave",
+            "match_id": null
           }
         ],
         "table": {
@@ -2531,7 +2531,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-06T07:56:39.090272+00:00"
+      "updated_at": "2026-12-06T20:49:08.023460+00:00"
     },
     "5887832": {
       "home": {
@@ -2645,7 +2645,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-06T07:56:39.770739+00:00"
+      "updated_at": "2026-12-06T20:49:08.684508+00:00"
     },
     "5887840": {
       "home": {
@@ -2759,7 +2759,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-06T07:56:40.894384+00:00"
+      "updated_at": "2026-12-06T20:49:09.349968+00:00"
     },
     "5887851": {
       "home": {
@@ -2873,7 +2873,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-06T07:56:41.496247+00:00"
+      "updated_at": "2026-12-06T20:49:10.520095+00:00"
     },
     "5887855": {
       "home": {
@@ -2933,14 +2933,6 @@
         "name": "Gil Vicente",
         "form": [
           {
-            "result": "L",
-            "score": "4 - 1",
-            "date": "2026-10-29T20:45:00.000Z",
-            "competition": "League Cup",
-            "opponent": "Benfica",
-            "match_id": null
-          },
-          {
             "result": "D",
             "score": "0 - 0",
             "date": "2026-11-02T20:15:00.000Z",
@@ -2971,10 +2963,18 @@
             "competition": "Liga Portugal",
             "opponent": "Estoril",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "1 - 0",
+            "date": "2026-12-06T15:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Estrela da Amadora",
+            "match_id": null
           }
         ],
         "table": {
-          "position": 6,
+          "position": 5,
           "played": 12,
           "points": 21,
           "name": "Gil Vicente"
@@ -2987,21 +2987,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-06T07:56:41.842614+00:00"
+      "updated_at": "2026-12-06T20:49:10.914379+00:00"
     },
     "5887869": {
       "home": {
         "id": 7842,
         "name": "Estoril",
         "form": [
-          {
-            "result": "D",
-            "score": "1 - 1",
-            "date": "2026-10-18T14:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "Salgueiros",
-            "match_id": null
-          },
           {
             "result": "L",
             "score": "1 - 3",
@@ -3032,6 +3024,14 @@
             "date": "2026-11-29T18:00:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Gil Vicente",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "0 - 0",
+            "date": "2026-12-06T18:00:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Vitória de Guimarães",
             "match_id": null
           }
         ],
@@ -3101,7 +3101,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-06T07:56:42.185503+00:00"
+      "updated_at": "2026-12-06T20:49:11.302702+00:00"
     },
     "5887877": {
       "home": {
@@ -3215,7 +3215,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-06T07:56:42.530768+00:00"
+      "updated_at": "2026-12-06T20:49:11.694805+00:00"
     },
     "5887887": {
       "home": {
@@ -3329,7 +3329,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-06T07:56:42.664197+00:00"
+      "updated_at": "2026-12-06T20:49:12.085900+00:00"
     }
   },
   "source": "FotMob · current standings · team form · match H2H",
