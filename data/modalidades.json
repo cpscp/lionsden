@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-05T21:34:46.485479+00:00",
+  "_updated_at": "2026-12-06T02:42:45.532059+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -443,7 +443,7 @@
         ],
         "computed": true
       },
-      "news_count": 23
+      "news_count": 26
     },
     {
       "key": "andebol",
@@ -1324,14 +1324,14 @@
         {
           "sport": "hoquei-em-patins",
           "sport_label": "Hóquei em Patins",
-          "date": "2026-12-05T21:30:00.000Z",
-          "competition": "Campeonato Nacional · Jornada 6",
-          "opponent": "OC Barcelos",
+          "date": "2026-12-06T17:30:00Z",
+          "competition": "Campeonato Placard · Jornada 6",
+          "opponent": "OC Barcelos SAD",
           "home_away": "fora",
-          "venue": "Pavilhão Municipal de Barcelos",
+          "venue": "",
           "labels": [],
           "tickets": null,
-          "source": "Sporting.pt",
+          "source": "FPP",
           "tv": "https://tv.fpp.pt/live?l=9960895B07BD4723826AA36AD712C8E6023015"
         },
         {
@@ -1723,6 +1723,19 @@
           },
           {
             "pos": 2,
+            "team": "FC Porto",
+            "sporting": false,
+            "points": 13,
+            "played": 5,
+            "won": 4,
+            "drawn": 1,
+            "lost": 0,
+            "gf": 25,
+            "ga": 7,
+            "gd": 18
+          },
+          {
+            "pos": 3,
             "team": "OC Barcelos SAD",
             "sporting": false,
             "points": 13,
@@ -1735,7 +1748,7 @@
             "gd": 16
           },
           {
-            "pos": 3,
+            "pos": 4,
             "team": "SL Benfica",
             "sporting": false,
             "points": 11,
@@ -1748,7 +1761,7 @@
             "gd": 9
           },
           {
-            "pos": 4,
+            "pos": 5,
             "team": "Sporting CP",
             "sporting": true,
             "points": 10,
@@ -1761,20 +1774,20 @@
             "gd": 12
           },
           {
-            "pos": 5,
-            "team": "FC Porto",
+            "pos": 6,
+            "team": "HC Braga SAD/SPORMEX",
             "sporting": false,
-            "points": 10,
-            "played": 4,
+            "points": 9,
+            "played": 5,
             "won": 3,
-            "drawn": 1,
-            "lost": 0,
-            "gf": 17,
-            "ga": 7,
-            "gd": 10
+            "drawn": 0,
+            "lost": 2,
+            "gf": 20,
+            "ga": 19,
+            "gd": 1
           },
           {
-            "pos": 6,
+            "pos": 7,
             "team": "AD Sanjoanense",
             "sporting": false,
             "points": 7,
@@ -1787,7 +1800,7 @@
             "gd": 1
           },
           {
-            "pos": 7,
+            "pos": 8,
             "team": "AD Valongo / Colquímica",
             "sporting": false,
             "points": 7,
@@ -1798,19 +1811,6 @@
             "gf": 15,
             "ga": 18,
             "gd": -3
-          },
-          {
-            "pos": 8,
-            "team": "Riba d' Ave HC / CSJ Group",
-            "sporting": false,
-            "points": 7,
-            "played": 5,
-            "won": 2,
-            "drawn": 1,
-            "lost": 2,
-            "gf": 13,
-            "ga": 14,
-            "gd": -1
           },
           {
             "pos": 9,
@@ -1827,29 +1827,29 @@
           },
           {
             "pos": 10,
-            "team": "HC Braga SAD/SPORMEX",
+            "team": "Riba d' Ave HC / CSJ Group",
             "sporting": false,
-            "points": 6,
-            "played": 4,
+            "points": 7,
+            "played": 6,
             "won": 2,
-            "drawn": 0,
-            "lost": 2,
-            "gf": 16,
-            "ga": 16,
-            "gd": 0
+            "drawn": 1,
+            "lost": 3,
+            "gf": 13,
+            "ga": 22,
+            "gd": -9
           },
           {
             "pos": 11,
             "team": "Candelária SC",
             "sporting": false,
             "points": 3,
-            "played": 4,
+            "played": 5,
             "won": 1,
             "drawn": 0,
-            "lost": 3,
-            "gf": 8,
-            "ga": 15,
-            "gd": -7
+            "lost": 4,
+            "gf": 11,
+            "ga": 19,
+            "gd": -8
           },
           {
             "pos": 12,
@@ -2682,22 +2682,22 @@
           },
           {
             "pos": 5,
-            "team": "SC Braga",
-            "sporting": false,
-            "played": 9,
-            "won": 4,
-            "drawn": 0,
-            "lost": 5,
-            "points": 13.0
-          },
-          {
-            "pos": 6,
             "team": "UD Oliveirense",
             "sporting": false,
             "played": 8,
             "won": 5,
             "drawn": 0,
             "lost": 3,
+            "points": 13.0
+          },
+          {
+            "pos": 6,
+            "team": "SC Braga",
+            "sporting": false,
+            "played": 9,
+            "won": 4,
+            "drawn": 0,
+            "lost": 5,
             "points": 13.0
           },
           {
@@ -4043,6 +4043,16 @@
   ],
   "news": [
     {
+      "title": "Futsal: Sporting goleia Beitar e defronta Benfica nos quartos da Liga dos Campeões",
+      "summary": "Leões golearam o Beitar por 16-1, depois de já terem vencido por 18-2 na primeira mão, e vão defrontar o Benfica em fevereiro de 2027.",
+      "url": "https://www-ojogo-pt.translate.goog/modalidades/artigo/futsal-sporting-goleia-beitar-e-defronta-benfica-nos-quartos-da-liga-dos-campeoes/18155949?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
+      "image": "https://staticx.noticiasilimitadas.pt/oj/7c936bdc-17fc-4d87-b668-90ed6d22875c_1200x675.jpg",
+      "published": "2026-12-05T21:58:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "O Jogo"
+    },
+    {
       "title": "Sporting continua invicto no campeonato de voleibol e Benfica sofre primeira derrota",
       "summary": "Na nona jornada do campeonato nacional de voleibol, o bicampeão venceu em Viana (3-1) e equipa da Luz acabou por perder na negra (3-2) em casa do Sp. Espinho.",
       "url": "https://www-ojogo-pt.translate.goog/modalidades/artigo/sporting-continua-invicto-no-campeonato-e-benfica-sofre-primeira-derrota/18155900?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
@@ -4140,6 +4150,26 @@
       "published": "2026-12-05T12:00:00Z",
       "sport": "voleibol",
       "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Leões fazem história na Europa",
+      "summary": "Sporting CP garante presença nos quartos-de-final da UEFA Futsal Champions League com um expressivo agregado de 34-3",
+      "url": "https://sporting.pt/noticias/leoes-fazem-historia-na-europa",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796508341215-JL1_6137_1_.webp",
+      "published": "2026-12-05T12:00:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Nuno Dias: \"Goleada com lances bonitos\"",
+      "summary": "Técnico satisfeito com a atitude séria da equipa verde e branca",
+      "url": "https://sporting.pt/noticias/nuno-dias-goleada-com-lances-bonitos",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796512492355-JL1_4191_1_.webp",
+      "published": "2026-12-05T12:00:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
       "source": "Sporting.pt"
     },
     {
@@ -5210,36 +5240,6 @@
       "published": "2026-11-11T12:00:00Z",
       "sport": "voleibol",
       "sport_label": "Voleibol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "João Coelho: \"Queríamos mais\"",
-      "summary": "Treinador definiu eliminação como \"golpe duro\"",
-      "url": "https://sporting.pt/noticias/joao-coelho-queriamos-mais",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794433212902-20261111_jpm-28.webp",
-      "published": "2026-11-11T12:00:00Z",
-      "sport": "voleibol",
-      "sport_label": "Voleibol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Reacção final não foi suficiente",
-      "summary": "Leões do basquetebol derrotados na Bulgária perante o BC Rilski Sportist",
-      "url": "https://sporting.pt/noticias/reaccao-final-nao-foi-suficiente",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794426958910-erdhru4rrnm7v4g9yxvk.webp",
-      "published": "2026-11-11T12:00:00Z",
-      "sport": "basquetebol",
-      "sport_label": "Basquetebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Bernardo Pires: \"Diferença final foi cavada na primeira parte\"",
-      "summary": "Reacção ao desaire do conjunto de basquetebol na FIBA Europe Cup",
-      "url": "https://sporting.pt/noticias/bernardo-pires-diferenca-final-foi-cavada-na-primeira-parte",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794428344127-ISAA1139.webp",
-      "published": "2026-11-11T12:00:00Z",
-      "sport": "basquetebol",
-      "sport_label": "Basquetebol",
       "source": "Sporting.pt"
     }
   ],
