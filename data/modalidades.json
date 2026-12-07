@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-07T09:45:39.184621+00:00",
+  "_updated_at": "2026-12-07T23:21:14.255187+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -1344,7 +1344,8 @@
           "venue": "Pavilhão João Rocha",
           "labels": [],
           "tickets": null,
-          "source": "Sporting.pt"
+          "source": "Sporting.pt",
+          "tv": "https://tv.fpp.pt/live?l=9960895B07BD4723826AA36AD712C8E6023022"
         },
         {
           "sport": "hoquei-em-patins",
@@ -2939,7 +2940,7 @@
       "fixtures": [],
       "results": [],
       "standings": null,
-      "news_count": 11
+      "news_count": 12
     },
     {
       "key": "voleibol",
@@ -4008,7 +4009,7 @@
           "last": "2026-11-04T19:30:00+00:00"
         }
       ],
-      "news_count": 22
+      "news_count": 23
     },
     {
       "key": "atletismo",
@@ -4037,6 +4038,26 @@
   ],
   "news": [
     {
+      "title": "Suraya Rijal: \"Estamos a fazer aquilo que acreditávamos que era possível\"",
+      "summary": "Leoas do basquetebol recebem o BC Barcelos, nesta terça-feira, às 18h00",
+      "url": "https://sporting.pt/noticias/suraya-rijal-estamos-a-fazer-aquilo-que-acreditavamos-que-era-possivel",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796653629540-IISA8598.webp",
+      "published": "2026-12-07T12:00:00Z",
+      "sport": "basquetebol-feminino",
+      "sport_label": "Basquetebol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Ana Figueiras: \"O grupo está cada vez mais coeso e unido\"",
+      "summary": "Leoas do voleibol jogam em casa do Castêlo da Maia GC, esta terça-feira, às 17h00",
+      "url": "https://sporting.pt/noticias/ana-figueiras-o-grupo-esta-cada-vez-mais-coeso-e-unido",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796653630629-qV0YIGsj.webp",
+      "published": "2026-12-07T12:00:00Z",
+      "sport": "voleibol-feminino",
+      "sport_label": "Voleibol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
       "title": "Andebol: Sporting acelera no fim e vence Benfica na Luz",
       "summary": "Sporting venceu o Benfica por 33-26, na 15.ª jornada do campeonato nacional de andebol",
       "url": "https://www-ojogo-pt.translate.goog/modalidades/artigo/direto-acompanhe-o-derbi-benfica-sporting-no-campeonato-de-andebol/18156205?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
@@ -4047,9 +4068,9 @@
       "source": "O Jogo"
     },
     {
-      "title": "Hóquei em patins: Óquei de Barcelos vence Sporting em jogo de nervos",
+      "title": "Hóquei em patins: Óquei de Barcelos vence Sporting em jogo de nervos - O Jogo",
       "summary": "Óquei de Barcelos volta à liderança do Campeonato Placard de hóquei em patins, após bater a muito custo o Sporting, num desafio muito bem disputado",
-      "url": "https://www-ojogo-pt.translate.goog/modalidades/artigo/hoquei-em-patins-oquei-de-barcelos-vence-sporting-em-jogo-de-nervos/18156206?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
+      "url": "https://www.ojogo.pt/modalidades/artigo/hoquei-em-patins-oquei-de-barcelos-vence-sporting-em-jogo-de-nervos/18156206",
       "image": "https://staticx.noticiasilimitadas.pt/oj/43d0c023-c346-49dd-bd9f-c345953cf302_1200x675.jpg",
       "published": "2026-12-06T20:54:00Z",
       "sport": "hoquei-em-patins",
@@ -4057,9 +4078,9 @@
       "source": "O Jogo"
     },
     {
-      "title": "Voleibol feminino: FC Porto bate Sporting no João Rocha após grande reviravolta",
+      "title": "Voleibol feminino: FC Porto bate Sporting no João Rocha após grande reviravolta - O Jogo",
       "summary": "FC Porto esteve a perder 2-0, mas virou frente ao Sporting no Pavilhão João Rocha para 2-3, em jogo da 10.ª jornada do campeonato nacional de voleibol feminino",
-      "url": "https://www-ojogo-pt.translate.goog/modalidades/artigo/fc-porto-ganha-com-reviravolta/18156143?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
+      "url": "https://www.ojogo.pt/modalidades/artigo/fc-porto-ganha-com-reviravolta/18156143",
       "image": "https://staticx.noticiasilimitadas.pt/oj/b1326823-53c9-466c-9073-71f81aa5c8aa_1200x675.jpg",
       "published": "2026-12-06T18:00:00Z",
       "sport": "voleibol-feminino",
@@ -4148,9 +4169,9 @@
     },
     {
       "title": "Futsal: Sporting goleia Beitar e defronta Benfica nos quartos da Liga dos Campeões - O Jogo",
-      "summary": "Leões golearam o Beitar por 16-1, depois de já terem vencido por 18-2 na primeira mão, e vão defrontar o Benfica em fevereiro de 2027.",
+      "summary": "URL Source: https://www.ojogo.pt/modalidades/artigo/futsal-sporting-goleia-beitar-e-defronta-benfica-nos-quartos-da-liga-dos-campeoes/18155949",
       "url": "https://www.ojogo.pt/modalidades/artigo/futsal-sporting-goleia-beitar-e-defronta-benfica-nos-quartos-da-liga-dos-campeoes/18155949",
-      "image": "https://staticx.noticiasilimitadas.pt/oj/7c936bdc-17fc-4d87-b668-90ed6d22875c_1200x675.jpg",
+      "image": null,
       "published": "2026-12-05T21:58:00Z",
       "sport": "futsal",
       "sport_label": "Futsal",
@@ -5214,26 +5235,6 @@
       "published": "2026-11-14T12:00:00Z",
       "sport": "basquetebol",
       "sport_label": "Basquetebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Quase mil crianças em mais um sucesso na Corrida Jubas",
-      "summary": "Mais uma iniciativa de grande alcance organizada pela Fundação Sporting, com provas que terminaram no Estádio José Alvalade",
-      "url": "https://sporting.pt/noticias/quase-mil-criancas-em-mais-um-sucesso-na-corrida-jubas",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794697565960-Hoo2OTZg.webp",
-      "published": "2026-11-14T12:00:00Z",
-      "sport": "atletismo",
-      "sport_label": "Atletismo",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Nuno Dias: \"O Sporting CP entra sempre com o objectivo de vencer\"",
-      "summary": "Técnico Leonino e capitão Alex Merlim na antevisão à Taça Intercontinental de Futsal",
-      "url": "https://sporting.pt/noticias/nuno-dias-o-sporting-cp-entra-sempre-com-o-objectivo-de-vencer",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794573181997-7uN__P3A.webp",
-      "published": "2026-11-13T12:00:00Z",
-      "sport": "futsal",
-      "sport_label": "Futsal",
       "source": "Sporting.pt"
     }
   ],
