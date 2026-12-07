@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-06T20:47:03.676058+00:00",
+  "_updated_at": "2026-12-07T01:06:50.954723+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -452,18 +452,6 @@
         {
           "sport": "andebol",
           "sport_label": "Andebol",
-          "date": "2026-12-06T21:00:00Z",
-          "competition": "Campeonato Betclic · Jornada 15",
-          "opponent": "Benfica",
-          "home_away": "fora",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "Flashscore"
-        },
-        {
-          "sport": "andebol",
-          "sport_label": "Andebol",
           "date": "2026-12-10T19:45:00.000Z",
           "competition": "Liga dos Campeões EHF - Grupo II - Fase Principal · Jornada 4",
           "opponent": "Kielce",
@@ -607,6 +595,19 @@
         }
       ],
       "results": [
+        {
+          "sport": "andebol",
+          "sport_label": "Andebol",
+          "date": "2026-12-06T21:00:00Z",
+          "competition": "Campeonato Betclic · Jornada 15",
+          "home": "Benfica",
+          "away": "Sporting CP",
+          "home_score": 26,
+          "away_score": 33,
+          "sporting_home": false,
+          "outcome": "V",
+          "source": "Flashscore"
+        },
         {
           "sport": "andebol",
           "sport_label": "Andebol",
@@ -938,6 +939,19 @@
         "competition": "Campeonato Betclic",
         "rows": [
           {
+            "team": "Sporting CP",
+            "played": 15,
+            "won": 14,
+            "drawn": 0,
+            "lost": 1,
+            "gf": 601,
+            "ga": 404,
+            "points": 43,
+            "pos": 1,
+            "sporting": true,
+            "gd": 197
+          },
+          {
             "team": "FC Porto",
             "played": 14,
             "won": 14,
@@ -946,7 +960,7 @@
             "gf": 575,
             "ga": 376,
             "points": 42,
-            "pos": 1,
+            "pos": 2,
             "sporting": false,
             "gd": 199
           },
@@ -959,22 +973,22 @@
             "gf": 477,
             "ga": 421,
             "points": 41,
-            "pos": 2,
+            "pos": 3,
             "sporting": false,
             "gd": 56
           },
           {
-            "team": "Sporting CP",
-            "played": 14,
-            "won": 13,
+            "team": "Benfica",
+            "played": 15,
+            "won": 9,
             "drawn": 0,
-            "lost": 1,
-            "gf": 568,
-            "ga": 378,
-            "points": 40,
-            "pos": 3,
-            "sporting": true,
-            "gd": 190
+            "lost": 6,
+            "gf": 490,
+            "ga": 431,
+            "points": 33,
+            "pos": 4,
+            "sporting": false,
+            "gd": 59
           },
           {
             "team": "Póvoa AC",
@@ -985,22 +999,9 @@
             "gf": 470,
             "ga": 468,
             "points": 33,
-            "pos": 4,
-            "sporting": false,
-            "gd": 2
-          },
-          {
-            "team": "Benfica",
-            "played": 14,
-            "won": 9,
-            "drawn": 0,
-            "lost": 5,
-            "gf": 464,
-            "ga": 398,
-            "points": 32,
             "pos": 5,
             "sporting": false,
-            "gd": 66
+            "gd": 2
           },
           {
             "team": "Águas Santas",
@@ -1315,7 +1316,7 @@
           "last": "2027-03-03T17:45:00.000Z"
         }
       ],
-      "news_count": 26
+      "news_count": 29
     },
     {
       "key": "hoquei-em-patins",
@@ -1949,7 +1950,7 @@
           "last": "2027-02-25T20:00:00.000Z"
         }
       ],
-      "news_count": 22
+      "news_count": 24
     },
     {
       "key": "basquetebol",
@@ -1983,10 +1984,10 @@
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
           "date": "2026-12-12T16:00:00.000Z",
-          "competition": "Campeonato Portugal · Fase regular, Jornada 11",
-          "opponent": "AD Sanjoanense",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 10",
+          "opponent": "UD Oliveirense",
           "home_away": "fora",
-          "venue": "Pavilhão Municipal Paulo Pinto",
+          "venue": "Simoldes Arena",
           "labels": [],
           "tickets": null,
           "source": "Sporting.pt"
@@ -4036,29 +4037,49 @@
   ],
   "news": [
     {
-      "title": "Direto: acompanhe o dérbi Benfica-Sporting no campeonato de andebol",
-      "summary": "Benfica recebe Sporting na 15.ª jornada do campeonato nacional de andebol",
+      "title": "Andebol: Sporting acelera no fim e vence Benfica na Luz",
+      "summary": "Sporting venceu o Benfica por 33-26, na 15.ª jornada do campeonato nacional de andebol",
       "url": "https://www-ojogo-pt.translate.goog/modalidades/artigo/direto-acompanhe-o-derbi-benfica-sporting-no-campeonato-de-andebol/18156205?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
       "image": "https://staticx.noticiasilimitadas.pt/image.webp?brand=oj&type=generate&guid=e141c152-0205-4734-9837-459a4971ce00&w=3840",
-      "published": "2026-12-06T20:42:00Z",
+      "published": "2026-12-06T22:47:00Z",
       "sport": "andebol",
       "sport_label": "Andebol",
       "source": "O Jogo"
     },
     {
-      "title": "Voleibol feminino: FC Porto bate Sporting no João Rocha após reviravolta e segura liderança - O Jogo",
-      "summary": "Voleibol feminino: FC Porto bate Sporting no",
-      "url": "https://www.ojogo.pt/modalidades/artigo/fc-porto-ganha-com-reviravolta/18156143",
-      "image": null,
-      "published": "2026-12-06T18:00:00Z",
-      "sport": "voleibol-feminino",
-      "sport_label": "Voleibol Feminino",
+      "title": "Direto: acompanhe o dérbi Benfica-Sporting no campeonato de andebol - O Jogo",
+      "summary": "Sporting venceu o Benfica por 33-26, na 15.ª jornada do campeonato nacional de andebol",
+      "url": "https://www.ojogo.pt/modalidades/artigo/direto-acompanhe-o-derbi-benfica-sporting-no-campeonato-de-andebol/18156205",
+      "image": "https://staticx.noticiasilimitadas.pt/oj/f3b9ab6a-add6-4d33-a894-e928e4369755_1200x675.jpg",
+      "published": "2026-12-06T22:47:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "O Jogo"
+    },
+    {
+      "title": "Hóquei em patins: Óquei de Barcelos vence Sporting em jogo de nervos",
+      "summary": "Óquei de Barcelos volta à liderança do Campeonato Placard de hóquei em patins, após bater a muito custo o Sporting, num desafio muito bem disputado",
+      "url": "https://www-ojogo-pt.translate.goog/modalidades/artigo/hoquei-em-patins-oquei-de-barcelos-vence-sporting-em-jogo-de-nervos/18156206?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
+      "image": "https://staticx.noticiasilimitadas.pt/oj/43d0c023-c346-49dd-bd9f-c345953cf302_1200x675.jpg",
+      "published": "2026-12-06T20:54:00Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
       "source": "O Jogo"
     },
     {
       "title": "Voleibol feminino: FC Porto bate Sporting no João Rocha após grande reviravolta",
       "summary": "FC Porto esteve a perder 2-0, mas virou frente ao Sporting no Pavilhão João Rocha para 2-3, em jogo da 10.ª jornada do campeonato nacional de voleibol feminino",
       "url": "https://www-ojogo-pt.translate.goog/modalidades/artigo/fc-porto-ganha-com-reviravolta/18156143?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
+      "image": "https://staticx.noticiasilimitadas.pt/oj/b1326823-53c9-466c-9073-71f81aa5c8aa_1200x675.jpg",
+      "published": "2026-12-06T18:00:00Z",
+      "sport": "voleibol-feminino",
+      "sport_label": "Voleibol Feminino",
+      "source": "O Jogo"
+    },
+    {
+      "title": "Voleibol feminino: FC Porto bate Sporting no João Rocha após reviravolta e segura liderança - O Jogo",
+      "summary": "FC Porto esteve a perder 2-0, mas virou frente ao Sporting no Pavilhão João Rocha para 2-3, em jogo da 10.ª jornada do campeonato nacional de voleibol feminino",
+      "url": "https://www.ojogo.pt/modalidades/artigo/fc-porto-ganha-com-reviravolta/18156143",
       "image": "https://staticx.noticiasilimitadas.pt/oj/b1326823-53c9-466c-9073-71f81aa5c8aa_1200x675.jpg",
       "published": "2026-12-06T18:00:00Z",
       "sport": "voleibol-feminino",
@@ -4116,6 +4137,36 @@
       "source": "Sporting.pt"
     },
     {
+      "title": "Edo Bosch: \"Fico com a nossa segunda parte\"",
+      "summary": "Técnico de hóquei do Sporting CP analisou jogo diante do OC Barcelos",
+      "url": "https://sporting.pt/noticias/edo-bosch-fico-com-a-nossa-segunda-parte",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796595608818-JL2_1370_1_.webp",
+      "published": "2026-12-06T12:00:00Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Leão ruge na Luz",
+      "summary": "Andebol vence dérbi por 26-33 e soma quinto triunfo consecutivo no campeonato",
+      "url": "https://sporting.pt/noticias/leao-ruge-na-luz",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796598286046-20261206_JPM-28.webp",
+      "published": "2026-12-06T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Ricardo Costa: \"Estou supercontente\"",
+      "summary": "Técnico elogiou \"compromisso dos atletas\" no dérbi (26-33)",
+      "url": "https://sporting.pt/noticias/ricardo-costa-estou-supercontente",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796600770738-20261206_JPM-26.webp",
+      "published": "2026-12-06T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
       "title": "Futsal: Sporting goleia Beitar e defronta Benfica nos quartos da Liga dos Campeões - O Jogo",
       "summary": "Leões golearam o Beitar por 16-1, depois de já terem vencido por 18-2 na primeira mão, e vão defrontar o Benfica em fevereiro de 2027.",
       "url": "https://www.ojogo.pt/modalidades/artigo/futsal-sporting-goleia-beitar-e-defronta-benfica-nos-quartos-da-liga-dos-campeoes/18155949",
@@ -4127,9 +4178,9 @@
     },
     {
       "title": "Sporting continua invicto no campeonato de voleibol e Benfica sofre primeira derrota - O Jogo",
-      "summary": "",
+      "summary": "Na nona jornada do campeonato nacional de voleibol, o bicampeão venceu em Viana (3-1) e equipa da Luz acabou por perder na negra (3-2) em casa do Sp. Espinho.",
       "url": "https://www.ojogo.pt/modalidades/artigo/sporting-continua-invicto-no-campeonato-e-benfica-sofre-primeira-derrota/18155900",
-      "image": null,
+      "image": "https://staticx.noticiasilimitadas.pt/oj/fbfadbce-1f45-4b88-9ad6-ca922696dbaa_1200x675.jpg",
       "published": "2026-12-05T19:45:00Z",
       "sport": "voleibol",
       "sport_label": "Voleibol",
@@ -5181,56 +5232,6 @@
       "url": "https://sporting.pt/noticias/bernardo-pires-foi-um-jogo-mais-uma-vez-conseguido",
       "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794694856444-JL2_0535_1_.webp",
       "published": "2026-11-14T12:00:00Z",
-      "sport": "basquetebol",
-      "sport_label": "Basquetebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Quase mil crianças em mais um sucesso na Corrida Jubas",
-      "summary": "Mais uma iniciativa de grande alcance organizada pela Fundação Sporting, com provas que terminaram no Estádio José Alvalade",
-      "url": "https://sporting.pt/noticias/quase-mil-criancas-em-mais-um-sucesso-na-corrida-jubas",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794697565960-Hoo2OTZg.webp",
-      "published": "2026-11-14T12:00:00Z",
-      "sport": "atletismo",
-      "sport_label": "Atletismo",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Nuno Dias: \"O Sporting CP entra sempre com o objectivo de vencer\"",
-      "summary": "Técnico Leonino e capitão Alex Merlim na antevisão à Taça Intercontinental de Futsal",
-      "url": "https://sporting.pt/noticias/nuno-dias-o-sporting-cp-entra-sempre-com-o-objectivo-de-vencer",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794573181997-7uN__P3A.webp",
-      "published": "2026-11-13T12:00:00Z",
-      "sport": "futsal",
-      "sport_label": "Futsal",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Avril García: \"Desfrutar e jogar com vontade\"",
-      "summary": "Leoas do voleibol com jornada dupla este fim-de-semana",
-      "url": "https://sporting.pt/noticias/avril-garcia-desfrutar-e-jogar-com-vontade",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794577969646-ANFQJpOg.webp",
-      "published": "2026-11-13T12:00:00Z",
-      "sport": "voleibol-feminino",
-      "sport_label": "Voleibol Feminino",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Lourenço Martins: \"Vai ser um bom teste\"",
-      "summary": "Embate com a AA São Mamede em perspectiva",
-      "url": "https://sporting.pt/noticias/lourenco-martins-vai-ser-um-bom-teste",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794581128521-SM1_1069.webp",
-      "published": "2026-11-13T12:00:00Z",
-      "sport": "voleibol",
-      "sport_label": "Voleibol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Javian Davis: \"Temos de mostrar maturidade e ser combativos\"",
-      "summary": "De volta a casa e à Liga frente a CD Póvoa moralizado",
-      "url": "https://sporting.pt/noticias/javian-davis-temos-de-mostrar-maturidade-e-ser-combativos",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794585139053-20261024_jpm-89.webp",
-      "published": "2026-11-13T12:00:00Z",
       "sport": "basquetebol",
       "sport_label": "Basquetebol",
       "source": "Sporting.pt"
