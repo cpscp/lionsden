@@ -1,4 +1,12 @@
-# Lion's Den — versão gratuita corrigida
+# Lion's Den — app de adeptos do Sporting CP
+
+**🦁 Abrir a app: [lionsdenscp.web.app](https://lionsdenscp.web.app/)**
+
+App gratuita (PWA) para adeptos do Sporting Clube de Portugal: [jogos e resultados em direto](https://lionsdenscp.web.app/jogos/), [plantel](https://lionsdenscp.web.app/plantel/), [classificação da Liga Portugal](https://lionsdenscp.web.app/classificacao/), [mercado de transferências](https://lionsdenscp.web.app/mercado/), [Estádio José Alvalade](https://lionsdenscp.web.app/estadio/), [modalidades](https://lionsdenscp.web.app/modalidades/) e notícias. [Sobre a app](https://lionsdenscp.web.app/sobre/) · [English](https://lionsdenscp.web.app/en/).
+
+---
+
+## Notas técnicas — versão gratuita corrigida
 
 ## O que foi corrigido
 - Compatibilidade entre as estruturas dos JSON e o frontend.
