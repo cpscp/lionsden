@@ -1324,3 +1324,7 @@ html.tk-vt::view-transition-old(page){animation:vtOut .07s linear both}
 .an-card{padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}.an-card.warn{border-color:rgba(242,201,76,.3)}
 .an-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}.an-h .fi{color:var(--neon)}.an-card.warn .an-h .fi{color:#f2c94c}
 .an-b p{margin:6px 0;font-size:13.5px;line-height:1.55}.an-lead{padding:7px 0;border-top:1px solid var(--line)}.an-lead:first-child{border-top:0}.an-lead span{display:block;font-size:11px;color:var(--sub);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}.an-lead div{font-size:13.5px;line-height:1.5}
+/* Análise: respiração entre blocos */
+.an-wrap{margin-top:18px;display:grid;gap:22px}.an-wrap>.sec{margin-top:0}
+.an-sum{padding:18px!important}
+.an-chips{margin:12px 0 0!important}

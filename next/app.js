@@ -1107,7 +1107,7 @@ route('stats',()=>{
   if(!keys.some(k=>k[0]===ST_COMP))ST_COMP='geral';
   const viewChips=`<div class="tk-seg" style="margin:14px 0 4px">${[['numeros','Números'],['analise','Análise']].map(([k,l])=>`<button class="${ST_VIEW===k?'on':''}" onclick="ST_VIEW='${k}';render()">${l}</button>`).join('')}</div>`;
   if(ST_VIEW==='analise')return `<div><div class="kick">Época 2026/27 · jogos oficiais</div><div class="h1">Análise</div></div>${viewChips}
-  <div class="chips sec" style="margin-top:10px">${keys.map(([k,l])=>`<button class="chip ${ST_COMP===k?'on':''}" onclick="ST_COMP='${k}';render()">${l}</button>`).join('')}</div>${analiseUI(ST_COMP)}`;
+  <div class="chips an-chips">${keys.map(([k,l])=>`<button class="chip ${ST_COMP===k?'on':''}" onclick="ST_COMP='${k}';render()">${l}</button>`).join('')}</div><div class="an-wrap">${analiseUI(ST_COMP)}</div>`;
   const {fx,side,per,T}=stCompute(ST_COMP),L=stLeaders(ST_COMP),hs=side.home,as=side.away,N=fx.length||1,n=T.n||1;
   const hrow=(a,l,b)=>`<div style="display:grid;grid-template-columns:60px 1fr 60px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)"><b class="num" style="font-size:21px">${a}</b><span style="text-align:center;font-size:13px;color:var(--sub)">${l}</span><b class="num" style="font-size:21px;text-align:right">${b}</b></div>`;
   const mx=Math.max(1,...per.map(p=>Math.max(p.f,p.a))),lab=['0-15','16-30','31-45','46-60','61-75','76-90'];
@@ -1298,7 +1298,7 @@ function analiseUI(key){
   const resumo=`Em <b>${n} jogos</b> com estatísticas detalhadas, o Sporting marcou <b>${T.gf}</b> (${r1(gfpg)} por jogo) e sofreu <b>${T.ga}</b> (${r1(gapg)}). ${top3.length?`Os pontos mais fortes da equipa são ${top3.join(', ').replace(/, ([^,]*)$/,' e $1')}.`:''} ${bot3.length?`Onde há mais margem para crescer: ${bot3.join(', ').replace(/, ([^,]*)$/,' e $1')}.`:''}`;
   return `
   <div class="panel pad an-sum"><div class="kick" style="margin-bottom:8px">Resumo da época</div><p>${resumo}</p>
-    <div class="grid3 an-k"><div><small>xG por jogo</small><b>${r2(xg)}</b></div><div><small>xG contra</small><b>${r2(xga)}</b></div><div><small>Posse</small><b>${pc(a('pos'))}</b></div><div><small>Golos − xG</small><b>${fin>=0?'+':''}${r1(fin)}</b></div><div><small>Conversão</small><b>${pc(conv)}</b></div><div><small>Conversão adv.</small><b>${pc(convO)}</b></div></div></div>
+    <div class="grid3 an-k"><div><small>xG por jogo</small><b>${r2(xg)}</b></div><div><small>xG contra</small><b>${r2(xga)}</b></div><div><small>Posse</small><b>${pc(a('pos'))}</b></div><div><small>Golos − xG</small><b>${fin>=0?'+':''}${r1(fin)}</b></div><div><small>Conversão</small><b>${pc(conv)}</b></div><div><small>Conv. adv.</small><b>${pc(convO)}</b></div></div></div>
   <section class="sec"><div class="kick" style="margin-bottom:10px">${fi('arrow-up-right')} Onde o Sporting é bom</div><div class="an-list">${goods.map(li).join('')||'<div class="mut">Sem dados suficientes.</div>'}</div></section>
   <section class="sec"><div class="kick" style="margin-bottom:10px">${fi('bullseye')} Onde tem de melhorar</div><div class="an-list">${bads.map(li).join('')||'<div class="mut">Nenhum indicador abaixo das referências.</div>'}</div></section>
   <section class="sec"><div class="kick" style="margin-bottom:10px">Momentos do jogo</div><div class="an-grid">
