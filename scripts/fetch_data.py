@@ -9427,7 +9427,7 @@ def compute_fan_leaderboard():
     squad = {str(p.get("fotmob_id")): p for p in (safe_existing("squad.json") or {}).get("squad") or []}
     now = time.time()
     todo = [f for f in fixtures if (f.get("status") or {}).get("short") == "finished" and str(f["id"]) not in doc["scored"]
-            and (f.get("goals") or {}).get("home") is not None and now - f["date"] > 3 * 3600 and now - f["date"] < 30 * 86400]
+            and (f.get("goals") or {}).get("home") is not None and now - f["date"] > 2 * 3600 and now - f["date"] < 30 * 86400]
     if not todo:
         return
     url = f"https://firestore.googleapis.com/v1/projects/lionsdenscp/databases/(default)/documents:runQuery?key={key}"

@@ -1463,12 +1463,14 @@ function predHistUI(hist){
      ${b.badges.length?`<div class="pg-bdg">${b.badges.map(([i,t])=>`<span>${fic(i)} ${esc(t)}</span>`).join('')}</div>`:''}
      <div class="pg-rows">${b.rows.map(r=>`<div class="pg-row ${r.ok?'ok':'ko'}"><span class="pg-ri">${fic(r.ok?'check':'cross-small')}</span><span class="pg-rt">${fic(r.ic)} ${esc(r.t)}<small>${esc(r.pick)}${r.note?' · '+r.note:''}</small></span><b>${r.pts?'+'+r.pts:'0'}</b></div>`).join('')}${b.dbl?`<div class="pg-row ok"><span class="pg-ri">${fic('bolt')}</span><span class="pg-rt">Duplo<small>${b.sum} × 2</small></span><b>+${b.sum}</b></div>`:''}</div></details>`}).join('')}</div>`;
 }
-function predLevel(total){const L=[[0,'Leão Novato'],[8,'Leão de Bancada'],[20,'Rugido Verde'],[40,'Lenda de Alvalade'],[80,'Rei da Selva']];
+/* níveis: pensados para ~5 pts por jogo e ~55 jogos por época (o topo exige várias épocas) */
+const PRED_LEVELS=[[0,'Cria'],[15,'Leão Novato'],[40,'Leão de Bancada'],[80,'Sócio Fiel'],[140,'Rugido Verde'],[220,'Garra Leonina'],[320,'Juba de Ouro'],[450,'Lenda de Alvalade'],[620,'Guardião do Leão'],[850,'Rei da Selva'],[1150,'Imortal 1906']];
+function predLevel(total){const L=PRED_LEVELS;
   let i=L.length-1;while(i>0&&total<L[i][0])i--;const cur=L[i],nxt=L[i+1];return {name:cur[1],from:cur[0],to:nxt?.[0],next:nxt?.[1],pct:nxt?Math.round((total-cur[0])/(nxt[0]-cur[0])*100):100,idx:i}}
 let FAN_TAB='palpite',FAN_T_SEEN=null;
 function fanStats(){const hist=IDX.fx.filter(f=>LS.get('pred.'+f.id,null)&&finished(f));
   const bs=hist.map(f=>predBreakdown(f,LS.get('pred.'+f.id))).filter(Boolean);const total=bs.reduce((s,b)=>s+b.total,0),exact=bs.filter(b=>b.exact).length;
-  const lvl=total>=40?['Lenda de Alvalade','b-gold','crown','var(--gold)']:total>=20?['Rugido Verde','b-neon','paw-claws','var(--neon)']:total>=8?['Leão de Bancada','b-blue','paw','#61c9ff']:['Leão Novato','b-mut','lion','var(--neon)'];
+  const pl=predLevel(total),lvl=[pl.name,...(pl.idx>=7?['b-gold','crown','var(--gold)']:pl.idx>=4?['b-neon','paw-claws','var(--neon)']:pl.idx>=2?['b-blue','paw','#61c9ff']:['b-mut','lion','var(--neon)'])];
   return {hist,total,exact,lvl}}
 /* ---- A tua Trading Card (adepto) ---- */
 const FC_LAB={out:[['VEL','Velocidade'],['REM','Remate'],['PAS','Passe'],['DRI','Drible'],['DEF','Defesa'],['FÍS','Físico']],gk:[['MER','Mergulho'],['MÃO','Mãos'],['PON','Pontapé'],['REF','Reflexos'],['VEL','Velocidade'],['POS','Posicionamento']]};
