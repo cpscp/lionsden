@@ -264,7 +264,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&liveMatch
 function updateLivePill(){const f=liveMatch(),p=$('#livePill');if(!f){p.classList.add('hidden');return}const [h,a]=scoreOf(f),li=liveInfo(f);p.classList.remove('hidden');p.href='#/jogo/'+f.id;$('#livePillTxt').textContent=`${li.min?li.min+' ':''}${clubInitial(f.home?.name)} ${h??0}-${a??0} ${clubInitial(f.away?.name)}`}
 /* inicial do nome principal do clube (Roma → R, Sporting CP → S, FC Porto → P) */
 const clubInitial=n=>{const w=String(n||'').split(/\s+/).filter(x=>x&&!/^(FC|AS|SC|CD|CF|SL|SS|AC|AFC|UD|GD|CS|RC|RCD|SD|US|SSC|OGC|VfB|VfL|1\.|Club|Clube)$/i.test(x));return ((w[0]||n||'?')[0]).toUpperCase()};
-setInterval(()=>{try{if(!document.hidden){updateLivePill();document.querySelectorAll('[data-live-min]').forEach(e=>{const f=IDX.fx.find(z=>String(z.id)===e.dataset.liveMin);if(f){const li=liveInfo(f);if(li.live)e.textContent='● '+(li.min||'AO VIVO')}})}}catch{}},15000);
+setInterval(()=>{try{if(!document.hidden){updateLivePill();document.querySelectorAll('[data-live-min]').forEach(e=>{const f=IDX.fx.find(z=>String(z.id)===e.dataset.liveMin);if(f){const li=liveInfo(f);if(li.live)e.textContent=(li.min||'AO VIVO')}})}}catch{}},15000);
 
 /* número da camisola só com o contorno exterior (sem as linhas internas dos glifos sobrepostos) */
 function bigNo(n){if(n==null||n==='')return '';const t=esc(String(n)),w=Math.round(String(n).length*118+24),id='bn'+Math.random().toString(36).slice(2,8);
@@ -371,7 +371,7 @@ function heroMatch(f,label){
   if(!f)return '<section class="panel hero"><div class="empty">Sem jogos agendados.</div></section>';
   const li=liveInfo(f),[h,a]=scoreOf(f),done=finished(f)&&!li.live;
   let mid;
-  if(li.live)mid=`<div class="score num">${h??0}<span class="sep">:</span>${a??0}</div><div class="minute" data-live-min="${f.id}">● ${esc(li.min||'AO VIVO')}</div>`;
+  if(li.live)mid=`<div class="score num">${h??0}<span class="sep">:</span>${a??0}</div><div class="minute"><span class="dot"></span><span data-live-min="${f.id}">${esc(li.min||'AO VIVO')}</span></div>`;
   else if(done)mid=`<div class="score num">${h}<span class="sep">:</span>${a}</div><div class="mut" style="font-size:11px;margin-top:6px">FINAL</div>`;
   else mid=`<div class="mono" style="font-size:26px;font-weight:700">${hhmm(f.date)}</div><div class="mut" style="font-size:11px;margin-top:4px">${dShort(f.date)}</div>`;
   const tv=f.transmission||null;
@@ -618,7 +618,7 @@ route('jogo',id=>{
   return `${backLink('#/jogos')}
   <section class="panel mc-head" style="margin-top:10px">
     <div style="display:flex;justify-content:center;gap:8px;align-items:center">${compBadge(f.competition?.name)}${roundBadge(f)}</div>
-    <div class="vs"><div class="t">${crest(f.home,'xl')}<span>${esc(f.home?.name)}</span></div><div class="mid">${upcoming?`<div class="mono" style="font-size:28px;font-weight:700">${hhmm(f.date)}</div>`:`<div class="score num">${h??0}<span class="sep">:</span>${a??0}</div>`}${li.live?`<div class="minute" data-live-min="${f.id}">● ${esc(li.min||'AO VIVO')}</div>`:done?'<div class="mut" style="font-size:11px;margin-top:6px">FINAL</div>':''}</div><div class="t">${crest(f.away,'xl')}<span>${esc(f.away?.name)}</span></div></div>
+    <div class="vs"><div class="t">${crest(f.home,'xl')}<span>${esc(f.home?.name)}</span></div><div class="mid">${upcoming?`<div class="mono" style="font-size:28px;font-weight:700">${hhmm(f.date)}</div>`:`<div class="score num">${h??0}<span class="sep">:</span>${a??0}</div>`}${li.live?`<div class="minute"><span class="dot"></span><span data-live-min="${f.id}">${esc(li.min||'AO VIVO')}</span></div>`:done?'<div class="mut" style="font-size:11px;margin-top:6px">FINAL</div>':''}</div><div class="t">${crest(f.away,'xl')}<span>${esc(f.away?.name)}</span></div></div>
     <div class="hero-meta"><span>${IC.cal}${dShort(f.date)} · ${hhmm(f.date)}</span>${f.transmission?`<span>${IC.tv}${esc(f.transmission)}</span>`:upcoming?`<span class="mut">${IC.tv}Canal por confirmar</span>`:''}${venue?`<span>${IC.pin}${esc(venue)}</span>`:''}${ref?`<span>${IC.whistle}${esc(shortName(ref))}</span>`:upcoming?`<span class="mut">${IC.whistle}Árbitro por nomear</span>`:''}</div>
   </section>
   <div class="tabs">${tabs.map(([k,l])=>`<button class="${k===t?'on':''}" onclick="MC_TAB['${id}']='${k}';render()">${l}</button>`).join('')}</div>
@@ -2111,12 +2111,12 @@ function wallNoise(seed){let s=seed>>>0;const rnd=()=>(s=(s*1664525+1013904223)>
 async function wallFabric(ctx,W,H,st,fonts){
   const alt=!!st.kit&&st.kit!=='principal';
   const LIGA=st.font==='liga'&&st.kit!=='stromp'&&fonts.liga,OUT=(st.kit==='alternativo'||st.kit==='rosa')?'#ffffff':st.kit==='gr'?'#2a2a2a':'#000000';
-  const LMARK=LIGA?await wallImg('../assets/comps/liga-mark.png?v=2'):null,LBADGE=LIGA?await wallImg('../assets/comps/lp-badge-ink.png?v=1'):null;
+  const LMARK=null,LBADGE=null;
   /* fonte Liga Portugal (glifos vetorizados da fonte oficial, com contorno) */
   /* emblema "LP Betclic" (como nas camisolas) */
   /* emblema "LP Betclic" oficial (imagem), com a tinta da cor do número */
-  const ligaBadge=(cx,cy,h,rot,ink)=>{if(!LBADGE)return;const w=h*LBADGE.width/LBADGE.height;const c=document.createElement('canvas');c.width=Math.ceil(w*2);c.height=Math.ceil(h*2);const g=c.getContext('2d');
-    g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);const t=document.createElement('canvas');t.width=c.width;t.height=c.height;const tg=t.getContext('2d');tg.drawImage(LBADGE,0,0,c.width,c.height);tg.globalCompositeOperation='source-in';tg.fillStyle=ink;tg.fillRect(0,0,c.width,c.height);g.drawImage(t,0,0);
+  const ligaBadge=(cx,cy,h,rot,ink,bgc)=>{if(!LBADGE)return;const w=h*LBADGE.width/LBADGE.height;const c=document.createElement('canvas');c.width=Math.ceil(w*2);c.height=Math.ceil(h*2);const g=c.getContext('2d');
+    g.fillStyle=bgc||'#fff';g.fillRect(0,0,c.width,c.height);const t=document.createElement('canvas');t.width=c.width;t.height=c.height;const tg=t.getContext('2d');tg.drawImage(LBADGE,0,0,c.width,c.height);tg.globalCompositeOperation='source-in';tg.fillStyle=ink;tg.fillRect(0,0,c.width,c.height);g.drawImage(t,0,0);
     ctx.save();ctx.translate(cx,cy);ctx.rotate(rot);ctx.drawImage(c,-w/2,-h/2,w,h);ctx.restore()};
   const runs=(row,w)=>{const r=[];let st=-1;for(let i=0;i<w;i++){const on=row[i*4+3]>140;if(on&&st<0)st=i;if(!on&&st>=0){r.push([st,i]);st=-1}}if(st>=0)r.push([st,w]);return r};
   const ligaPut=(s,set,cx,base,capH,spacing,maxW,col)=>{const fam=fonts.liga,NUM=set==='N';ctx.textBaseline='alphabetic';ctx.textAlign='left';let size=100;ctx.font=`${size}px ${fam}`;
@@ -2126,9 +2126,9 @@ async function wallFabric(ctx,W,H,st,fonts){
     const lw=Math.max(2,size*(NUM?.018:.05));let x=cx-tw/2;const xs=[];ctx.save();ctx.lineJoin='round';ctx.miterLimit=2;
     [...s].forEach((c,i)=>{xs.push(x);ctx.lineWidth=lw;ctx.strokeStyle=OUT;ctx.strokeText(c,x,base);x+=ws[i]+sp});
     [...s].forEach((c,i)=>{ctx.fillStyle=col;ctx.fillText(c,xs[i],base)});ctx.restore();
-    if(!NUM)return;
+    if(!NUM||true)return;
     /* logos da Liga em cada algarismo: "LP Betclic" no topo e o símbolo da Liga em baixo */
-    const ink=st.kit==='rosa'?col:'#111';
+    const ink=OUT;
     [...s].forEach((c,i)=>{ctx.font=`${size}px ${fam}`;const mm=ctx.measureText(c),L=Math.floor(mm.actualBoundingBoxLeft),R=Math.ceil(mm.actualBoundingBoxRight),A=Math.ceil(mm.actualBoundingBoxAscent),Dd=Math.ceil(mm.actualBoundingBoxDescent||0);
       const gw=L+R+4,gh=A+Dd+4;if(gw<4||gh<4)return;const oc=document.createElement('canvas');oc.width=gw;oc.height=gh;const ox=oc.getContext('2d',{willReadFrequently:true});ox.font=`${size}px ${fam}`;ox.textBaseline='alphabetic';ox.fillStyle='#000';ox.fillText(c,L+2,A+2);
       const px=xs[i]-L-2,py=base-A-2,row=y=>ox.getImageData(0,Math.max(0,Math.min(gh-1,Math.round(y))),gw,1).data;
@@ -2136,8 +2136,8 @@ async function wallFabric(ctx,W,H,st,fonts){
       let rt=[bh*1.25,bh*1.8,bh*2.4].map(yy=>runs(row(yy),gw).sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]))[0]).filter(Boolean).sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]))[0];let rtY=bh*1.25;
       {const c2=[bh*1.25,bh*1.8,bh*2.4];for(const yy of c2){const r=runs(row(yy),gw).sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]))[0];if(r&&r[1]-r[0]>=bw*1.02){rt=r;rtY=yy;break}}}
       if(false)rt=runs(row(bh*1.25),gw).sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]))[0];
-      if(rt&&rt[1]-rt[0]>=bw*1.02){const cxr=Math.min(rt[1]-bw/2-bh*.3,Math.max(rt[0]+bw/2+bh*.3,(rt[0]+rt[1])/2));ligaBadge(px+cxr,py+rtY,bh,0,ink)}
-      else{const rs=runs(row(bw*.8),gw).sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]))[0];if(rs&&rs[1]-rs[0]>=bh*1.1)ligaBadge(px+(rs[0]+rs[1])/2,py+bw*.75,bh,Math.PI/2,ink)}
+      if(rt&&rt[1]-rt[0]>=bw*1.02){const cxr=Math.min(rt[1]-bw/2-bh*.3,Math.max(rt[0]+bw/2+bh*.3,(rt[0]+rt[1])/2));ligaBadge(px+cxr,py+rtY,bh,0,ink,col)}
+      else{const rs=runs(row(bw*.8),gw).sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]))[0];if(rs&&rs[1]-rs[0]>=bh*1.1)ligaBadge(px+(rs[0]+rs[1])/2,py+bw*.75,bh,Math.PI/2,ink,col)}
       if(LMARK){const SH=LMARK.height*.58,mh=size*.085,mw=mh*LMARK.width/SH,yy=gh-2-Dd-mh*.75;const rb=runs(row(yy),gw).filter(r=>r[1]-r[0]>=mw*1.4).sort((a,b)=>a[0]-b[0])[0];
         if(rb){const mc=document.createElement('canvas');mc.width=Math.ceil(mw);mc.height=Math.ceil(mh);const mx=mc.getContext('2d');mx.drawImage(LMARK,0,0,LMARK.width,SH,0,0,mw,mh);mx.globalCompositeOperation='source-in';mx.fillStyle=OUT;mx.fillRect(0,0,mw,mh);
           ctx.drawImage(mc,px+(rb[0]+rb[1])/2-mw/2,py+yy-mh/2)}}

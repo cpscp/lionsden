@@ -1315,3 +1315,4 @@ html.tk-vt::view-transition-old(page){animation:vtOut .07s linear both}
 .hero-ev .he span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}.hero-ev .he em{font-style:normal;color:var(--sub)}
 .hero-ev .he .fi{font-size:11px;color:var(--sub)}
 .hero-ev .rc{width:8px;height:11px;border-radius:2px;background:#e5484d;display:inline-block;flex:none}
+.minute{display:inline-flex;align-items:center;gap:7px}.minute .dot{flex:none}
