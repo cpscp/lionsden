@@ -2447,7 +2447,7 @@ function ppFoil(w,h,lion,seal){w=Math.round(w);h=Math.round(h);const mk=document
   else if(lion){const L=h*.36;for(let r=0;r<2;r++)for(let c=0;c<4;c++){const lx=w*(.12+c*.26)+(r%2?w*.13:0),ly=h*(.22+r*.5);m.save();m.globalAlpha=.95;m.translate(lx,ly);m.drawImage(lion,-L/2,-L/2,L,L*1.04);m.restore()}}
   m.font=`700 ${Math.round(h*(seal?.07:.055))}px Inter, sans-serif`;m.globalAlpha=.9;for(let r=0;r<3;r++){m.save();m.translate(0,h*(.12+r*.36));m.rotate(-.04);m.fillText('PASSAPORTE LEONINO · SPORTING CP · 1906 · '.repeat(4),-r*80,0);m.restore()}m.globalAlpha=1;
   const fc=document.createElement('canvas');fc.width=w;fc.height=h;const f=fc.getContext('2d');
-  const cols=['#ff9ad5','#ffe58a','#9dffc8','#8fe3ff','#b9a2ff','#ff9ad5','#ffe58a','#9dffc8','#8fe3ff','#b9a2ff','#ff9ad5'];
+  const cols=['#ecc3da','#e8ecf0','#eedcae','#c9e6d8','#c3dcef','#dccdef','#ecc3da','#e8ecf0','#c9e6d8','#c3dcef','#dccdef'];
   const g=f.createLinearGradient(0,0,w,h);cols.forEach((c,i)=>g.addColorStop(i/(cols.length-1),c));f.fillStyle=g;f.fillRect(0,0,w,h);
   const g2=f.createLinearGradient(w,0,0,h);g2.addColorStop(.3,'rgba(255,255,255,0)');g2.addColorStop(.5,'rgba(255,255,255,.75)');g2.addColorStop(.7,'rgba(255,255,255,0)');f.fillStyle=g2;f.fillRect(0,0,w,h);
   f.globalCompositeOperation='destination-in';f.drawImage(mk,0,0);return {foil:fc,mask:mk}}
@@ -2521,8 +2521,8 @@ async function ppStoryCanvas(mid,HH=1920){
     const LX=CX+CW+40*k-110*k-sz/2,LY=CY+(70+110)*k-sz/2;
     x.save();ppRR(x,CX,CY,CW,CH,40);x.clip();x.globalAlpha=.07;x.drawImage(lc,LX,LY,sz,sz);x.restore();
     /* selo redondo holográfico (película com ondas, leões e texto em arco-íris) */
-    if(lionOnly){const R=sz*.46,F=ppFoil(sz,sz,lionOnly,true);x.save();ppRR(x,CX,CY,CW,CH,40);x.clip();x.beginPath();x.arc(LX+sz/2,LY+sz/2,R,0,7);x.clip();x.globalAlpha=.7;x.drawImage(F.foil,LX,LY,sz,sz);x.restore();
-      x.save();x.globalAlpha=.35;const rg=x.createLinearGradient(LX,LY,LX+sz,LY+sz);['#ff9ad5','#ffe58a','#9dffc8','#8fe3ff','#b9a2ff'].forEach((c,i)=>rg.addColorStop(i/4,c));x.strokeStyle=rg;x.lineWidth=4;x.beginPath();x.arc(LX+sz/2,LY+sz/2,R,0,7);x.stroke();x.restore()}
+    if(lionOnly){const R=sz*.46,F=ppFoil(sz,sz,lionOnly,true);x.save();ppRR(x,CX,CY,CW,CH,40);x.clip();x.beginPath();x.arc(LX+sz/2,LY+sz/2,R,0,7);x.clip();x.globalAlpha=.6;x.drawImage(F.foil,LX,LY,sz,sz);x.restore();
+      x.save();x.globalAlpha=.22;const rg=x.createLinearGradient(LX,LY,LX+sz,LY+sz);['#e7c9d9','#e9e2c4','#cfe3da','#c9dbe8','#d9cfe8'].forEach((c,i)=>rg.addColorStop(i/4,c));x.strokeStyle=rg;x.lineWidth=4;x.beginPath();x.arc(LX+sz/2,LY+sz/2,R,0,7);x.stroke();x.restore()}
   }
   let y=CY+P;x.textAlign='left';
   x.font=`800 30px ${SANS}`;x.fillStyle='#0f5a3a';x.letterSpacing='8px';x.fillText('PASSAPORTE LEONINO',CX+P,y+30);x.letterSpacing='0px';

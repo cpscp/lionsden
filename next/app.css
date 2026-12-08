@@ -1300,7 +1300,7 @@ html.tk-vt::view-transition-old(page){animation:vtOut .07s linear both}
 .ppv-stamp.grunge{border:0;width:112px;height:112px;transform:none;mix-blend-mode:multiply}
 .ppv-stamp.grunge img{width:100%;height:100%;display:block}
 /* selo redondo holográfico (mesmo sítio do selo do logo) */
-.ppv.foil::after{content:"";position:absolute;right:-40px;top:70px;width:220px;height:220px;pointer-events:none;opacity:.6;border-radius:50%;
+.ppv.foil::after{content:"";position:absolute;right:-40px;top:70px;width:220px;height:220px;pointer-events:none;opacity:.7;border-radius:50%;
  background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.85) 50%,transparent 62%) 0 0/260% 100% no-repeat,var(--foil) center/100% 100% no-repeat;
  clip-path:circle(46% at 50% 50%);-webkit-mask:var(--foilmask) center/100% 100% no-repeat;mask:var(--foilmask) center/100% 100% no-repeat;
  box-shadow:none;animation:foil 6s ease-in-out infinite alternate}
