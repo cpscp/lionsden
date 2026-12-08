@@ -211,7 +211,26 @@ async function handleSofa(url){
   return new Response(body,{status:r.status,headers:{...corsHeaders(),"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}});
 }
 
-export default{async fetch(request,env){
+
+/* ---- dados do jogo em direto (FotMob), sem passar pelo deploy do site ---- */
+const cardType=e=>{const c=String(e.card||e.cardType||e.cardDescription||'').toLowerCase();if(c.includes('second')||c.includes('yellowred'))return 'second_yellow';if(c.includes('red'))return 'red';if(c.includes('yellow'))return 'yellow';return ''};
+async function fotmobLive(id){
+  const r=await fetch(`https://www.fotmob.com/match/${id}`,{headers:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36","Accept":"text/html"},cf:{cacheTtl:0}});
+  if(!r.ok)throw new Error("fotmob "+r.status);
+  const html=await r.text();const m=html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);if(!m)throw new Error("sem dados");
+  const pp=JSON.parse(m[1])?.props?.pageProps||{};const h=pp.header||{},st=h.status||{},c=pp.content||{};
+  const ev=(c.matchFacts?.events?.events)||[];
+  const inc=ev.filter(e=>["goal","card","substitution"].includes(String(e.type||'').toLowerCase())).map(e=>{const t=String(e.type).toLowerCase();return {incidentType:t,time:e.time,player:e.player||{},isHome:e.isHome,description:e.nameStr||e.type,swap:e.swap||[],cardType:t==='card'?cardType(e):'',ownGoal:t==='goal'?!!(e.ownGoal||e.isOwnGoal):false,penalty:t==='goal'?/pen/i.test(String(e.goalDescription||e.suffix||'')):false}});
+  return {id:String(id),updated:Math.floor(Date.now()/1000),live:{started:st.started,finished:st.finished,liveTime:st.liveTime?.short||null,liveLong:st.liveTime?.long||null,score:st.scoreStr,teams:(h.teams||[]).map(t=>({id:t.id,score:t.score}))},incidents:inc};
+}
+async function handleLive(request,ctx){
+  const u=new URL(request.url),id=(u.searchParams.get("id")||"").replace(/\D/g,"");if(!id)return json({error:"id"},400);
+  const cache=caches.default,key=new Request("https://live.cache/"+id);const hit=await cache.match(key);if(hit)return new Response(hit.body,{headers:{...corsHeaders(),"Content-Type":"application/json"}});
+  try{const d=await fotmobLive(id);const res=new Response(JSON.stringify(d),{headers:{"Content-Type":"application/json","Cache-Control":"max-age=12"}});ctx.waitUntil(cache.put(key,res.clone()));return new Response(res.body,{headers:{...corsHeaders(),"Content-Type":"application/json"}})}
+  catch(e){return json({error:String(e.message||e)},502)}
+}
+export default{async fetch(request,env,ctx){
+  if(new URL(request.url).pathname==="/live")return handleLive(request,ctx);
   if(new URL(request.url).pathname.startsWith("/push/"))return handlePush(request,env);
   const headers=corsHeaders();
   if(request.method==="OPTIONS")return new Response(null,{headers});

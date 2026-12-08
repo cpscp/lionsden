@@ -26,7 +26,8 @@ const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''
 const shortName=n=>{const p=String(n||'').trim().split(/\s+/);return p.length<=2?p.join(' '):p[0]+' '+p[p.length-1]};
 const initials=n=>String(n||'').split(/\s+/).map(w=>w[0]).join('').slice(0,3).toUpperCase();
 /* limpa notícias que chegam só com o marcador do leitor ("URL Source: …") e o sufixo " - O Jogo" no título */
-function cleanData(f,d){if(f!=='news'||!d?.items)return d;const ph=/^\s*(URL Source:|Title:|Markdown Content:)/i;
+function cleanData(f,d){if(f==='match-extra'&&d?.matches&&D['match-extra']?.matches){for(const [id,cur] of Object.entries(D['match-extra'].matches)){const n=d.matches[id];if(cur?.updated&&(!n||!n.updated||n.updated<cur.updated))d.matches[id]={...(n||{}),live:cur.live,updated:cur.updated}}return d}
+  if(f!=='news'||!d?.items)return d;const ph=/^\s*(URL Source:|Title:|Markdown Content:)/i;
   d.items.forEach(n=>{['description','article_text'].forEach(k=>{if(ph.test(n[k]||''))delete n[k]});if(n.title)n.title=n.title.replace(/\s+[-–—|]\s*(O Jogo|Record|A Bola|ABola|Sporting CP)\s*$/,'').trim()});return d}
 const crestUrl=t=>{const o=t?.id&&D.manual?.crest_overrides?.[String(t.id)];return o?'../'+o:(t?.crest||(t?.id?`https://images.fotmob.com/image_resources/logo/teamlogo/${t.id}.png`:''))};
 const crest=(t,cls='')=>{const u=crestUrl(t);return u?`<img class="crest ${cls}" src="${esc(u)}" alt="${esc(t?.name||'')}" loading="lazy" onerror="this.outerHTML='<span class=&quot;crest ${cls} crest-fb&quot;>${esc(initials(t?.name))}</span>'">`:`<span class="crest ${cls} crest-fb">${esc(initials(t?.name))}</span>`};
@@ -73,9 +74,10 @@ async function loadAll(list=FILES){
   if(changed)buildIndexes();
   return changed;
 }
-let IDX={};
+let IDX={};const LIVE_INC={};
 function buildIndexes(){
   IDX.det=Object.fromEntries((D['match-details']?.fixtures||[]).map(x=>[String(x.match_id),x]));
+  for(const [id,inc] of Object.entries(LIVE_INC)){const det=IDX.det[id]||(IDX.det[id]={match_id:id});if((det.incidents?.incidents||[]).length<inc.length)det.incidents={incidents:inc}}
   IDX.fx=(D.fixtures?.fixtures||[]).slice().sort((a,b)=>a.date-b.date);
   IDX.squad=(D.squad?.squad||D.squad?.players||[]).filter(p=>p.name&&p.fotmob_id);
   IDX.pByFid=Object.fromEntries(IDX.squad.map(p=>[String(p.fotmob_id),p]));
@@ -244,6 +246,19 @@ async function poll(){
   if(changed&&['inicio','jogos','jogo','noticias'].includes(name))softRender();
   POLL_T=setTimeout(poll,liveMatch()?45000:300000);
 }
+/* direto a sério: durante o jogo vai buscar o resultado/minuto/eventos ao Worker (FotMob) a cada 20 s,
+   sem esperar que os dados passem pelo deploy do site */
+const LIVE_API='https://lions-den-zerozero-proxy.lionsdenscp.workers.dev/live?id=';let LIVE_T=null,LIVE_SIG='';
+async function livePoll(){clearTimeout(LIVE_T);const f=liveMatch();if(!f){LIVE_T=setTimeout(livePoll,60000);return}
+  if(!document.hidden){try{const r=await fetch(LIVE_API+f.id,{cache:'no-store'});if(r.ok){const d=await r.json();if(d?.live){
+    const M=(D['match-extra']=D['match-extra']||{matches:{}}).matches=(D['match-extra'].matches||{});const id=String(f.id);
+    const before=snapshotScores()[id];M[id]={...(M[id]||{}),live:{...(M[id]?.live||{}),...d.live},updated:d.updated};
+    if(d.incidents?.length){const det=IDX.det[id]||(IDX.det[id]={match_id:id});const old=det.incidents?.incidents||[];if(d.incidents.length>=old.length)det.incidents={incidents:d.incidents};LIVE_INC[id]=d.incidents}
+    const after=snapshotScores()[id];if(before&&after&&before!==after){const [ph,pa]=before.split('-').map(Number),[h,a]=after.split('-').map(Number);if(h>ph||a>pa)notifyGoal(f,h>ph?'home':'away',h,a);LAST_SCORES[id]=after}
+    const sig=JSON.stringify([d.live.score,d.live.liveTime,d.live.finished,(d.incidents||[]).length]);updateLivePill();
+    const name=(location.hash.replace(/^#\/?/,'')||'inicio').split('/')[0];if(sig!==LIVE_SIG&&['inicio','jogos','jogo'].includes(name))softRender();LIVE_SIG=sig}}}catch{}}
+  LIVE_T=setTimeout(livePoll,20000)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&liveMatch())livePoll()});
 function updateLivePill(){const f=liveMatch(),p=$('#livePill');if(!f){p.classList.add('hidden');return}const [h,a]=scoreOf(f),li=liveInfo(f);p.classList.remove('hidden');p.href='#/jogo/'+f.id;$('#livePillTxt').textContent=`${li.min?li.min+' ':''}${clubInitial(f.home?.name)} ${h??0}-${a??0} ${clubInitial(f.away?.name)}`}
 /* inicial do nome principal do clube (Roma → R, Sporting CP → S, FC Porto → P) */
 const clubInitial=n=>{const w=String(n||'').split(/\s+/).filter(x=>x&&!/^(FC|AS|SC|CD|CF|SL|SS|AC|AFC|UD|GD|CS|RC|RCD|SD|US|SSC|OGC|VfB|VfL|1\.|Club|Clube)$/i.test(x));return ((w[0]||n||'?')[0]).toUpperCase()};
@@ -2948,5 +2963,5 @@ function softRender(){if(document.querySelector('.sheet-wrap.open,.palette-wrap.
     if(home)requestAnimationFrame(()=>setTimeout(rest,0));else rest();
   }
   if('serviceWorker' in navigator)setTimeout(()=>navigator.serviceWorker.register('/sw-v7.js',{scope:'/'}).catch(()=>{}),1500);
-  POLL_T=setTimeout(poll,liveMatch()?45000:300000);
+  POLL_T=setTimeout(poll,liveMatch()?45000:300000);setTimeout(livePoll,1500);
 })();
