@@ -8763,6 +8763,7 @@ def fetch_match_extras():
             "shots": shots,
             "homeTeamId": (general.get("homeTeam") or {}).get("id"), "awayTeamId": (general.get("awayTeam") or {}).get("id"),
             "live": {"started": status.get("started"), "finished": status.get("finished"), "liveTime": (status.get("liveTime") or {}).get("short"),
+                     "liveLong": (status.get("liveTime") or {}).get("long"), "halfs": _fotmob_halfs(status, f),
                      "score": status.get("scoreStr"), "teams": [{"id": t.get("id"), "score": t.get("score")} for t in teams]},
             "final": bool(status.get("finished")), "updated": now,
         }
@@ -8773,6 +8774,29 @@ def fetch_match_extras():
     if os.environ.get("LIONS_DEN_MODE") == "live" and live_raw:
         _live_details_from_fotmob(live_raw)
 
+
+
+def _fotmob_halfs(status, f):
+    """Início de cada parte (epoch UTC) para a app calcular o minuto em tempo real."""
+    from datetime import datetime, timezone
+    out = {}
+    try:
+        h = status.get("halfs") or {}
+        ko = int(f.get("date") or 0)
+        for k, n in (("firstHalfStarted", "s1"), ("secondHalfStarted", "s2"), ("firstExtraHalfStarted", "e1"), ("secondExtraHalfStarted", "e2")):
+            v = h.get(k)
+            if not v:
+                continue
+            try:
+                ts = int(datetime.strptime(v, "%d.%m.%Y %H:%M:%S").replace(tzinfo=timezone.utc).timestamp())
+            except Exception:
+                continue
+            if ko and abs(ts - ko) > 5 * 3600:
+                continue
+            out[n] = ts
+    except Exception:
+        pass
+    return out
 
 def _live_details_from_fotmob(live_raw):
     """Durante o jogo (e até 4h depois): resultado, estado, marcadores, cartões,

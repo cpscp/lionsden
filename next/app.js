@@ -85,10 +85,17 @@ function buildIndexes(){
 const isHome=f=>Number(f.home?.id)===SPORTING_ID||/sporting/i.test(f.home?.name||'');
 const opp=f=>isHome(f)?f.away:f.home;
 const finished=f=>f.status?.short==='finished'||(f.goals?.home!=null&&f.date*1000<Date.now()-3*3600e3);
+/* minuto do jogo em tempo real: a partir do início de cada parte (FotMob) ou do último minuto conhecido */
+function liveClock(x){const L=x?.live;if(!L)return '';const t=String(L.liveTime||'').trim(),now=Date.now()/1000,H=L.halfs||{};
+  if(/^(HT|Int|Interv|PEN|Pen|AET|FT)/i.test(t))return /^HT|^Int/i.test(t)?'Intervalo':t;
+  const fmt=(base,cap,start)=>{const m=Math.floor((now-start)/60)+1+base;return m>cap?`${cap}+${m-cap}'`:`${Math.max(base+1,m)}'`};
+  if(H.e2)return fmt(105,120,H.e2);if(H.e1)return fmt(90,105,H.e1);if(H.s2)return fmt(45,90,H.s2);if(H.s1)return fmt(0,45,H.s1);
+  const mm=t.match(/^(\d+)(?:\+(\d+))?/);if(mm&&x.updated){const base=+mm[1]+(+mm[2]||0),add=Math.floor((now-x.updated)/60);const m=base+add,cap=base<=45?45:base<=90?90:120;return m>cap&&+mm[1]>=cap?`${cap}+${m-cap}'`:`${Math.min(m,cap)}'`}
+  return t}
 function liveInfo(f){
   const x=D['match-extra']?.matches?.[String(f.id)];
   const now=Date.now()/1000;
-  if(x?.live?.started&&!x.live.finished)return {live:true,min:x.live.liveTime||'',score:x.live.teams};
+  if(x?.live?.started&&!x.live.finished)return {live:true,min:liveClock(x)||x.live.liveTime||'',score:x.live.teams};
   if(!finished(f)&&f.date<=now&&now-f.date<2.4*3600)return {live:true,min:'',score:null};
   return {live:false};
 }
@@ -236,7 +243,10 @@ async function poll(){
   if(changed&&['inicio','jogos','jogo','noticias'].includes(name))softRender();
   POLL_T=setTimeout(poll,liveMatch()?45000:300000);
 }
-function updateLivePill(){const f=liveMatch(),p=$('#livePill');if(!f){p.classList.add('hidden');return}const [h,a]=scoreOf(f),li=liveInfo(f);p.classList.remove('hidden');p.href='#/jogo/'+f.id;$('#livePillTxt').textContent=`${initials(f.home?.name)} ${h??0}-${a??0} ${initials(f.away?.name)}${li.min?' · '+li.min:''}`}
+function updateLivePill(){const f=liveMatch(),p=$('#livePill');if(!f){p.classList.add('hidden');return}const [h,a]=scoreOf(f),li=liveInfo(f);p.classList.remove('hidden');p.href='#/jogo/'+f.id;$('#livePillTxt').textContent=`${li.min?li.min+' ':''}${clubInitial(f.home?.name)} ${h??0}-${a??0} ${clubInitial(f.away?.name)}`}
+/* inicial do nome principal do clube (Roma → R, Sporting CP → S, FC Porto → P) */
+const clubInitial=n=>{const w=String(n||'').split(/\s+/).filter(x=>x&&!/^(FC|AS|SC|CD|CF|SL|SS|AC|AFC|UD|GD|CS|RC|RCD|SD|US|SSC|OGC|VfB|VfL|1\.|Club|Clube)$/i.test(x));return ((w[0]||n||'?')[0]).toUpperCase()};
+setInterval(()=>{try{if(!document.hidden){updateLivePill();document.querySelectorAll('[data-live-min]').forEach(e=>{const f=IDX.fx.find(z=>String(z.id)===e.dataset.liveMin);if(f){const li=liveInfo(f);if(li.live)e.textContent='● '+(li.min||'AO VIVO')}})}}catch{}},15000);
 
 /* número da camisola só com o contorno exterior (sem as linhas internas dos glifos sobrepostos) */
 function bigNo(n){if(n==null||n==='')return '';const t=esc(String(n)),w=Math.round(String(n).length*118+24),id='bn'+Math.random().toString(36).slice(2,8);
@@ -343,7 +353,7 @@ function heroMatch(f,label){
   if(!f)return '<section class="panel hero"><div class="empty">Sem jogos agendados.</div></section>';
   const li=liveInfo(f),[h,a]=scoreOf(f),done=finished(f)&&!li.live;
   let mid;
-  if(li.live)mid=`<div class="score num">${h??0}<span class="sep">:</span>${a??0}</div><div class="minute">● ${esc(li.min||'AO VIVO')}</div>`;
+  if(li.live)mid=`<div class="score num">${h??0}<span class="sep">:</span>${a??0}</div><div class="minute" data-live-min="${f.id}">● ${esc(li.min||'AO VIVO')}</div>`;
   else if(done)mid=`<div class="score num">${h}<span class="sep">:</span>${a}</div><div class="mut" style="font-size:11px;margin-top:6px">FINAL</div>`;
   else mid=`<div class="mono" style="font-size:26px;font-weight:700">${hhmm(f.date)}</div><div class="mut" style="font-size:11px;margin-top:4px">${dShort(f.date)}</div>`;
   const tv=f.transmission||null;
@@ -577,7 +587,7 @@ route('jogo',id=>{
   return `${backLink('#/jogos')}
   <section class="panel mc-head" style="margin-top:10px">
     <div style="display:flex;justify-content:center;gap:8px;align-items:center">${compBadge(f.competition?.name)}${roundBadge(f)}</div>
-    <div class="vs"><div class="t">${crest(f.home,'xl')}<span>${esc(f.home?.name)}</span></div><div class="mid">${upcoming?`<div class="mono" style="font-size:28px;font-weight:700">${hhmm(f.date)}</div>`:`<div class="score num">${h??0}<span class="sep">:</span>${a??0}</div>`}${li.live?`<div class="minute">● ${esc(li.min||'AO VIVO')}</div>`:done?'<div class="mut" style="font-size:11px;margin-top:6px">FINAL</div>':''}</div><div class="t">${crest(f.away,'xl')}<span>${esc(f.away?.name)}</span></div></div>
+    <div class="vs"><div class="t">${crest(f.home,'xl')}<span>${esc(f.home?.name)}</span></div><div class="mid">${upcoming?`<div class="mono" style="font-size:28px;font-weight:700">${hhmm(f.date)}</div>`:`<div class="score num">${h??0}<span class="sep">:</span>${a??0}</div>`}${li.live?`<div class="minute" data-live-min="${f.id}">● ${esc(li.min||'AO VIVO')}</div>`:done?'<div class="mut" style="font-size:11px;margin-top:6px">FINAL</div>':''}</div><div class="t">${crest(f.away,'xl')}<span>${esc(f.away?.name)}</span></div></div>
     <div class="hero-meta"><span>${IC.cal}${dShort(f.date)} · ${hhmm(f.date)}</span>${f.transmission?`<span>${IC.tv}${esc(f.transmission)}</span>`:upcoming?`<span class="mut">${IC.tv}Canal por confirmar</span>`:''}${venue?`<span>${IC.pin}${esc(venue)}</span>`:''}${ref?`<span>${IC.whistle}${esc(shortName(ref))}</span>`:upcoming?`<span class="mut">${IC.whistle}Árbitro por nomear</span>`:''}</div>
   </section>
   <div class="tabs">${tabs.map(([k,l])=>`<button class="${k===t?'on':''}" onclick="MC_TAB['${id}']='${k}';render()">${l}</button>`).join('')}</div>
