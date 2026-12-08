@@ -2522,7 +2522,7 @@ function consentBar(){if(gaConsent()||$('#consentBar'))return;const d=document.c
    <div class="consent-btns"><button class="btn ghost sm" onclick="consentSet('no')">Recusar</button><button class="btn sm" onclick="consentSet('yes')">Aceitar</button></div>`;
   document.body.appendChild(d)}
 if(gaConsent()==='yes')setTimeout(gaLoad,1200);else if(!gaConsent())setTimeout(consentBar,4000);
-/* ---- O Meu Bilhete: bilhetes (PDF) e cartão Gamebox, só neste dispositivo ---- */
+/* ---- O Meu Bilhete: bilhetes (PDF) e Gamebox, guardados só neste dispositivo ---- */
 const VEND='/next/vendor/';
 const loadScript=src=>new Promise((res,rej)=>{if(document.querySelector(`script[data-v="${src}"]`))return res();const s=document.createElement('script');s.src=VEND+src;s.dataset.v=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
 let PDFJS=null;
@@ -2530,122 +2530,200 @@ async function pdfjs(){if(PDFJS)return PDFJS;PDFJS=await import(VEND+'pdf-4.10.3
 const TK_KEY='bilhetes',GB_KEY='gamebox';
 const tkAll=()=>LS.get(TK_KEY,[])||[];
 const tkSave=l=>LS.set(TK_KEY,l);
-const LEAGUE_ID={liga:61,champions:42,'taca-liga':187,'taca-portugal':186};
-const TK_THEME={champions:['#1b1350','#3a1f8f','UEFA Champions League'],liga:['#0e1f4d','#1a2f6b','Liga Portugal Betclic'],'taca-liga':['#1d2a8a','#3a3fb8','Allianz Cup'],'taca-portugal':['#0f5132','#d4a017','Taça de Portugal'],supertaca:['#0f5132','#d4a017','Supertaça'],europa:['#3a1d00','#f28c00','UEFA Europa League']};
-const MES={jan:0,fev:1,mar:2,abr:3,mai:4,jun:5,jul:6,ago:7,set:8,out:9,nov:10,dez:11};
+const LEAGUE_ID={liga:61,champions:42,'taca-liga':187,'taca-portugal':186,europa:73};
+/* cores inspiradas nos bilhetes oficiais de cada competição */
+const TK_THEME={
+  champions:{a:'#0d0a3a',b:'#3b1d8f',c:'#8a5cff',n:'UEFA Champions League'},
+  liga:{a:'#061335',b:'#0f2a6b',c:'#00b2e3',n:'Liga Portugal Betclic'},
+  'taca-liga':{a:'#06205c',b:'#0a4fb8',c:'#33c3ff',n:'Allianz Cup'},
+  'taca-portugal':{a:'#0b2a1c',b:'#0f5132',c:'#e2b33c',n:'Taça de Portugal'},
+  supertaca:{a:'#0b2a1c',b:'#0f5132',c:'#e2b33c',n:'Supertaça'},
+  europa:{a:'#2a1300',b:'#8a4300',c:'#ff8a00',n:'UEFA Europa League'},
+  '':{a:'#04291a',b:'#0b6b3e',c:'#3ddc84',n:'Sporting CP'}};
+const tkComp=n=>{const k=compKey(n);return k==='primeira-liga'?'liga':(k||'')};
+const GB_TH={a:'#03341f',b:'#0d6b3c',c:'#3ddc84'};
+const MES={jan:0,fev:1,feb:1,mar:2,abr:3,apr:3,mai:4,may:4,jun:5,jul:6,ago:7,aug:7,set:8,sep:8,out:9,oct:9,nov:10,dez:11,dec:11};
 
-/* QR: lê de uma imagem (BarcodeDetector nativo ou jsQR) */
+/* ---------- leitura ---------- */
 async function readQR(canvas){
   try{if('BarcodeDetector' in window){const d=new BarcodeDetector({formats:['qr_code']});const r=await d.detect(canvas);if(r[0]?.rawValue)return r[0].rawValue}}catch{}
   await loadScript('jsqr-1.4.0.min.js');const x=canvas.getContext('2d');const im=x.getImageData(0,0,canvas.width,canvas.height);
   const q=window.jsQR(im.data,im.width,im.height,{inversionAttempts:'attemptBoth'});return q?.data||null;
 }
 function qrSVG(text,size=240){
-  if(!window.qrcode)return '';const q=window.qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount(),c=size/(n+8);let d='';
-  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))d+=`M${(k+4)*c} ${(r+4)*c}h${c}v${c}h-${c}z`;
+  if(!window.qrcode||!text)return '';const q=window.qrcode(0,'M');q.addData(String(text));q.make();const n=q.getModuleCount(),c=size/(n+8);let d='';
+  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))d+=`M${((k+4)*c).toFixed(2)} ${((r+4)*c).toFixed(2)}h${c.toFixed(2)}v${c.toFixed(2)}h-${c.toFixed(2)}z`;
   return `<svg viewBox="0 0 ${size} ${size}" width="100%" height="100%" shape-rendering="crispEdges"><rect width="${size}" height="${size}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
 }
-/* texto do PDF → dados do bilhete */
-function parseTicket(text,lines,bigLines){
-  const T=text.replace(/\s+/g,' ');const g=re=>(T.match(re)||[])[1]||'';
-  const t={porta:g(/PORTA\s+([A-Z0-9]+)/i),piso:g(/PISO\s+([A-Z0-9]+)/i),sector:g(/SECTOR\s+([A-Z]{0,2}\s?\d+[A-Z]?)/i).replace(/\s/g,''),fila:g(/FILA\s+([A-Z0-9]+)/i),lugar:g(/LUGAR\s+([A-Z0-9]+)/i),
-    gates:g(/ABERTURA DE PORTAS\s+([0-9H]+(?:\s?\d+)?)\s+ANTES/i),num:g(/\b(\d{13,20})\b/),season:g(/[ÉE]POCA\s+(\d{4}\/\d{4})/i),venue:g(/(EST[ÁA]DIO [A-ZÁÉÍÓÚÇÃÕ ]+?)(?:\s{2}|SPORTING|$)/i).trim()};
-  const dm=T.match(/(\d{1,2})-([a-zç]{3})-(\d{4})\s*-\s*(\d{1,2}):(\d{2})/i);
-  if(dm){const d=new Date(+dm[3],MES[dm[2].toLowerCase()]??0,+dm[1],+dm[4],+dm[5]);t.ts=Math.round(d.getTime()/1000)}
-  const n=norm(T);t.comp=/uefa|champions|#ucl/.test(n)?'champions':/allianz|campeao de inverno|taca da liga/.test(n)?'taca-liga':/taca de portugal/.test(n)?'taca-portugal':/supertaca/.test(n)?'supertaca':/betclic|liga portugal/.test(n)?'liga':'';
-  const teams=bigLines.filter(l=>/[A-Z]{3}/.test(l)&&!/^(PORTA|PISO|SECTOR|FILA|LUGAR)\b/i.test(l));t.home=teams[0]||'';t.away=teams[1]||'';
+/* OCR (só quando o PDF não tem texto) — Tesseract alojado na própria app */
+let OCRW=null,OCRP=null;
+async function ocrWords(canvas,onp){
+  await loadScript('ocr/tesseract-5.min.js');OCRP=onp;
+  if(!OCRW)OCRW=await window.Tesseract.createWorker('por',1,{workerPath:VEND+'ocr/worker.min.js',corePath:VEND+'ocr/tesseract-core-lstm.wasm.js',langPath:VEND+'ocr',gzip:true,logger:m=>m.status==='recognizing text'&&OCRP?.(m.progress)});
+  const {data}=await OCRW.recognize(canvas);
+  return (data.words||[]).map(w=>({s:w.text,x0:w.bbox.x0,y0:w.bbox.y0,x1:w.bbox.x1,y1:w.bbox.y1}));
+}
+const LBL={porta:/^PORTA$/,piso:/^PISO$/,sector:/^SE[CT]{1,2}OR$/,fila:/^FILA$/,lugar:/^LUGAR$/};
+const isLbl=s=>Object.values(LBL).some(r=>r.test(s.toUpperCase().replace(/[^A-Z]/g,'')));
+/* parser posicional: o valor está à direita do rótulo ou por baixo dele */
+function parseWords(words){
+  const W=words.filter(w=>w.s&&w.s.trim()).map(w=>({...w,s:w.s.trim(),u:w.s.trim().toUpperCase().replace(/[^A-Z0-9]/g,'')}));
+  const t={};
+  for(const [k,re] of Object.entries(LBL)){
+    const L=W.find(w=>re.test(w.u.replace(/[^A-Z]/g,'')));if(!L)continue;
+    const h=Math.max(4,L.y1-L.y0),cx=(L.x0+L.x1)/2,cy=(L.y0+L.y1)/2;
+    const ok=w=>w!==L&&w.u&&!isLbl(w.u)&&/^[A-Z]{0,2}\d{1,4}[A-Z]?$/.test(w.u);
+    const right=W.filter(w=>ok(w)&&w.x0>=L.x1-2&&Math.abs((w.y0+w.y1)/2-cy)<h*.6&&w.x0-L.x1<h*4).sort((a,b)=>a.x0-b.x0)[0];
+    const below=W.filter(w=>ok(w)&&w.y0>L.y0+h*.5&&w.y0<L.y1+h*4&&Math.abs((w.x0+w.x1)/2-cx)<Math.max(L.x1-L.x0,h*2)).sort((a,b)=>a.y0-b.y0)[0];
+    const v=right||below;if(v)t[k]=v.u;
+  }
   return t;
 }
-async function readPDF(file){
+function parseText(T){
+  T=T.replace(/\s+/g,' ');const g=re=>(T.match(re)||[])[1]||'';const t={};
+  t.gates=g(/ABERTURA DE PORTAS\s*:?\s*(\d\s?H\s?\d{0,2})\s*ANTES/i).replace(/\s/g,'').toUpperCase();
+  t.num=g(/\b(\d{13,20})\b/);t.season=g(/[ÉE]POCA\s*(\d{4}\s?\/\s?\d{2,4})/i).replace(/\s/g,'');
+  const dm=T.match(/(\d{1,2})\s?[-\/.]\s?([a-zç]{3})[a-z]*\s?[-\/.]\s?(\d{4})\D{0,6}(\d{1,2})[:hH.](\d{2})/i)||T.match(/(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})\D{0,6}(\d{1,2})[:hH.](\d{2})/);
+  if(dm){const mo=isNaN(+dm[2])?MES[dm[2].toLowerCase()]:(+dm[2]-1);if(mo!=null)t.ts=Math.round(new Date(+dm[3],mo,+dm[1],+dm[4],+dm[5]).getTime()/1000)}
+  const n=norm(T);t.comp=/uefa|champions|#ucl/.test(n)?'champions':/allianz|campeao de inverno|taca da liga/.test(n)?'taca-liga':/taca de portugal/.test(n)?'taca-portugal':/supertaca/.test(n)?'supertaca':/europa league/.test(n)?'europa':/betclic|liga portugal/.test(n)?'liga':'';
+  const seq=T.match(/PORTA\s*(\w+)\s*PISO\s*(\w+)\s*SE[CT]{1,2}OR\s*(\w+)\s*FILA\s*(\w+)\s*LUGAR\s*(\w+)/i);
+  if(seq&&/\d/.test(seq[1]))Object.assign(t,{porta:seq[1],piso:seq[2],sector:seq[3],fila:seq[4],lugar:seq[5]});
+  return t;
+}
+/* encontra o jogo: pela data e/ou pelo nome do adversário no texto */
+function tkMatchFixture(t,T){
+  const n=' '+norm(T||'')+' ';const opp=f=>isHome(f)?f.away:f.home;
+  const sameDay=f=>t.ts&&new Date(f.date*1000).toDateString()===new Date(t.ts*1000).toDateString();
+  const nameHit=f=>{const toks=norm(opp(f)?.name||'').split(/\s+/).filter(w=>w.length>=4&&!/^(club|clube|futebol|sport|sporting|united|city)$/.test(w));return toks.some(w=>n.includes(' '+w))};
+  return IDX.fx.find(f=>sameDay(f))||IDX.fx.filter(nameHit).sort((a,b)=>Math.abs(a.date*1000-Date.now())-Math.abs(b.date*1000-Date.now()))[0]||null;
+}
+async function renderPage(page,scale){const vp=page.getViewport({scale});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await page.render({canvasContext:x,viewport:vp}).promise;return c}
+async function readPDF(file,onp){
   const lib=await pdfjs();const doc=await lib.getDocument({data:await file.arrayBuffer()}).promise;const page=await doc.getPage(1);
-  const tc=await page.getTextContent();const items=tc.items.filter(i=>i.str&&i.str.trim());
-  const text=items.map(i=>i.str).join('  ');
-  const hs=items.map(i=>Math.abs(i.transform[3])||i.height||0);const max=Math.max(...hs);
-  const big=items.filter((i,k)=>hs[k]>=max*.85).sort((a,b)=>b.transform[5]-a.transform[5]).map(i=>i.str.trim());
-  const vp=page.getViewport({scale:3});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
-  await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+  const H=page.getViewport({scale:1}).height;
+  const tc=await page.getTextContent();
+  let words=tc.items.filter(i=>i.str&&i.str.trim()).map(i=>{const h=Math.abs(i.transform[3])||i.height||8;const x=i.transform[4],y=H-i.transform[5];return {s:i.str,x0:x,x1:x+(i.width||h*i.str.length*.55),y0:y-h,y1:y}});
+  const c=await renderPage(page,3);
   let code=await readQR(c);
-  if(!code){// tenta só a metade de cima (onde está o QR do bilhete)
-    const h=document.createElement('canvas');h.width=c.width;h.height=Math.round(c.height*.4);h.getContext('2d').drawImage(c,0,0);code=await readQR(h)}
-  return {...parseTicket(text,null,big),code};
+  if(!code){const h=document.createElement('canvas');h.width=c.width;h.height=Math.round(c.height*.45);h.getContext('2d').drawImage(c,0,0);code=await readQR(h)}
+  const txt=words.map(w=>w.s).join(' ');
+  if(!/(PORTA|FILA|LUGAR)/i.test(txt)){onp?.(0);words=await ocrWords(await renderPage(page,2.4),onp)}
+  const splitW=[];words.forEach(w=>{const parts=w.s.split(/\s+/).filter(Boolean);if(parts.length<2){splitW.push(w);return}const per=(w.x1-w.x0)/w.s.length;let off=0;parts.forEach(p=>{const i=w.s.indexOf(p,off);splitW.push({s:p,x0:w.x0+i*per,x1:w.x0+(i+p.length)*per,y0:w.y0,y1:w.y1});off=i+p.length})});
+  const T=words.map(w=>w.s).join(' ');
+  const t={...parseText(T)};const pos=parseWords(splitW);for(const k in pos)if(!t[k]||!/\d/.test(t[k]))t[k]=pos[k];
+  t.code=code;if(!t.num&&code&&/^\d{10,20}$/.test(code))t.num=code;
+  t._T=T;return t;
 }
 async function readImageQR(file){const bmp=await createImageBitmap(file);const c=document.createElement('canvas');const k=Math.min(1,1600/Math.max(bmp.width,bmp.height));c.width=bmp.width*k;c.height=bmp.height*k;c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return readQR(c)}
-/* liga o bilhete ao jogo do calendário (mesmo dia) */
-function tkFixture(t){if(!t.ts)return null;const day=new Date(t.ts*1000).toDateString();return IDX.fx.find(f=>new Date(f.date*1000).toDateString()===day)||null}
+
+/* ---------- adicionar / editar ---------- */
+let TK_DRAFT=null;
+const tkMsg=(h,p)=>openSheet(`<div class="h2" style="margin-bottom:8px">${h}</div><p class="mut" style="margin:0 0 14px">${p}</p><button class="btn" style="width:100%" onclick="closeSheet()">OK</button>`);
 async function tkAdd(input){
-  const f=input.files?.[0];input.value='';if(!f)return;toast('<b>A ler o bilhete…</b>','',2500);
+  const f=input.files?.[0];input.value='';if(!f)return;
+  openSheet(`<div class="tk-load"><div class="tk-spin"></div><b>A ler o bilhete…</b><small id="tkProg">A procurar o QR Code e os dados do lugar</small></div>`);
   try{
-    let t;if(/pdf/i.test(f.type)||/\.pdf$/i.test(f.name))t=await readPDF(f);else t={code:await readImageQR(f)};
-    if(!t.code){toast('<b>Não encontrei o QR Code</b><div class="sub">Experimenta o PDF original do bilhete.</div>','',6000);return}
-    const fx=tkFixture(t);if(fx){t.fid=String(fx.id);if(!t.comp)t.comp=compKey(fx.competition?.name)||''}
-    t.id='t'+Date.now();t.added=Date.now();
-    const l=tkAll().filter(x=>x.code!==t.code);l.push(t);tkSave(l);vibrate(25);
-    toast(`<b>Bilhete adicionado</b><div class="sub">${esc(t.home||fx?.home?.name||'')} x ${esc(t.away||fx?.away?.name||'')}</div>`);location.hash='#/bilhete/'+t.id;render();
-  }catch(e){console.error(e);toast('<b>Não foi possível ler este ficheiro</b><div class="sub">Usa o PDF do bilhete enviado pelo Sporting.</div>','',6000)}
+    let t;if(/pdf/i.test(f.type)||/\.pdf$/i.test(f.name))t=await readPDF(f,p=>{const e=$('#tkProg');if(e)e.textContent='A ler o texto do bilhete… '+Math.round(p*100)+'%'});else t={code:await readImageQR(f)};
+    if(!t.code){tkMsg('Não encontrei o QR Code','Experimenta o PDF original do bilhete enviado pelo Sporting.');return}
+    const fx=tkMatchFixture(t,t._T);delete t._T;
+    if(fx){t.fid=String(fx.id);t.ts=t.ts||fx.date;if(!t.comp)t.comp=tkComp(fx.competition?.name)}
+    t.id='t'+Date.now();t.added=Date.now();tkForm(t,true);
+  }catch(e){console.error(e);tkMsg('Não foi possível ler este ficheiro','Usa o PDF do bilhete enviado pelo Sporting.')}
 }
+function tkFixtureOpts(sel){const now=Date.now()/1000;
+  return IDX.fx.filter(f=>Math.abs(f.date-now)<240*86400).map(f=>`<option value="${f.id}" ${String(f.id)===String(sel)?'selected':''}>${new Date(f.date*1000).toLocaleDateString('pt-PT',{day:'2-digit',month:'2-digit'})} · ${esc(f.home.name)} x ${esc(f.away.name)}</option>`).join('')}
+function tkForm(t,isNew){TK_DRAFT=t;const v=(k,l,ph='')=>`<label class="gb-f"><span>${l}</span><input class="inp" id="tf_${k}" value="${esc(t[k]||'')}" placeholder="${ph}" autocapitalize="characters"></label>`;
+  openSheet(`<div class="kick">${isNew?'Bilhete lido':'Editar bilhete'}</div><div class="h2" style="margin:6px 0 4px">Confirma os dados</div><p class="mut" style="margin:0 0 12px;font-size:13px">Corrige o que for preciso. QR Code ${t.code?'lido ✔':'não lido'}.</p>
+   <label class="gb-f"><span>Jogo</span><select class="inp" id="tf_fid"><option value="">— escolhe o jogo —</option>${tkFixtureOpts(t.fid)}</select></label>
+   <div class="grid3">${v('porta','Porta','11')}${v('piso','Piso','4')}${v('sector','Setor','B4')}</div><div class="grid3">${v('fila','Fila','18')}${v('lugar','Lugar','31')}${v('gates','Portas abrem','2H')}</div>
+   <button class="btn" style="width:100%;margin-top:8px" onclick="tkCommit(${isNew?1:0})">${isNew?'Guardar na carteira':'Guardar alterações'}</button>`)}
+function tkCommit(isNew){const t={...TK_DRAFT};['porta','piso','sector','fila','lugar','gates'].forEach(k=>t[k]=($('#tf_'+k)?.value||'').trim().toUpperCase());
+  const fid=$('#tf_fid')?.value||'';if(fid){const fx=IDX.fx.find(f=>String(f.id)===fid);t.fid=fid;if(fx){t.ts=fx.date;t.comp=tkComp(fx.competition?.name)||t.comp||''}}
+  const l=tkAll().filter(x=>x.id!==t.id&&x.code!==t.code);l.push(t);tkSave(l);TK_DRAFT=null;closeSheet();vibrate(25);
+  if(isNew){toast('<b>Bilhete adicionado à carteira</b>');location.hash='#/bilhete/'+t.id}else render(true)}
+function tkEdit(id){const t=tkAll().find(x=>x.id===id);if(t)tkForm(t,false)}
 function tkRemove(id){tkSave(tkAll().filter(t=>t.id!==id));closeSheet();location.hash='#/bilhete';toast('<b>Bilhete apagado</b>')}
 function tkAskDel(id){openSheet(`<div class="h2" style="margin-bottom:8px">Apagar este bilhete?</div><p class="mut" style="margin:0 0 14px">Sai deste telemóvel. O bilhete original continua no teu email.</p><div class="grid2"><button class="btn ghost" onclick="closeSheet()">Cancelar</button><button class="btn" style="background:#ff5d6c;color:#fff" onclick="tkRemove('${id}')">Apagar</button></div>`)}
-/* dados de apresentação */
-function tkView(t){const fx=t.fid?IDX.fx.find(f=>String(f.id)===t.fid):tkFixture(t);
-  const comp=t.comp||compKey(fx?.competition?.name)||'';const th=TK_THEME[comp]||['#0b3d27','#16794e','Sporting CP'];
-  const home=fx?.home||{name:t.home},away=fx?.away||{name:t.away};const ts=t.ts||fx?.date;
-  return {t,fx,comp,th,home,away,ts,past:ts?ts*1000<Date.now()-4*3600e3:false}}
-const leagueLogo=(comp,dark)=>LEAGUE_ID[comp]?`<img class="tk-lg" src="https://images.fotmob.com/image_resources/logo/leaguelogo/${dark?'dark/':''}${LEAGUE_ID[comp]}.png" alt="" onerror="this.remove()">`:'';
-function tkCard(v,full){const {t,th,home,away,ts,comp}=v;const dd=ts?new Date(ts*1000):null;
-  const when=dd?dd.toLocaleDateString('pt-PT',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+' · '+dd.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'}):'';
-  const cell=(k,v2)=>v2?`<div class="tk-c"><small>${k}</small><b>${esc(v2)}</b></div>`:'';
-  return `<div class="tk ${full?'full':''}" style="--a:${th[0]};--b:${th[1]}">
-   <div class="tk-band">${leagueLogo(comp,true)}<span>${esc(th[2])}</span><em>${esc(t.season?'Época '+t.season:'')}</em></div>
-   <div class="tk-body">
-    <div class="tk-vs"><div class="tk-tm">${crest(home,'xl')}<b>${esc(home.name||'')}</b></div><div class="tk-x"><span>${dd?dd.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'}):'VS'}</span><small>${dd?dd.toLocaleDateString('pt-PT',{day:'numeric',month:'short'}):''}</small></div><div class="tk-tm">${crest(away,'xl')}<b>${esc(away.name||'')}</b></div></div>
-    <div class="tk-meta">${esc(t.venue||'Estádio José Alvalade')}${when?' · '+esc(when):''}${t.gates?`<br>Abertura de portas ${esc(t.gates.toLowerCase().replace('h',' h '))} antes`:''}</div>
-    <div class="tk-perf"></div>
-    <div class="tk-seat">${cell('Porta',t.porta)}${cell('Piso',t.piso)}${cell('Setor',t.sector)}${cell('Fila',t.fila)}${cell('Lugar',t.lugar)}</div>
-    ${full?`<div class="tk-qr" onclick="tkGate('${t.id}')">${qrSVG(t.code)}</div><div class="tk-num">${esc(t.num||'')}</div>`:''}
-   </div></div>`}
-/* ecrã de entrada: QR grande, fundo branco, ecrã sempre ligado */
+
+/* ---------- apresentação ---------- */
+const dayStart=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+function tkView(t){const fx=t.fid?IDX.fx.find(f=>String(f.id)===t.fid):null;
+  const comp=(fx?tkComp(fx.competition?.name):'')||t.comp||'';const th=TK_THEME[comp]||TK_THEME[''];
+  const home=fx?.home||{name:t.home||'Sporting CP'},away=fx?.away||{name:t.away||'Adversário'};const ts=fx?.date||t.ts;
+  return {t,fx,comp,th,home,away,ts,past:ts?ts*1000<dayStart():false}}
+const tkStyle=th=>`--a:${th.a};--b:${th.b};--c:${th.c}`;
+function leagueLogo(comp){const id=LEAGUE_ID[comp];if(!id)return `<img class="tk-lg" src="${NB}logo.svg" alt="">`;
+  return `<img class="tk-lg" src="https://images.fotmob.com/image_resources/logo/leaguelogo/dark/${id}.png" alt="" onerror="this.onerror=null;this.src='https://images.fotmob.com/image_resources/logo/leaguelogo/${id}.png'">`}
+const tkWhen=ts=>{if(!ts)return['',''];const d=new Date(ts*1000);return[d.toLocaleDateString('pt-PT',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,''),d.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})]};
+/* passe ao estilo Apple Wallet */
+function tkPass(v,{full=false,i=0}={}){const {t,th,home,away,ts,comp}=v;const [d,h]=tkWhen(ts);
+  const f=(k,val)=>`<div class="wp-f"><small>${k}</small><b>${esc(val||'—')}</b></div>`;
+  return `<div class="wp ${full?'full':''} ${v.past?'past':''}" style="${tkStyle(th)};--i:${i}">
+   <div class="wp-sheen"></div>
+   <div class="wp-hd">${leagueLogo(comp)}<div class="wp-cn"><small>${esc(th.n)}</small><b>${esc(t.season?'Época '+t.season:'Estádio José Alvalade')}</b></div><div class="wp-dt"><small>${esc(d)}</small><b>${esc(h)}</b></div></div>
+   <div class="wp-vs"><div class="wp-tm">${crest(home,'xl')}<b>${esc(home.name||'')}</b></div><span class="wp-x">×</span><div class="wp-tm">${crest(away,'xl')}<b>${esc(away.name||'')}</b></div></div>
+   <div class="wp-row">${f('Porta',t.porta)}${f('Setor',t.sector)}${f('Fila',t.fila)}${f('Lugar',t.lugar)}</div>
+   ${full?`<div class="wp-row sm">${f('Piso',t.piso)}${f('Portas abrem',t.gates?t.gates.replace('H',' h ').trim()+' antes':'')}${f('Estádio','José Alvalade')}</div>
+   <div class="wp-cut"></div>
+   <div class="wp-qr" onclick="tkGate('${t.id}')"><div class="wp-qri">${qrSVG(t.code,260)}</div><div class="wp-num">${esc(t.num||'')}</div></div>`:''}
+  </div>`}
+/* ecrã de entrada */
 let WAKE=null;
-async function tkGate(id){await loadScript('qrcode-gen-2.0.4.min.js');const t=id==='gb'?gbGet():tkAll().find(x=>x.id===id);if(!t?.code)return;
-  const v=id==='gb'?null:tkView(t);const w=document.createElement('div');w.className='tk-gate';
-  w.innerHTML=`<button class="tk-gx" aria-label="Fechar" onclick="tkGateClose()">${fi('cross-small')}</button><div class="tk-gh">${id==='gb'?'Gamebox · Cartão Digital':esc((v.home.name||'')+' x '+(v.away.name||''))}</div><div class="tk-gq">${qrSVG(t.code,400)}</div><div class="tk-gn">${esc(t.num||t.socio||'')}</div><div class="tk-gs">${id==='gb'?`Setor ${esc(t.sector||'—')} · Fila ${esc(t.fila||'—')} · Lugar ${esc(t.lugar||'—')}${t.porta?' · Porta '+esc(t.porta):''}`:`Porta ${esc(t.porta||'—')} · Setor ${esc(t.sector||'—')} · Fila ${esc(t.fila||'—')} · Lugar ${esc(t.lugar||'—')}`}</div><div class="tk-gt">Aumenta o brilho do ecrã e aproxima o QR do leitor</div>`;
+async function tkGate(id){await loadScript('qrcode-gen-2.0.4.min.js');const gb=id==='gb';const t=gb?gbGet():tkAll().find(x=>x.id===id);if(!t?.code)return;
+  const v=gb?null:tkView(t);const th=gb?GB_TH:v.th;const w=document.createElement('div');w.className='tk-gate';w.setAttribute('style',tkStyle(th));
+  const seat=gb?[['Sec.',t.sector],['Fila',t.fila],['Lug.',t.lugar],['Porta',t.porta]]:[['Porta',t.porta],['Setor',t.sector],['Fila',t.fila],['Lugar',t.lugar]];
+  w.innerHTML=`<button class="tk-gx" aria-label="Fechar" onclick="tkGateClose()">${fi('cross-small')}</button>
+   <div class="tk-gh">${gb?`<img class="tk-lg" src="${NB}logo.svg" alt=""><div><small>Sporting Clube de Portugal</small><b>Cartão Digital · Gamebox</b></div>`:`${leagueLogo(v.comp)}<div><small>${esc(v.th.n)}</small><b>${esc(v.home.name)} × ${esc(v.away.name)}</b></div>`}</div>
+   <div class="tk-gq"><div>${qrSVG(t.code,400)}</div><span>${esc(t.num||'')}</span></div>
+   <div class="tk-gs">${seat.map(([k,x])=>`<div><small>${k}</small><b>${esc(x||'—')}</b></div>`).join('')}</div>
+   ${gb&&t.nome?`<div class="tk-gn">${esc(t.nome)}${t.socio?' · Sócio n.º '+esc(t.socio):''}</div>`:''}<div class="tk-gt">Aumenta o brilho e aproxima o QR Code do leitor</div>`;
   document.body.appendChild(w);try{WAKE=await navigator.wakeLock?.request('screen')}catch{}vibrate(15)}
-function tkGateClose(){document.querySelector('.tk-gate')?.remove();try{WAKE?.release()}catch{}WAKE=null}
+function tkGateClose(){const g=document.querySelector('.tk-gate');if(g){g.classList.add('out');setTimeout(()=>g.remove(),220)}try{WAKE?.release()}catch{}WAKE=null}
 /* Gamebox */
 const gbGet=()=>LS.get(GB_KEY,null);
 function gbForm(){const g=gbGet()||{};const f=(k,l,ph='')=>`<label class="gb-f"><span>${l}</span><input class="inp" id="gb_${k}" value="${esc(g[k]||'')}" placeholder="${ph}"></label>`;
   openSheet(`<div class="kick">Gamebox</div><div class="h2" style="margin:6px 0 10px">Cartão Digital</div>
    <label class="btn ghost" style="width:100%;margin-bottom:12px">${fi('qrcode')} ${g.code?'Trocar QR Code':'Ler QR Code de uma imagem'}<input type="file" accept="image/*,application/pdf" hidden onchange="gbQR(this)"></label>
    <div class="mut" id="gbQ" style="font-size:12px;margin:-4px 0 12px">${g.code?'QR Code guardado ✔':'Usa uma captura de ecrã do Cartão Digital da app do Sporting.'}</div>
-   ${f('num','Número do cartão (por baixo do QR)')}${f('nome','Nome')}${f('socio','Sócio número','98.799-7')}${f('desde','Sócio desde','11-07-2022')}<div class="grid3">${f('sector','Setor','A17')}${f('fila','Fila','35')}${f('lugar','Lugar','30')}</div>${f('porta','Porta','4')}
-   <button class="btn" style="width:100%;margin-top:12px" onclick="gbSave()">Guardar</button>${g.code?`<button class="link" style="margin-top:12px;color:#ff6b7a" onclick="LS.set('${GB_KEY}',null);closeSheet();render()">Apagar Gamebox</button>`:''}`)}
+   ${f('nome','Nome')}<div class="grid2">${f('socio','Sócio número','98.799-7')}${f('desde','Sócio desde','11-07-2022')}</div>${f('num','Número por baixo do QR Code')}<div class="grid2">${f('sector','Setor','A17')}${f('fila','Fila','35')}</div><div class="grid2">${f('lugar','Lugar','30')}${f('porta','Porta','4')}</div>
+   <button class="btn" style="width:100%;margin-top:12px" onclick="gbSave()">Guardar</button>${g.code?`<button class="link" style="margin-top:12px;color:#ff6b7a" onclick="LS.set('${GB_KEY}',null);closeSheet();render(true)">Apagar Gamebox</button>`:''}`)}
 let GB_CODE=null;
 async function gbQR(input){const f=input.files?.[0];input.value='';if(!f)return;$('#gbQ').textContent='A ler…';
   try{let code;if(/pdf/i.test(f.type)){code=(await readPDF(f)).code}else code=await readImageQR(f);GB_CODE=code;$('#gbQ').textContent=code?'QR Code lido ✔':'Não encontrei QR Code nesta imagem.'}catch{$('#gbQ').textContent='Não foi possível ler esta imagem.'}}
 function gbSave(){const g=gbGet()||{};const o={...g};['num','nome','socio','desde','sector','fila','lugar','porta'].forEach(k=>o[k]=($('#gb_'+k)?.value||'').trim());if(GB_CODE)o.code=GB_CODE;
-  if(!o.code){$('#gbQ').textContent='Falta o QR Code do cartão.';return}LS.set(GB_KEY,o);GB_CODE=null;closeSheet();vibrate(20);toast('<b>Gamebox guardado</b>');render()}
-function gbCard(g){return `<div class="gb"><div class="gb-top"><img src="${NB}logo.svg" alt=""><div><small>Sporting Clube de Portugal</small><b>Cartão Digital</b></div><span class="gb-tag">GAMEBOX</span></div>
-  <div class="gb-qr" onclick="tkGate('gb')">${qrSVG(g.code,220)}</div>${g.num?`<div class="gb-n">${esc(g.num)}</div>`:''}
+  if(!o.code){$('#gbQ').textContent='Falta o QR Code do cartão.';return}LS.set(GB_KEY,o);GB_CODE=null;closeSheet();vibrate(20);toast('<b>Gamebox guardado</b>');render(true)}
+function gbCard(g){return `<div class="gb"><div class="wp-sheen"></div><div class="gb-top"><img src="${NB}logo.svg" alt=""><div><small>Sporting Clube de Portugal</small><b>Cartão Digital</b></div><span class="gb-tag">GAMEBOX</span></div>
+  <div class="gb-qr" onclick="tkGate('gb')">${qrSVG(g.code,220)}${g.num?`<span>${esc(g.num)}</span>`:''}</div>
   <div class="gb-d"><div><small>Nome</small><b>${esc(g.nome||'—')}</b></div><div><small>Sócio n.º</small><b>${esc(g.socio||'—')}</b></div><div><small>Desde</small><b>${esc(g.desde||'—')}</b></div></div>
-  <div class="gb-s"><div><small>Setor</small><b>${esc(g.sector||'—')}</b></div><div><small>Fila</small><b>${esc(g.fila||'—')}</b></div><div><small>Lugar</small><b>${esc(g.lugar||'—')}</b></div><div><small>Porta</small><b>${esc(g.porta||'—')}</b></div></div></div>`}
+  <div class="gb-s"><div><small>Sec.</small><b>${esc(g.sector||'—')}</b></div><div><small>Fila</small><b>${esc(g.fila||'—')}</b></div><div><small>Lug.</small><b>${esc(g.lugar||'—')}</b></div><div><small>Porta</small><b>${esc(g.porta||'—')}</b></div></div></div>`}
+let TK_TAB=LS.get('tk.tab','bilhetes'),TK_SUB='ativos';
+function tkTab(x){TK_TAB=x;LS.set('tk.tab',x);render(true)}
+function tkSub(x){TK_SUB=x;render(true)}
+function tkOpen(el,id){el.classList.add('lift');vibrate(8);setTimeout(()=>{location.hash='#/bilhete/'+id},170)}
 route('bilhete',id=>{
   if(!window.qrcode){loadScript('qrcode-gen-2.0.4.min.js').then(()=>render(true))}
-  const all=tkAll().map(tkView).sort((a,b)=>(a.ts||0)-(b.ts||0));
+  const all=tkAll().map(tkView).sort((a,b)=>(a.ts||9e9)-(b.ts||9e9));
   if(id&&id!=='gb'){const v=all.find(x=>x.t.id===id);if(!v)return '<div class="panel empty">Bilhete não encontrado.</div>';
-    return `<a class="link" href="#/bilhete">‹ Os meus bilhetes</a><div style="margin-top:12px">${tkCard(v,true)}</div>
-     <button class="pg-go" style="margin-top:14px" onclick="tkGate('${v.t.id}')">${fi('qrcode')} Mostrar à entrada</button>
-     <div class="grid2" style="margin-top:10px">${v.fx?`<a class="btn ghost" href="#/jogo/${v.fx.id}">Match Center</a>`:'<span></span>'}<button class="btn ghost" onclick="tkAskDel('${v.t.id}')">Apagar</button></div>
-     <div class="mut" style="font-size:11px;margin-top:12px;text-align:center">O bilhete fica guardado só neste telemóvel. Toca no QR Code para o mostrar em ecrã inteiro.</div>`}
-  const up=all.filter(v=>!v.past),past=all.filter(v=>v.past).reverse(),gb=gbGet();
-  const nxt=nextMatch(),homeGame=nxt&&isHome(nxt),hasTk=nxt&&up.some(v=>v.fx&&String(v.fx.id)===String(nxt.id));
-  const mini=v=>`<a class="tk-mini" href="#/bilhete/${v.t.id}" style="--a:${v.th[0]};--b:${v.th[1]}">${leagueLogo(v.comp,true)}<div style="flex:1;min-width:0"><b>${esc(v.home.name||'')} x ${esc(v.away.name||'')}</b><small>${v.ts?dShort(v.ts)+' · '+hhmm(v.ts):''} · Setor ${esc(v.t.sector||'—')} · Fila ${esc(v.t.fila||'—')} · Lugar ${esc(v.t.lugar||'—')}</small></div>${fi('angle-small-right')}</a>`;
-  return `<div><div class="kick">Dia de jogo</div><div class="h1">O Meu Bilhete</div><div class="sub">Os teus bilhetes e o Gamebox, prontos para a porta do estádio.</div></div>
-   ${up[0]?`<div class="sec"><div class="kick" style="margin-bottom:10px">Próximo jogo</div><a href="#/bilhete/${up[0].t.id}">${tkCard(up[0],false)}</a><button class="pg-go" style="margin-top:12px" onclick="tkGate('${up[0].t.id}')">${fi('qrcode')} Mostrar à entrada</button></div>`:''}
-   <label class="tk-add">${fi('square-plus')}<div><b>Adicionar bilhete</b><small>Escolhe o PDF do bilhete. A app lê o jogo, o lugar e o QR Code.</small></div><input type="file" accept="application/pdf,image/*" hidden onchange="tkAdd(this)"></label>
-   <div class="sec"><div class="sec-h"><span class="kick">Gamebox</span>${gb?`<button class="link" onclick="gbForm()">Editar</button>`:''}</div>
-    ${gb?`${gbCard(gb)}${homeGame&&!hasTk?`<button class="pg-go" style="margin-top:12px" onclick="tkGate('gb')">${fi('qrcode')} Mostrar Gamebox à entrada</button>`:''}`:`<button class="tk-add" onclick="gbForm()">${fi('id-badge')}<div><b>Adicionar Gamebox</b><small>Cartão Digital de sócio com lugar anual: QR Code, setor, fila e lugar.</small></div></button>`}</div>
-   ${up.length>1?`<div class="month">Próximos</div><div style="display:grid;gap:8px">${up.slice(1).map(mini).join('')}</div>`:''}
-   ${past.length?`<div class="month">Os meus bilhetes passados</div><div style="display:grid;gap:8px">${past.map(mini).join('')}</div>`:''}
-   <div class="mut" style="font-size:11px;margin-top:16px;line-height:1.5">Os bilhetes e o Gamebox ficam guardados só neste telemóvel, não vão para a internet. Leva sempre o original: a app é uma ajuda, a entrada é validada pelo QR Code do bilhete.</div>`;
+    return `<a class="link" href="#/bilhete">‹ Carteira</a><div class="wp-detail">${tkPass(v,{full:true})}</div>
+     ${v.past?'<div class="tk-off">Bilhete inativo · o dia do jogo já passou</div>':`<button class="pg-go tk-go" style="${tkStyle(v.th)}" onclick="tkGate('${v.t.id}')">${fi('qrcode')} Mostrar à entrada</button>`}
+     <div class="grid3" style="margin-top:10px">${v.fx?`<a class="btn ghost" href="#/jogo/${v.fx.id}">Jogo</a>`:'<span></span>'}<button class="btn ghost" onclick="tkEdit('${v.t.id}')">Editar</button><button class="btn ghost" onclick="tkAskDel('${v.t.id}')">Apagar</button></div>
+     <div class="mut" style="font-size:11px;margin-top:12px;text-align:center">Toca no QR Code para o mostrar em ecrã inteiro.</div>`}
+  const act=all.filter(v=>!v.past),old=all.filter(v=>v.past).reverse(),gb=gbGet();
+  const seg=(k,l)=>`<button class="${TK_TAB===k?'on':''}" onclick="tkTab('${k}')">${l}</button>`;
+  const stack=list=>list.length?`<div class="wp-stack">${list.map((v,i)=>`<div class="wp-slot" style="--i:${i}" onclick="tkOpen(this,'${v.t.id}')">${tkPass(v,{i})}</div>`).join('')}</div>`:'';
+  let body;
+  if(TK_TAB==='gamebox'){
+    body=gb?`${gbCard(gb)}<button class="pg-go tk-go" style="${tkStyle(GB_TH)}" onclick="tkGate('gb')">${fi('qrcode')} Mostrar à entrada</button><button class="btn ghost" style="width:100%;margin-top:10px" onclick="gbForm()">Editar Gamebox</button>`
+      :`<button class="tk-add" onclick="gbForm()">${fi('id-badge')}<div><b>Adicionar Gamebox</b><small>Cartão Digital de sócio com lugar anual: QR Code, setor, fila e lugar.</small></div></button>`;
+  }else{
+    const list=TK_SUB==='ativos'?act:old;
+    body=`<div class="tk-chips"><button class="${TK_SUB==='ativos'?'on':''}" onclick="tkSub('ativos')">Ativos · ${act.length}</button><button class="${TK_SUB==='inativos'?'on':''}" onclick="tkSub('inativos')">Inativos · ${old.length}</button></div>
+     ${stack(list)||`<div class="tk-empty">${fi('ticket')}<b>${TK_SUB==='ativos'?'Sem bilhetes ativos':'Sem bilhetes inativos'}</b><small>${TK_SUB==='ativos'?'Adiciona o PDF do teu próximo jogo.':'Os bilhetes passam para aqui depois do dia do jogo.'}</small></div>`}
+     <label class="tk-add">${fi('square-plus')}<div><b>Adicionar bilhete</b><small>Escolhe o PDF do bilhete. A app lê o jogo, o lugar e o QR Code.</small></div><input type="file" accept="application/pdf,image/*" hidden onchange="tkAdd(this)"></label>`;
+  }
+  return `<div><div class="kick">Dia de jogo</div><div class="h1">O Meu Bilhete</div></div>
+   <div class="tk-seg">${seg('bilhetes','Bilhetes')}${seg('gamebox','Gamebox')}</div>${body}
+   <div class="mut" style="font-size:11px;margin-top:18px;line-height:1.5">Fica tudo guardado só neste telemóvel. Leva sempre o original: a entrada é validada pelo QR Code.</div>`;
 });
 /* ---- arranque ---- */
 function softRender(){if(document.querySelector('.sheet-wrap.open,.palette-wrap.open')||document.activeElement?.matches('input,select,textarea'))return;document.body.classList.add('no-anim');render(true);requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove('no-anim')))}
