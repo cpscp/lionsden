@@ -1310,3 +1310,8 @@ html.tk-vt::view-transition-old(page){animation:vtOut .07s linear both}
 /* estatísticas no cartão do jogo em direto */
 .hero-stats{margin-top:14px;padding-top:6px;border-top:1px solid var(--line)}
 .sbar.hs{padding:6px 0}.sbar.hs .top b{font-size:14px}.sbar.hs .top span{font-size:11px;letter-spacing:.06em;text-transform:uppercase}.sbar.hs .bars i{height:5px}
+.hero-ev{display:grid;gap:3px;margin-top:6px;justify-items:center}
+.hero-ev .he{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--txt);line-height:1.2;max-width:100%}
+.hero-ev .he span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}.hero-ev .he em{font-style:normal;color:var(--sub)}
+.hero-ev .he .fi{font-size:11px;color:var(--sub)}
+.hero-ev .rc{width:8px;height:11px;border-radius:2px;background:#e5484d;display:inline-block;flex:none}

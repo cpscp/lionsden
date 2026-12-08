@@ -377,12 +377,18 @@ function heroMatch(f,label){
   const tv=f.transmission||null;
   return `<a href="#/jogo/${f.id}" class="panel hero hover nm-hero" style="display:block">
    <div class="hero-top"><span class="kick neon">${esc(label)}</span><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${compBadge(f.competition?.name)}${roundBadge(f)}</span></div>
-   <div class="vs"><div class="t">${crest(f.home,'xl')}<span>${esc(f.home?.name)}</span></div><div class="mid">${mid}</div><div class="t">${crest(f.away,'xl')}<span>${esc(f.away?.name)}</span></div></div>
+   <div class="vs"><div class="t">${crest(f.home,'xl')}<span>${esc(f.home?.name)}</span>${li.live||done?heroEvents(f,true):''}</div><div class="mid">${mid}</div><div class="t">${crest(f.away,'xl')}<span>${esc(f.away?.name)}</span>${li.live||done?heroEvents(f,false):''}</div></div>
    ${!done&&!li.live?`<div class="count" data-count="${f.date}"></div>`:''}
    ${li.live?heroStats(f):''}
    <div class="hero-meta" style="margin-top:14px">${f.venue?.name?`<span>${IC.pin}${esc(f.venue.name)}</span>`:''}${tv?`<span>${IC.tv}${esc(tv)}</span>`:''}</div>
   </a>`;
 }
+/* marcadores e expulsões por baixo de cada emblema (cartão da Início) */
+function heroEvents(f,home){const inc=(IDX.det[String(f.id)]?.incidents?.incidents||[]).filter(i=>!!i.isHome===home).sort((a,b)=>(+a.time||0)-(+b.time||0));
+  const og=g=>!!(g.ownGoal||g.isOwnGoal||/own|autogolo/i.test(g.description||''));
+  const rows=inc.filter(i=>i.incidentType==='goal'||(i.incidentType==='card'&&/red|second/.test(i.cardType||''))).map(i=>{const n=esc(shortName(i.player?.name||i.description||''));
+    return i.incidentType==='goal'?`<div class="he">${fi('football')}<span>${n}</span><em>${esc(i.time)}'${og(i)?' <b class="sc-ag">AG</b>':''}${i.penalty?' (g.p.)':''}</em></div>`:`<div class="he red"><i class="rc"></i><span>${n}</span><em>${esc(i.time)}'</em></div>`});
+  return rows.length?`<div class="hero-ev">${rows.join('')}</div>`:''}
 /* estatísticas principais no cartão do jogo em direto (início) */
 function heroStats(f){const det=IDX.det[String(f.id)];if(!det)return '';const hs=isHome(f);let out='';
   for(const [name,pt] of [['Ball possession','Posse de bola'],['Expected goals (xG)','xG'],['Total shots','Remates'],['Shots on target','À baliza'],['Corners','Cantos']]){
