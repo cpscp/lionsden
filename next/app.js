@@ -1171,84 +1171,111 @@ const FORMS={'4-3-3':[[50,92],[15,72],[38,75],[62,75],[85,72],[30,50],[50,55],[7
  '3-5-2':[[50,92],[27,75],[50,77],[73,75],[10,50],[32,55],[50,46],[68,55],[90,50],[38,20],[62,20]]};
 const SLOT_G=f=>{const d=f.split('-').map(Number);const out=['GR'];d.forEach((n,k)=>{for(let q=0;q<n;q++)out.push(k===0?'DEF':k===d.length-1?'AV':'MED')});return out};
 /* ---- Palpites: o jogo ----
-   Mercados e pontos (iguais aos do servidor em scripts/fetch_data.py → compute_fan_leaderboard):
-   resultado exato 3 · vencedor/empate 1 · 1.º marcador do Sporting +1 · marca a qualquer momento +1
-   intervalo +1 · minuto do 1.º golo +2 · cartão vermelho +1 · posse de bola +1 · ⚡ Duplo ×2 (1 por mês) */
+   Mercados e pontos — iguais aos do servidor (scripts/fetch_data.py → compute_fan_leaderboard).
+   ⚡ Duplo ×2 uma vez por mês. Medalhas por jogo: ouro ≥8 pts, prata ≥5, bronze ≥3 (antes do Duplo). */
 const PM={
-  ht:{t:'Ao intervalo',pts:1,o:[['W','Sporting a ganhar'],['D','Empate'],['L','Sporting a perder']]},
-  fg:{t:'Minuto do 1.º golo do jogo',pts:2,o:[['1',"1'–15'"],['2',"16'–30'"],['3',"31'–45'+"],['4',"46'–60'"],['5',"61'–75'"],['6',"76'–90'+"],['0','Sem golos']]},
-  rc:{t:'Vai haver cartão vermelho?',pts:1,o:[['S','Sim'],['N','Não']]},
-  pos:{t:'Posse de bola do Sporting',pts:1,o:[['L','Menos de 45%'],['M','45% a 55%'],['H','Mais de 55%']]}
+  ht:{t:'Ao intervalo',ic:'⏸',pts:1,o:[['W','Sporting a ganhar'],['D','Empate'],['L','Sporting a perder']]},
+  fg:{t:'Minuto do 1.º golo',ic:'⏱',pts:2,o:[['1',"1'–15'"],['2',"16'–30'"],['3',"31'–45'+"],['4',"46'–60'"],['5',"61'–75'"],['6',"76'–90'+"],['0','Sem golos']]},
+  late:{t:'Golo nos últimos 15 minutos?',ic:'🔥',pts:1,o:[['S','Sim'],['N','Não']]},
+  rc:{t:'Cartão vermelho no jogo?',ic:'🟥',pts:1,o:[['S','Sim'],['N','Não']]},
+  yc:{t:'Cartões amarelos no jogo',ic:'🟨',pts:1,o:[['L','Até 3'],['M','4 a 6'],['H','7 ou mais']]},
+  pos:{t:'Posse de bola do Sporting',ic:'🔄',pts:1,o:[['L','Menos de 45%'],['M','45% a 55%'],['H','Mais de 55%']]},
+  sot:{t:'Remates à baliza do Sporting',ic:'🎯',pts:1,o:[['L','Até 4'],['M','5 a 7'],['H','8 ou mais']]},
+  cor:{t:'Cantos do Sporting',ic:'🚩',pts:1,o:[['L','Até 4'],['M','5 a 7'],['H','8 ou mais']]}
 };
-const PRED_MAX=3+1+1+1+2+1+1;
+const PM_KEYS=Object.keys(PM),PRED_KEYS=['scorer','any',...PM_KEYS];
+const PRED_MAX=3+1+1+PM_KEYS.reduce((s,k)=>s+PM[k].pts,0);
+const MEDAL=pts=>pts>=8?['gold','Ouro','🥇']:pts>=5?['silver','Prata','🥈']:pts>=3?['bronze','Bronze','🥉']:null;
+function predStat(det,re){const it=(det?.statistics?.statistics?.[0]?.groups||[]).flatMap(g=>g.statisticsItems||[]).find(i=>re.test(i.name||'')&&i.home!=null);return it||null}
 function predOutcome(f){
   if(!finished(f))return null;const [h,a]=scoreOf(f);if(h==null)return null;
   const det=IDX.det[String(f.id)],inc=det?.incidents?.incidents||[],home=isHome(f);
   const goals=inc.filter(i=>i.incidentType==='goal').map(i=>({...i,t:+i.time||0})).sort((x,y)=>x.t-y.t);
-  const total=h+a,haveGoals=goals.length>=total;
-  const us=home?h:a,them=home?a:h;
-  const o={h,a,res:Math.sign(us-them)};
-  if(haveGoals){
+  const us=home?h:a,them=home?a:h,o={h,a,res:Math.sign(us-them)};
+  if(goals.length>=h+a){
     const sp=goals.filter(g=>!!g.isHome===home),op=goals.filter(g=>!!g.isHome!==home);
     const hs=sp.filter(g=>g.t<=45).length,ho=op.filter(g=>g.t<=45).length;o.ht=hs>ho?'W':hs<ho?'L':'D';
     const t=goals[0]?.t;o.fg=!goals.length?'0':t<=15?'1':t<=30?'2':t<=45?'3':t<=60?'4':t<=75?'5':'6';
+    o.late=goals.some(g=>g.t>75)?'S':'N';
     o.first=sp[0]?norm(sp[0].player?.name||''):'';o.ours=sp.filter(g=>!g.ownGoal).map(g=>norm(g.player?.name||''));
   }
   if(inc.length)o.rc=inc.some(i=>i.incidentType==='card'&&/red/i.test(i.cardType||''))?'S':'N';
-  const pz=(det?.statistics?.statistics?.[0]?.groups||[]).flatMap(g=>g.statisticsItems||[]).find(i=>/possession/i.test(i.name||''));
-  if(pz){const v=parseFloat(home?pz.home:pz.away);if(!isNaN(v))o.pos=v<45?'L':v<=55?'M':'H'}
+  const n=(it,side)=>it?parseFloat(side?it.home:it.away):NaN;
+  const band=(v,lo,hi)=>isNaN(v)?null:v<=lo?'L':v<=hi?'M':'H';
+  const pz=n(predStat(det,/possession/i),home);if(!isNaN(pz))o.pos=pz<45?'L':pz<=55?'M':'H';
+  const yc=predStat(det,/^yellow cards$/i);if(yc){const v=(+yc.home||0)+(+yc.away||0);o.yc=v<=3?'L':v<=6?'M':'H'}
+  o.sot=band(n(predStat(det,/^shots on target$/i),home),4,7);o.cor=band(n(predStat(det,/^corners$/i),home),4,7);
   return o;
 }
 const surname=fid=>norm(shortName(IDX.pByFid[fid]?.name||'')).split(' ').pop();
 function predBreakdown(f,pr){
   const o=predOutcome(f);if(!pr||!o)return null;const rows=[];
   const exact=pr.h===o.h&&pr.a===o.a,win=Math.sign((isHome(f)?pr.h-pr.a:pr.a-pr.h))===o.res;
-  rows.push({k:'res',t:'Resultado',pick:`${pr.h}–${pr.a}`,pts:exact?3:win?1:0,ok:exact||win,note:exact?'exato':win?'vencedor certo':''});
-  if(pr.scorer&&o.first!=null){const ok=!!o.first&&o.first.includes(surname(pr.scorer));rows.push({k:'first',t:'1.º marcador',pick:shortName(IDX.pByFid[pr.scorer]?.name||''),pts:ok?1:0,ok})}
-  if(pr.any&&o.ours){const ok=o.ours.some(n=>n.includes(surname(pr.any)));rows.push({k:'any',t:'Marca no jogo',pick:shortName(IDX.pByFid[pr.any]?.name||''),pts:ok?1:0,ok})}
-  for(const k of ['ht','fg','rc','pos'])if(pr[k]&&o[k]!=null){const ok=pr[k]===o[k];rows.push({k,t:PM[k].t,pick:(PM[k].o.find(x=>x[0]===pr[k])||[])[1]||pr[k],pts:ok?PM[k].pts:0,ok})}
-  const sum=rows.reduce((s,r)=>s+r.pts,0),dbl=!!pr.x2&&predDoubleValid(f);
-  return {rows,sum,dbl,total:dbl?sum*2:sum,exact};
+  rows.push({k:'res',t:'Resultado',ic:'🏁',pick:`${pr.h}–${pr.a}`,pts:exact?3:win?1:0,ok:exact||win,note:exact?'exato!':win?'vencedor certo':''});
+  if(pr.scorer&&o.first!=null){const ok=!!o.first&&o.first.includes(surname(pr.scorer));rows.push({k:'first',t:'1.º marcador',ic:'⚽',pick:shortName(IDX.pByFid[pr.scorer]?.name||''),pts:ok?1:0,ok})}
+  if(pr.any&&o.ours){const ok=o.ours.some(n=>n.includes(surname(pr.any)));rows.push({k:'any',t:'Marca no jogo',ic:'👟',pick:shortName(IDX.pByFid[pr.any]?.name||''),pts:ok?1:0,ok})}
+  for(const k of PM_KEYS)if(pr[k]&&o[k]!=null){const ok=pr[k]===o[k];rows.push({k,t:PM[k].t,ic:PM[k].ic,pick:(PM[k].o.find(x=>x[0]===pr[k])||[])[1]||pr[k],pts:ok?PM[k].pts:0,ok})}
+  const sum=rows.reduce((s,r)=>s+r.pts,0),dbl=!!pr.x2&&predDoubleValid(f),hits=rows.filter(r=>r.ok).length;
+  const badges=[];if(exact)badges.push(['🎯','Resultado exato']);if(rows.find(r=>r.k==='first'&&r.ok)&&rows.find(r=>r.k==='any'&&r.ok))badges.push(['⚽','Faro de golo']);
+  if(rows.length>=8&&hits===rows.length)badges.push(['💎','Pleno']);if(dbl&&sum>=5)badges.push(['⚡','Duplo certeiro']);
+  return {rows,sum,dbl,total:dbl?sum*2:sum,exact,hits,medal:MEDAL(sum),badges};
 }
 function predDoubleValid(f){const m=new Date(f.date*1000).toISOString().slice(0,7);
   const first=IDX.fx.filter(x=>new Date(x.date*1000).toISOString().slice(0,7)===m&&LS.get('pred.'+x.id,null)?.x2).sort((a,b)=>a.date-b.date)[0];
   return !first||String(first.id)===String(f.id)}
 function predPoints(f,pr){const b=predBreakdown(f,pr);return b?b.total:null}
 let PD=null; // boletim em edição
-function predDraft(nx){const id=String(nx.id);if(!PD||PD.id!==id){const pr=LS.get('pred.'+id,null)||{};PD={id,h:pr.h??(isHome(nx)?2:1),a:pr.a??(isHome(nx)?0:2),scorer:pr.scorer||'',any:pr.any||'',ht:pr.ht||'',fg:pr.fg||'',rc:pr.rc||'',pos:pr.pos||'',x2:!!pr.x2}}return PD}
-function pdSet(k,v){if(!PD)return;PD[k]=PD[k]===v&&k!=='scorer'&&k!=='any'?'':v;vibrate(8);render()}
+function predDraft(nx){const id=String(nx.id);if(!PD||PD.id!==id){const pr=LS.get('pred.'+id,null)||{};PD={id,h:pr.h??(isHome(nx)?2:1),a:pr.a??(isHome(nx)?0:2),x2:!!pr.x2};PRED_KEYS.forEach(k=>PD[k]=pr[k]||'')}return PD}
+function pdSet(k,v,el){if(!PD)return;PD[k]=PD[k]===v?'':v;vibrate(8);render()}
+function pdStep(k,d){if(!PD)return;PD[k]=Math.max(0,Math.min(15,PD[k]+d));vibrate(6);render()}
 function pdX2(){if(!PD)return;const nx=IDX.fx.find(x=>String(x.id)===PD.id);const m=new Date(nx.date*1000).toISOString().slice(0,7);
   const other=IDX.fx.find(x=>String(x.id)!==PD.id&&new Date(x.date*1000).toISOString().slice(0,7)===m&&LS.get('pred.'+x.id,null)?.x2);
   if(!PD.x2&&other){toast(`<b>Já usaste o Duplo este mês</b><div class="sub">em ${esc(other.home?.name)} x ${esc(other.away?.name)}</div>`);return}
   PD.x2=!PD.x2;vibrate(15);render()}
-function savePred(id){if(!PD||PD.id!==String(id))return;const {h,a,scorer,any,ht,fg,rc,pos,x2}=PD;
-  LS.set('pred.'+id,{h,a,scorer,any,ht,fg,rc,pos,x2,at:Date.now()});vibrate(30);
-  toast('<span style="font-size:22px;color:var(--neon)">'+fi('check')+'</span><div><b>Boletim guardado</b><div class="sub">Podes mudar até ao apito inicial. Boa sorte, leão!</div></div>');render()}
-function predCount(p){return ['scorer','any','ht','fg','rc','pos'].filter(k=>p[k]).length+1}
+function savePred(id){if(!PD||PD.id!==String(id))return;const o={h:PD.h,a:PD.a,x2:PD.x2,at:Date.now()};PRED_KEYS.forEach(k=>o[k]=PD[k]);
+  LS.set('pred.'+id,o);vibrate([20,40,30]);pgConfetti();
+  toast('<span style="font-size:22px">🎟️</span><div><b>Boletim entregue!</b><div class="sub">Podes mudar até ao apito inicial. Boa sorte, leão!</div></div>');render()}
+function pgConfetti(){const box=document.createElement('div');box.className='pg-confetti';const cols=['#1df2a0','#f2c94c','#61c9ff','#ff5d6c','#fff'];
+  for(let i=0;i<46;i++){const s=document.createElement('i');s.style.cssText=`left:${50+(Math.random()-.5)*30}%;background:${cols[i%5]};--x:${(Math.random()-.5)*520}px;--y:${-(180+Math.random()*420)}px;--r:${Math.random()*720-360}deg;animation-delay:${Math.random()*.12}s`;box.appendChild(s)}
+  document.body.appendChild(box);setTimeout(()=>box.remove(),1800)}
+function predCount(p){return PRED_KEYS.filter(k=>p[k]).length+1}
+function lockIn(ts){const s=Math.max(0,ts-Date.now()/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?`${d}d ${h}h`:h?`${h}h ${m}m`:`${m}m`}
 function predUI(nx){
   const p=predDraft(nx),locked=nx.date*1000<Date.now(),saved=LS.get('pred.'+nx.id,null);
-  const chips=k=>`<div class="pg-q"><div class="pg-h"><b>${PM[k].t}</b><span class="badge b-mut">+${PM[k].pts}</span></div><div class="pg-ch">${PM[k].o.map(([v,l])=>`<button class="chip ${p[k]===v?'on':''}" ${locked?'disabled':''} onclick="pdSet('${k}','${v}')">${l}</button>`).join('')}</div></div>`;
-  const opts=sel=>`<option value="">Sem palpite</option>${IDX.squad.filter(x=>posGroup(x.position)!=='GR').map(x=>`<option value="${x.fotmob_id}" ${String(sel)===String(x.fotmob_id)?'selected':''}>${esc(x.name)}</option>`).join('')}`;
-  const n=predCount(p),max=p.x2?PRED_MAX*2:PRED_MAX;
-  return `<div class="panel pad pg">
-   <div class="pg-top"><div style="display:flex;gap:8px;flex-wrap:wrap">${compBadge(nx.competition?.name)}<span class="badge b-mut">${dShort(nx.date)} · ${hhmm(nx.date)}</span></div><div class="pg-prog"><b>${n}/7</b> palpites · até <b style="color:var(--neon)">${max} pts</b></div></div>
-   <div class="pg-q"><div class="pg-h"><b>Resultado final</b><span class="badge b-mut">3 exato · 1 vencedor</span></div>
-    <div class="vs" style="margin:10px 0 4px"><div class="t">${crest(nx.home,'xl')}<span>${esc(nx.home?.name)}</span><div class="step"><button onclick="PD.h=Math.max(0,PD.h-1);render()" ${locked?'disabled':''}>−</button><b>${p.h}</b><button onclick="PD.h=Math.min(15,PD.h+1);render()" ${locked?'disabled':''}>+</button></div></div><div class="mid mut mono">VS</div><div class="t">${crest(nx.away,'xl')}<span>${esc(nx.away?.name)}</span><div class="step"><button onclick="PD.a=Math.max(0,PD.a-1);render()" ${locked?'disabled':''}>−</button><b>${p.a}</b><button onclick="PD.a=Math.min(15,PD.a+1);render()" ${locked?'disabled':''}>+</button></div></div></div></div>
-   <div class="pg-q"><div class="pg-h"><b>Primeiro marcador do Sporting</b><span class="badge b-mut">+1</span></div><select class="inp" aria-label="Primeiro marcador do Sporting" onchange="PD.scorer=this.value;render()" ${locked?'disabled':''}>${opts(p.scorer)}</select></div>
-   <div class="pg-q"><div class="pg-h"><b>Marca durante o jogo</b><span class="badge b-mut">+1</span></div><select class="inp" aria-label="Jogador do Sporting que marca" onchange="PD.any=this.value;render()" ${locked?'disabled':''}>${opts(p.any)}</select></div>
-   ${chips('ht')}${chips('fg')}${chips('rc')}${chips('pos')}
+  const n=predCount(p),N=PRED_KEYS.length+1,max=p.x2?PRED_MAX*2:PRED_MAX;
+  const tile=k=>`<div class="pg-tile ${p[k]?'done':''}"><div class="pg-th"><span class="pg-ic">${PM[k].ic}</span><b>${PM[k].t}</b><span class="pg-coin">+${PM[k].pts}</span></div><div class="pg-ch">${PM[k].o.map(([v,l])=>`<button class="pg-opt ${p[k]===v?'on':''}" ${locked?'disabled':''} onclick="pdSet('${k}','${v}')">${l}</button>`).join('')}</div></div>`;
+  const opts=sel=>`<option value="">Escolher jogador</option>${IDX.squad.filter(x=>posGroup(x.position)!=='GR').map(x=>`<option value="${x.fotmob_id}" ${String(sel)===String(x.fotmob_id)?'selected':''}>${esc(x.name)}</option>`).join('')}`;
+  const pl=(k,t,ic)=>{const pp=IDX.pByFid[p[k]];return `<div class="pg-tile ${p[k]?'done':''}"><div class="pg-th"><span class="pg-ic">${ic}</span><b>${t}</b><span class="pg-coin">+1</span></div><div class="pg-pick">${pp?`<img src="${esc(photo(pp))}" alt="" onerror="this.remove()">`:'<span class="pg-q">?</span>'}<select class="inp" aria-label="${t}" onchange="PD.${k}=this.value;render()" ${locked?'disabled':''}>${opts(p[k])}</select></div></div>`};
+  const step=(k)=>`<div class="pg-step"><button onclick="pdStep('${k}',-1)" ${locked?'disabled':''} aria-label="menos">−</button><b class="num">${p[k]}</b><button onclick="pdStep('${k}',1)" ${locked?'disabled':''} aria-label="mais">+</button></div>`;
+  return `<div class="pg-ticket">
+   <div class="pg-head"><div><div class="pg-kick">Boletim · ${esc(nx.competition?.name||'Jogo')}</div><div class="pg-title">${esc(nx.home?.name)} <span>x</span> ${esc(nx.away?.name)}</div><div class="pg-meta">${dShort(nx.date)} · ${hhmm(nx.date)} · ${locked?'<b style="color:#ff6b7a">fechado</b>':`fecha em <b>${lockIn(nx.date)}</b>`}</div></div>
+    <div class="pg-ring" style="--p:${Math.round(n/N*100)}"><b>${n}</b><small>/${N}</small></div></div>
+   <div class="pg-bar"><i style="width:${Math.round(n/N*100)}%"></i></div><div class="pg-max">Em jogo: <b>${max} pts</b>${p.x2?' · ⚡ Duplo ativo':''}</div>
+   <div class="pg-score"><div class="pg-team">${crest(nx.home,'lg')}<span>${esc(nx.home?.name)}</span>${step('h')}</div><div class="pg-vs"><span>RESULTADO</span><small>3 exato · 1 vencedor</small></div><div class="pg-team">${crest(nx.away,'lg')}<span>${esc(nx.away?.name)}</span>${step('a')}</div></div>
+   <div class="pg-sec">Golos do Sporting</div>
+   <div class="pg-grid">${pl('scorer','1.º marcador do Sporting','⚽')}${pl('any','Marca durante o jogo','👟')}</div>
+   <div class="pg-sec">O jogo</div>
+   <div class="pg-grid">${tile('ht')}${tile('late')}</div>${tile('fg')}
+   <div class="pg-sec">Números do jogo</div>
+   <div class="pg-grid">${tile('pos')}${tile('sot')}${tile('cor')}${tile('yc')}</div>${tile('rc')}
    <button class="pg-x2 ${p.x2?'on':''}" onclick="pdX2()" ${locked?'disabled':''}><span class="pg-bolt">⚡</span><div style="flex:1;text-align:left"><b>Duplo</b><div class="sub">Os pontos deste jogo contam a dobrar · 1 vez por mês</div></div><span class="pg-sw"></span></button>
-   <button class="btn" style="width:100%;margin-top:14px" onclick="savePred('${nx.id}')" ${locked?'disabled':''}>${locked?'Palpites fechados':saved?'Atualizar boletim':'Guardar boletim'}</button>
-   <div class="mut" style="font-size:11px;margin-top:10px;text-align:center">Fecha ao apito inicial · máximo ${PRED_MAX} pontos por jogo (${PRED_MAX*2} com ⚡ Duplo)</div></div>`;
+   <button class="pg-go" onclick="savePred('${nx.id}')" ${locked?'disabled':''}>${locked?'Boletim fechado':saved?'Atualizar boletim':'Entregar boletim'}</button>
+   <div class="pg-foot">Medalhas por jogo: 🥇 8+ pts · 🥈 5+ · 🥉 3+ · Máximo ${PRED_MAX} pts (${PRED_MAX*2} com ⚡)</div></div>`;
 }
+function medalShelf(bs){const c={gold:0,silver:0,bronze:0},bd={};bs.forEach(b=>{if(b.medal)c[b.medal[0]]++;b.badges.forEach(([i,t])=>{bd[t]=bd[t]||[i,0];bd[t][1]++})});
+  return `<div class="pg-shelf"><div class="pg-med g"><span>🥇</span><b>${c.gold}</b></div><div class="pg-med s"><span>🥈</span><b>${c.silver}</b></div><div class="pg-med b"><span>🥉</span><b>${c.bronze}</b></div>${Object.entries(bd).map(([t,[i,n]])=>`<div class="pg-badge" title="${esc(t)}"><span>${i}</span><small>${esc(t)}${n>1?' ×'+n:''}</small></div>`).join('')}</div>`}
 function predHistUI(hist){
-  if(!hist.length)return '';
-  return `<div class="month">Os teus boletins</div><div style="display:grid;gap:8px">${hist.slice().reverse().map(f=>{const p=LS.get('pred.'+f.id),[h,a]=scoreOf(f),b=predBreakdown(f,p);if(!b)return '';
-    return `<details class="panel pg-res"><summary><div><b>${esc(f.home?.name)} ${h}–${a} ${esc(f.away?.name)}</b><small>${dShort(f.date)}${b.dbl?' · ⚡ Duplo':''}</small></div><span class="badge ${b.total>=6?'b-gold':b.total>=3?'b-neon':b.total?'b-blue':'b-mut'}">+${b.total} pts</span></summary>
-     <div class="pg-rows">${b.rows.map(r=>`<div class="pg-row ${r.ok?'ok':'ko'}"><span class="pg-ic">${r.ok?'✓':'✗'}</span><span class="pg-t">${esc(r.t)}<small>${esc(r.pick)}${r.note?' · '+r.note:''}</small></span><b>${r.pts?'+'+r.pts:'0'}</b></div>`).join('')}${b.dbl?`<div class="pg-row ok"><span class="pg-ic">⚡</span><span class="pg-t">Duplo<small>${b.sum} × 2</small></span><b>+${b.sum}</b></div>`:''}</div></details>`}).join('')}</div>`;
+  const items=hist.slice().reverse().map(f=>[f,predBreakdown(f,LS.get('pred.'+f.id))]).filter(x=>x[1]);
+  if(!items.length)return '';
+  return `<div class="month">A tua vitrine</div>${medalShelf(items.map(x=>x[1]))}
+   <div class="month">Os teus boletins</div><div style="display:grid;gap:8px">${items.map(([f,b])=>{const [h,a]=scoreOf(f);
+    return `<details class="pg-res ${b.medal?'m-'+b.medal[0]:''}"><summary><span class="pg-rm">${b.medal?b.medal[2]:'🎟️'}</span><div style="flex:1;min-width:0"><b>${esc(f.home?.name)} ${h}–${a} ${esc(f.away?.name)}</b><small>${dShort(f.date)} · ${b.hits}/${b.rows.length} certos${b.dbl?' · ⚡ Duplo':''}</small></div><span class="pg-pts num">+${b.total}</span></summary>
+     ${b.badges.length?`<div class="pg-bdg">${b.badges.map(([i,t])=>`<span>${i} ${esc(t)}</span>`).join('')}</div>`:''}
+     <div class="pg-rows">${b.rows.map(r=>`<div class="pg-row ${r.ok?'ok':'ko'}"><span class="pg-ri">${r.ok?'✓':'✗'}</span><span class="pg-rt">${r.ic} ${esc(r.t)}<small>${esc(r.pick)}${r.note?' · '+r.note:''}</small></span><b>${r.pts?'+'+r.pts:'0'}</b></div>`).join('')}${b.dbl?`<div class="pg-row ok"><span class="pg-ri">⚡</span><span class="pg-rt">Duplo<small>${b.sum} × 2</small></span><b>+${b.sum}</b></div>`:''}</div></details>`}).join('')}</div>`;
 }
-function stepPred(el,d){const b=$(el);b.textContent=Math.max(0,Math.min(15,+b.textContent+d))}
-let FAN_TAB='palpite';
+function predLevel(total){const L=[[0,'Leão Novato'],[8,'Leão de Bancada'],[20,'Rugido Verde'],[40,'Lenda de Alvalade'],[80,'Rei da Selva']];
+  let i=L.length-1;while(i>0&&total<L[i][0])i--;const cur=L[i],nxt=L[i+1];return {name:cur[1],from:cur[0],to:nxt?.[0],next:nxt?.[1],pct:nxt?Math.round((total-cur[0])/(nxt[0]-cur[0])*100):100,idx:i}}
+let FAN_TAB='palpite',FAN_T_SEEN=null;
 function fanStats(){const hist=IDX.fx.filter(f=>LS.get('pred.'+f.id,null)&&finished(f));
   const bs=hist.map(f=>predBreakdown(f,LS.get('pred.'+f.id))).filter(Boolean);const total=bs.reduce((s,b)=>s+b.total,0),exact=bs.filter(b=>b.exact).length;
   const lvl=total>=40?['Lenda de Alvalade','b-gold','crown','var(--gold)']:total>=20?['Rugido Verde','b-neon','paw-claws','var(--neon)']:total>=8?['Leão de Bancada','b-blue','paw','#61c9ff']:['Leão Novato','b-mut','lion','var(--neon)'];
@@ -1291,7 +1318,7 @@ function fanCardUI(){const c=fcGet(),st=fanStats(),p=fanCardP(),gk=c.pos==='GR',
    <div class="mut" style="font-size:11px">A carta e a foto ficam guardadas só neste dispositivo.</div>
   </div>`}
 route('fan',(t)=>{
-  if(t&&['palpite','ranking','passaporte','onze','carta','wall'].includes(t))FAN_TAB=t;
+  if(t&&t!==FAN_T_SEEN&&['palpite','ranking','passaporte','onze','carta','wall'].includes(t))FAN_TAB=t;FAN_T_SEEN=t;
   const nx=nextMatch();
   const {hist,total,exact,lvl}=fanStats();
   let body='';
@@ -1313,7 +1340,8 @@ route('fan',(t)=>{
   if(FAN_TAB==='ranking'){body=rankingUI()}
   if(FAN_TAB==='passaporte'){body=passportUI()}
   return `<div><div class="kick">Comunidade</div><div class="h1">Fan Zone</div></div>
-  <div class="panel pad sec" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(120deg,rgba(29,242,160,.16),rgba(97,201,255,.06))"><div><span class="badge ${lvl[1]}">${fi(lvl[2],"margin-right:5px")}${lvl[0]}</span><div class="num" style="font-size:32px;font-weight:700;margin-top:6px">${total} <span class="mut" style="font-size:14px">pontos</span></div><div class="sub">${hist.length} palpites · ${exact} exatos</div></div><div style="font-size:46px;color:${lvl[3]};filter:drop-shadow(0 0 20px rgba(29,242,160,.5))">${fi(lvl[2])}</div></div>
+  ${(()=>{const L=predLevel(total),bs=hist.map(f=>predBreakdown(f,LS.get('pred.'+f.id))).filter(Boolean),md=bs.filter(b=>b.medal).length;
+    return `<div class="pg-hud sec"><div class="pg-av" style="color:${lvl[3]}">${fi(lvl[2])}<span class="pg-lv">NV ${L.idx+1}</span></div><div style="flex:1;min-width:0"><div class="pg-hn">${esc(L.name)}</div><div class="pg-xp"><i style="width:${L.pct}%"></i></div><div class="pg-hs">${L.to!=null?`${total}/${L.to} pts para <b>${esc(L.next)}</b>`:'Nível máximo'}</div></div><div class="pg-hk"><div><b class="num">${total}</b><small>pts</small></div><div><b class="num">${exact}</b><small>exatos</small></div><div><b class="num">${md}</b><small>medalhas</small></div></div></div>`})()}
   ${accountCard()}
   <div class="tabs">${[['palpite','Palpites'],['ranking','Classificação'],['passaporte','Passaporte'],['onze','Onze ideal'],['carta','A tua carta'],['wall','Wallpaper']].map(([k,l])=>`<button class="${FAN_TAB===k?'on':''}" onclick="FAN_TAB='${k}';render()">${l}</button>`).join('')}</div>${body}
 `;
@@ -2195,7 +2223,7 @@ async function pushPick(mid,p){if(!USER||!PROFILE)return false;const F=await fb(
   try{await F.S.setDoc(ref,extra?{...base,extra}:base);return true}catch(e){
     if(extra){try{await F.S.setDoc(ref,base);return true}catch(e2){console.warn(e2)}}else console.warn(e);return false}}
 // restantes mercados num só campo de texto: "any=123;ht=W;fg=3;rc=N;pos=H;x2=1"
-function predExtra(p){return ['any','ht','fg','rc','pos'].filter(k=>p[k]).map(k=>k+'='+p[k]).concat(p.x2?['x2=1']:[]).join(';').slice(0,200)}
+function predExtra(p){return ['any',...PM_KEYS].filter(k=>p[k]).map(k=>k+'='+p[k]).concat(p.x2?['x2=1']:[]).join(';').slice(0,200)}
 function parseExtra(s){const o={};String(s||'').split(';').forEach(kv=>{const [k,v]=kv.split('=');if(k&&v)o[k]=k==='x2'?v==='1':v});return o}
 function pushLocalPicks(){IDX.fx.filter(f=>f.date*1000>Date.now()).forEach(f=>{const p=LS.get('pred.'+f.id,null);if(p)pushPick(f.id,p)})}
 async function syncPicksDown(){if(!USER)return;const F=await fb();try{const q=await F.S.getDocs(F.S.query(F.S.collection(F.db,'picks'),F.S.where('uid','==',USER.uid)));
@@ -2211,18 +2239,36 @@ function accountCard(){
 }
 /* classificação (calculada pelo servidor a partir dos palpites e publicada em data/fan-leaderboard.json) */
 let RK_TAB='geral';
+function rkLast(){const lb=D['fan-leaderboard'];const sc=Object.entries(lb?.scored||{}).filter(([,v])=>v.picks>0);
+  const fx=id=>IDX.fx.find(f=>String(f.id)===id);return sc.map(([id])=>fx(id)).filter(Boolean).sort((a,b)=>a.date-b.date)}
 function rankList(kind){const lb=D['fan-leaderboard'];if(!lb?.users)return [];const mk=new Date().toISOString().slice(0,7);
-  return Object.entries(lb.users).map(([uid,u])=>({uid,nick:u.nick,pts:kind==='mes'?(u.months?.[mk]||0):u.pts,exact:u.exact||0,played:u.played||0})).filter(x=>kind!=='mes'||x.pts>0||(lb.users[x.uid].monthsPlayed?.[mk]))
-    .sort((a,b)=>b.pts-a.pts||b.exact-a.exact||a.nick.localeCompare(b.nick))}
+  const order=rkLast(),last=order[order.length-1],lid=last&&String(last.id);
+  const rows=Object.entries(lb.users).map(([uid,u])=>{const h=u.hist||{};const lp=lid&&h[lid]!=null?h[lid]:null;
+    const pts=kind==='mes'?(u.months?.[mk]||0):kind==='ultimo'?(lp||0):u.pts;
+    return {uid,nick:u.nick,pts,exact:u.exact||0,played:u.played||0,medals:u.medals||{},hits:u.hits||0,mk:u.mk||0,
+      form:order.slice(-5).map(f=>h[String(f.id)]),prev:kind==='geral'&&lp!=null?u.pts-lp:null,inLast:lp!=null,streak:u.streak||0}})
+    .filter(x=>kind==='geral'||(kind==='mes'?(x.pts>0||lb.users[x.uid].monthsPlayed?.[mk]):x.inLast));
+  rows.sort((a,b)=>b.pts-a.pts||b.exact-a.exact||a.nick.localeCompare(b.nick));
+  if(kind==='geral'){const pv=rows.map(r=>({uid:r.uid,p:r.prev??r.pts,e:r.exact})).sort((a,b)=>b.p-a.p||b.e-a.e);const pr={};pv.forEach((x,i)=>pr[x.uid]=i+1);
+    rows.forEach((r,i)=>{r.move=r.prev==null?0:pr[r.uid]-(i+1)})}
+  return rows}
 function rankOf(uid,kind){const l=rankList(kind);let pos=0,prev=null;for(let i=0;i<l.length;i++){if(!prev||l[i].pts!==prev.pts||l[i].exact!==prev.exact)pos=i+1;prev=l[i];if(l[i].uid===uid)return pos}return null}
+const rkMed=m=>`${m.gold?`<span>🥇${m.gold}</span>`:''}${m.silver?`<span>🥈${m.silver}</span>`:''}${m.bronze?`<span>🥉${m.bronze}</span>`:''}`;
+const rkForm=f=>`<span class="rk-form">${f.map(v=>`<i class="${v==null?'nb':v>=8?'g':v>=5?'s':v>=3?'b':v>0?'p':'z'}" style="height:${v==null?3:Math.max(4,Math.min(18,(v||0)*1.4+4))}px" title="${v==null?'não jogou':v+' pts'}"></i>`).join('')}</span>`;
 function rankingUI(){
-  const l=rankList(RK_TAB),lb=D['fan-leaderboard'];
-  const row=(x,i)=>`<div class="rk-row ${USER&&x.uid===USER.uid?'me':''}"><span class="rk-pos ${i<3?'p'+(i+1):''}">${i+1}</span><b class="rk-nick">${esc(x.nick)}</b><span class="mut rk-ex">${x.exact} ${x.exact===1?'exato':'exatos'} · ${x.played} ${x.played===1?'jogo':'jogos'}</span><span class="rk-pts num">${x.pts}</span></div>`;
-  const meIdx=USER?l.findIndex(x=>x.uid===USER.uid):-1;
-  return `<div class="chips" style="margin-bottom:12px">${[['geral','Geral'],['mes','Este mês']].map(([k,t])=>`<button class="chip ${RK_TAB===k?'on':''}" onclick="RK_TAB='${k}';render()">${t}</button>`).join('')}</div>
-   ${l.length?`<div class="panel rk">${l.slice(0,50).map(row).join('')}${meIdx>=50?`<div class="rk-gap">⋯</div>${row(l[meIdx],meIdx)}`:''}</div>`:`<div class="panel empty">A classificação começa no primeiro jogo terminado com palpites de contas registadas.</div>`}
-   <div class="mut" style="font-size:11px;margin-top:10px;line-height:1.5">3 pontos pelo resultado exato · 1 pelo vencedor ou empate · +1 pelo primeiro marcador do Sporting. Só contam palpites feitos antes do apito inicial. ${lb?.updated?`Atualizada ${new Date(lb.updated).toLocaleString('pt-PT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}.`:''}</div>
-   ${!USER?`<button class="btn" style="width:100%;margin-top:12px" onclick="authSheet()">Entrar para competir</button>`:''}`;
+  const l=rankList(RK_TAB),lb=D['fan-leaderboard'],order=rkLast(),last=order[order.length-1];
+  const meIdx=USER?l.findIndex(x=>x.uid===USER.uid):-1,me=meIdx>=0?l[meIdx]:null;
+  const mv=x=>x.move>0?`<span class="rk-mv up">▲${x.move}</span>`:x.move<0?`<span class="rk-mv dn">▼${-x.move}</span>`:'<span class="rk-mv eq">–</span>';
+  const row=(x,i)=>`<div class="rk-row2 ${USER&&x.uid===USER.uid?'me':''}" style="--d:${Math.min(i,12)*35}ms"><span class="rk-n">${i+1}</span>${RK_TAB==='geral'?mv(x):''}<div class="rk-who"><b>${esc(x.nick)}</b><small>${rkMed(x.medals)}${x.exact?`<span>🎯${x.exact}</span>`:''}${x.played?`<span class="mut">${x.played} ${x.played===1?'jogo':'jogos'}</span>`:''}</small></div>${rkForm(x.form)}<span class="rk-p num">${x.pts}</span></div>`;
+  const pod=l.slice(0,3);const podium=pod.length?`<div class="rk-podium">${[1,0,2].filter(i=>pod[i]).map(i=>{const x=pod[i];return `<div class="rk-pd p${i+1} ${USER&&x.uid===USER.uid?'me':''}"><div class="rk-crown">${['👑','🥈','🥉'][i]}</div><div class="rk-ava">${esc(x.nick.slice(0,1).toUpperCase())}</div><b>${esc(x.nick)}</b><span class="num">${x.pts}<small> pts</small></span><div class="rk-step">${i+1}</div></div>`}).join('')}</div>`:'';
+  const total=l.length,pct=me&&total>1?Math.max(1,Math.round((meIdx+1)/total*100)):null;
+  const myCard=me?`<div class="rk-me"><div><small>A tua posição</small><b class="num">${meIdx+1}.º</b>${pct&&pct<=50?`<span class="rk-top">Top ${pct}%</span>`:''}</div><div><small>Pontos</small><b class="num">${me.pts}</b></div><div><small>Média</small><b class="num">${me.played?fmt1(me.pts/me.played):'—'}</b></div><div><small>Medalhas</small><b>${rkMed(me.medals)||'—'}</b></div></div>`:'';
+  const tabs=[['geral','Geral'],['mes','Este mês'],['ultimo','Último jogo']];
+  return `<div class="rk-tabs">${tabs.map(([k,t])=>`<button class="${RK_TAB===k?'on':''}" onclick="RK_TAB='${k}';render()">${t}</button>`).join('')}</div>
+   ${RK_TAB==='ultimo'&&last?`<div class="rk-sub">${esc(last.home?.name)} ${scoreOf(last).join('–')} ${esc(last.away?.name)} · ${dShort(last.date)}</div>`:''}
+   ${l.length?`${podium}${myCard}<div class="rk-list">${l.slice(0,50).map(row).join('')}${meIdx>=50?`<div class="rk-gap">⋯</div>${row(l[meIdx],meIdx)}`:''}</div>`:`<div class="panel empty">A classificação começa no primeiro jogo terminado com boletins de contas registadas.</div>`}
+   <div class="mut" style="font-size:11px;margin-top:12px;line-height:1.5">Barras: pontos nos últimos 5 jogos (🥇 8+ · 🥈 5+ · 🥉 3+). ▲▼ mudança desde o jogo anterior. Só contam boletins entregues antes do apito inicial. ${lb?.updated?`Atualizada ${new Date(lb.updated).toLocaleString('pt-PT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}.`:''}</div>
+   ${!USER?`<button class="pg-go" style="margin-top:12px" onclick="authSheet()">Entrar para competir</button>`:''}`;
 }
 /* ---- Passaporte (pessoal, só neste dispositivo) ---- */
 const PP_DB=new Promise(r=>{try{const q=indexedDB.open('ld-passaporte',1);q.onupgradeneeded=()=>{const s=q.result.createObjectStore('fotos',{keyPath:'id',autoIncrement:true});s.createIndex('mid','mid')};q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch{r(null)}});
