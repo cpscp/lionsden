@@ -2660,8 +2660,8 @@ function tkView(t){const fx=t.fid?IDX.fx.find(f=>String(f.id)===t.fid):null;
   const vn=fx?(isHome(fx)?'Estádio José Alvalade':(fx.venue?.name||'')):'Estádio José Alvalade';
   return {t,fx,comp,th,home,away,ts,venue:vn.replace(/^Est[aá]dio\s+/i,'').replace(/^Jose Alvalade$/,'José Alvalade'),past:ts?ts*1000<dayStart():false}}
 const tkStyle=th=>`--a:${th.a};--b:${th.b};--c:${th.c}`;
-function leagueLogo(comp){const id=LEAGUE_ID[comp];if(!id)return `<img class="tk-lg" src="${NB}logo.svg" alt="">`;
-  return `<img class="tk-lg" src="https://images.fotmob.com/image_resources/logo/leaguelogo/dark/${id}.png" alt="" onerror="this.onerror=null;this.src='https://images.fotmob.com/image_resources/logo/leaguelogo/${id}.png'">`}
+const COMP_LOGO={liga:'liga-betclic.svg',champions:'champions.png','taca-liga':'taca-liga.png','taca-portugal':'taca-portugal.png'};
+function leagueLogo(comp){const f=COMP_LOGO[comp];return f?`<span class="tk-lg"><img src="../assets/comps/${f}" alt=""></span>`:`<span class="tk-lg scp"><img src="${NB}logo.svg" alt=""></span>`}
 const tkWhen=ts=>{if(!ts)return['',''];const d=new Date(ts*1000);return[d.toLocaleDateString('pt-PT',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,''),d.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})]};
 /* passe ao estilo Apple Wallet */
 function tkPass(v,{full=false,i=0}={}){const {t,th,home,away,ts,comp}=v;const [d,h]=tkWhen(ts);
@@ -2681,7 +2681,7 @@ async function tkGate(id){await loadScript('qrcode-gen-2.0.4.min.js');const gb=i
   const v=gb?null:tkView(t);const th=gb?GB_TH:v.th;const w=document.createElement('div');w.className='tk-gate';w.setAttribute('style',tkStyle(th));
   const seat=gb?[['Sec.',t.sector],['Fila',t.fila],['Lug.',t.lugar],['Porta',t.porta]]:[['Porta',t.porta],['Setor',t.sector],['Fila',t.fila],['Lugar',t.lugar]];
   w.innerHTML=`<button class="tk-gx" aria-label="Fechar" onclick="tkGateClose()">${fi('cross-small')}</button>
-   <div class="tk-gh">${gb?`<img class="tk-lg" src="${NB}logo.svg" alt=""><div><small>Sporting Clube de Portugal</small><b>Cartão Digital · Gamebox</b></div>`:`${leagueLogo(v.comp)}<div><small>${esc(v.th.n)}</small><b>${esc(v.home.name)} × ${esc(v.away.name)}</b></div>`}</div>
+   <div class="tk-gh">${gb?`<span class="tk-lg scp"><img src="${NB}logo.svg" alt=""></span><div><small>Sporting Clube de Portugal</small><b>Cartão Digital · Gamebox</b></div>`:`${leagueLogo(v.comp)}<div><small>${esc(v.th.n)}</small><b>${esc(v.home.name)} × ${esc(v.away.name)}</b></div>`}</div>
    <div class="tk-gq"><div>${qrSVG(t.code,400)}</div><span>${esc(t.num||'')}</span></div>
    <div class="tk-gs">${seat.map(([k,x])=>`<div><small>${k}</small><b>${esc(x||'—')}</b></div>`).join('')}</div>
    ${gb&&t.nome?`<div class="tk-gn">${esc(t.nome)}${t.socio?' · Sócio n.º '+esc(t.socio):''}</div>`:''}<div class="tk-gt">Aumenta o brilho e aproxima o QR Code do leitor</div>`;
@@ -2713,7 +2713,7 @@ route('bilhete',id=>{
   const all=tkAll().map(tkView).sort((a,b)=>(a.ts||9e9)-(b.ts||9e9));
   if(id&&id!=='gb'){const v=all.find(x=>x.t.id===id);if(!v)return '<div class="panel empty">Bilhete não encontrado.</div>';
     return `<a class="link" href="#/bilhete">‹ Carteira</a><div class="wp-detail">${tkPass(v,{full:true})}</div>
-     ${v.past?'<div class="tk-off">Bilhete inativo · o dia do jogo já passou</div>':`<button class="pg-go tk-go" style="${tkStyle(v.th)}" onclick="tkGate('${v.t.id}')">${fi('qrcode')} Mostrar à entrada</button>`}
+     ${v.past?'<div class="tk-off">Bilhete inativo · o dia do jogo já passou</div>':`<button class="btn tk-go" onclick="tkGate('${v.t.id}')">${fi('qrcode')} Mostrar à entrada</button>`}
      <div class="grid3" style="margin-top:10px">${v.fx?`<a class="btn ghost" href="#/jogo/${v.fx.id}">Jogo</a>`:'<span></span>'}<button class="btn ghost" onclick="tkEdit('${v.t.id}')">Editar</button><button class="btn ghost" onclick="tkAskDel('${v.t.id}')">Apagar</button></div>
      <div class="mut" style="font-size:11px;margin-top:12px;text-align:center">Toca no QR Code para o mostrar em ecrã inteiro.</div>`}
   const act=all.filter(v=>!v.past),old=all.filter(v=>v.past).reverse(),gb=gbGet();
@@ -2721,7 +2721,7 @@ route('bilhete',id=>{
   const stack=list=>list.length?`<div class="wp-stack">${list.map((v,i)=>`<div class="wp-slot" style="--i:${i}" onclick="tkOpen(this,'${v.t.id}')">${tkPass(v,{i})}</div>`).join('')}</div>`:'';
   let body;
   if(TK_TAB==='gamebox'){
-    body=gb?`${gbCard(gb)}<button class="pg-go tk-go" style="${tkStyle(GB_TH)}" onclick="tkGate('gb')">${fi('qrcode')} Mostrar à entrada</button><button class="btn ghost" style="width:100%;margin-top:10px" onclick="gbForm()">Editar Gamebox</button>`
+    body=gb?`${gbCard(gb)}<button class="btn tk-go" onclick="tkGate('gb')">${fi('qrcode')} Mostrar à entrada</button><button class="btn ghost" style="width:100%;margin-top:10px" onclick="gbForm()">Editar Gamebox</button>`
       :`<button class="tk-add" onclick="gbForm()">${fi('id-badge')}<div><b>Adicionar Gamebox</b><small>Cartão Digital de sócio com lugar anual: QR Code, setor, fila e lugar.</small></div></button>`;
   }else{
     const list=TK_SUB==='ativos'?act:old;
