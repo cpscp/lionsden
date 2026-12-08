@@ -2097,14 +2097,38 @@ function wallNoise(seed){let s=seed>>>0;const rnd=()=>(s=(s*1664525+1013904223)>
     const a=g[j0*N+i0],b=g[j0*N+i1],c=g[j1*N+i0],d=g[j1*N+i1];return a+(b-a)*xf+(c-a)*yf+(a-b-c+d)*xf*yf}}
 async function wallFabric(ctx,W,H,st,fonts){
   const alt=!!st.kit&&st.kit!=='principal';
-  const LIGA=st.font==='liga'&&st.kit!=='stromp'&&fonts.liga,OUT=st.kit==='alternativo'?'#ffffff':'#000000';
+  const LIGA=st.font==='liga'&&st.kit!=='stromp'&&fonts.liga,OUT=(st.kit==='alternativo'||st.kit==='rosa')?'#ffffff':st.kit==='gr'?'#2a2a2a':'#000000';
+  const LMARK=LIGA?await wallImg('../assets/comps/liga-mark.png'):null;
   /* fonte Liga Portugal (glifos vetorizados da fonte oficial, com contorno) */
-  const ligaPut=(s,set,cx,base,capH,spacing,maxW,col)=>{const fam=fonts.liga;ctx.textBaseline='alphabetic';ctx.textAlign='left';let size=100;ctx.font=`${size}px ${fam}`;
+  /* emblema "LP Betclic" (como nas camisolas) */
+  const ligaBadge=(cx,cy,h,rot,ink)=>{const w=h*3.4;ctx.save();ctx.translate(cx,cy);ctx.rotate(rot);ctx.fillStyle='#fff';ctx.strokeStyle='#222';ctx.lineWidth=Math.max(1,h*.06);
+    ctx.beginPath();ctx.rect(-w/2,-h/2,w,h);ctx.fill();ctx.stroke();const q=h*.72;ctx.lineWidth=Math.max(1,h*.07);ctx.strokeRect(-w/2+h*.14,-q/2,q*1.15,q);
+    ctx.fillStyle=ink;ctx.textBaseline='middle';ctx.textAlign='left';ctx.font=`800 ${h*.5}px Inter, sans-serif`;ctx.fillText('LP',-w/2+h*.2,h*.02);
+    let fs=h*.62;ctx.font=`italic 900 ${fs}px Inter, sans-serif`;const avail=w-h*1.62;const tw2=ctx.measureText('Betclic').width;if(tw2>avail){fs*=avail/tw2;ctx.font=`italic 900 ${fs}px Inter, sans-serif`}ctx.fillText('Betclic',-w/2+h*1.5,h*.04);ctx.restore()};
+  const runs=(row,w)=>{const r=[];let st=-1;for(let i=0;i<w;i++){const on=row[i*4+3]>140;if(on&&st<0)st=i;if(!on&&st>=0){r.push([st,i]);st=-1}}if(st>=0)r.push([st,w]);return r};
+  const ligaPut=(s,set,cx,base,capH,spacing,maxW,col)=>{const fam=fonts.liga,NUM=set==='N';ctx.textBaseline='alphabetic';ctx.textAlign='left';let size=100;ctx.font=`${size}px ${fam}`;
     const m=ctx.measureText(s.replace(/[^A-Z0-9]/g,'')||'0');size=size*capH/(m.actualBoundingBoxAscent||70);ctx.font=`${size}px ${fam}`;
     let ws=[...s].map(c=>ctx.measureText(c).width),sp=size*spacing,tw=ws.reduce((a,b)=>a+b,0)+sp*(s.length-1);
     if(tw>maxW){const k=maxW/tw;size*=k;ctx.font=`${size}px ${fam}`;ws=[...s].map(c=>ctx.measureText(c).width);sp=size*spacing;tw=ws.reduce((a,b)=>a+b,0)+sp*(s.length-1)}
-    const lw=Math.max(2,size*.045);let x=cx-tw/2;ctx.save();ctx.lineJoin='round';ctx.miterLimit=2;
-    [...s].forEach((c,i)=>{ctx.fillStyle=col;ctx.fillText(c,x,base);x+=ws[i]+sp});ctx.restore()};
+    const lw=Math.max(2,size*(NUM?.034:.05));let x=cx-tw/2;const xs=[];ctx.save();ctx.lineJoin='round';ctx.miterLimit=2;
+    [...s].forEach((c,i)=>{xs.push(x);ctx.lineWidth=lw;ctx.strokeStyle=OUT;ctx.strokeText(c,x,base);x+=ws[i]+sp});
+    [...s].forEach((c,i)=>{ctx.fillStyle=col;ctx.fillText(c,xs[i],base)});ctx.restore();
+    if(!NUM)return;
+    /* logos da Liga em cada algarismo: "LP Betclic" no topo e o símbolo da Liga em baixo */
+    const ink=st.kit==='rosa'?col:'#111';
+    [...s].forEach((c,i)=>{ctx.font=`${size}px ${fam}`;const mm=ctx.measureText(c),L=Math.floor(mm.actualBoundingBoxLeft),R=Math.ceil(mm.actualBoundingBoxRight),A=Math.ceil(mm.actualBoundingBoxAscent),Dd=Math.ceil(mm.actualBoundingBoxDescent||0);
+      const gw=L+R+4,gh=A+Dd+4;if(gw<4||gh<4)return;const oc=document.createElement('canvas');oc.width=gw;oc.height=gh;const ox=oc.getContext('2d',{willReadFrequently:true});ox.font=`${size}px ${fam}`;ox.textBaseline='alphabetic';ox.fillStyle='#000';ox.fillText(c,L+2,A+2);
+      const px=xs[i]-L-2,py=base-A-2,row=y=>ox.getImageData(0,Math.max(0,Math.min(gh-1,Math.round(y))),gw,1).data;
+      const bh=size*.048,bw=bh*3.4;
+      let rt=[bh*1.25,bh*1.8,bh*2.4].map(yy=>runs(row(yy),gw).sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]))[0]).filter(Boolean).sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]))[0];let rtY=bh*1.25;
+      {const c2=[bh*1.25,bh*1.8,bh*2.4];for(const yy of c2){const r=runs(row(yy),gw).sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]))[0];if(r&&r[1]-r[0]>=bw*1.02){rt=r;rtY=yy;break}}}
+      if(false)rt=runs(row(bh*1.25),gw).sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]))[0];
+      if(rt&&rt[1]-rt[0]>=bw*1.02){const cxr=Math.min(rt[1]-bw/2-bh*.3,Math.max(rt[0]+bw/2+bh*.3,(rt[0]+rt[1])/2));ligaBadge(px+cxr,py+rtY,bh,0,ink)}
+      else{const rs=runs(row(bw*.8),gw).sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]))[0];if(rs&&rs[1]-rs[0]>=bh*1.1)ligaBadge(px+(rs[0]+rs[1])/2,py+bw*.75,bh,Math.PI/2,ink)}
+      if(LMARK){const mh=size*.085,mw=mh*LMARK.width/LMARK.height,yy=gh-2-Dd-mh*.75;const rb=runs(row(yy),gw).filter(r=>r[1]-r[0]>=mw*1.4).sort((a,b)=>a[0]-b[0])[0];
+        if(rb){const mc=document.createElement('canvas');mc.width=Math.ceil(mw);mc.height=Math.ceil(mh);const mx=mc.getContext('2d');mx.drawImage(LMARK,0,0,mw,mh);mx.globalCompositeOperation='source-in';mx.fillStyle=OUT;mx.fillRect(0,0,mw,mh);
+          ctx.drawImage(mc,px+(rb[0]+rb[1])/2-mw/2,py+yy-mh/2)}}
+    })};
   const put=(s,fam,cx,base,capH,spacing,maxW,col)=>{if(LIGA&&s!=='120'&&(fam===fonts.letters||fam===fonts.digits)){return ligaPut(s,/^\d+$/.test(s)?'N':'L',cx,base,capH,spacing,maxW,col)}ctx.textBaseline='alphabetic';ctx.textAlign='left';let size=100;ctx.font=`${size}px ${fam}`;
     const m=ctx.measureText(s.replace(/[^A-Z0-9]/g,'')||'0');size=size*capH/(m.actualBoundingBoxAscent||70);ctx.font=`${size}px ${fam}`;
     let ws=[...s].map(c=>ctx.measureText(c).width),sp=size*spacing,tw=ws.reduce((a,b)=>a+b,0)+sp*(s.length-1);
