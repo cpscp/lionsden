@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-08T21:33:09.867446+00:00",
+  "_updated_at": "2026-12-08T21:34:04.723553+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -16145,6 +16145,46 @@
         {
           "m": 62,
           "v": -22
+        },
+        {
+          "m": 63,
+          "v": -22
+        },
+        {
+          "m": 64,
+          "v": -8
+        },
+        {
+          "m": 65,
+          "v": -8
+        },
+        {
+          "m": 66,
+          "v": -14
+        },
+        {
+          "m": 67,
+          "v": 33
+        },
+        {
+          "m": 68,
+          "v": 33
+        },
+        {
+          "m": 69,
+          "v": 65
+        },
+        {
+          "m": 70,
+          "v": 38
+        },
+        {
+          "m": 71,
+          "v": 38
+        },
+        {
+          "m": 72,
+          "v": 27
         }
       ],
       "shots": [
@@ -16436,6 +16476,57 @@
           "situation": "RegularPlay",
           "isOwnGoal": false,
           "period": "SecondHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 8686,
+          "playerId": 325916,
+          "playerName": "Paulo Dybala",
+          "x": 82.7101941752,
+          "y": 19.515159238299997,
+          "min": 68,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.04748346656560898,
+          "shotType": "LeftFoot",
+          "situation": "FreeKick",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 8686,
+          "playerId": 660301,
+          "playerName": "Donyell Malen",
+          "x": 93.4,
+          "y": 44.35108279800001,
+          "min": 68,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.018039477989077568,
+          "shotType": "RightFoot",
+          "situation": "SetPiece",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 8686,
+          "playerId": 198559,
+          "playerName": "Marten de Roon",
+          "x": 99.59482758659999,
+          "y": 23.2985987305,
+          "min": 69,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.034276388585567474,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
         }
       ],
       "homeTeamId": 8686,
@@ -16443,8 +16534,8 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "63‎’‎",
-        "liveLong": "62:20",
+        "liveTime": "73‎’‎",
+        "liveLong": "72:23",
         "halfs": {
           "s1": 1796763695,
           "s2": 1796767546
@@ -16462,7 +16553,7 @@
         ]
       },
       "final": false,
-      "updated": 1796765589
+      "updated": 1796765644
     }
   }
 }
