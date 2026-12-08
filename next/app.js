@@ -1174,18 +1174,19 @@ const SLOT_G=f=>{const d=f.split('-').map(Number);const out=['GR'];d.forEach((n,
    Mercados e pontos — iguais aos do servidor (scripts/fetch_data.py → compute_fan_leaderboard).
    ⚡ Duplo ×2 uma vez por mês. Medalhas por jogo: ouro ≥8 pts, prata ≥5, bronze ≥3 (antes do Duplo). */
 const PM={
-  ht:{t:'Ao intervalo',ic:'⏸',pts:1,o:[['W','Sporting a ganhar'],['D','Empate'],['L','Sporting a perder']]},
-  fg:{t:'Minuto do 1.º golo',ic:'⏱',pts:2,o:[['1',"1'–15'"],['2',"16'–30'"],['3',"31'–45'+"],['4',"46'–60'"],['5',"61'–75'"],['6',"76'–90'+"],['0','Sem golos']]},
-  late:{t:'Golo nos últimos 15 minutos?',ic:'🔥',pts:1,o:[['S','Sim'],['N','Não']]},
-  rc:{t:'Cartão vermelho no jogo?',ic:'🟥',pts:1,o:[['S','Sim'],['N','Não']]},
-  yc:{t:'Cartões amarelos no jogo',ic:'🟨',pts:1,o:[['L','Até 3'],['M','4 a 6'],['H','7 ou mais']]},
-  pos:{t:'Posse de bola do Sporting',ic:'🔄',pts:1,o:[['L','Menos de 45%'],['M','45% a 55%'],['H','Mais de 55%']]},
-  sot:{t:'Remates à baliza do Sporting',ic:'🎯',pts:1,o:[['L','Até 4'],['M','5 a 7'],['H','8 ou mais']]},
-  cor:{t:'Cantos do Sporting',ic:'🚩',pts:1,o:[['L','Até 4'],['M','5 a 7'],['H','8 ou mais']]}
+  ht:{t:'Ao intervalo',ic:'pause',pts:1,o:[['W','Sporting a ganhar'],['D','Empate'],['L','Sporting a perder']]},
+  fg:{t:'Minuto do 1.º golo',ic:'stopwatch',pts:2,o:[['1',"1'–15'"],['2',"16'–30'"],['3',"31'–45'+"],['4',"46'–60'"],['5',"61'–75'"],['6',"76'–90'+"],['0','Sem golos']]},
+  late:{t:'Golo nos últimos 15 minutos?',ic:'flame c-gold',pts:1,o:[['S','Sim'],['N','Não']]},
+  rc:{t:'Cartão vermelho no jogo?',ic:'rectangle-vertical c-red',pts:1,o:[['S','Sim'],['N','Não']]},
+  yc:{t:'Cartões amarelos no jogo',ic:'rectangle-vertical c-gold',pts:1,o:[['L','Até 3'],['M','4 a 6'],['H','7 ou mais']]},
+  pos:{t:'Posse de bola do Sporting',ic:'arrows-repeat',pts:1,o:[['L','Menos de 45%'],['M','45% a 55%'],['H','Mais de 55%']]},
+  sot:{t:'Remates à baliza do Sporting',ic:'bullseye',pts:1,o:[['L','Até 4'],['M','5 a 7'],['H','8 ou mais']]},
+  cor:{t:'Cantos do Sporting',ic:'flag',pts:1,o:[['L','Até 4'],['M','5 a 7'],['H','8 ou mais']]}
 };
 const PM_KEYS=Object.keys(PM),PRED_KEYS=['scorer','any',...PM_KEYS];
 const PRED_MAX=3+1+1+PM_KEYS.reduce((s,k)=>s+PM[k].pts,0);
-const MEDAL=pts=>pts>=8?['gold','Ouro','🥇']:pts>=5?['silver','Prata','🥈']:pts>=3?['bronze','Bronze','🥉']:null;
+const fic=(n,c='')=>`<i class="fi fi-${n} ${c}" aria-hidden="true"></i>`;
+const MEDAL=pts=>pts>=8?['gold','Ouro',fic('medal','c-gold')]:pts>=5?['silver','Prata',fic('medal','c-silver')]:pts>=3?['bronze','Bronze',fic('medal','c-bronze')]:null;
 function predStat(det,re){const it=(det?.statistics?.statistics?.[0]?.groups||[]).flatMap(g=>g.statisticsItems||[]).find(i=>re.test(i.name||'')&&i.home!=null);return it||null}
 function predOutcome(f){
   if(!finished(f))return null;const [h,a]=scoreOf(f);if(h==null)return null;
@@ -1211,13 +1212,13 @@ const surname=fid=>norm(shortName(IDX.pByFid[fid]?.name||'')).split(' ').pop();
 function predBreakdown(f,pr){
   const o=predOutcome(f);if(!pr||!o)return null;const rows=[];
   const exact=pr.h===o.h&&pr.a===o.a,win=Math.sign((isHome(f)?pr.h-pr.a:pr.a-pr.h))===o.res;
-  rows.push({k:'res',t:'Resultado',ic:'🏁',pick:`${pr.h}–${pr.a}`,pts:exact?3:win?1:0,ok:exact||win,note:exact?'exato!':win?'vencedor certo':''});
-  if(pr.scorer&&o.first!=null){const ok=!!o.first&&o.first.includes(surname(pr.scorer));rows.push({k:'first',t:'1.º marcador',ic:'⚽',pick:shortName(IDX.pByFid[pr.scorer]?.name||''),pts:ok?1:0,ok})}
-  if(pr.any&&o.ours){const ok=o.ours.some(n=>n.includes(surname(pr.any)));rows.push({k:'any',t:'Marca no jogo',ic:'👟',pick:shortName(IDX.pByFid[pr.any]?.name||''),pts:ok?1:0,ok})}
+  rows.push({k:'res',t:'Resultado',ic:'flag-checkered',pick:`${pr.h}–${pr.a}`,pts:exact?3:win?1:0,ok:exact||win,note:exact?'exato!':win?'vencedor certo':''});
+  if(pr.scorer&&o.first!=null){const ok=!!o.first&&o.first.includes(surname(pr.scorer));rows.push({k:'first',t:'1.º marcador',ic:'football',pick:shortName(IDX.pByFid[pr.scorer]?.name||''),pts:ok?1:0,ok})}
+  if(pr.any&&o.ours){const ok=o.ours.some(n=>n.includes(surname(pr.any)));rows.push({k:'any',t:'Marca no jogo',ic:'boot',pick:shortName(IDX.pByFid[pr.any]?.name||''),pts:ok?1:0,ok})}
   for(const k of PM_KEYS)if(pr[k]&&o[k]!=null){const ok=pr[k]===o[k];rows.push({k,t:PM[k].t,ic:PM[k].ic,pick:(PM[k].o.find(x=>x[0]===pr[k])||[])[1]||pr[k],pts:ok?PM[k].pts:0,ok})}
   const sum=rows.reduce((s,r)=>s+r.pts,0),dbl=!!pr.x2&&predDoubleValid(f),hits=rows.filter(r=>r.ok).length;
-  const badges=[];if(exact)badges.push(['🎯','Resultado exato']);if(rows.find(r=>r.k==='first'&&r.ok)&&rows.find(r=>r.k==='any'&&r.ok))badges.push(['⚽','Faro de golo']);
-  if(rows.length>=8&&hits===rows.length)badges.push(['💎','Pleno']);if(dbl&&sum>=5)badges.push(['⚡','Duplo certeiro']);
+  const badges=[];if(exact)badges.push(['bullseye-arrow','Resultado exato']);if(rows.find(r=>r.k==='first'&&r.ok)&&rows.find(r=>r.k==='any'&&r.ok))badges.push(['football','Faro de golo']);
+  if(rows.length>=8&&hits===rows.length)badges.push(['gem','Pleno']);if(dbl&&sum>=5)badges.push(['bolt','Duplo certeiro']);
   return {rows,sum,dbl,total:dbl?sum*2:sum,exact,hits,medal:MEDAL(sum),badges};
 }
 function predDoubleValid(f){const m=new Date(f.date*1000).toISOString().slice(0,7);
@@ -1234,7 +1235,7 @@ function pdX2(){if(!PD)return;const nx=IDX.fx.find(x=>String(x.id)===PD.id);cons
   PD.x2=!PD.x2;vibrate(15);render()}
 function savePred(id){if(!PD||PD.id!==String(id))return;const o={h:PD.h,a:PD.a,x2:PD.x2,at:Date.now()};PRED_KEYS.forEach(k=>o[k]=PD[k]);
   LS.set('pred.'+id,o);vibrate([20,40,30]);pgConfetti();
-  toast('<span style="font-size:22px">🎟️</span><div><b>Boletim entregue!</b><div class="sub">Podes mudar até ao apito inicial. Boa sorte, leão!</div></div>');render()}
+  toast('<span style="font-size:22px;color:var(--gold)">'+fic('ticket')+'</span><div><b>Boletim entregue!</b><div class="sub">Podes mudar até ao apito inicial. Boa sorte, leão!</div></div>');render()}
 function pgConfetti(){const box=document.createElement('div');box.className='pg-confetti';const cols=['#1df2a0','#f2c94c','#61c9ff','#ff5d6c','#fff'];
   for(let i=0;i<46;i++){const s=document.createElement('i');s.style.cssText=`left:${50+(Math.random()-.5)*30}%;background:${cols[i%5]};--x:${(Math.random()-.5)*520}px;--y:${-(180+Math.random()*420)}px;--r:${Math.random()*720-360}deg;animation-delay:${Math.random()*.12}s`;box.appendChild(s)}
   document.body.appendChild(box);setTimeout(()=>box.remove(),1800)}
@@ -1243,35 +1244,35 @@ function lockIn(ts){const s=Math.max(0,ts-Date.now()/1000),d=Math.floor(s/86400)
 function predUI(nx){
   const p=predDraft(nx),locked=nx.date*1000<Date.now(),saved=LS.get('pred.'+nx.id,null);
   const n=predCount(p),N=PRED_KEYS.length+1,max=p.x2?PRED_MAX*2:PRED_MAX;
-  const tile=k=>`<div class="pg-tile ${p[k]?'done':''}"><div class="pg-th"><span class="pg-ic">${PM[k].ic}</span><b>${PM[k].t}</b><span class="pg-coin">+${PM[k].pts}</span></div><div class="pg-ch">${PM[k].o.map(([v,l])=>`<button class="pg-opt ${p[k]===v?'on':''}" ${locked?'disabled':''} onclick="pdSet('${k}','${v}')">${l}</button>`).join('')}</div></div>`;
+  const tile=k=>`<div class="pg-tile ${p[k]?'done':''}"><div class="pg-th"><span class="pg-ic">${fic(PM[k].ic)}</span><b>${PM[k].t}</b><span class="pg-coin">+${PM[k].pts}</span></div><div class="pg-ch">${PM[k].o.map(([v,l])=>`<button class="pg-opt ${p[k]===v?'on':''}" ${locked?'disabled':''} onclick="pdSet('${k}','${v}')">${l}</button>`).join('')}</div></div>`;
   const opts=sel=>`<option value="">Escolher jogador</option>${IDX.squad.filter(x=>posGroup(x.position)!=='GR').map(x=>`<option value="${x.fotmob_id}" ${String(sel)===String(x.fotmob_id)?'selected':''}>${esc(x.name)}</option>`).join('')}`;
-  const pl=(k,t,ic)=>{const pp=IDX.pByFid[p[k]];return `<div class="pg-tile ${p[k]?'done':''}"><div class="pg-th"><span class="pg-ic">${ic}</span><b>${t}</b><span class="pg-coin">+1</span></div><div class="pg-pick">${pp?`<img src="${esc(photo(pp))}" alt="" onerror="this.remove()">`:'<span class="pg-q">?</span>'}<select class="inp" aria-label="${t}" onchange="PD.${k}=this.value;render()" ${locked?'disabled':''}>${opts(p[k])}</select></div></div>`};
+  const pl=(k,t,ic)=>{ic=fic(ic);const pp=IDX.pByFid[p[k]];return `<div class="pg-tile ${p[k]?'done':''}"><div class="pg-th"><span class="pg-ic">${ic}</span><b>${t}</b><span class="pg-coin">+1</span></div><div class="pg-pick">${pp?`<img src="${esc(photo(pp))}" alt="" onerror="this.remove()">`:'<span class="pg-q">?</span>'}<select class="inp" aria-label="${t}" onchange="PD.${k}=this.value;render()" ${locked?'disabled':''}>${opts(p[k])}</select></div></div>`};
   const step=(k)=>`<div class="pg-step"><button onclick="pdStep('${k}',-1)" ${locked?'disabled':''} aria-label="menos">−</button><b class="num">${p[k]}</b><button onclick="pdStep('${k}',1)" ${locked?'disabled':''} aria-label="mais">+</button></div>`;
   return `<div class="pg-ticket">
    <div class="pg-head"><div><div class="pg-kick">Boletim · ${esc(nx.competition?.name||'Jogo')}</div><div class="pg-title">${esc(nx.home?.name)} <span>x</span> ${esc(nx.away?.name)}</div><div class="pg-meta">${dShort(nx.date)} · ${hhmm(nx.date)} · ${locked?'<b style="color:#ff6b7a">fechado</b>':`fecha em <b>${lockIn(nx.date)}</b>`}</div></div>
     <div class="pg-ring" style="--p:${Math.round(n/N*100)}"><b>${n}</b><small>/${N}</small></div></div>
-   <div class="pg-bar"><i style="width:${Math.round(n/N*100)}%"></i></div><div class="pg-max">Em jogo: <b>${max} pts</b>${p.x2?' · ⚡ Duplo ativo':''}</div>
+   <div class="pg-bar"><i style="width:${Math.round(n/N*100)}%"></i></div><div class="pg-max">Em jogo: <b>${max} pts</b>${p.x2?` · ${fic('bolt','c-gold')} Duplo ativo`:''}</div>
    <div class="pg-score"><div class="pg-team">${crest(nx.home,'lg')}<span>${esc(nx.home?.name)}</span>${step('h')}</div><div class="pg-vs"><span>RESULTADO</span><small>3 exato · 1 vencedor</small></div><div class="pg-team">${crest(nx.away,'lg')}<span>${esc(nx.away?.name)}</span>${step('a')}</div></div>
    <div class="pg-sec">Golos do Sporting</div>
-   <div class="pg-grid">${pl('scorer','1.º marcador do Sporting','⚽')}${pl('any','Marca durante o jogo','👟')}</div>
+   <div class="pg-grid">${pl('scorer','1.º marcador do Sporting','football')}${pl('any','Marca durante o jogo','boot')}</div>
    <div class="pg-sec">O jogo</div>
    <div class="pg-grid">${tile('ht')}${tile('late')}</div>${tile('fg')}
    <div class="pg-sec">Números do jogo</div>
    <div class="pg-grid">${tile('pos')}${tile('sot')}${tile('cor')}${tile('yc')}</div>${tile('rc')}
-   <button class="pg-x2 ${p.x2?'on':''}" onclick="pdX2()" ${locked?'disabled':''}><span class="pg-bolt">⚡</span><div style="flex:1;text-align:left"><b>Duplo</b><div class="sub">Os pontos deste jogo contam a dobrar · 1 vez por mês</div></div><span class="pg-sw"></span></button>
+   <button class="pg-x2 ${p.x2?'on':''}" onclick="pdX2()" ${locked?'disabled':''}><span class="pg-bolt">${fic('bolt')}</span><div style="flex:1;text-align:left"><b>Duplo</b><div class="sub">Os pontos deste jogo contam a dobrar · 1 vez por mês</div></div><span class="pg-sw"></span></button>
    <button class="pg-go" onclick="savePred('${nx.id}')" ${locked?'disabled':''}>${locked?'Boletim fechado':saved?'Atualizar boletim':'Entregar boletim'}</button>
-   <div class="pg-foot">Medalhas por jogo: 🥇 8+ pts · 🥈 5+ · 🥉 3+ · Máximo ${PRED_MAX} pts (${PRED_MAX*2} com ⚡)</div></div>`;
+   <div class="pg-foot">Medalhas por jogo: ${fic('medal','c-gold')} 8+ pts · ${fic('medal','c-silver')} 5+ · ${fic('medal','c-bronze')} 3+ · Máximo ${PRED_MAX} pts (${PRED_MAX*2} com ${fic('bolt','c-gold')} Duplo)</div></div>`;
 }
 function medalShelf(bs){const c={gold:0,silver:0,bronze:0},bd={};bs.forEach(b=>{if(b.medal)c[b.medal[0]]++;b.badges.forEach(([i,t])=>{bd[t]=bd[t]||[i,0];bd[t][1]++})});
-  return `<div class="pg-shelf"><div class="pg-med g"><span>🥇</span><b>${c.gold}</b></div><div class="pg-med s"><span>🥈</span><b>${c.silver}</b></div><div class="pg-med b"><span>🥉</span><b>${c.bronze}</b></div>${Object.entries(bd).map(([t,[i,n]])=>`<div class="pg-badge" title="${esc(t)}"><span>${i}</span><small>${esc(t)}${n>1?' ×'+n:''}</small></div>`).join('')}</div>`}
+  return `<div class="pg-shelf"><div class="pg-med g"><span>${fic('medal','c-gold')}</span><b>${c.gold}</b></div><div class="pg-med s"><span>${fic('medal','c-silver')}</span><b>${c.silver}</b></div><div class="pg-med b"><span>${fic('medal','c-bronze')}</span><b>${c.bronze}</b></div>${Object.entries(bd).map(([t,[i,n]])=>`<div class="pg-badge" title="${esc(t)}"><span>${fic(i)}</span><small>${esc(t)}${n>1?' ×'+n:''}</small></div>`).join('')}</div>`}
 function predHistUI(hist){
   const items=hist.slice().reverse().map(f=>[f,predBreakdown(f,LS.get('pred.'+f.id))]).filter(x=>x[1]);
   if(!items.length)return '';
-  return `<div class="month">A tua vitrine</div>${medalShelf(items.map(x=>x[1]))}
+  return `<div class="month">O teu palmarés</div>${medalShelf(items.map(x=>x[1]))}
    <div class="month">Os teus boletins</div><div style="display:grid;gap:8px">${items.map(([f,b])=>{const [h,a]=scoreOf(f);
-    return `<details class="pg-res ${b.medal?'m-'+b.medal[0]:''}"><summary><span class="pg-rm">${b.medal?b.medal[2]:'🎟️'}</span><div style="flex:1;min-width:0"><b>${esc(f.home?.name)} ${h}–${a} ${esc(f.away?.name)}</b><small>${dShort(f.date)} · ${b.hits}/${b.rows.length} certos${b.dbl?' · ⚡ Duplo':''}</small></div><span class="pg-pts num">+${b.total}</span></summary>
-     ${b.badges.length?`<div class="pg-bdg">${b.badges.map(([i,t])=>`<span>${i} ${esc(t)}</span>`).join('')}</div>`:''}
-     <div class="pg-rows">${b.rows.map(r=>`<div class="pg-row ${r.ok?'ok':'ko'}"><span class="pg-ri">${r.ok?'✓':'✗'}</span><span class="pg-rt">${r.ic} ${esc(r.t)}<small>${esc(r.pick)}${r.note?' · '+r.note:''}</small></span><b>${r.pts?'+'+r.pts:'0'}</b></div>`).join('')}${b.dbl?`<div class="pg-row ok"><span class="pg-ri">⚡</span><span class="pg-rt">Duplo<small>${b.sum} × 2</small></span><b>+${b.sum}</b></div>`:''}</div></details>`}).join('')}</div>`;
+    return `<details class="pg-res ${b.medal?'m-'+b.medal[0]:''}"><summary><span class="pg-rm">${b.medal?b.medal[2]:fic('ticket','c-mut')}</span><div style="flex:1;min-width:0"><b>${esc(f.home?.name)} ${h}–${a} ${esc(f.away?.name)}</b><small>${dShort(f.date)} · ${b.hits}/${b.rows.length} certos${b.dbl?` · ${fic('bolt','c-gold')} Duplo`:''}</small></div><span class="pg-pts num">+${b.total}</span></summary>
+     ${b.badges.length?`<div class="pg-bdg">${b.badges.map(([i,t])=>`<span>${fic(i)} ${esc(t)}</span>`).join('')}</div>`:''}
+     <div class="pg-rows">${b.rows.map(r=>`<div class="pg-row ${r.ok?'ok':'ko'}"><span class="pg-ri">${fic(r.ok?'check':'cross-small')}</span><span class="pg-rt">${fic(r.ic)} ${esc(r.t)}<small>${esc(r.pick)}${r.note?' · '+r.note:''}</small></span><b>${r.pts?'+'+r.pts:'0'}</b></div>`).join('')}${b.dbl?`<div class="pg-row ok"><span class="pg-ri">${fic('bolt')}</span><span class="pg-rt">Duplo<small>${b.sum} × 2</small></span><b>+${b.sum}</b></div>`:''}</div></details>`}).join('')}</div>`;
 }
 function predLevel(total){const L=[[0,'Leão Novato'],[8,'Leão de Bancada'],[20,'Rugido Verde'],[40,'Lenda de Alvalade'],[80,'Rei da Selva']];
   let i=L.length-1;while(i>0&&total<L[i][0])i--;const cur=L[i],nxt=L[i+1];return {name:cur[1],from:cur[0],to:nxt?.[0],next:nxt?.[1],pct:nxt?Math.round((total-cur[0])/(nxt[0]-cur[0])*100):100,idx:i}}
@@ -2253,21 +2254,21 @@ function rankList(kind){const lb=D['fan-leaderboard'];if(!lb?.users)return [];co
     rows.forEach((r,i)=>{r.move=r.prev==null?0:pr[r.uid]-(i+1)})}
   return rows}
 function rankOf(uid,kind){const l=rankList(kind);let pos=0,prev=null;for(let i=0;i<l.length;i++){if(!prev||l[i].pts!==prev.pts||l[i].exact!==prev.exact)pos=i+1;prev=l[i];if(l[i].uid===uid)return pos}return null}
-const rkMed=m=>`${m.gold?`<span>🥇${m.gold}</span>`:''}${m.silver?`<span>🥈${m.silver}</span>`:''}${m.bronze?`<span>🥉${m.bronze}</span>`:''}`;
+const rkMed=m=>`${m.gold?`<span>${fic('medal','c-gold')}${m.gold}</span>`:''}${m.silver?`<span>${fic('medal','c-silver')}${m.silver}</span>`:''}${m.bronze?`<span>${fic('medal','c-bronze')}${m.bronze}</span>`:''}`;
 const rkForm=f=>`<span class="rk-form">${f.map(v=>`<i class="${v==null?'nb':v>=8?'g':v>=5?'s':v>=3?'b':v>0?'p':'z'}" style="height:${v==null?3:Math.max(4,Math.min(18,(v||0)*1.4+4))}px" title="${v==null?'não jogou':v+' pts'}"></i>`).join('')}</span>`;
 function rankingUI(){
   const l=rankList(RK_TAB),lb=D['fan-leaderboard'],order=rkLast(),last=order[order.length-1];
   const meIdx=USER?l.findIndex(x=>x.uid===USER.uid):-1,me=meIdx>=0?l[meIdx]:null;
-  const mv=x=>x.move>0?`<span class="rk-mv up">▲${x.move}</span>`:x.move<0?`<span class="rk-mv dn">▼${-x.move}</span>`:'<span class="rk-mv eq">–</span>';
-  const row=(x,i)=>`<div class="rk-row2 ${USER&&x.uid===USER.uid?'me':''}" style="--d:${Math.min(i,12)*35}ms"><span class="rk-n">${i+1}</span>${RK_TAB==='geral'?mv(x):''}<div class="rk-who"><b>${esc(x.nick)}</b><small>${rkMed(x.medals)}${x.exact?`<span>🎯${x.exact}</span>`:''}${x.played?`<span class="mut">${x.played} ${x.played===1?'jogo':'jogos'}</span>`:''}</small></div>${rkForm(x.form)}<span class="rk-p num">${x.pts}</span></div>`;
-  const pod=l.slice(0,3);const podium=pod.length?`<div class="rk-podium">${[1,0,2].filter(i=>pod[i]).map(i=>{const x=pod[i];return `<div class="rk-pd p${i+1} ${USER&&x.uid===USER.uid?'me':''}"><div class="rk-crown">${['👑','🥈','🥉'][i]}</div><div class="rk-ava">${esc(x.nick.slice(0,1).toUpperCase())}</div><b>${esc(x.nick)}</b><span class="num">${x.pts}<small> pts</small></span><div class="rk-step">${i+1}</div></div>`}).join('')}</div>`:'';
+  const mv=x=>x.move>0?`<span class="rk-mv up">${fic('caret-up')}${x.move}</span>`:x.move<0?`<span class="rk-mv dn">${fic('caret-down')}${-x.move}</span>`:'<span class="rk-mv eq">–</span>';
+  const row=(x,i)=>`<div class="rk-row2 ${USER&&x.uid===USER.uid?'me':''}" style="--d:${Math.min(i,12)*35}ms"><span class="rk-n">${i+1}</span>${RK_TAB==='geral'?mv(x):''}<div class="rk-who"><b>${esc(x.nick)}</b><small>${rkMed(x.medals)}${x.exact?`<span>${fic('bullseye-arrow','c-neon')}${x.exact}</span>`:''}${x.played?`<span class="mut">${x.played} ${x.played===1?'jogo':'jogos'}</span>`:''}</small></div>${rkForm(x.form)}<span class="rk-p num">${x.pts}</span></div>`;
+  const pod=l.slice(0,3);const podium=pod.length?`<div class="rk-podium">${[1,0,2].filter(i=>pod[i]).map(i=>{const x=pod[i];return `<div class="rk-pd p${i+1} ${USER&&x.uid===USER.uid?'me':''}"><div class="rk-crown">${[fic('crown','c-gold'),fic('medal','c-silver'),fic('medal','c-bronze')][i]}</div><div class="rk-ava">${esc(x.nick.slice(0,1).toUpperCase())}</div><b>${esc(x.nick)}</b><span class="num">${x.pts}<small> pts</small></span><div class="rk-step">${i+1}</div></div>`}).join('')}</div>`:'';
   const total=l.length,pct=me&&total>1?Math.max(1,Math.round((meIdx+1)/total*100)):null;
   const myCard=me?`<div class="rk-me"><div><small>A tua posição</small><b class="num">${meIdx+1}.º</b>${pct&&pct<=50?`<span class="rk-top">Top ${pct}%</span>`:''}</div><div><small>Pontos</small><b class="num">${me.pts}</b></div><div><small>Média</small><b class="num">${me.played?fmt1(me.pts/me.played):'—'}</b></div><div><small>Medalhas</small><b>${rkMed(me.medals)||'—'}</b></div></div>`:'';
   const tabs=[['geral','Geral'],['mes','Este mês'],['ultimo','Último jogo']];
   return `<div class="rk-tabs">${tabs.map(([k,t])=>`<button class="${RK_TAB===k?'on':''}" onclick="RK_TAB='${k}';render()">${t}</button>`).join('')}</div>
    ${RK_TAB==='ultimo'&&last?`<div class="rk-sub">${esc(last.home?.name)} ${scoreOf(last).join('–')} ${esc(last.away?.name)} · ${dShort(last.date)}</div>`:''}
    ${l.length?`${podium}${myCard}<div class="rk-list">${l.slice(0,50).map(row).join('')}${meIdx>=50?`<div class="rk-gap">⋯</div>${row(l[meIdx],meIdx)}`:''}</div>`:`<div class="panel empty">A classificação começa no primeiro jogo terminado com boletins de contas registadas.</div>`}
-   <div class="mut" style="font-size:11px;margin-top:12px;line-height:1.5">Barras: pontos nos últimos 5 jogos (🥇 8+ · 🥈 5+ · 🥉 3+). ▲▼ mudança desde o jogo anterior. Só contam boletins entregues antes do apito inicial. ${lb?.updated?`Atualizada ${new Date(lb.updated).toLocaleString('pt-PT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}.`:''}</div>
+   <div class="mut" style="font-size:11px;margin-top:12px;line-height:1.5">Barras: pontos nos últimos 5 jogos (${fic('medal','c-gold')} 8+ · ${fic('medal','c-silver')} 5+ · ${fic('medal','c-bronze')} 3+). ${fic('caret-up','c-neon')}${fic('caret-down','c-red')} mudança desde o jogo anterior. Só contam boletins entregues antes do apito inicial. ${lb?.updated?`Atualizada ${new Date(lb.updated).toLocaleString('pt-PT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}.`:''}</div>
    ${!USER?`<button class="pg-go" style="margin-top:12px" onclick="authSheet()">Entrar para competir</button>`:''}`;
 }
 /* ---- Passaporte (pessoal, só neste dispositivo) ---- */
