@@ -2330,9 +2330,9 @@ function passportBlock(f){
     <div class="chips">${PP_WHERE.map(([k,l,ic])=>`<button class="chip ${m?.where===k?'on':''}" onclick="ppSet('${mid}','where','${k}');render()">${fi(ic)} ${l}</button>`).join('')}</div>
     ${m?.where==='estadio'||m?.where==='fora'?`<input class="inp" style="margin-top:10px" placeholder="Bancada, porta, lugar (opcional)" value="${esc(m?.seat||'')}" onchange="ppSet('${mid}','seat',this.value)">`:''}
     <input class="inp" style="margin-top:10px" placeholder="Com quem foste (opcional)" value="${esc(m?.with||'')}" onchange="ppSet('${mid}','with',this.value)">
-    <textarea class="inp" rows="3" style="margin-top:10px;resize:vertical" placeholder="Uma nota sobre o jogo (o que sentiste, o momento do jogo…)" onchange="ppSet('${mid}','note',this.value)">${esc(m?.note||'')}</textarea>
-    <div class="sec-h" style="margin-top:14px"><span class="kick">Fotos · <span data-ppn="${mid}">…</span></span>
-      <label class="btn ghost" style="padding:8px 14px;cursor:pointer">＋ Adicionar<input type="file" accept="image/*" multiple hidden onchange="ppAdd('${mid}',this)"></label></div>
+    <textarea class="inp" rows="3" style="margin-top:10px;resize:none;display:block;line-height:1.45" placeholder="Uma nota sobre o jogo (o que sentiste, o momento do jogo…)" onchange="ppSet('${mid}','note',this.value)">${esc(m?.note||'')}</textarea>
+    <div class="sec-h" style="margin-top:14px;align-items:center"><span class="kick">Fotos · <span data-ppn="${mid}">…</span></span>
+      <label class="btn ghost" style="padding:8px 14px;cursor:pointer;font-size:13px">${fi('square-plus')} Adicionar<input type="file" accept="image/*" multiple hidden onchange="ppAdd('${mid}',this)"></label></div>
     <div class="pp-grid" data-mid="${mid}"></div>
     <div class="${m?.saved?'grid2':''} pp-actions" style="margin-top:16px">${m?.saved?`<button class="btn ghost" onclick="PP_EDIT['${mid}']=false;render()">Cancelar</button>`:''}<button class="btn" onclick="document.activeElement&&document.activeElement.blur();setTimeout(()=>ppSave('${mid}'),30)">${m?.saved?'Guardar alterações':'Guardar no passaporte'}</button></div>
     <div class="mut" style="font-size:11px;margin-top:12px;line-height:1.5">O passaporte é pessoal: as fotos e notas ficam só neste dispositivo e não são enviadas para nenhum servidor.${m?` <button class="link" onclick="if(confirm('Remover este jogo do passaporte, incluindo as fotos?'))ppRemove('${mid}')">Remover do passaporte</button>`:''}</div></div>`;

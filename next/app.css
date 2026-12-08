@@ -243,7 +243,7 @@ body.calm .aurora,body.calm .grid-floor{animation:none}
 .cmp{display:grid;grid-template-columns:72px 1fr 72px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}
 .cmp span{text-align:center;color:var(--sub)}.cmp b{font-family:var(--f-d);font-size:16px}.cmp b:last-child{text-align:right}
 .cmp .wa{color:var(--neon)}.cmp .wb{color:var(--gold)}
-select.inp,input.inp,button.inp{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line2);border-radius:13px;color:var(--txt);padding:12px;font:inherit;font-size:14px}
+select.inp,input.inp,button.inp,textarea.inp{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line2);border-radius:13px;color:var(--txt);padding:12px;font:inherit;font-size:14px}
 .li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;font-size:14px}
 .li+.li{border-top:1px solid var(--line)}
 .li small{display:block;color:var(--mut);font-size:11px}
