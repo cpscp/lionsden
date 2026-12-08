@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-08T20:22:45.884308+00:00",
+  "_updated_at": "2026-12-08T20:23:40.792002+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -15933,6 +15933,46 @@
         {
           "m": 10,
           "v": -16
+        },
+        {
+          "m": 11,
+          "v": -43
+        },
+        {
+          "m": 12,
+          "v": -62
+        },
+        {
+          "m": 13,
+          "v": 8
+        },
+        {
+          "m": 14,
+          "v": 14
+        },
+        {
+          "m": 15,
+          "v": 16
+        },
+        {
+          "m": 16,
+          "v": -5
+        },
+        {
+          "m": 17,
+          "v": 0
+        },
+        {
+          "m": 18,
+          "v": 5
+        },
+        {
+          "m": 19,
+          "v": 24
+        },
+        {
+          "m": 20,
+          "v": 14
         }
       ],
       "shots": [
@@ -15973,15 +16013,32 @@
         {
           "eventType": "AttemptSaved",
           "teamId": 9768,
-          "playerId": 792303,
-          "playerName": "Luis Suárez",
-          "x": 98.8245614033,
-          "y": 38.620476192,
-          "min": 11,
+          "playerId": 1458757,
+          "playerName": "Luís Guilherme",
+          "x": 94.675438595,
+          "y": 39.292857143999996,
+          "min": 10,
           "minAdded": null,
           "isOnTarget": true,
           "isBlocked": true,
-          "expectedGoals": 0.1271,
+          "expectedGoals": 0.16940411925315857,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 792303,
+          "playerName": "Luis Suárez",
+          "x": 99.59482758659999,
+          "y": 37.94809524,
+          "min": 10,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.10640589147806168,
           "shotType": "RightFoot",
           "situation": "RegularPlay",
           "isOwnGoal": false,
@@ -15998,7 +16055,24 @@
           "minAdded": null,
           "isOnTarget": true,
           "isBlocked": true,
-          "expectedGoals": 0.0801,
+          "expectedGoals": 0.08966243267059326,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1425101,
+          "playerName": "Silas Andersen",
+          "x": 89.5,
+          "y": 30.873749999999998,
+          "min": 11,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.04594876244664192,
           "shotType": "RightFoot",
           "situation": "RegularPlay",
           "isOwnGoal": false,
@@ -16010,8 +16084,8 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "12‎’‎",
-        "liveLong": "11:03",
+        "liveTime": "22‎’‎",
+        "liveLong": "21:10",
         "halfs": {
           "s1": 1796763695
         },
@@ -16028,7 +16102,7 @@
         ]
       },
       "final": false,
-      "updated": 1796761365
+      "updated": 1796761420
     }
   }
 }
