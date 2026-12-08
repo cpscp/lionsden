@@ -91,7 +91,7 @@ const finished=f=>f.status?.short==='finished'||(f.goals?.home!=null&&f.date*100
 /* minuto do jogo em tempo real: a partir do início de cada parte (FotMob) ou do último minuto conhecido */
 function liveClock(x){const L=x?.live;if(!L)return '';const t=String(L.liveTime||'').trim(),now=Date.now()/1000,H=L.halfs||{};
   if(/^(HT|Int|Interv|PEN|Pen|AET|FT)/i.test(t))return /^HT|^Int/i.test(t)?'Intervalo':t;
-  const mm=t.match(/(\d+)/),base=mm?+mm[1]:0,cap=base<=45?45:base<=90?90:base<=105?105:120;
+  const mm=t.match(/(\d+)/),base=mm?+mm[1]:0,hk=Object.keys(H),cap=hk.length?(H.e2?120:H.e1?105:H.s2?90:45):(base<=45?45:base<=90?90:base<=105?105:120);
   const lg=String(L.liveLong||'').match(/^(\d+):(\d{2})/);
   if(lg&&x.updated){const el=(+lg[1])*60+(+lg[2])+Math.max(0,now-x.updated);const m=Math.floor(el/60)+1;return m>cap?`${cap}+${m-cap}'`:`${m}'`}
   if(mm&&x.updated){const m=base+Math.floor((now-x.updated)/60);return m>cap?`${cap}+${m-cap}'`:`${m}'`}

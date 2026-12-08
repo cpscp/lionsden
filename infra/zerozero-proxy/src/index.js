@@ -232,7 +232,7 @@ async function fotmobLive(id){
     statistics:{statistics:[{period:'ALL',groups:[{groupName:'FotMob',statisticsItems:sitems}]}]},managers:{homeManager:{name:home?.coach||''},awayManager:{name:away?.coach||''}}};
   const mom=(c.matchFacts?.momentum?.main?.data||[]).map(x=>({m:x.minute,v:x.value}));
   const shots=(c.shotmap?.shots||[]).map(sh=>{const o={};for(const k of ["eventType","teamId","playerId","playerName","x","y","min","minAdded","isOnTarget","isBlocked","expectedGoals","shotType","situation","isOwnGoal","period"])o[k]=sh[k]??null;return o});
-  return {id:String(id),updated:Math.floor(Date.now()/1000),live:{started:st.started,finished:st.finished,liveTime:st.liveTime?.short||null,liveLong:st.liveTime?.long||null,score:st.scoreStr,teams:(h.teams||[]).map(t=>({id:t.id,score:t.score}))},incidents:inc,
+  return {id:String(id),updated:Math.floor(Date.now()/1000),live:{started:st.started,finished:st.finished,liveTime:st.liveTime?.short||null,liveLong:st.liveTime?.long||null,halfs:Object.fromEntries([['firstHalfStarted','s1'],['secondHalfStarted','s2'],['firstExtraHalfStarted','e1'],['secondExtraHalfStarted','e2']].filter(([k])=>st.halfs?.[k]).map(([,n])=>[n,1])),score:st.scoreStr,teams:(h.teams||[]).map(t=>({id:t.id,score:t.score}))},incidents:inc,
     det,momentum:mom,shots,homeTeamId:pp.general?.homeTeam?.id,awayTeamId:pp.general?.awayTeam?.id};
 }
 async function handleFmLive(request,ctx){
