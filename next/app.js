@@ -2443,9 +2443,12 @@ function ppFoil(w,h,lion,seal){w=Math.round(w);h=Math.round(h);const mk=document
   m.fillStyle='rgba(255,255,255,.22)';m.fillRect(0,0,w,h);
   m.strokeStyle='#fff';const amp=h*.07,step=h*.11;for(let j=-2;j<h/step+3;j++){m.lineWidth=step*(.18+.14*Math.abs(Math.sin(j*1.7)));m.beginPath();for(let i=0;i<=w;i+=6){const yy=j*step+amp*Math.sin(i/(w*.16)+j*.9)+amp*.5*Math.sin(i/(w*.05)+j);i?m.lineTo(i,yy):m.moveTo(i,yy)}m.stroke()}
   m.lineWidth=1;for(let j=0;j<h;j+=5){m.globalAlpha=.35;m.beginPath();for(let i=0;i<=w;i+=6){const yy=j+3*Math.sin(i/22+j/9);i?m.lineTo(i,yy):m.moveTo(i,yy)}m.stroke()}m.globalAlpha=1;
-  if(lion&&seal){const L=h*.6;m.drawImage(lion,w/2-L/2,h/2-L*.52,L,L*1.04)}
-  else if(lion){const L=h*.36;for(let r=0;r<2;r++)for(let c=0;c<4;c++){const lx=w*(.12+c*.26)+(r%2?w*.13:0),ly=h*(.22+r*.5);m.save();m.globalAlpha=.95;m.translate(lx,ly);m.drawImage(lion,-L/2,-L/2,L,L*1.04);m.restore()}}
   m.font=`700 ${Math.round(h*(seal?.07:.055))}px Inter, sans-serif`;m.globalAlpha=.9;for(let r=0;r<3;r++){m.save();m.translate(0,h*(.12+r*.36));m.rotate(-.04);m.fillText('PASSAPORTE LEONINO · SPORTING CP · 1906 · '.repeat(4),-r*80,0);m.restore()}m.globalAlpha=1;
+  if(lion&&seal){const L=h*.6,lx=w/2-L/2,ly=h/2-L*.52,d=h*.035;
+    /* espaço limpo à volta do leão: apaga as riscas numa silhueta dilatada */
+    m.save();m.globalCompositeOperation='destination-out';for(let a=0;a<Math.PI*2;a+=Math.PI/12)for(const r of [d*.5,d])m.drawImage(lion,lx+r*Math.cos(a),ly+r*Math.sin(a),L,L*1.04);m.restore();
+    m.drawImage(lion,lx,ly,L,L*1.04)}
+  else if(lion){const L=h*.36;for(let r=0;r<2;r++)for(let c=0;c<4;c++){const lx=w*(.12+c*.26)+(r%2?w*.13:0),ly=h*(.22+r*.5);m.save();m.globalAlpha=.95;m.translate(lx,ly);m.drawImage(lion,-L/2,-L/2,L,L*1.04);m.restore()}}
   const fc=document.createElement('canvas');fc.width=w;fc.height=h;const f=fc.getContext('2d');
   const cols=['#ecc3da','#e8ecf0','#eedcae','#c9e6d8','#c3dcef','#dccdef','#ecc3da','#e8ecf0','#c9e6d8','#c3dcef','#dccdef'];
   const g=f.createLinearGradient(0,0,w,h);cols.forEach((c,i)=>g.addColorStop(i/(cols.length-1),c));f.fillStyle=g;f.fillRect(0,0,w,h);
