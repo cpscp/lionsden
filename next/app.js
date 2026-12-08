@@ -2294,7 +2294,7 @@ async function wallFabric(ctx,W,H,st,fonts){
   const nameH=W*.08,gap=W*.085,numH=W*.58,blockH=(name?nameH+gap:0)+(num?numH:0);
   const zTop=st.clock?H*.27:H*.12;
   if(!alt){
-    const G='#1c4335',WH='#e6e8e3',GOLD='#ccb066',GOLD120='#d7bb72';
+    const G='#263230',WH='#e6e8e3',GOLD='#ccb066',GOLD120='#d7bb72';
     ctx.fillStyle=G;ctx.fillRect(0,0,W,H);
     const y1=H*.79,y2=H*.855,y3=H*.925;
     ctx.fillStyle=WH;ctx.fillRect(0,y1,W,y2-y1);ctx.fillStyle=G;ctx.fillRect(0,y2,W,y3-y2);ctx.fillStyle=WH;ctx.fillRect(0,y3,W,H-y3);
