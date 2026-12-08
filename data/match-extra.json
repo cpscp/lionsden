@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-08T20:37:21.601332+00:00",
+  "_updated_at": "2026-12-08T20:38:05.565601+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -16013,6 +16013,30 @@
         {
           "m": 30,
           "v": 5
+        },
+        {
+          "m": 31,
+          "v": 0
+        },
+        {
+          "m": 32,
+          "v": -33
+        },
+        {
+          "m": 33,
+          "v": -22
+        },
+        {
+          "m": 34,
+          "v": -38
+        },
+        {
+          "m": 35,
+          "v": -22
+        },
+        {
+          "m": 36,
+          "v": -33
         }
       ],
       "shots": [
@@ -16117,6 +16141,57 @@
           "situation": "RegularPlay",
           "isOwnGoal": false,
           "period": "FirstHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 9768,
+          "playerId": 1648470,
+          "playerName": "Eduardo Felicíssimo",
+          "x": 83.38592233039999,
+          "y": 25.591562500000002,
+          "min": 33,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.05978146567940712,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1425101,
+          "playerName": "Silas Andersen",
+          "x": 85.70882352880001,
+          "y": 31.941249999999997,
+          "min": 34,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.09546671062707901,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1165710,
+          "playerName": "Gonçalo Inácio",
+          "x": 94.7719298231,
+          "y": 39.124761905999996,
+          "min": 35,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.0416,
+          "shotType": "Header",
+          "situation": "FromCorner",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
         }
       ],
       "homeTeamId": 8686,
@@ -16124,8 +16199,8 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "32‎’‎",
-        "liveLong": "31:12",
+        "liveTime": "37‎’‎",
+        "liveLong": "36:29",
         "halfs": {
           "s1": 1796763695
         },
@@ -16142,7 +16217,7 @@
         ]
       },
       "final": false,
-      "updated": 1796762241
+      "updated": 1796762284
     }
   }
 }

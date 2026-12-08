@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-08T20:14:45.340193+00:00",
+  "_updated_at": "2026-12-08T20:38:03.674406+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -2928,7 +2928,7 @@
       "fixtures": [],
       "results": [],
       "standings": null,
-      "news_count": 13
+      "news_count": 14
     },
     {
       "key": "voleibol",
@@ -3637,6 +3637,22 @@
         {
           "sport": "voleibol-feminino",
           "sport_label": "Voleibol Feminino",
+          "date": "2026-12-08T17:00:00+00:00",
+          "competition": "Liga Solverde.Pt",
+          "home": "Castelo da Maia GC",
+          "away": "Sporting CP",
+          "home_score": 0,
+          "away_score": 3,
+          "sporting_home": false,
+          "outcome": "V",
+          "date_iso": "2026-12-08T17:00:00Z",
+          "source": "365scores",
+          "id": 4797714,
+          "competition_id": 8383
+        },
+        {
+          "sport": "voleibol-feminino",
+          "sport_label": "Voleibol Feminino",
           "date": "2026-12-06T15:00:00+00:00",
           "competition": "Liga Solverde.Pt",
           "home": "Sporting CP",
@@ -4076,6 +4092,16 @@
       "summary": "Leoas do basquetebol vencem jogo de muita emoção (74-70)",
       "url": "https://sporting.pt/noticias/montanha-russa-com-final-feliz",
       "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796760422841-IISA0041.webp",
+      "published": "2026-12-08T12:00:00Z",
+      "sport": "basquetebol-feminino",
+      "sport_label": "Basquetebol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Gilda Correia: \"A vitória é muito positiva\"",
+      "summary": "Treinadora satisfeita com terceiro triunfo consecutivo",
+      "url": "https://sporting.pt/noticias/gilda-correia-a-vitoria-e-muito-positiva",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796761484252-IISA8517.webp",
       "published": "2026-12-08T12:00:00Z",
       "sport": "basquetebol-feminino",
       "sport_label": "Basquetebol Feminino",
@@ -5209,16 +5235,6 @@
       "published": "2026-11-14T12:00:00Z",
       "sport": "andebol",
       "sport_label": "Andebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Pedro Teixeira: \"Boa resposta enquanto equipa\"",
-      "summary": "Adjunto de João Coelho no rescaldo do triunfo frente à AA São Mamede",
-      "url": "https://sporting.pt/noticias/pedro-teixeira-boa-resposta-enquanto-equipa",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794690766408-IISA0399-2.webp",
-      "published": "2026-11-14T12:00:00Z",
-      "sport": "voleibol",
-      "sport_label": "Voleibol",
       "source": "Sporting.pt"
     }
   ],
