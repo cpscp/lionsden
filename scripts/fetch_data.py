@@ -4086,8 +4086,17 @@ def fetch_youtube():
         for vid, title in fallback:
             add_video(vid, title)
 
-    prev = {v.get("id"): v for v in ((safe_existing("youtube.json") or {}).get("items") or [])}
+    prev_list = (safe_existing("youtube.json") or {}).get("items") or []
+    prev = {v.get("id"): v for v in prev_list}
     now_ts = int(time.time())
+    # a pesquisa do YouTube às vezes devolve menos vídeos: nunca encolher a galeria
+    if items:
+        got = {it["id"] for it in items}
+        for v in prev_list:
+            if v.get("id") and v["id"] not in got:
+                v = dict(v)
+                v["live"] = False
+                items.append(v)
     for it in items:
         old_it = prev.get(it["id"]) or {}
         it["first_seen"] = old_it.get("first_seen") or now_ts
