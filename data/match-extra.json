@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-08T20:52:56.813993+00:00",
+  "_updated_at": "2026-12-08T20:53:51.265519+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -16057,6 +16057,26 @@
         {
           "m": 41,
           "v": 5
+        },
+        {
+          "m": 42,
+          "v": 22
+        },
+        {
+          "m": 43,
+          "v": 22
+        },
+        {
+          "m": 44,
+          "v": 90
+        },
+        {
+          "m": 45,
+          "v": 95
+        },
+        {
+          "m": 45.5,
+          "v": 22
         }
       ],
       "shots": [
@@ -16224,9 +16244,60 @@
           "minAdded": null,
           "isOnTarget": true,
           "isBlocked": false,
-          "expectedGoals": 0.0275,
+          "expectedGoals": 0.015514036640524864,
           "shotType": "RightFoot",
           "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 8686,
+          "playerId": 958464,
+          "playerName": "Leonardo Balerdi",
+          "x": 97.570175438,
+          "y": 37.50750000000001,
+          "min": 44,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.1545112431049347,
+          "shotType": "Header",
+          "situation": "FromCorner",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 8686,
+          "playerId": 1525065,
+          "playerName": "Rodrigo Mora",
+          "x": 102.8189655174,
+          "y": 25.938437500000003,
+          "min": 44,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.14827166497707367,
+          "shotType": "RightFoot",
+          "situation": "FromCorner",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1165710,
+          "playerName": "Gonçalo Inácio",
+          "x": 96.605263157,
+          "y": 29.967857141,
+          "min": 45,
+          "minAdded": 3,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.04989026486873627,
+          "shotType": "Header",
+          "situation": "ThrowInSetPiece",
           "isOwnGoal": false,
           "period": "FirstHalf"
         }
@@ -16236,8 +16307,8 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "42‎’‎",
-        "liveLong": "41:18",
+        "liveTime": "HT",
+        "liveLong": "Half-Time",
         "halfs": {
           "s1": 1796763695
         },
@@ -16254,7 +16325,7 @@
         ]
       },
       "final": false,
-      "updated": 1796763176
+      "updated": 1796763231
     }
   }
 }
