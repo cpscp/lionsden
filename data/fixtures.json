@@ -979,7 +979,8 @@
       "kickoff_local_time": "20:00",
       "status": {
         "short": "live",
-        "long": "Em direto"
+        "long": "Em direto",
+        "elapsed": "12‎’‎"
       },
       "referee": null,
       "venue": {
@@ -1003,8 +1004,8 @@
         "name": "Sporting CP"
       },
       "goals": {
-        "home": null,
-        "away": null
+        "home": 0,
+        "away": 0
       },
       "half_time": {
         "home": null,
