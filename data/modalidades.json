@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-08T14:53:48.588928+00:00",
+  "_updated_at": "2026-12-08T15:17:16.750444+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -443,7 +443,7 @@
         ],
         "computed": true
       },
-      "news_count": 26
+      "news_count": 25
     },
     {
       "key": "andebol",
@@ -3896,7 +3896,7 @@
             "pos": 6,
             "team": "Clube Kairos",
             "sporting": false,
-            "played": 9,
+            "played": 10,
             "won": 4,
             "drawn": 0,
             "lost": 5,
@@ -3926,7 +3926,7 @@
             "pos": 9,
             "team": "Vilacondense",
             "sporting": false,
-            "played": 10,
+            "played": 11,
             "won": 4,
             "drawn": 0,
             "lost": 6,
@@ -4164,16 +4164,6 @@
       "sport": "andebol",
       "sport_label": "Andebol",
       "source": "Sporting.pt"
-    },
-    {
-      "title": "Futsal: Sporting goleia Beitar e defronta Benfica nos quartos da Liga dos Campeões - O Jogo",
-      "summary": "Leões golearam o Beitar por 16-1, depois de já terem vencido por 18-2 na primeira mão, e vão defrontar o Benfica em fevereiro de 2027.",
-      "url": "https://www.ojogo.pt/modalidades/artigo/futsal-sporting-goleia-beitar-e-defronta-benfica-nos-quartos-da-liga-dos-campeoes/18155949",
-      "image": "https://staticx.noticiasilimitadas.pt/oj/7c936bdc-17fc-4d87-b668-90ed6d22875c_1200x675.jpg",
-      "published": "2026-12-05T21:58:00Z",
-      "sport": "futsal",
-      "sport_label": "Futsal",
-      "source": "O Jogo"
     },
     {
       "title": "Ricardo Costa: \"É um jogo extremamente importante para nós\"",
@@ -5223,6 +5213,16 @@
       "published": "2026-11-14T12:00:00Z",
       "sport": "atletismo",
       "sport_label": "Atletismo",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Nuno Dias: \"O Sporting CP entra sempre com o objectivo de vencer\"",
+      "summary": "Técnico Leonino e capitão Alex Merlim na antevisão à Taça Intercontinental de Futsal",
+      "url": "https://sporting.pt/noticias/nuno-dias-o-sporting-cp-entra-sempre-com-o-objectivo-de-vencer",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794573181997-7uN__P3A.webp",
+      "published": "2026-11-13T12:00:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
       "source": "Sporting.pt"
     }
   ],
