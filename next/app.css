@@ -1299,3 +1299,11 @@ html.tk-vt::view-transition-old(page){animation:vtOut .07s linear both}
 .ppv{background:var(--paper,none) center/cover,linear-gradient(160deg,#f5f0e1,#ece4cf)!important}
 .ppv-stamp.grunge{border:0;width:112px;height:112px;transform:none;mix-blend-mode:multiply}
 .ppv-stamp.grunge img{width:100%;height:100%;display:block}
+/* selo holográfico no passaporte (como nos passaportes reais) */
+.ppv::after{content:"";position:absolute;right:-40px;top:70px;width:220px;height:220px;pointer-events:none;opacity:.3;
+ background:linear-gradient(125deg,#ff5ec4,#ffd76a,#7dffb0,#62d4ff,#9b7bff,#ff5ec4) 0 0/300% 300%;
+ -webkit-mask:url(lion.svg) center/48% no-repeat,radial-gradient(circle,transparent 57%,#000 58%,#000 61%,transparent 62%) center/60% no-repeat;
+ mask:url(lion.svg) center/48% no-repeat,radial-gradient(circle,transparent 57%,#000 58%,#000 61%,transparent 62%) center/60% no-repeat;
+ animation:holo 7s ease-in-out infinite alternate;mix-blend-mode:multiply}
+@keyframes holo{to{background-position:100% 100%}}
+@media (prefers-reduced-motion:reduce){.ppv::after{animation:none}}

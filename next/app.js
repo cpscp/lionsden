@@ -2463,7 +2463,7 @@ async function ppStoryCanvas(mid,HH=1920){
   const no=String((ids.findIndex(z=>String(z.id)===String(mid))+1)||1).padStart(3,'0');
   const crestLocal=async t=>t?.id?(await ppImg(`../assets/crests/${t.id}.png`))||(await ppImg(crestUrl(t))):await ppImg(crestUrl(t));
   const [hImg,aImg]=await Promise.all([crestLocal(f.home),crestLocal(f.away)]);
-  const lion=await ppImg(NB+'logo.svg');
+  const lion=await ppImg(NB+'logo.svg'),lionOnly=await ppImg(NB+'lion.svg');
   const photos=(await ppPhotos(mid)).slice(-3);const pImgs=await Promise.all(photos.map(p=>ppImg(URL.createObjectURL(p.blob))));
   // fundo
   const bg=x.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#0c2419');bg.addColorStop(1,'#061109');x.fillStyle=bg;x.fillRect(0,0,W,H);
@@ -2503,7 +2503,15 @@ async function ppStoryCanvas(mid,HH=1920){
   /* selo translúcido do logo da app, no mesmo sítio e tom do passaporte na app (canto superior direito) */
   if(lion){const k=CW/360,sz=Math.round(132*k),lc=document.createElement('canvas');lc.width=lc.height=sz;const lx=lc.getContext('2d');lx.drawImage(lion,0,0,sz,sz);
     try{const id=lx.getImageData(0,0,sz,sz),d=id.data;for(let i=0;i<d.length;i+=4){const g=d[i]*.3+d[i+1]*.59+d[i+2]*.11;d[i]=d[i+1]=d[i+2]=g}lx.putImageData(id,0,0)}catch{}
-    x.save();ppRR(x,CX,CY,CW,CH,40);x.clip();x.globalAlpha=.07;x.drawImage(lc,CX+CW+40*k-110*k-sz/2,CY+(70+110)*k-sz/2,sz,sz);x.restore()}
+    const LX=CX+CW+40*k-110*k-sz/2,LY=CY+(70+110)*k-sz/2;
+    x.save();ppRR(x,CX,CY,CW,CH,40);x.clip();x.globalAlpha=.07;x.drawImage(lc,LX,LY,sz,sz);x.restore();
+    /* reflexo holográfico (arco-íris subtil) sobre o leão e o aro do selo */
+    if(lionOnly){const hc=document.createElement('canvas');hc.width=hc.height=sz;const hx=hc.getContext('2d');
+      const gr=hx.createLinearGradient(0,0,sz,sz);['#ff5ec4','#ffd76a','#7dffb0','#62d4ff','#9b7bff','#ff5ec4'].forEach((c,i,a)=>gr.addColorStop(i/(a.length-1),c));hx.fillStyle=gr;hx.fillRect(0,0,sz,sz);
+      const sh=hx.createLinearGradient(0,sz,sz,0);sh.addColorStop(.38,'rgba(255,255,255,0)');sh.addColorStop(.5,'rgba(255,255,255,.85)');sh.addColorStop(.62,'rgba(255,255,255,0)');hx.fillStyle=sh;hx.fillRect(0,0,sz,sz);
+      const mk=document.createElement('canvas');mk.width=mk.height=sz;const mx=mk.getContext('2d');mx.drawImage(lionOnly,sz*14/128,sz*12/128,sz*100/128,sz*104/128);mx.lineWidth=sz*.022;mx.strokeStyle='#fff';mx.beginPath();mx.arc(sz/2,sz/2,sz*.44,0,7);mx.stroke();
+      hx.globalCompositeOperation='destination-in';hx.drawImage(mk,0,0);
+      x.save();ppRR(x,CX,CY,CW,CH,40);x.clip();x.globalAlpha=.2;x.drawImage(hc,LX,LY,sz,sz);x.restore()}}
   let y=CY+P;x.textAlign='left';
   x.font=`800 30px ${SANS}`;x.fillStyle='#0f5a3a';x.letterSpacing='8px';x.fillText('PASSAPORTE LEONINO',CX+P,y+30);x.letterSpacing='0px';
   x.textAlign='right';x.font=`700 32px ui-monospace, Menlo, monospace`;x.fillStyle='#0f4a2f';x.fillText(ppCode(f),CX+CW-P,y+30);
