@@ -1145,3 +1145,6 @@ select:disabled{opacity:.55}
 .rk-mv{display:inline-flex;align-items:center;gap:1px}.rk-mv .fi{font-size:12px}
 /* ícones Flaticon (UIcons regular rounded) da Fan Zone */
 .fi-medal:before{content:"\f910"}.fi-trophy:before{content:"\fe39"}.fi-bullseye:before{content:"\f309"}.fi-football:before{content:"\f6c0"}.fi-boot:before{content:"\f28f"}.fi-pause:before{content:"\fa0c"}.fi-stopwatch:before{content:"\fcfb"}.fi-flame:before{content:"\f696"}.fi-bolt:before{content:"\f26c"}.fi-gem:before{content:"\f6ee"}.fi-ticket:before{content:"\fd9d"}.fi-crown:before{content:"\f4f9"}.fi-flag:before{content:"\f695"}.fi-flag-checkered:before{content:"\f693"}.fi-rectangle-vertical:before{content:"\fb23"}.fi-arrows-repeat:before{content:"\f1c4"}.fi-caret-up:before{content:"\f37e"}.fi-caret-down:before{content:"\f376"}.fi-check:before{content:"\f3c8"}.fi-cross-small:before{content:"\f4f6"}.fi-sparkles:before{content:"\fc84"}.fi-goal-net:before{content:"\f706"}.fi-ranking-podium:before{content:"\fb0f"}.fi-bullseye-arrow:before{content:"\f307"}
+
+.ic-boot{width:1em;height:1em;background:currentColor;-webkit-mask:url(../assets/icons/fi-sr-soccer-boots.png) center/contain no-repeat;mask:url(../assets/icons/fi-sr-soccer-boots.png) center/contain no-repeat}
+.ic-boot::before{content:none}

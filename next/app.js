@@ -1185,7 +1185,7 @@ const PM={
 };
 const PM_KEYS=Object.keys(PM),PRED_KEYS=['scorer','any',...PM_KEYS];
 const PRED_MAX=3+1+1+PM_KEYS.reduce((s,k)=>s+PM[k].pts,0);
-const fic=(n,c='')=>`<i class="fi fi-${n} ${c}" aria-hidden="true"></i>`;
+const fic=(n,c='')=>n==='boot'?`<i class="fi ic-boot ${c}" aria-hidden="true"></i>`:`<i class="fi fi-${n} ${c}" aria-hidden="true"></i>`;
 const MEDAL=pts=>pts>=8?['gold','Ouro',fic('medal','c-gold')]:pts>=5?['silver','Prata',fic('medal','c-silver')]:pts>=3?['bronze','Bronze',fic('medal','c-bronze')]:null;
 function predStat(det,re){const it=(det?.statistics?.statistics?.[0]?.groups||[]).flatMap(g=>g.statisticsItems||[]).find(i=>re.test(i.name||'')&&i.home!=null);return it||null}
 function predOutcome(f){
@@ -1254,7 +1254,7 @@ function predUI(nx){
    <div class="pg-bar"><i style="width:${Math.round(n/N*100)}%"></i></div><div class="pg-max">Em jogo: <b>${max} pts</b>${p.x2?` · ${fic('bolt','c-gold')} Duplo ativo`:''}</div>
    <div class="pg-score"><div class="pg-team">${crest(nx.home,'lg')}<span>${esc(nx.home?.name)}</span>${step('h')}</div><div class="pg-vs"><span>RESULTADO</span><small>3 exato · 1 vencedor</small></div><div class="pg-team">${crest(nx.away,'lg')}<span>${esc(nx.away?.name)}</span>${step('a')}</div></div>
    <div class="pg-sec">Golos do Sporting</div>
-   <div class="pg-grid">${pl('scorer','1.º marcador do Sporting','football')}${pl('any','Marca durante o jogo','boot')}</div>
+   ${pl('scorer','1.º marcador do Sporting','football')}${pl('any','Marca durante o jogo','boot')}
    <div class="pg-sec">O jogo</div>
    <div class="pg-grid">${tile('ht')}${tile('late')}</div>${tile('fg')}
    <div class="pg-sec">Números do jogo</div>
