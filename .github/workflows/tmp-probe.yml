@@ -5,4 +5,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for i in 1 2; do curl -s -w "\n%{http_code} %{time_total}s\n" "https://lions-den-zerozero-proxy.lionsdenscp.workers.dev/live?id=6106275" | cut -c1-600; sleep 3; done
+          for i in 1 2; do curl -s -w "\n%{http_code} %{time_total}s\n" "https://lions-den-zerozero-proxy.lionsdenscp.workers.dev/fm?id=6106275" | cut -c1-600; sleep 3; done

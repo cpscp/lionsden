@@ -248,7 +248,7 @@ async function poll(){
 }
 /* direto a sério: durante o jogo vai buscar o resultado/minuto/eventos ao Worker (FotMob) a cada 20 s,
    sem esperar que os dados passem pelo deploy do site */
-const LIVE_API='https://lions-den-zerozero-proxy.lionsdenscp.workers.dev/live?id=';let LIVE_T=null,LIVE_SIG='';
+const LIVE_API='https://lions-den-zerozero-proxy.lionsdenscp.workers.dev/fm?id=';let LIVE_T=null,LIVE_SIG='';
 async function livePoll(){clearTimeout(LIVE_T);const f=liveMatch();if(!f){LIVE_T=setTimeout(livePoll,60000);return}
   if(!document.hidden){try{const r=await fetch(LIVE_API+f.id,{cache:'no-store'});if(r.ok){const d=await r.json();if(d?.live){
     const M=(D['match-extra']=D['match-extra']||{matches:{}}).matches=(D['match-extra'].matches||{});const id=String(f.id);
