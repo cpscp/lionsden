@@ -1105,12 +1105,15 @@ const AXI={goal:fi('football'),xg:fi('bullseye'),shot:fi('arrow-up-right'),def:f
 route('stats',()=>{
   const keys=[['geral','Todas'],['primeira-liga','Liga'],['champions','Champions'],['taca-portugal','Taça de Portugal'],['taca-liga','Taça da Liga']].filter(([k])=>k==='geral'||officialDone(k).length);
   if(!keys.some(k=>k[0]===ST_COMP))ST_COMP='geral';
+  const viewChips=`<div class="tk-seg" style="margin:14px 0 4px">${[['numeros','Números'],['analise','Análise']].map(([k,l])=>`<button class="${ST_VIEW===k?'on':''}" onclick="ST_VIEW='${k}';render()">${l}</button>`).join('')}</div>`;
+  if(ST_VIEW==='analise')return `<div><div class="kick">Época 2026/27 · jogos oficiais</div><div class="h1">Análise</div></div>${viewChips}
+  <div class="chips sec" style="margin-top:10px">${keys.map(([k,l])=>`<button class="chip ${ST_COMP===k?'on':''}" onclick="ST_COMP='${k}';render()">${l}</button>`).join('')}</div>${analiseUI(ST_COMP)}`;
   const {fx,side,per,T}=stCompute(ST_COMP),L=stLeaders(ST_COMP),hs=side.home,as=side.away,N=fx.length||1,n=T.n||1;
   const hrow=(a,l,b)=>`<div style="display:grid;grid-template-columns:60px 1fr 60px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)"><b class="num" style="font-size:21px">${a}</b><span style="text-align:center;font-size:13px;color:var(--sub)">${l}</span><b class="num" style="font-size:21px;text-align:right">${b}</b></div>`;
   const mx=Math.max(1,...per.map(p=>Math.max(p.f,p.a))),lab=['0-15','16-30','31-45','46-60','61-75','76-90'];
   const vs=(a,l,b,d=0)=>{const t=(a||0)+(b||0)||1;return `<div class="sbar"><div class="top"><b class="win">${fmt1(a,d)}</b><span>${l}</span><b>${fmt1(b,d)}</b></div><div class="bars"><i class="us" style="width:${a/t*100}%"></i><i style="width:${b/t*100}%"></i></div></div>`};
   const pts=T.W*3+T.D;
-  return `<div><div class="kick">Época 2026/27 · jogos oficiais</div><div class="h1">Estatísticas</div></div>
+  return `<div><div class="kick">Época 2026/27 · jogos oficiais</div><div class="h1">Estatísticas</div></div>${viewChips}
   <div class="chips sec" style="margin-top:14px">${keys.map(([k,l])=>`<button class="chip ${ST_COMP===k?'on':''}" onclick="ST_COMP='${k}';ST_PERIOD=null;render()">${l}</button>`).join('')}</div>
   <div class="grid3" style="margin-top:12px"><div class="panel kpi"><span>Jogos</span><b class="num">${fx.length}</b><small>${T.W}V · ${T.D}E · ${T.L}D</small></div><div class="panel kpi neon"><span>Vitórias</span><b class="num">${fx.length?Math.round(T.W/N*100)+'%':'—'}</b><small>${pts} pts (3/1/0)</small></div><div class="panel kpi"><span>Saldo</span><b class="num">${T.gf-T.ga>0?'+':''}${T.gf-T.ga}</b><small>${T.gf} marcados · ${T.ga} sofridos</small></div></div>
   <div class="cols">
@@ -1209,6 +1212,111 @@ route('definicoes',()=>`<div><div class="kick">App</div><div class="h1">Definiç
  </div>
  <div class="panel pad sec"><div class="kick">Fontes</div><p class="sub" style="margin:8px 0 0;line-height:1.6">FotMob (jogos, estatísticas, momentum, remates), Transfermarkt (valores e transferências), Sporting.pt, Record, A Bola, O Jogo, Federação de Patinagem, 365Scores e Flashscore (modalidades). Dados atualizados automaticamente a cada 10 minutos.</p></div>
  <div class="mut" style="text-align:center;font-size:11px;margin-top:20px">Lion's Den · app de adeptos, não oficial</div>`);
+/* ---- Estatísticas › Análise: leitura da época a partir dos dados dos jogos (FotMob) ---- */
+let ST_VIEW='numeros';
+const pctOf=v=>{const m=String(v??'').match(/\((\d+(?:\.\d+)?)%\)/);return m?+m[1]:null};
+const r1=v=>v==null||!isFinite(v)?'—':(Math.round(v*10)/10).toLocaleString('pt-PT');
+const r2=v=>v==null||!isFinite(v)?'—':(Math.round(v*100)/100).toLocaleString('pt-PT');
+const pc=v=>v==null||!isFinite(v)?'—':Math.round(v)+'%';
+function anTeam(key){
+  const fx=officialDone(key).filter(f=>IDX.det[String(f.id)]?.statistics);
+  const S={},O={},cnt={},add=(o,k,v)=>{if(v==null||!isFinite(v))return;o[k]=(o[k]||0)+v;if(o===S)cnt[k]=(cnt[k]||0)+1};
+  const P={},PO={},pcnt={},addp=(o,k,v)=>{if(v==null)return;o[k]=(o[k]||0)+v;if(o===P)pcnt[k]=(pcnt[k]||0)+1};
+  const split={home:{n:0,xg:0,xga:0,sh:0,pos:0},away:{n:0,xg:0,xga:0,sh:0,pos:0}};let gf=0,ga=0,n=0;
+  const map=[['pos','Ball possession'],['xg','Expected goals (xG)'],['xgop','xG open play'],['xgsp','xG set play'],['xgot','xG on target (xGOT)'],['sh','Total shots'],['sot','Shots on target'],['shin','Shots inside box'],['shout','Shots outside box'],['blk','Blocked shots'],['bc','Big chances'],['bcm','Big chances missed'],['box','Touches in opposition box'],['passes','Passes'],['opph','Opposition half'],['tack','Tackles'],['int','Interceptions'],['clr','Clearances'],['saves','Keeper saves'],['duels','Duels won'],['fouls','Fouls committed'],['yc','Yellow cards'],['rc','Red cards'],['cor','Corners'],['off','Offsides'],['wood','Hit woodwork']];
+  const pmap=[['passacc','Accurate passes'],['longacc','Accurate long balls'],['crossacc','Accurate crosses'],['ground','Ground duels won'],['aerial','Aerial duels won'],['drib','Successful dribbles']];
+  for(const f of fx){const det=IDX.det[String(f.id)],us=isHome(f);n++;const [h,a]=[f.goals?.home,f.goals?.away];gf+=(us?h:a)||0;ga+=(us?a:h)||0;
+    for(const [k,name] of map){const it=statItem(det,name);if(!it)continue;add(S,k,numOf(us?it.home:it.away));add(O,k,numOf(us?it.away:it.home))}
+    for(const [k,name] of pmap){const it=statItem(det,name);if(!it)continue;addp(P,k,pctOf(us?it.home:it.away));addp(PO,k,pctOf(us?it.away:it.home))}
+    const sp=split[us?'home':'away'],g=k=>{const it=statItem(det,k);return it?[numOf(us?it.home:it.away),numOf(us?it.away:it.home)]:[0,0]};sp.n++;sp.xg+=g('Expected goals (xG)')[0]||0;sp.xga+=g('Expected goals (xG)')[1]||0;sp.sh+=g('Total shots')[0]||0;sp.pos+=g('Ball possession')[0]||0}
+  const avg=k=>cnt[k]?S[k]/cnt[k]:null,oavg=k=>cnt[k]?O[k]/cnt[k]:null,pavg=k=>pcnt[k]?P[k]/pcnt[k]:null,poavg=k=>pcnt[k]?PO[k]/pcnt[k]:null;
+  return {fx,n,gf,ga,avg,oavg,pavg,poavg,S,O,cnt,split};
+}
+function anPlayers(){const PA=D['player-analysis']?.players||{};const out=[];
+  for(const [id,p] of Object.entries(PA)){const sq=IDX.pByFid[id];if(!sq||!p.minutes)continue;const t=p.totals||{},v=k=>t[k]?.[0]??0,tot=k=>t[k]?.[1]??null,m90=p.minutes/90;
+    out.push({id,p:sq,name:sq.name,gk:!!p.gk,min:p.minutes,m:p.matches,rating:p.rating,m90,goals:v('goals'),assists:v('assists'),xg:v('expected_goals'),npxg:v('expected_goals_non_penalty'),xa:v('expected_assists'),sh:v('total_shots'),chances:v('chances_created'),bcc:v('big_chance_created_team_title'),bcm:v('big_chance_missed_title'),
+      drib:v('dribbles_succeeded'),duelW:v('duel_won'),duelL:v('duel_lost'),aerW:v('aerials_won'),aerT:tot('aerials_won'),tackles:v('matchstats.headers.tackles'),int:v('interceptions'),rec:v('recoveries'),clr:v('clearances'),def:v('defensive_actions'),
+      fin3:v('passes_into_final_third'),lbp:v('line_breaking_passes'),passA:v('accurate_passes'),passT:tot('accurate_passes'),dispo:v('dispossessed'),past:v('dribbled_past'),fouls:v('fouls'),wasF:v('was_fouled'),boxT:v('touches_opp_box'),
+      dist:v('physical_metrics_distance_covered'),top:v('physical_metrics_topspeed'),spr:v('physical_metrics_number_of_sprints'),saves:v('saves'),gp:v('goals_prevented'),gc:v('goals_conceded'),xgotf:v('expected_goals_on_target_faced'),err:v('errors_led_to_goal')})}
+  return out}
+function anLeaders(list,fn,{min=450,n=3,dir=-1,filter=()=>true}={}){return list.filter(x=>x.min>=min&&filter(x)).map(x=>({x,v:fn(x)})).filter(o=>o.v!=null&&isFinite(o.v)).sort((a,b)=>dir*(a.v-b.v)).slice(0,n)}
+const anNames=(arr,fmt)=>arr.map(o=>`<b>${esc(shortName(o.x.name))}</b> (${fmt(o.v)})`).join(', ');
+function analiseUI(key){
+  const T=anTeam(key),n=T.n;
+  if(n<3)return `<div class="panel pad empty">Ainda há poucos jogos com estatísticas detalhadas nesta competição para uma análise sólida (${n}).</div>`;
+  const a=T.avg,o=T.oavg,pa=T.pavg,po=T.poavg;
+  const gfpg=T.gf/n,gapg=T.ga/n,xg=a('xg'),xga=o('xg'),fin=T.gf-(T.S.xg||0),def=(T.O.xg||0)-T.ga;
+  const conv=T.S.sh?T.gf/T.S.sh*100:null,convO=T.O.sh?T.ga/T.O.sh*100:null,sotp=T.S.sh?T.S.sot/T.S.sh*100:null,sotpO=T.O.sh?T.O.sot/T.O.sh*100:null;
+  const xgPerShot=T.S.sh?T.S.xg/T.S.sh:null,xgaPerShot=T.O.sh?T.O.xg/T.O.sh:null,spShare=T.S.xg?(T.S.xgsp||0)/T.S.xg*100:null,spShareA=T.O.xg?(T.O.xgsp||0)/T.O.xg*100:null;
+  const bcConv=T.S.bc?(T.S.bc-(T.S.bcm||0))/T.S.bc*100:null;
+  /* forças e fraquezas: cada indicador comparado com os adversários e com referências simples */
+  const items=[];const push=(good,score,title,txt)=>items.push({good,score,title,txt});
+  if(xg!=null&&xga!=null){const d=xg-xga;push(d>0,Math.abs(d)*3,'Domínio das oportunidades',`Cria em média <b>${r2(xg)} xG</b> por jogo e concede <b>${r2(xga)}</b>: uma diferença de ${d>0?'+':''}${r2(d)} por jogo${d>.6?', sinal de uma equipa que manda claramente nos jogos':d>0?', vantagem positiva mas curta':' — os adversários têm criado mais perigo do que o Sporting'}.`)}
+  if(a('pos')!=null)push(a('pos')>=55,Math.abs(a('pos')-50)/6,'Controlo da bola',`Média de <b>${pc(a('pos'))}</b> de posse${pa('passacc')!=null?` e <b>${pc(pa('passacc'))}</b> de passes certos (adversários: ${pc(po('passacc'))})`:''}. ${a('pos')>=58?'O Sporting dita o ritmo e obriga os adversários a defender baixo.':a('pos')>=50?'Equilíbrio na posse, com períodos em que cede a iniciativa.':'Joga muitas vezes sem bola, o que exige mais transições.'}`);
+  if(fin!=null&&T.S.xg){push(fin>=0,Math.abs(fin)/2,'Finalização',`Marcou <b>${T.gf}</b> golos para <b>${r1(T.S.xg)} xG</b> (${fin>=0?'+':''}${r1(fin)}). ${fin>3?'Os avançados estão a converter acima do esperado — eficácia é uma arma.':fin>=-1?'A finalização está em linha com a qualidade das oportunidades.':'Está a desperdiçar: com a mesma qualidade de oportunidades, uma equipa média marcaria mais.'}${bcConv!=null?` Converteu <b>${pc(bcConv)}</b> das grandes oportunidades (${T.S.bc} criadas, ${T.S.bcm||0} falhadas).`:''}`)}
+  if(def!=null&&T.O.xg){push(def>=0,Math.abs(def)/2,'Defesa e guarda-redes',`Sofreu <b>${T.ga}</b> golos para <b>${r1(T.O.xg)} xG</b> contra (${def>=0?'menos ':'mais '}${r1(Math.abs(def))} do que o esperado). ${def>2?'A última linha e o guarda-redes estão a evitar golos que seriam normais.':def>=-1?'Os golos sofridos correspondem ao perigo concedido.':'Está a sofrer mais do que o perigo concedido justifica — erros individuais ou falta de sorte.'}`)}
+  if(xgPerShot!=null)push(xgPerShot>=.11,Math.abs(xgPerShot-.1)*30,'Qualidade dos remates',`Remata <b>${r1(a('sh'))}</b> vezes por jogo (${pc(sotp)} à baliza), com <b>${r2(xgPerShot)} xG por remate</b>. ${a('shout')!=null?`${pc(T.S.shout/T.S.sh*100)} dos remates são de fora da área. `:''}${xgPerShot>=.13?'Procura bem as zonas de finalização em vez de rematar de longe.':xgPerShot<.09?'Remata muitas vezes de posições pouco favoráveis — falta chegar com bola à área.':''}`);
+  if(xgaPerShot!=null)push(xgaPerShot<=.1&&o('sh')<=11,Math.abs(.11-xgaPerShot)*30+Math.abs(11-(o('sh')||11))/4,'Proteção da área',`Os adversários rematam <b>${r1(o('sh'))}</b> vezes por jogo, com ${r2(xgaPerShot)} xG por remate (${pc(sotpO)} à baliza). ${xgaPerShot<=.09?'Obriga a rematar de longe: a área está bem fechada.':xgaPerShot>=.12?'Quando os adversários rematam, fazem-no de zonas perigosas — há espaços entre linhas e na área.':''}`);
+  if(spShare!=null)push(spShare>=25,Math.abs(spShare-22)/6,'Bolas paradas (ataque)',`<b>${pc(spShare)}</b> do xG do Sporting nasce de bolas paradas, com ${r1(a('cor'))} cantos por jogo. ${spShare>=30?'É uma fonte importante de golos.':spShare<18?'Pouco aproveitamento dos lances de bola parada — margem para trabalhar.':''}`);
+  if(spShareA!=null)push(spShareA<=28,Math.abs(spShareA-28)/6,'Bolas paradas (defesa)',`<b>${pc(spShareA)}</b> do perigo dos adversários vem de bolas paradas. ${spShareA>=35?'É por aqui que o Sporting mais sofre.':'Controlo razoável nas bolas paradas defensivas.'}`);
+  if(pa('aerial')!=null)push(pa('aerial')>=52,Math.abs(pa('aerial')-50)/5,'Jogo aéreo',`Ganha <b>${pc(pa('aerial'))}</b> dos duelos aéreos e <b>${pc(pa('ground'))}</b> dos duelos no chão.`);
+  if(pa('crossacc')!=null)push(pa('crossacc')>=28,Math.abs(pa('crossacc')-25)/5,'Cruzamentos',`Só <b>${pc(pa('crossacc'))}</b> dos cruzamentos chegam a um colega (adversários: ${pc(po('crossacc'))}). ${pa('crossacc')<25?'Os cruzamentos são pouco produtivos — melhor procurar combinações por dentro.':''}`);
+  if(a('fouls')!=null)push(a('fouls')<=o('fouls'),Math.abs(a('fouls')-o('fouls'))/3,'Disciplina',`<b>${r1(a('fouls'))}</b> faltas e <b>${r1(a('yc'))}</b> amarelos por jogo (adversários: ${r1(o('fouls'))} faltas). ${T.S.rc?`${T.S.rc} expulsão(ões) na época.`:'Sem expulsões nesta seleção de jogos.'}`);
+  if(a('off')!=null&&a('off')>=2.5)push(false,a('off')/2,'Foras de jogo',`<b>${r1(a('off'))}</b> foras de jogo por jogo — muitas desmarcações em profundidade a sair cedo de mais.`);
+  const goods=items.filter(x=>x.good).sort((a,b)=>b.score-a.score),bads=items.filter(x=>!x.good).sort((a,b)=>b.score-a.score);
+  /* casa vs fora */
+  const sp=T.split,sh=s=>s.n?`<b>${r2(s.xg/s.n)}</b> xG · <b>${r2(s.xga/s.n)}</b> xGA · ${pc(s.pos/s.n)} posse`:'—';
+  /* períodos de jogo */
+  const {per}=stCompute(key),lab=['0-15','16-30','31-45','46-60','61-75','76-90+'];const bestP=per.map((p,i)=>({i,d:p.f-p.a,f:p.f,a:p.a}));const strong=[...bestP].sort((a,b)=>b.d-a.d)[0],weak=[...bestP].sort((a,b)=>a.d-b.d)[0];
+  /* jogadores */
+  const PL=anPlayers(),out=PL.filter(x=>!x.gk);
+  const L={
+    rating:anLeaders(out,x=>x.rating,{min:600}),
+    ga90:anLeaders(out,x=>(x.goals+x.assists)/x.m90),
+    xgi90:anLeaders(out,x=>(x.xg+x.xa)/x.m90),
+    over:anLeaders(out,x=>x.goals-x.xg,{min:300}),
+    under:anLeaders(out,x=>x.goals-x.xg,{min:300,dir:1}),
+    chances:anLeaders(out,x=>x.chances/x.m90),
+    fin3:anLeaders(out,x=>x.fin3/x.m90),
+    drib:anLeaders(out,x=>x.drib/x.m90),
+    duels:anLeaders(out,x=>x.duelW+x.duelL>=30?x.duelW/(x.duelW+x.duelL)*100:null),
+    aer:anLeaders(out,x=>x.aerT>=15?x.aerW/x.aerT*100:null),
+    def:anLeaders(out,x=>(x.tackles+x.int)/x.m90),
+    rec:anLeaders(out,x=>x.rec/x.m90),
+    pass:anLeaders(out,x=>x.passT>=200?x.passA/x.passT*100:null),
+    lbp:anLeaders(out,x=>x.lbp/x.m90),
+    dist:anLeaders(out,x=>x.dist?x.dist/x.m90/1000:null),
+    top:anLeaders(out,x=>x.top||null,{min:200}),
+    dispo:anLeaders(out,x=>x.dispo/x.m90,{dir:1}),
+    past:anLeaders(out,x=>x.past/x.m90,{min:600}),
+    fouls:anLeaders(out,x=>x.fouls/x.m90,{min:600})};
+  const gk=PL.filter(x=>x.gk&&x.min>=270).sort((a,b)=>b.min-a.min);
+  const card=(t,ic,body,cls='')=>`<div class="an-card ${cls}"><div class="an-h">${fi(ic)}<b>${t}</b></div><div class="an-b">${body}</div></div>`;
+  const li=x=>`<div class="an-it ${x.good?'g':'b'}"><b>${x.title}</b><p>${x.txt}</p></div>`;
+  const lead=(t,arr,fmt)=>arr.length?`<div class="an-lead"><span>${t}</span><div>${anNames(arr,fmt)}</div></div>`:'';
+  const top3=goods.slice(0,3).map(x=>x.title.toLowerCase()),bot3=bads.slice(0,3).map(x=>x.title.toLowerCase());
+  const resumo=`Em <b>${n} jogos</b> com estatísticas detalhadas, o Sporting marcou <b>${T.gf}</b> (${r1(gfpg)} por jogo) e sofreu <b>${T.ga}</b> (${r1(gapg)}). ${top3.length?`Os pontos mais fortes da equipa são ${top3.join(', ').replace(/, ([^,]*)$/,' e $1')}.`:''} ${bot3.length?`Onde há mais margem para crescer: ${bot3.join(', ').replace(/, ([^,]*)$/,' e $1')}.`:''}`;
+  return `
+  <div class="panel pad an-sum"><div class="kick" style="margin-bottom:8px">Resumo da época</div><p>${resumo}</p>
+    <div class="grid3 an-k"><div><small>xG por jogo</small><b>${r2(xg)}</b></div><div><small>xG contra</small><b>${r2(xga)}</b></div><div><small>Posse</small><b>${pc(a('pos'))}</b></div><div><small>Golos − xG</small><b>${fin>=0?'+':''}${r1(fin)}</b></div><div><small>Conversão</small><b>${pc(conv)}</b></div><div><small>Conversão adv.</small><b>${pc(convO)}</b></div></div></div>
+  <section class="sec"><div class="kick" style="margin-bottom:10px">${fi('arrow-up-right')} Onde o Sporting é bom</div><div class="an-list">${goods.map(li).join('')||'<div class="mut">Sem dados suficientes.</div>'}</div></section>
+  <section class="sec"><div class="kick" style="margin-bottom:10px">${fi('bullseye')} Onde tem de melhorar</div><div class="an-list">${bads.map(li).join('')||'<div class="mut">Nenhum indicador abaixo das referências.</div>'}</div></section>
+  <section class="sec"><div class="kick" style="margin-bottom:10px">Momentos do jogo</div><div class="an-grid">
+    ${card('Casa vs Fora','home',`<p><b>Em casa</b> (${sp.home.n} jogos): ${sh(sp.home)}.</p><p><b>Fora</b> (${sp.away.n} jogos): ${sh(sp.away)}.</p><p class="mut">${sp.home.n&&sp.away.n?(sp.home.xg/sp.home.n-sp.home.xga/sp.home.n)>(sp.away.xg/sp.away.n-sp.away.xga/sp.away.n)+.4?'A equipa é bem mais dominante em Alvalade do que fora.':'O rendimento é parecido dentro e fora de casa.':''}</p>`)}
+    ${card('Por períodos','stopwatch',`<p>Melhor fase: <b>${lab[strong.i]}'</b> (${strong.f} marcados, ${strong.a} sofridos).</p><p>Fase mais frágil: <b>${lab[weak.i]}'</b> (${weak.f} marcados, ${weak.a} sofridos).</p><p class="mut">${per.slice(3).reduce((s,p)=>s+p.f,0)>per.slice(0,3).reduce((s,p)=>s+p.f,0)?'Marca mais na segunda parte — a equipa cresce com o desgaste do adversário.':'Marca mais na primeira parte — entra forte nos jogos.'}</p>`)}
+  </div></section>
+  <section class="sec"><div class="kick" style="margin-bottom:10px">Quem é melhor em campo</div><div class="an-grid">
+    ${card('Os mais influentes','star',`${lead('Melhor nota média',L.rating,v=>r2(v))}${lead('Golos + assist. por 90',L.ga90,v=>r2(v))}${lead('xG + xA por 90',L.xgi90,v=>r2(v))}`)}
+    ${card('Finalização','football',`${lead('Marcam acima do xG',L.over,v=>(v>=0?'+':'')+r1(v))}${lead('Abaixo do xG',L.under,v=>r1(v))}<p class="mut">Golos marcados menos golos esperados; positivo = finaliza melhor do que a média.</p>`)}
+    ${card('Criação','bolt',`${lead('Ocasiões criadas por 90',L.chances,v=>r1(v))}${lead('Passes para o último terço por 90',L.fin3,v=>r1(v))}${lead('Passes que quebram linhas por 90',L.lbp,v=>r1(v))}${lead('Dribles por 90',L.drib,v=>r1(v))}`)}
+    ${card('Defesa e duelos','shield',`${lead('Desarmes + interceções por 90',L.def,v=>r1(v))}${lead('Recuperações por 90',L.rec,v=>r1(v))}${lead('Duelos ganhos',L.duels,pc)}${lead('Duelos aéreos ganhos',L.aer,pc)}`)}
+    ${card('Passe','arrows-repeat',`${lead('Precisão de passe',L.pass,pc)}`)}
+    ${card('Físico','running',`${lead('Distância por 90 (km)',L.dist,v=>r1(v))}${lead('Velocidade máxima (km/h)',L.top,v=>r1(v))}`)}
+    ${gk.length?card('Guarda-redes','hand-paper',gk.map(g=>`<p><b>${esc(shortName(g.name))}</b> · ${g.m} jogos · ${g.saves} defesas · ${g.gc} golos sofridos para ${r1(g.xgotf)} xGOT · <b>${g.gp>=0?'+':''}${r2(g.gp)}</b> golos evitados${g.err?` · ${g.err} erro(s) que deram golo`:''}</p>`).join('')+`<p class="mut">Golos evitados = xGOT enfrentado − golos sofridos; positivo é bom.</p>`):''}
+    ${card('A melhorar individualmente','bullseye',`${lead('Mais perdas de bola por 90',L.dispo,v=>r1(v))}${lead('Mais vezes driblados por 90',L.past,v=>r1(v))}${lead('Mais faltas por 90',L.fouls,v=>r1(v))}`,'warn')}
+  </div></section>
+  <div class="mut" style="font-size:11px;margin-top:14px;line-height:1.5">Fonte: estatísticas dos jogos e dos jogadores da FotMob (jogos oficiais da época 2026/27 com dados detalhados). Líderes individuais com pelo menos 450 minutos, salvo indicação. Os textos são gerados automaticamente a partir destes números.</div>`;
+}
 /* ---- Fan Zone ---- */
 const FORMS={'4-3-3':[[50,92],[15,72],[38,75],[62,75],[85,72],[30,50],[50,55],[70,50],[18,24],[50,18],[82,24]],
  '4-4-2':[[50,92],[15,72],[38,75],[62,75],[85,72],[15,46],[38,50],[62,50],[85,46],[38,20],[62,20]],
