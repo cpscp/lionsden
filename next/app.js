@@ -379,9 +379,16 @@ function heroMatch(f,label){
    <div class="hero-top"><span class="kick neon">${esc(label)}</span><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${compBadge(f.competition?.name)}${roundBadge(f)}</span></div>
    <div class="vs"><div class="t">${crest(f.home,'xl')}<span>${esc(f.home?.name)}</span></div><div class="mid">${mid}</div><div class="t">${crest(f.away,'xl')}<span>${esc(f.away?.name)}</span></div></div>
    ${!done&&!li.live?`<div class="count" data-count="${f.date}"></div>`:''}
+   ${li.live?heroStats(f):''}
    <div class="hero-meta" style="margin-top:14px">${f.venue?.name?`<span>${IC.pin}${esc(f.venue.name)}</span>`:''}${tv?`<span>${IC.tv}${esc(tv)}</span>`:''}</div>
   </a>`;
 }
+/* estatísticas principais no cartão do jogo em direto (início) */
+function heroStats(f){const det=IDX.det[String(f.id)];if(!det)return '';const hs=isHome(f);let out='';
+  for(const [name,pt] of [['Ball possession','Posse de bola'],['Expected goals (xG)','xG'],['Total shots','Remates'],['Shots on target','À baliza'],['Corners','Cantos']]){
+    const it=statItem(det,name);if(!it)continue;const h=numOf(it.home),a=numOf(it.away);if(h==null&&a==null)continue;const tot=(h||0)+(a||0)||1;
+    out+=`<div class="sbar hs"><div class="top"><b class="${h>a?'win':''}">${esc(it.home)}${name==='Ball possession'?'%':''}</b><span>${pt}</span><b class="${a>h?'win':''}">${esc(it.away)}${name==='Ball possession'?'%':''}</b></div><div class="bars"><i class="${hs?'us':''}" style="width:${(h||0)/tot*100}%"></i><i class="${!hs?'us':''}" style="width:${(a||0)/tot*100}%"></i></div></div>`}
+  return out?`<div class="hero-stats">${out}</div>`:''}
 function venuePhoto(f){const n=norm(f.venue?.name||'');const map=[['alvalade','../assets/estadio1.webp?v=4'],['municipal de braga','https://commons.wikimedia.org/wiki/Special:FilePath/Estadio%20Municipal%20de%20Braga.jpg'],['bollaert','https://commons.wikimedia.org/wiki/Special:FilePath/Stade%20Bollaert-Delelis.jpg'],['dragao','https://commons.wikimedia.org/wiki/Special:FilePath/Est%C3%A1dio%20do%20Drag%C3%A3o.jpg'],['da luz','https://commons.wikimedia.org/wiki/Special:FilePath/Est%C3%A1dio%20da%20Luz.jpg']];
   const hit=map.find(([k])=>n.includes(k));return hit?hit[1]:(isHome(f)?'../assets/estadio1.webp?v=4':'../assets/estadio3.webp')}
 function tickCountdowns(){

@@ -1307,3 +1307,6 @@ html.tk-vt::view-transition-old(page){animation:vtOut .07s linear both}
 @keyframes foil{from{background-position:120% 0,center}to{background-position:-20% 0,center}}
 .ppv>*{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.ppv.foil::after{animation:none}}
+/* estatísticas no cartão do jogo em direto */
+.hero-stats{margin-top:14px;padding-top:6px;border-top:1px solid var(--line)}
+.sbar.hs{padding:6px 0}.sbar.hs .top b{font-size:14px}.sbar.hs .top span{font-size:11px;letter-spacing:.06em;text-transform:uppercase}.sbar.hs .bars i{height:5px}
