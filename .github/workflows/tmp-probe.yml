@@ -1,17 +1,18 @@
 name: tmp-probe
 on: workflow_dispatch
+permissions: {contents: write}
 jobs:
   p:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - run: |
-          mkdir out && cd out
+          mkdir -p assets/comps && cd assets/comps
           UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36"
-          for u in "https://commons.wikimedia.org/wiki/Special:FilePath/Liga_Portugal_Betclic.svg" "https://commons.wikimedia.org/wiki/Special:FilePath/Liga_Portugal_Betclic_logo.svg" "https://api.sofascore.app/api/v1/unique-tournament/238/image/dark" "https://api.sofascore.app/api/v1/unique-tournament/238/image" "https://img.sofascore.com/api/v1/unique-tournament/238/image/dark"; do
-            f=$(echo "$u" | md5sum | cut -c1-8); curl -sL -A "$UA" -o "$f" -w "%{http_code} %{content_type} %{size_download} $u\n" "$u"; done
-          curl -s "https://www.thesportsdb.com/api/v1/json/3/lookupleague.php?id=4344" | python3 -c "import json,sys;l=json.load(sys.stdin)['leagues'][0];[print(k,l[k]) for k in l if k.startswith(('strBadge','strLogo','strTrophy'))]" | tee tsdb.txt
-          for k in $(awk '{print $2}' tsdb.txt | grep http); do curl -sL -o "tsdb_$(basename $k)" -w "%{http_code} %{size_download} $k\n" "$k"; done
-          curl -s "https://en.wikipedia.org/w/api.php?action=query&titles=Primeira_Liga&prop=pageimages&piprop=original&format=json" -A "$UA" | tee wp.json; echo
+          curl -sfL -A "$UA" -o liga-betclic.svg "https://commons.wikimedia.org/wiki/Special:FilePath/Liga_Portugal_Betclic_logo.svg"
+          for p in "liga:238" "champions:7" "taca-liga:327" "taca-portugal:336"; do n=${p%%:*}; i=${p##*:}
+            curl -sfL -A "$UA" -o "$n-dark.png" "https://img.sofascore.com/api/v1/unique-tournament/$i/image/dark" && echo ok $n
+            curl -sfL -A "$UA" -o "$n.png" "https://img.sofascore.com/api/v1/unique-tournament/$i/image" && echo ok2 $n; done
           ls -la
-      - uses: actions/upload-artifact@v4
-        with: {name: out, path: out}
+          cd ../.. && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/comps && git commit -m "Logos das competições (bilhetes)" && git push
