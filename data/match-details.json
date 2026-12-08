@@ -29742,7 +29742,7 @@
               "substitute": true,
               "horizontalLayout": null,
               "statistics": {
-                "rating": 6.3
+                "rating": 6.4
               }
             },
             {
@@ -29775,6 +29775,20 @@
             },
             {
               "player": {
+                "name": "Daniele Ghilardi",
+                "shortName": "Daniele Ghilardi",
+                "id": 1386006
+              },
+              "shirtNumber": "87",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": null
+              }
+            },
+            {
+              "player": {
                 "name": "Giorgio De Marzi",
                 "shortName": "Giorgio De Marzi",
                 "id": 1667016
@@ -29794,20 +29808,6 @@
                 "id": 553849
               },
               "shirtNumber": "95",
-              "position": "",
-              "substitute": true,
-              "horizontalLayout": null,
-              "statistics": {
-                "rating": null
-              }
-            },
-            {
-              "player": {
-                "name": "Daniele Ghilardi",
-                "shortName": "Daniele Ghilardi",
-                "id": 1386006
-              },
-              "shirtNumber": "87",
               "position": "",
               "substitute": true,
               "horizontalLayout": null,
@@ -30249,6 +30249,31 @@
         "incidents": [
           {
             "incidentType": "substitution",
+            "time": 84,
+            "player": {
+              "id": null,
+              "profileUrl": ""
+            },
+            "isHome": true,
+            "description": "Substitution",
+            "swap": [
+              {
+                "name": "Daniele Ghilardi",
+                "id": "1386006",
+                "profileUrl": "/players/1386006/daniele-ghilardi"
+              },
+              {
+                "name": "Nahuel Molina",
+                "id": "726345",
+                "profileUrl": "/players/726345/nahuel-molina"
+              }
+            ],
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
+          },
+          {
+            "incidentType": "substitution",
             "time": 75,
             "player": {
               "id": null,
@@ -30474,8 +30499,8 @@
                 "statisticsItems": [
                   {
                     "name": "Ball possession",
-                    "home": 56,
-                    "away": 44
+                    "home": 57,
+                    "away": 43
                   },
                   {
                     "name": "Expected goals (xG)",
@@ -30509,7 +30534,7 @@
                   },
                   {
                     "name": "Accurate passes",
-                    "home": "391 (84%)",
+                    "home": "397 (84%)",
                     "away": "269 (75%)"
                   },
                   {
@@ -30599,12 +30624,12 @@
                   },
                   {
                     "name": "Passes",
-                    "home": 463,
+                    "home": 470,
                     "away": 358
                   },
                   {
                     "name": "Accurate passes",
-                    "home": "391 (84%)",
+                    "home": "397 (84%)",
                     "away": "269 (75%)"
                   },
                   {
@@ -30614,7 +30639,7 @@
                   },
                   {
                     "name": "Opposition half",
-                    "home": 196,
+                    "home": 202,
                     "away": 113
                   },
                   {
