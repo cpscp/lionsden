@@ -1267,3 +1267,10 @@ html.tk-vt::view-transition-old(page){animation:vtOut .07s linear both}
 .dock a span,#dockMore span{overflow:hidden;text-overflow:ellipsis;max-width:100%}
 @media (max-width:380px){.dock{width:calc(100% - 12px);gap:2px;padding:6px}.dock a,#dockMore{width:auto;font-size:9.5px}}
 @media (min-width:900px){.dock{width:auto;max-width:none}.dock a,#dockMore{flex:none;width:74px}}
+/* iOS: blur em dezenas de painéis + máscara no carrossel causava cartões meio desenhados.
+   Em ecrãs táteis os painéis ficam opacos (visualmente igual) e os carrosséis sem máscara. */
+@media (hover:none){
+ .panel{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(9,21,16,.94)}
+ .rail{-webkit-mask-image:none;mask-image:none}
+ .rail>*{transform:translateZ(0)}
+}
