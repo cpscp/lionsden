@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          sleep 15; curl -s "https://lions-den-zerozero-proxy.lionsdenscp.workers.dev/fm?id=6106275" | python3 -c "
+          sleep 20; date -u; curl -s "https://lions-den-zerozero-proxy.lionsdenscp.workers.dev/fm?id=6106275&x=$RANDOM" | python3 -c "
           import json,sys;d=json.load(sys.stdin);t=d['det']
           print('LIVE',d['live']['liveTime'],d['live']['score'])
           for k in ('home','away'):L=t['lineups'][k];print('LU',k,L.get('name'),L.get('formation'),len(L['players']),[p['player']['name'] for p in L['players'][:3]])

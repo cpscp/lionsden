@@ -215,7 +215,7 @@ async function handleSofa(url){
 /* ---- dados do jogo em direto (FotMob), sem passar pelo deploy do site ---- */
 const cardType=e=>{const c=String(e.card||e.cardType||e.cardDescription||'').toLowerCase();if(c.includes('second')||c.includes('yellowred'))return 'second_yellow';if(c.includes('red'))return 'red';if(c.includes('yellow'))return 'yellow';return ''};
 async function fotmobLive(id){
-  const r=await fetch(`https://www.fotmob.com/match/${id}`,{headers:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36","Accept":"text/html"},cf:{cacheTtl:0}});
+  const r=await fetch(`https://www.fotmob.com/match/${id}?_=${Date.now()}`,{headers:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36","Accept":"text/html","Cache-Control":"no-cache","Pragma":"no-cache"},cf:{cacheTtl:0,cacheEverything:false}});
   if(!r.ok)throw new Error("fotmob "+r.status);
   const html=await r.text();const m=html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);if(!m)throw new Error("sem dados");
   const pp=JSON.parse(m[1])?.props?.pageProps||{};const h=pp.header||{},st=h.status||{},c=pp.content||{};
