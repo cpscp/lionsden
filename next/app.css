@@ -642,8 +642,8 @@ kbd{font-family:var(--f-m);font-size:10px;color:var(--mut);border:1px solid var(
 .ppv-stamp small{font-size:7.5px;letter-spacing:.14em;font-weight:800}
 .ppv-stamp b{font-family:ui-monospace,Menlo,monospace;font-size:10px}
 
-.ppv-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
-.ppv-pol{background:#fff;padding:5px 5px 16px;border:0;border-radius:3px;box-shadow:0 6px 14px rgba(0,0,0,.18);transform:rotate(var(--r));cursor:pointer}
+.ppv-photos{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}.ppv-photos>.ppv-pol:only-child{grid-column:1/-1;width:64%;justify-self:center}.ppv-photos>.ppv-pol:first-child:nth-last-child(3){grid-column:1/-1;width:64%;justify-self:center}
+.ppv-pol{background:#fff;padding:7px 7px 22px;border:0;border-radius:3px;box-shadow:0 6px 14px rgba(0,0,0,.18);transform:rotate(var(--r));cursor:pointer}
 .ppv-pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 .ppv-nophoto{grid-column:1/-1;font-size:12px;color:#7d7a66;text-align:center;padding:8px;border:1px dashed rgba(18,80,52,.3);border-radius:12px}
 .ppv-mrz{margin-top:18px;padding-top:10px;border-top:1px dashed rgba(18,80,52,.35);font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.12em;color:#4a4a3c;word-break:break-all;line-height:1.5}

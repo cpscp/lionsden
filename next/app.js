@@ -2405,7 +2405,7 @@ async function ppStoryCanvas(mid){
   const no=String((ids.findIndex(z=>String(z.id)===String(mid))+1)||1).padStart(3,'0');
   const crestLocal=async t=>t?.id?(await ppImg(`../assets/crests/${t.id}.png`))||(await ppImg(crestUrl(t))):await ppImg(crestUrl(t));
   const [hImg,aImg]=await Promise.all([crestLocal(f.home),crestLocal(f.away)]);
-  const lion=await ppImg(NB+'lion.svg');
+  const lion=await ppImg(NB+'logo.svg');
   const photos=(await ppPhotos(mid)).slice(-3);const pImgs=await Promise.all(photos.map(p=>ppImg(URL.createObjectURL(p.blob))));
   // fundo
   const bg=x.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#0c2419');bg.addColorStop(1,'#061109');x.fillStyle=bg;x.fillRect(0,0,W,H);
@@ -2416,7 +2416,6 @@ async function ppStoryCanvas(mid){
   x.font=`600 38px ${SANS}`;const half=(CW-2*P-40)/2;
   const rows=[];let row=[];fields.forEach(fd=>{if(fd[2]){if(row.length){rows.push(row);row=[]}rows.push([fd])}else{row.push(fd);if(row.length===2){rows.push(row);row=[]}}});if(row.length)rows.push(row);
   const rowH=rows.map(rw=>Math.max(...rw.map(fd=>ppWrap(x,fd[1],rw.length===1?CW-2*P:half).length))*50+46);
-  const photoH=pImgs.filter(Boolean).length?330:0;
   /* marcadores dos golos, por baixo de cada emblema */
   const ogl=g=>!!(g.ownGoal||g.isOwnGoal||/owngoal/i.test(g.incidentClass||'')||/own|autogolo/i.test(g.description||''));
   const goals=(IDX.det[String(mid)]?.incidents?.incidents||[]).filter(i=>i.incidentType==='goal').sort((p,q)=>(+p.time||0)-(+q.time||0));
@@ -2424,17 +2423,26 @@ async function ppStoryCanvas(mid){
   const scH=scL(true),scA=scL(false);x.font=`700 32px ${SANS}`;
   const nameN=Math.max(ppWrap(x,f.home?.name,260).slice(0,2).length,ppWrap(x,f.away?.name,260).slice(0,2).length);
   const scN=Math.max(scH.length,scA.length);const scBlock=scN?nameN*38-38+20+scN*36:0;
-  const CH=P+90+40+250+scBlock+rowH.reduce((s,v)=>s+v,0)+30+Math.max(noteLines.length*48+40,220)+(photoH?photoH+60:0)+P;
+  /* fotos: maiores (1 → grande, 2 → lado a lado, 3 → 2+1 se couber; senão em linha) */
+  const okP=pImgs.filter(Boolean),nP=okP.length,inW=CW-2*P,PG=30,FB=46;let pL=[],photoH=0;
+  const fixedH=()=>P+90+40+250+scBlock+rowH.reduce((s,v)=>s+v,0)+30+Math.max(noteLines.length*48+40,220)+60+P+260;
+  if(nP){const avail=H-fixedH();
+    const row=(cnt,pw,y0)=>{const tot=cnt*pw+(cnt-1)*PG;return Array.from({length:cnt},(_,i)=>({x:W/2-tot/2+i*(pw+PG),y:y0,w:pw}))};
+    if(nP===1){const pw=Math.min(520,avail-FB);pL=row(1,pw,0);photoH=pw+FB}
+    else if(nP===2){const pw=Math.min((inW-PG)/2,avail-FB);pL=row(2,pw,0);photoH=pw+FB}
+    else{const pw2=Math.min((inW-PG)/2,(avail-2*FB-PG)/2);
+      if(pw2>=300){pL=[...row(2,pw2,0),...row(1,pw2,pw2+FB+PG)];photoH=2*(pw2+FB)+PG}else{const pw=(inW-2*PG)/3;pL=row(3,pw,0);photoH=pw+FB}}}
+  const CH=P+90+40+250+scBlock+rowH.reduce((s,v)=>s+v,0)+30+Math.max(noteLines.length*48+40,220)+(photoH?photoH+40:0)+P;
   const CY=Math.max(150,(H-CH)/2+20);
   x.font=`800 30px ${SANS}`;x.fillStyle='rgba(255,255,255,.85)';x.textAlign='center';x.letterSpacing='10px';x.fillText("LION'S DEN",W/2,CY-50);x.letterSpacing='0px';
   // papel
   x.save();x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=60;x.shadowOffsetY=24;ppRR(x,CX,CY,CW,CH,40);const pg=x.createLinearGradient(CX,CY,CX+CW,CY+CH);pg.addColorStop(0,'#f5f0e1');pg.addColorStop(1,'#ebe2cb');x.fillStyle=pg;x.fill();x.restore();
   x.save();ppRR(x,CX,CY,CW,CH,40);x.clip();x.strokeStyle='rgba(18,80,52,.07)';x.lineWidth=2;for(let rr=8;rr<1400;rr+=14){x.beginPath();x.arc(CX+CW*.85,CY+260,rr,0,7);x.stroke()}
   x.strokeStyle='rgba(18,80,52,.05)';for(let i=-CH;i<CW;i+=18){x.beginPath();x.moveTo(CX+i,CY);x.lineTo(CX+i+CH*.5,CY+CH);x.stroke()}x.restore();
-  /* selo translúcido com o leão da app */
-  if(lion){const ls=Math.min(CW*.78,CH*.62),lc=document.createElement('canvas');lc.width=lc.height=Math.round(ls);const lx=lc.getContext('2d');lx.drawImage(lion,0,0,ls,ls);lx.globalCompositeOperation='source-in';lx.fillStyle='#0f5a3a';lx.fillRect(0,0,ls,ls);
-    x.save();ppRR(x,CX,CY,CW,CH,40);x.clip();x.globalAlpha=.07;x.translate(CX+CW/2,CY+CH*.56);x.rotate(-.12);x.drawImage(lc,-ls/2,-ls/2,ls,ls);x.restore();
-    x.save();x.globalAlpha=.10;x.strokeStyle='#0f5a3a';x.lineWidth=6;x.beginPath();x.arc(CX+CW/2,CY+CH*.56,ls*.58,0,7);x.stroke();x.lineWidth=2;x.beginPath();x.arc(CX+CW/2,CY+CH*.56,ls*.58-16,0,7);x.stroke();x.restore()}
+  /* selo translúcido do logo da app, no mesmo sítio e tom do passaporte na app (canto superior direito) */
+  if(lion){const k=CW/360,sz=Math.round(132*k),lc=document.createElement('canvas');lc.width=lc.height=sz;const lx=lc.getContext('2d');lx.drawImage(lion,0,0,sz,sz);
+    try{const id=lx.getImageData(0,0,sz,sz),d=id.data;for(let i=0;i<d.length;i+=4){const g=d[i]*.3+d[i+1]*.59+d[i+2]*.11;d[i]=d[i+1]=d[i+2]=g}lx.putImageData(id,0,0)}catch{}
+    x.save();ppRR(x,CX,CY,CW,CH,40);x.clip();x.globalAlpha=.07;x.drawImage(lc,CX+CW+40*k-110*k-sz/2,CY+(70+110)*k-sz/2,sz,sz);x.restore()}
   let y=CY+P;x.textAlign='left';
   x.font=`800 30px ${SANS}`;x.fillStyle='#0f5a3a';x.letterSpacing='8px';x.fillText('PASSAPORTE LEONINO',CX+P,y+30);x.letterSpacing='0px';
   x.textAlign='right';x.font=`700 32px ui-monospace, Menlo, monospace`;x.fillStyle='#0f4a2f';x.fillText(ppCode(f),CX+CW-P,y+30);
@@ -2464,9 +2472,9 @@ async function ppStoryCanvas(mid){
   x.textAlign='center';x.font=`21px ${TY}`;x.fillText((where||'').toUpperCase(),0,-30);x.font=`27px ${TY}`;x.fillText(dd,0,10);x.font=`20px ${TY}`;x.fillText("LION'S DEN",0,48);x.restore();
   y+=Math.max(noteLines.length*48+40,220);
   // fotos (polaroids)
-  const ok=pImgs.filter(Boolean);if(ok.length){y+=30;const n=ok.length,gap=34,pw=Math.min(300,(CW-2*P-(n-1)*gap)/n),tot=n*pw+(n-1)*gap;let px=W/2-tot/2;const rot=[-.05,.04,-.03];
-    ok.forEach((im,i)=>{x.save();x.translate(px+pw/2,y+pw/2+10);x.rotate(rot[i%3]);x.shadowColor='rgba(0,0,0,.25)';x.shadowBlur=20;x.shadowOffsetY=8;x.fillStyle='#fff';x.fillRect(-pw/2,-pw/2,pw,pw+30);x.shadowColor='transparent';
-      const s=Math.min(im.width,im.height),iw=pw-20;x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,-pw/2+10,-pw/2+10,iw,iw);x.restore();px+=pw+gap});
+  if(nP){y+=30;const rot=[-.035,.03,-.02];
+    okP.forEach((im,i)=>{const L=pL[i],pw=L.w,fr=Math.round(pw*.035)+8;x.save();x.translate(L.x+pw/2,y+L.y+pw/2);x.rotate(rot[i%3]);x.shadowColor='rgba(0,0,0,.28)';x.shadowBlur=26;x.shadowOffsetY=10;x.fillStyle='#fff';x.fillRect(-pw/2,-pw/2,pw,pw+FB-fr);x.shadowColor='transparent';
+      const s=Math.min(im.width,im.height),iw=pw-2*fr;x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,-pw/2+fr,-pw/2+fr,iw,iw);x.restore()});
     pImgs.forEach(im=>{if(im&&im.src.startsWith('blob:'))URL.revokeObjectURL(im.src)})}
   x.textAlign='center';x.font=`600 26px ${SANS}`;x.fillStyle='rgba(255,255,255,.55)';x.fillText('lionsdenscp.web.app',W/2,Math.min(H-60,CY+CH+90));
   cv._box={top:Math.max(0,CY-110),bot:Math.min(H,CY+CH+120)};return cv;
