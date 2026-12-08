@@ -1259,3 +1259,5 @@ select:disabled{opacity:.55}
 @media (prefers-reduced-motion:reduce){::view-transition-group(tkc),::view-transition-old(tkc),::view-transition-new(tkc){animation:none}}
 .wp-slot:not(:last-child) .wp.tkc{clip-path:inset(0 0 128px 0)}
 html.tk-vt::view-transition-old(page){animation:vtOut .07s linear both}
+.wp-f{text-align:center}.wp-row{justify-items:center}
+.wp.full .wp-row:not(.sm){padding-bottom:0}.wp.full .wp-row.sm{margin-top:16px;grid-template-columns:1fr 1.3fr 1.3fr}
