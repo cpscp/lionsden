@@ -2324,6 +2324,8 @@ function ppPaperURL(){if(PP_PAPER_URL)return PP_PAPER_URL;try{const c=document.c
 function ppStampURL(mid,where,dd){const k=mid+'|'+where+'|'+dd;if(PP_STAMP_URL[k])return PP_STAMP_URL[k];try{const S=300,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');
   ppStamp(x,S/2,S/2,128,-.2,{top:"LION'S DEN",bot:'SPORTING CP',mid:String(where||'').toUpperCase(),date:dd,font:'"Special Elite", "Courier New", monospace'});PP_STAMP_URL[k]=c.toDataURL('image/png')}catch{PP_STAMP_URL[k]=''}return PP_STAMP_URL[k]}
 function ppImmerse(mid){const v=document.querySelector(`.ppv[data-mid="${mid}"]`)||document.querySelector('.ppv');if(!v)return;const u=ppPaperURL();if(u)v.style.setProperty('--paper',`url(${u})`);
+  ppImg(NB+'lion.svg').then(li=>{const mt=v.querySelector('.ppv-match');if(!li||!mt)return;const hh=mt.offsetTop+mt.offsetHeight+10,W2=v.offsetWidth;const F=ppFoil(W2*2,hh*2,li);
+    v.style.setProperty('--foil',`url(${F.foil.toDataURL('image/png')})`);v.style.setProperty('--foilmask',`url(${F.mask.toDataURL('image/png')})`);v.style.setProperty('--fh',hh+'px');v.classList.add('foil')});
   const st=v.querySelector('.ppv-stamp');if(st&&!st.dataset.done){const run=()=>{const url=ppStampURL(mid,st.dataset.w||'',st.dataset.d||'');if(url){st.innerHTML=`<img src="${url}" alt="">`;st.classList.add('grunge');st.dataset.done=1}};
     (document.fonts?.load?document.fonts.load('30px "Special Elite"').catch(()=>{}):Promise.resolve()).then(run)}}
 async function ppFillView(mid){ppImmerse(mid);const g=document.querySelector(`.ppv-photos[data-mid="${mid}"]`);if(!g)return;const ph=await ppPhotos(mid);
@@ -2436,6 +2438,18 @@ function ppLeftPage(x,X,Y,W,H,f,mid,bare){ppPaper(x,X,Y,W,H,false);x.save();x.be
   if(!bare)ppStamp(x,X+W-62,Y+H*.22,50,.35,{top:"LION'S DEN",bot:'SPORTING CP',mid:'ALVALADE',date:'1906',font:'"Special Elite", monospace',alpha:.35});
   if(!bare)ppStamp(x,X+W-60,Y+H*.8,46,-.5,{top:'PASSAPORTE',bot:'LEONINO',mid:'VISTO',date:'SCP',font:'"Special Elite", monospace',alpha:.3});
   /* costura da lombada */x.save();x.strokeStyle='rgba(15,58,38,.45)';x.lineWidth=2;x.setLineDash([10,9]);x.beginPath();x.moveTo(X+W+1,Y+20);x.lineTo(X+W+1,Y+H-20);x.stroke();x.restore()}
+/* película holográfica (como a laminagem de um passaporte): ondas, leões e texto em arco-íris */
+function ppFoil(w,h,lion){w=Math.round(w);h=Math.round(h);const mk=document.createElement('canvas');mk.width=w;mk.height=h;const m=mk.getContext('2d');
+  m.fillStyle='rgba(255,255,255,.22)';m.fillRect(0,0,w,h);
+  m.strokeStyle='#fff';const amp=h*.07,step=h*.11;for(let j=-2;j<h/step+3;j++){m.lineWidth=step*(.18+.14*Math.abs(Math.sin(j*1.7)));m.beginPath();for(let i=0;i<=w;i+=6){const yy=j*step+amp*Math.sin(i/(w*.16)+j*.9)+amp*.5*Math.sin(i/(w*.05)+j);i?m.lineTo(i,yy):m.moveTo(i,yy)}m.stroke()}
+  m.lineWidth=1;for(let j=0;j<h;j+=5){m.globalAlpha=.35;m.beginPath();for(let i=0;i<=w;i+=6){const yy=j+3*Math.sin(i/22+j/9);i?m.lineTo(i,yy):m.moveTo(i,yy)}m.stroke()}m.globalAlpha=1;
+  if(lion){const L=h*.36;for(let r=0;r<2;r++)for(let c=0;c<4;c++){const lx=w*(.12+c*.26)+(r%2?w*.13:0),ly=h*(.22+r*.5);m.save();m.globalAlpha=.95;m.translate(lx,ly);m.drawImage(lion,-L/2,-L/2,L,L*1.04);m.restore()}}
+  m.font=`700 ${Math.round(h*.055)}px Inter, sans-serif`;m.globalAlpha=.9;for(let r=0;r<3;r++){m.save();m.translate(0,h*(.12+r*.36));m.rotate(-.04);m.fillText('PASSAPORTE LEONINO · SPORTING CP · 1906 · '.repeat(4),-r*80,0);m.restore()}m.globalAlpha=1;
+  const fc=document.createElement('canvas');fc.width=w;fc.height=h;const f=fc.getContext('2d');
+  const cols=['#ff9ad5','#ffe58a','#9dffc8','#8fe3ff','#b9a2ff','#ff9ad5','#ffe58a','#9dffc8','#8fe3ff','#b9a2ff','#ff9ad5'];
+  const g=f.createLinearGradient(0,0,w,h);cols.forEach((c,i)=>g.addColorStop(i/(cols.length-1),c));f.fillStyle=g;f.fillRect(0,0,w,h);
+  const g2=f.createLinearGradient(w,0,0,h);g2.addColorStop(.3,'rgba(255,255,255,0)');g2.addColorStop(.5,'rgba(255,255,255,.75)');g2.addColorStop(.7,'rgba(255,255,255,0)');f.fillStyle=g2;f.fillRect(0,0,w,h);
+  f.globalCompositeOperation='destination-in';f.drawImage(mk,0,0);return {foil:fc,mask:mk}}
 /* carimbo com tinta irregular (grunge) */
 function ppStamp(x,cx,cy,R,rot,o){const S=Math.ceil(R*2+24),c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');g.translate(S/2,S/2);
   const ink='#1b5a3a';g.strokeStyle=ink;g.fillStyle=ink;g.lineWidth=7;g.beginPath();g.arc(0,0,R-4,0,7);g.stroke();g.lineWidth=2.5;g.beginPath();g.arc(0,0,R-16,0,7);g.stroke();g.beginPath();g.arc(0,0,R*.56,0,7);g.stroke();
@@ -2500,18 +2514,13 @@ async function ppStoryCanvas(mid,HH=1920){
   ppCover(x,-520,CY-22,W-10+520,CH+44);
   ppLeftPage(x,-500,CY-4,CX+500,CH+8,f,mid);
   ppPaper(x,CX,CY,CW,CH,true);
+  if(lionOnly){const fh=P+140+250+scBlock-20,F=ppFoil(CW,fh,lionOnly);x.save();ppRR(x,CX,CY,CW,CH,30);x.clip();x.globalAlpha=.55;x.drawImage(F.foil,CX,CY);x.restore()}
   /* selo translúcido do logo da app, no mesmo sítio e tom do passaporte na app (canto superior direito) */
   if(lion){const k=CW/360,sz=Math.round(132*k),lc=document.createElement('canvas');lc.width=lc.height=sz;const lx=lc.getContext('2d');lx.drawImage(lion,0,0,sz,sz);
     try{const id=lx.getImageData(0,0,sz,sz),d=id.data;for(let i=0;i<d.length;i+=4){const g=d[i]*.3+d[i+1]*.59+d[i+2]*.11;d[i]=d[i+1]=d[i+2]=g}lx.putImageData(id,0,0)}catch{}
     const LX=CX+CW+40*k-110*k-sz/2,LY=CY+(70+110)*k-sz/2;
     x.save();ppRR(x,CX,CY,CW,CH,40);x.clip();x.globalAlpha=.07;x.drawImage(lc,LX,LY,sz,sz);x.restore();
-    /* reflexo holográfico (arco-íris subtil) sobre o leão e o aro do selo */
-    if(lionOnly){const hc=document.createElement('canvas');hc.width=hc.height=sz;const hx=hc.getContext('2d');
-      const gr=hx.createLinearGradient(0,0,sz,sz);['#ff5ec4','#ffd76a','#7dffb0','#62d4ff','#9b7bff','#ff5ec4'].forEach((c,i,a)=>gr.addColorStop(i/(a.length-1),c));hx.fillStyle=gr;hx.fillRect(0,0,sz,sz);
-      const sh=hx.createLinearGradient(0,sz,sz,0);sh.addColorStop(.38,'rgba(255,255,255,0)');sh.addColorStop(.5,'rgba(255,255,255,.85)');sh.addColorStop(.62,'rgba(255,255,255,0)');hx.fillStyle=sh;hx.fillRect(0,0,sz,sz);
-      const mk=document.createElement('canvas');mk.width=mk.height=sz;const mx=mk.getContext('2d');mx.drawImage(lionOnly,sz*14/128,sz*12/128,sz*100/128,sz*104/128);mx.lineWidth=sz*.022;mx.strokeStyle='#fff';mx.beginPath();mx.arc(sz/2,sz/2,sz*.44,0,7);mx.stroke();
-      hx.globalCompositeOperation='destination-in';hx.drawImage(mk,0,0);
-      x.save();ppRR(x,CX,CY,CW,CH,40);x.clip();x.globalAlpha=.2;x.drawImage(hc,LX,LY,sz,sz);x.restore()}}
+  }
   let y=CY+P;x.textAlign='left';
   x.font=`800 30px ${SANS}`;x.fillStyle='#0f5a3a';x.letterSpacing='8px';x.fillText('PASSAPORTE LEONINO',CX+P,y+30);x.letterSpacing='0px';
   x.textAlign='right';x.font=`700 32px ui-monospace, Menlo, monospace`;x.fillStyle='#0f4a2f';x.fillText(ppCode(f),CX+CW-P,y+30);
