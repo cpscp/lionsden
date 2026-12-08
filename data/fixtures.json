@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-08T19:02:23.156952+00:00",
+  "_updated_at": "2026-12-08T20:18:16.053287+00:00",
   "team_id": 9768,
   "fixtures": [
     {
@@ -979,17 +979,15 @@
       "kickoff_local_time": "20:00",
       "status": {
         "short": "live",
-        "long": "Em direto",
-        "elapsed": "12‎’‎"
+        "long": "Em direto"
       },
-      "referee": "István Kovács",
+      "referee": null,
       "venue": {
         "name": "Stadio Olimpico",
         "city": "Roma",
-        "lat": 41.933947912,
-        "lon": 12.454757094,
-        "capacity": 70634.0,
-        "country": "Italy"
+        "lat": 41.933886,
+        "lon": 12.454786,
+        "capacity": null
       },
       "competition": {
         "name": "Champions League",
@@ -1005,8 +1003,8 @@
         "name": "Sporting CP"
       },
       "goals": {
-        "home": 0,
-        "away": 0
+        "home": null,
+        "away": null
       },
       "half_time": {
         "home": null,
@@ -1315,9 +1313,10 @@
       "venue": {
         "name": "Estádio José Alvalade",
         "city": "Lisboa",
-        "lat": 38.761207,
-        "lon": -9.160876,
-        "capacity": null
+        "lat": 38.761207228,
+        "lon": -9.160875678,
+        "capacity": 52095.0,
+        "country": "Portugal"
       },
       "competition": {
         "name": "Champions League",

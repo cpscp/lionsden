@@ -363,17 +363,35 @@
           "tla": null,
           "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9847.png"
         },
-        "playedGames": 5,
+        "playedGames": 6,
         "won": 4,
-        "draw": 1,
+        "draw": 2,
         "lost": 0,
-        "points": 13,
+        "points": 14,
         "goalsFor": 22,
         "goalsAgainst": 7,
         "goalDifference": 15
       },
       {
         "position": 3,
+        "team": {
+          "id": 8634,
+          "name": "Barcelona",
+          "shortName": "Barcelona",
+          "tla": null,
+          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8634.png"
+        },
+        "playedGames": 6,
+        "won": 4,
+        "draw": 1,
+        "lost": 1,
+        "points": 13,
+        "goalsFor": 18,
+        "goalsAgainst": 7,
+        "goalDifference": 11
+      },
+      {
+        "position": 4,
         "team": {
           "id": 10171,
           "name": "Como",
@@ -389,24 +407,6 @@
         "goalsFor": 20,
         "goalsAgainst": 6,
         "goalDifference": 14
-      },
-      {
-        "position": 4,
-        "team": {
-          "id": 8634,
-          "name": "Barcelona",
-          "shortName": "Barcelona",
-          "tla": null,
-          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8634.png"
-        },
-        "playedGames": 5,
-        "won": 4,
-        "draw": 0,
-        "lost": 1,
-        "points": 12,
-        "goalsFor": 18,
-        "goalsAgainst": 7,
-        "goalDifference": 11
       },
       {
         "position": 5,
@@ -447,6 +447,42 @@
       {
         "position": 7,
         "team": {
+          "id": 9823,
+          "name": "Bayern München",
+          "shortName": "Bayern München",
+          "tla": null,
+          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9823.png"
+        },
+        "playedGames": 6,
+        "won": 3,
+        "draw": 2,
+        "lost": 1,
+        "points": 11,
+        "goalsFor": 14,
+        "goalsAgainst": 7,
+        "goalDifference": 7
+      },
+      {
+        "position": 8,
+        "team": {
+          "id": 8456,
+          "name": "Manchester City",
+          "shortName": "Man City",
+          "tla": null,
+          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8456.png"
+        },
+        "playedGames": 6,
+        "won": 3,
+        "draw": 2,
+        "lost": 1,
+        "points": 11,
+        "goalsFor": 14,
+        "goalsAgainst": 9,
+        "goalDifference": 5
+      },
+      {
+        "position": 9,
+        "team": {
           "id": 9825,
           "name": "Arsenal",
           "shortName": "Arsenal",
@@ -463,25 +499,7 @@
         "goalDifference": 5
       },
       {
-        "position": 8,
-        "team": {
-          "id": 8456,
-          "name": "Manchester City",
-          "shortName": "Man City",
-          "tla": null,
-          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8456.png"
-        },
-        "playedGames": 5,
-        "won": 3,
-        "draw": 1,
-        "lost": 1,
-        "points": 10,
-        "goalsFor": 14,
-        "goalsAgainst": 9,
-        "goalDifference": 5
-      },
-      {
-        "position": 9,
+        "position": 10,
         "team": {
           "id": 9768,
           "name": "Sporting CP",
@@ -489,17 +507,35 @@
           "tla": null,
           "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9768.png"
         },
-        "playedGames": 5,
+        "playedGames": 6,
         "won": 3,
-        "draw": 1,
+        "draw": 2,
         "lost": 1,
-        "points": 10,
+        "points": 11,
         "goalsFor": 10,
         "goalsAgainst": 6,
         "goalDifference": 4
       },
       {
-        "position": 10,
+        "position": 11,
+        "team": {
+          "id": 10252,
+          "name": "Aston Villa",
+          "shortName": "Aston Villa",
+          "tla": null,
+          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/10252.png"
+        },
+        "playedGames": 6,
+        "won": 3,
+        "draw": 1,
+        "lost": 2,
+        "points": 10,
+        "goalsFor": 12,
+        "goalsAgainst": 7,
+        "goalDifference": 5
+      },
+      {
+        "position": 12,
         "team": {
           "id": 9789,
           "name": "Borussia Dortmund",
@@ -517,25 +553,25 @@
         "goalDifference": 2
       },
       {
-        "position": 11,
+        "position": 13,
         "team": {
-          "id": 10252,
-          "name": "Aston Villa",
-          "shortName": "Aston Villa",
+          "id": 8637,
+          "name": "Galatasaray",
+          "shortName": "Galatasaray",
           "tla": null,
-          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/10252.png"
+          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8637.png"
         },
-        "playedGames": 5,
+        "playedGames": 6,
         "won": 3,
-        "draw": 0,
+        "draw": 1,
         "lost": 2,
-        "points": 9,
-        "goalsFor": 12,
-        "goalsAgainst": 7,
-        "goalDifference": 5
+        "points": 10,
+        "goalsFor": 9,
+        "goalsAgainst": 9,
+        "goalDifference": 0
       },
       {
-        "position": 12,
+        "position": 14,
         "team": {
           "id": 8636,
           "name": "Inter",
@@ -553,7 +589,7 @@
         "goalDifference": 4
       },
       {
-        "position": 13,
+        "position": 15,
         "team": {
           "id": 8342,
           "name": "Club Brugge",
@@ -561,35 +597,17 @@
           "tla": null,
           "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8342.png"
         },
-        "playedGames": 5,
+        "playedGames": 6,
         "won": 3,
         "draw": 0,
-        "lost": 2,
+        "lost": 3,
         "points": 9,
         "goalsFor": 11,
-        "goalsAgainst": 10,
-        "goalDifference": 1
-      },
-      {
-        "position": 14,
-        "team": {
-          "id": 8637,
-          "name": "Galatasaray",
-          "shortName": "Galatasaray",
-          "tla": null,
-          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8637.png"
-        },
-        "playedGames": 5,
-        "won": 3,
-        "draw": 0,
-        "lost": 2,
-        "points": 9,
-        "goalsFor": 9,
-        "goalsAgainst": 9,
+        "goalsAgainst": 11,
         "goalDifference": 0
       },
       {
-        "position": 15,
+        "position": 16,
         "team": {
           "id": 10205,
           "name": "Villarreal",
@@ -602,30 +620,30 @@
         "draw": 0,
         "lost": 3,
         "points": 9,
-        "goalsFor": 11,
-        "goalsAgainst": 15,
-        "goalDifference": -4
-      },
-      {
-        "position": 16,
-        "team": {
-          "id": 9823,
-          "name": "Bayern München",
-          "shortName": "Bayern München",
-          "tla": null,
-          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9823.png"
-        },
-        "playedGames": 5,
-        "won": 2,
-        "draw": 2,
-        "lost": 1,
-        "points": 8,
         "goalsFor": 13,
-        "goalsAgainst": 7,
-        "goalDifference": 6
+        "goalsAgainst": 16,
+        "goalDifference": -3
       },
       {
         "position": 17,
+        "team": {
+          "id": 10260,
+          "name": "Manchester United",
+          "shortName": "Man United",
+          "tla": null,
+          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/10260.png"
+        },
+        "playedGames": 6,
+        "won": 2,
+        "draw": 2,
+        "lost": 2,
+        "points": 8,
+        "goalsFor": 10,
+        "goalsAgainst": 10,
+        "goalDifference": 0
+      },
+      {
+        "position": 18,
         "team": {
           "id": 8695,
           "name": "Fenerbahçe",
@@ -643,7 +661,7 @@
         "goalDifference": -4
       },
       {
-        "position": 18,
+        "position": 19,
         "team": {
           "id": 10269,
           "name": "VfB Stuttgart",
@@ -661,7 +679,7 @@
         "goalDifference": 1
       },
       {
-        "position": 19,
+        "position": 20,
         "team": {
           "id": 9906,
           "name": "Atlético Madrid",
@@ -679,24 +697,6 @@
         "goalDifference": 1
       },
       {
-        "position": 20,
-        "team": {
-          "id": 10260,
-          "name": "Manchester United",
-          "shortName": "Man United",
-          "tla": null,
-          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/10260.png"
-        },
-        "playedGames": 5,
-        "won": 2,
-        "draw": 1,
-        "lost": 2,
-        "points": 7,
-        "goalsFor": 10,
-        "goalsAgainst": 10,
-        "goalDifference": 0
-      },
-      {
         "position": 21,
         "team": {
           "id": 8478,
@@ -710,12 +710,48 @@
         "draw": 1,
         "lost": 3,
         "points": 7,
-        "goalsFor": 11,
-        "goalsAgainst": 13,
+        "goalsFor": 12,
+        "goalsAgainst": 14,
         "goalDifference": -2
       },
       {
         "position": 22,
+        "team": {
+          "id": 9875,
+          "name": "Napoli",
+          "shortName": "Napoli",
+          "tla": null,
+          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9875.png"
+        },
+        "playedGames": 6,
+        "won": 2,
+        "draw": 1,
+        "lost": 3,
+        "points": 7,
+        "goalsFor": 9,
+        "goalsAgainst": 13,
+        "goalDifference": -4
+      },
+      {
+        "position": 23,
+        "team": {
+          "id": 178475,
+          "name": "RB Leipzig",
+          "shortName": "RB Leipzig",
+          "tla": null,
+          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/178475.png"
+        },
+        "playedGames": 6,
+        "won": 2,
+        "draw": 1,
+        "lost": 3,
+        "points": 7,
+        "goalsFor": 8,
+        "goalsAgainst": 12,
+        "goalDifference": -4
+      },
+      {
+        "position": 24,
         "team": {
           "id": 8402,
           "name": "Bodø/Glimt",
@@ -733,7 +769,25 @@
         "goalDifference": -4
       },
       {
-        "position": 23,
+        "position": 25,
+        "team": {
+          "id": 8686,
+          "name": "Roma",
+          "shortName": "Roma",
+          "tla": null,
+          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8686.png"
+        },
+        "playedGames": 6,
+        "won": 1,
+        "draw": 3,
+        "lost": 2,
+        "points": 6,
+        "goalsFor": 12,
+        "goalsAgainst": 10,
+        "goalDifference": 2
+      },
+      {
+        "position": 26,
         "team": {
           "id": 9977,
           "name": "LASK",
@@ -751,7 +805,7 @@
         "goalDifference": 0
       },
       {
-        "position": 24,
+        "position": 27,
         "team": {
           "id": 9773,
           "name": "FC Porto",
@@ -769,43 +823,7 @@
         "goalDifference": 0
       },
       {
-        "position": 25,
-        "team": {
-          "id": 178475,
-          "name": "RB Leipzig",
-          "shortName": "RB Leipzig",
-          "tla": null,
-          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/178475.png"
-        },
-        "playedGames": 5,
-        "won": 2,
-        "draw": 0,
-        "lost": 3,
-        "points": 6,
-        "goalsFor": 8,
-        "goalsAgainst": 12,
-        "goalDifference": -4
-      },
-      {
-        "position": 26,
-        "team": {
-          "id": 8686,
-          "name": "Roma",
-          "shortName": "Roma",
-          "tla": null,
-          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8686.png"
-        },
-        "playedGames": 5,
-        "won": 1,
-        "draw": 2,
-        "lost": 2,
-        "points": 5,
-        "goalsFor": 12,
-        "goalsAgainst": 10,
-        "goalDifference": 2
-      },
-      {
-        "position": 27,
+        "position": 28,
         "team": {
           "id": 9728,
           "name": "Shakhtar Donetsk",
@@ -821,24 +839,6 @@
         "goalsFor": 4,
         "goalsAgainst": 5,
         "goalDifference": -1
-      },
-      {
-        "position": 28,
-        "team": {
-          "id": 9875,
-          "name": "Napoli",
-          "shortName": "Napoli",
-          "tla": null,
-          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9875.png"
-        },
-        "playedGames": 5,
-        "won": 1,
-        "draw": 1,
-        "lost": 3,
-        "points": 4,
-        "goalsFor": 8,
-        "goalsAgainst": 13,
-        "goalDifference": -5
       },
       {
         "position": 29,
@@ -885,11 +885,11 @@
           "tla": null,
           "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8563.png"
         },
-        "playedGames": 5,
+        "playedGames": 6,
         "won": 1,
-        "draw": 0,
+        "draw": 1,
         "lost": 4,
-        "points": 3,
+        "points": 4,
         "goalsFor": 5,
         "goalsAgainst": 12,
         "goalDifference": -7
@@ -908,8 +908,8 @@
         "draw": 0,
         "lost": 5,
         "points": 3,
-        "goalsFor": 5,
-        "goalsAgainst": 14,
+        "goalsFor": 6,
+        "goalsAgainst": 15,
         "goalDifference": -9
       },
       {
@@ -926,9 +926,9 @@
         "draw": 0,
         "lost": 5,
         "points": 3,
-        "goalsFor": 6,
-        "goalsAgainst": 16,
-        "goalDifference": -10
+        "goalsFor": 7,
+        "goalsAgainst": 18,
+        "goalDifference": -11
       },
       {
         "position": 34,
@@ -957,14 +957,14 @@
           "tla": null,
           "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/7787.png"
         },
-        "playedGames": 5,
+        "playedGames": 6,
         "won": 0,
         "draw": 1,
-        "lost": 4,
+        "lost": 5,
         "points": 1,
         "goalsFor": 5,
-        "goalsAgainst": 10,
-        "goalDifference": -5
+        "goalsAgainst": 11,
+        "goalDifference": -6
       },
       {
         "position": 36,
@@ -1022,16 +1022,16 @@
             "stage": "playoff",
             "bestOf": 0,
             "home": {
-              "id": 8342,
-              "name": "Club Brugge",
-              "shortName": "CLB",
-              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8342.png"
+              "id": 8637,
+              "name": "Galatasaray",
+              "shortName": "GAL",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8637.png"
             },
             "away": {
-              "id": 9906,
-              "name": "Atlético Madrid",
-              "shortName": "ATM",
-              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9906.png"
+              "id": 10269,
+              "name": "VfB Stuttgart",
+              "shortName": "VFB",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/10269.png"
             },
             "homeScore": null,
             "awayScore": null,
@@ -1045,16 +1045,16 @@
             "stage": "playoff",
             "bestOf": 0,
             "home": {
-              "id": 9768,
-              "name": "Sporting CP",
-              "shortName": "SCP",
-              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9768.png"
+              "id": 9825,
+              "name": "Arsenal",
+              "shortName": "ARS",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9825.png"
             },
             "away": {
-              "id": 9977,
-              "name": "LASK",
-              "shortName": "LAS",
-              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9977.png"
+              "id": 178475,
+              "name": "RB Leipzig",
+              "shortName": "RBL",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/178475.png"
             },
             "homeScore": null,
             "awayScore": null,
@@ -1068,56 +1068,10 @@
             "stage": "playoff",
             "bestOf": 0,
             "home": {
-              "id": 10205,
-              "name": "Villarreal",
-              "shortName": "VIL",
-              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/10205.png"
-            },
-            "away": {
-              "id": 8695,
-              "name": "Fenerbahçe",
-              "shortName": "FB",
-              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8695.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "winner": null,
-            "aggregatedWinner": null,
-            "aggregatedLoser": null,
-            "matches": []
-          },
-          {
-            "drawOrder": 5,
-            "stage": "playoff",
-            "bestOf": 0,
-            "home": {
-              "id": 8636,
-              "name": "Inter",
-              "shortName": "INT",
-              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8636.png"
-            },
-            "away": {
-              "id": 8402,
-              "name": "Bodø/Glimt",
-              "shortName": "BOD",
-              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8402.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "winner": null,
-            "aggregatedWinner": null,
-            "aggregatedLoser": null,
-            "matches": []
-          },
-          {
-            "drawOrder": 6,
-            "stage": "playoff",
-            "bestOf": 0,
-            "home": {
-              "id": 8637,
-              "name": "Galatasaray",
-              "shortName": "GAL",
-              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8637.png"
+              "id": 8342,
+              "name": "Club Brugge",
+              "shortName": "CLB",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8342.png"
             },
             "away": {
               "id": 10260,
@@ -1133,7 +1087,7 @@
             "matches": []
           },
           {
-            "drawOrder": 7,
+            "drawOrder": 5,
             "stage": "playoff",
             "bestOf": 0,
             "home": {
@@ -1143,10 +1097,56 @@
               "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9789.png"
             },
             "away": {
-              "id": 9773,
-              "name": "FC Porto",
-              "shortName": "POR",
-              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9773.png"
+              "id": 9875,
+              "name": "Napoli",
+              "shortName": "NAP",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9875.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "winner": null,
+            "aggregatedWinner": null,
+            "aggregatedLoser": null,
+            "matches": []
+          },
+          {
+            "drawOrder": 6,
+            "stage": "playoff",
+            "bestOf": 0,
+            "home": {
+              "id": 8636,
+              "name": "Inter",
+              "shortName": "INT",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8636.png"
+            },
+            "away": {
+              "id": 9906,
+              "name": "Atlético Madrid",
+              "shortName": "ATM",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9906.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "winner": null,
+            "aggregatedWinner": null,
+            "aggregatedLoser": null,
+            "matches": []
+          },
+          {
+            "drawOrder": 7,
+            "stage": "playoff",
+            "bestOf": 0,
+            "home": {
+              "id": 9768,
+              "name": "Sporting CP",
+              "shortName": "SCP",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9768.png"
+            },
+            "away": {
+              "id": 8402,
+              "name": "Bodø/Glimt",
+              "shortName": "BOD",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8402.png"
             },
             "homeScore": null,
             "awayScore": null,
@@ -1160,16 +1160,16 @@
             "stage": "playoff",
             "bestOf": 0,
             "home": {
-              "id": 9823,
-              "name": "Bayern München",
-              "shortName": "FCB",
-              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9823.png"
+              "id": 10205,
+              "name": "Villarreal",
+              "shortName": "VIL",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/10205.png"
             },
             "away": {
-              "id": 10269,
-              "name": "VfB Stuttgart",
-              "shortName": "VFB",
-              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/10269.png"
+              "id": 8695,
+              "name": "Fenerbahçe",
+              "shortName": "FB",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8695.png"
             },
             "homeScore": null,
             "awayScore": null,
@@ -1191,7 +1191,7 @@
             "bestOf": 0,
             "home": {
               "id": -1,
-              "name": "Aston Villa/Inter",
+              "name": "Aston Villa/Borussia Dortmund",
               "shortName": "TBD",
               "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/-1.png"
             },
@@ -1214,15 +1214,15 @@
             "bestOf": 0,
             "home": {
               "id": -2,
-              "name": "Club Brugge/Galatasaray",
+              "name": "Galatasaray/Inter",
               "shortName": "TBD",
               "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/-2.png"
             },
             "away": {
-              "id": 10171,
-              "name": "Como",
-              "shortName": "COM",
-              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/10171.png"
+              "id": 8634,
+              "name": "Barcelona",
+              "shortName": "BAR",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8634.png"
             },
             "homeScore": null,
             "awayScore": null,
@@ -1237,15 +1237,15 @@
             "bestOf": 0,
             "home": {
               "id": -3,
-              "name": "Sporting CP/Borussia Dortmund",
+              "name": "Arsenal/Sporting CP",
               "shortName": "TBD",
               "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/-3.png"
             },
             "away": {
-              "id": 9825,
-              "name": "Arsenal",
-              "shortName": "ARS",
-              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9825.png"
+              "id": 9823,
+              "name": "Bayern München",
+              "shortName": "FCB",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9823.png"
             },
             "homeScore": null,
             "awayScore": null,
@@ -1260,7 +1260,7 @@
             "bestOf": 0,
             "home": {
               "id": -4,
-              "name": "Villarreal/Bayern München",
+              "name": "Club Brugge/Villarreal",
               "shortName": "TBD",
               "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/-4.png"
             },
@@ -1283,7 +1283,7 @@
             "bestOf": 0,
             "home": {
               "id": -1,
-              "name": "Viking/Bodø/Glimt",
+              "name": "Viking/Napoli",
               "shortName": "TBD",
               "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/-1.png"
             },
@@ -1306,15 +1306,15 @@
             "bestOf": 0,
             "home": {
               "id": -2,
-              "name": "Atlético Madrid/Manchester United",
+              "name": "VfB Stuttgart/Atlético Madrid",
               "shortName": "TBD",
               "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/-2.png"
             },
             "away": {
-              "id": 8634,
-              "name": "Barcelona",
-              "shortName": "BAR",
-              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8634.png"
+              "id": 10171,
+              "name": "Como",
+              "shortName": "COM",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/10171.png"
             },
             "homeScore": null,
             "awayScore": null,
@@ -1329,7 +1329,7 @@
             "bestOf": 0,
             "home": {
               "id": -3,
-              "name": "LASK/FC Porto",
+              "name": "RB Leipzig/Bodø/Glimt",
               "shortName": "TBD",
               "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/-3.png"
             },
@@ -1352,7 +1352,7 @@
             "bestOf": 0,
             "home": {
               "id": -4,
-              "name": "Fenerbahçe/VfB Stuttgart",
+              "name": "Manchester United/Fenerbahçe",
               "shortName": "TBD",
               "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/-4.png"
             },

@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-08T18:58:09.357694+00:00",
+  "_updated_at": "2026-12-08T20:14:45.340193+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -2928,7 +2928,7 @@
       "fixtures": [],
       "results": [],
       "standings": null,
-      "news_count": 12
+      "news_count": 13
     },
     {
       "key": "voleibol",
@@ -3832,6 +3832,16 @@
         "rows": [
           {
             "pos": 1,
+            "team": "Fc Porto",
+            "sporting": false,
+            "played": 11,
+            "won": 10,
+            "drawn": 0,
+            "lost": 1,
+            "points": 29.0
+          },
+          {
+            "pos": 2,
             "team": "SL Benfica",
             "sporting": false,
             "played": 11,
@@ -3839,16 +3849,6 @@
             "drawn": 0,
             "lost": 2,
             "points": 28.0
-          },
-          {
-            "pos": 2,
-            "team": "Fc Porto",
-            "sporting": false,
-            "played": 11,
-            "won": 9,
-            "drawn": 0,
-            "lost": 1,
-            "points": 26.0
           },
           {
             "pos": 3,
@@ -3927,7 +3927,7 @@
             "played": 11,
             "won": 3,
             "drawn": 0,
-            "lost": 7,
+            "lost": 8,
             "points": 11.0
           },
           {
@@ -3985,7 +3985,7 @@
           "last": "2026-11-04T19:30:00+00:00"
         }
       ],
-      "news_count": 24
+      "news_count": 25
     },
     {
       "key": "atletismo",
@@ -4062,6 +4062,26 @@
       "source": "Sporting.pt"
     },
     {
+      "title": "Tiago Sineiro: \"Foi importante conquistar os três pontos\"",
+      "summary": "Técnico garante que a equipa vai \"continuar a crescer\"",
+      "url": "https://sporting.pt/noticias/tiago-sineiro-foi-importante-conquistar-os-tres-pontos",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796756328789-ISAA7778.webp",
+      "published": "2026-12-08T12:00:00Z",
+      "sport": "voleibol-feminino",
+      "sport_label": "Voleibol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Montanha-russa com final feliz",
+      "summary": "Leoas do basquetebol vencem jogo de muita emoção (74-70)",
+      "url": "https://sporting.pt/noticias/montanha-russa-com-final-feliz",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796760422841-IISA0041.webp",
+      "published": "2026-12-08T12:00:00Z",
+      "sport": "basquetebol-feminino",
+      "sport_label": "Basquetebol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
       "title": "Suraya Rijal: \"Estamos a fazer aquilo que acreditávamos que era possível\"",
       "summary": "Leoas do basquetebol recebem o BC Barcelos, nesta terça-feira, às 18h00",
       "url": "https://sporting.pt/noticias/suraya-rijal-estamos-a-fazer-aquilo-que-acreditavamos-que-era-possivel",
@@ -4113,9 +4133,9 @@
     },
     {
       "title": "Voleibol feminino: FC Porto bate Sporting no João Rocha após grande reviravolta",
-      "summary": "Voleibol feminino: FC Porto bate Sporting no",
+      "summary": "FC Porto esteve a perder 2-0, mas virou frente ao Sporting no Pavilhão João Rocha para 2-3, em jogo da 10.ª jornada do campeonato nacional de voleibol feminino",
       "url": "https://www.ojogo.pt/modalidades/artigo/fc-porto-ganha-com-reviravolta/18156143",
-      "image": null,
+      "image": "https://staticx.noticiasilimitadas.pt/oj/b1326823-53c9-466c-9073-71f81aa5c8aa_1200x675.jpg",
       "published": "2026-12-06T18:00:00Z",
       "sport": "voleibol-feminino",
       "sport_label": "Voleibol Feminino",
@@ -5199,26 +5219,6 @@
       "published": "2026-11-14T12:00:00Z",
       "sport": "voleibol",
       "sport_label": "Voleibol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Segunda parte de mira afinada valeu nova vitória",
-      "summary": "Sporting CP venceu em casa da AD Valongo por 1-3 na 2.ª jornada do Campeonato de hóquei em patins",
-      "url": "https://sporting.pt/noticias/segunda-parte-de-mira-afinada-valeu-nova-vitoria",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794690026601-20261024_jpm-41.webp",
-      "published": "2026-11-14T12:00:00Z",
-      "sport": "hoquei-em-patins",
-      "sport_label": "Hóquei em Patins",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Edo Bosch: \"Exibição muito personalizada da nossa parte\"",
-      "summary": "Técnico da equipa de hóquei em patins do Sporting CP no rescaldo ao triunfo Leonino por 1-3 no reduto da AD Valongo",
-      "url": "https://sporting.pt/noticias/edo-bosch-exibicao-muito-personalizada-da-nossa-parte",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794690739052-JL2_1390_1_1_.webp",
-      "published": "2026-11-14T12:00:00Z",
-      "sport": "hoquei-em-patins",
-      "sport_label": "Hóquei em Patins",
       "source": "Sporting.pt"
     }
   ],
