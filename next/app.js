@@ -2616,8 +2616,8 @@ const tkSave=l=>LS.set(TK_KEY,l);
 const LEAGUE_ID={liga:61,champions:42,'taca-liga':187,'taca-portugal':186,europa:73};
 /* cores inspiradas nos bilhetes oficiais de cada competição */
 const TK_THEME={
-  champions:{a:'#0d0a3a',b:'#3b1d8f',c:'#8a5cff',n:'UEFA Champions League'},
-  liga:{a:'#061335',b:'#0f2a6b',c:'#00b2e3',n:'Liga Portugal Betclic'},
+  champions:{a:'#000362',b:'#000ccc',c:'#0127ff',n:'UEFA Champions League'},
+  liga:{a:'#00163d',b:'#00235a',c:'#2a5cb8',n:'Liga Portugal Betclic'},
   'taca-liga':{a:'#06205c',b:'#0a4fb8',c:'#33c3ff',n:'Allianz Cup'},
   'taca-portugal':{a:'#00693e',b:'#c8102e',c:'#ff5a6a',n:'Taça de Portugal'},
   supertaca:{a:'#0b2a1c',b:'#0f5132',c:'#e2b33c',n:'Supertaça'},
