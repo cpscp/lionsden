@@ -1339,13 +1339,14 @@ route('fan',(t)=>{
   }
   if(FAN_TAB==='wall'){body=wallUI()}
   if(FAN_TAB==='carta'){body=fanCardUI()}
-  if(FAN_TAB==='ranking'){body=rankingUI()}
+  if(FAN_TAB==='ranking'&&!USER){body=`<div class="panel pad" style="text-align:center">${fic('ranking-podium','c-neon')}<div class="h2" style="margin:8px 0 6px">Classificação</div><p class="mut" style="margin:0 0 14px">A classificação é só para quem tem conta. Entra para veres a tua posição e competir com os outros leões.</p><button class="pg-go" onclick="authSheet()">Entrar para competir</button></div>`}
+  else if(FAN_TAB==='ranking'){body=rankingUI()}
   if(FAN_TAB==='passaporte'){body=passportUI()}
   return `<div><div class="kick">Comunidade</div><div class="h1">Fan Zone</div></div>
   ${(()=>{const L=predLevel(total),bs=hist.map(f=>predBreakdown(f,LS.get('pred.'+f.id))).filter(Boolean),md=bs.filter(b=>b.medal).length;
     return `<div class="pg-hud sec"><div class="pg-av" style="color:${lvl[3]}">${fi(lvl[2])}<span class="pg-lv">NV ${L.idx+1}</span></div><div style="flex:1;min-width:0"><div class="pg-hn">${esc(L.name)}</div><div class="pg-xp"><i style="width:${L.pct}%"></i></div><div class="pg-hs">${L.to!=null?`${total}/${L.to} pts para <b>${esc(L.next)}</b>`:'Nível máximo'}</div></div><div class="pg-hk"><div><b class="num">${total}</b><small>pts</small></div><div><b class="num">${exact}</b><small>exatos</small></div><div><b class="num">${md}</b><small>medalhas</small></div></div></div>`})()}
   ${accountCard()}
-  <div class="tabs">${[['palpite','Palpites'],['ranking','Classificação'],['passaporte','Passaporte'],['onze','Onze ideal'],['carta','A tua carta'],['wall','Wallpaper']].map(([k,l])=>`<button class="${FAN_TAB===k?'on':''}" onclick="FAN_TAB='${k}';render()">${l}</button>`).join('')}</div>${body}
+  <div class="tabs">${[['palpite','Palpites'],...(USER?[['ranking','Classificação']]:[]),['passaporte','Passaporte'],['onze','Onze ideal'],['carta','A tua carta'],['wall','Wallpaper']].map(([k,l])=>`<button class="${FAN_TAB===k?'on':''}" onclick="FAN_TAB='${k}';render()">${l}</button>`).join('')}</div>${body}
 `;
 });
 function pickXI(i){
@@ -2363,9 +2364,8 @@ function passportView(f,m){
     <div class="ppv-photos" data-mid="${mid}"></div>
     <div class="ppv-mrz">P&lt;SCP&lt;&lt;${esc((f.home?.name||'').toUpperCase().replace(/[^A-Z]/g,''))}&lt;${esc((f.away?.name||'').toUpperCase().replace(/[^A-Z]/g,''))}&lt;&lt;&lt;&lt;<br>${code}&lt;${d.toISOString().slice(2,10).replace(/-/g,'')}&lt;${h??0}${a??0}&lt;&lt;&lt;<span data-ppvn="${mid}">0</span>F&lt;&lt;&lt;&lt;</div>
   </div>
-  <button class="btn pp-story" style="width:100%;margin-top:14px" onclick="ppStory('${mid}','share')">${IC.ig||fi('camera')} Partilhar no Instagram Stories</button>
-  <button class="btn ghost" style="width:100%;margin-top:8px" onclick="ppStory('${mid}','save')">⤓ Guardar imagem no telemóvel</button>
-  <div class="grid2" style="margin-top:8px"><button class="btn ghost" onclick="PP_EDIT['${mid}']=true;render()">${fi('pencil')} Editar</button><label class="btn ghost" style="cursor:pointer;text-align:center">＋ Fotos<input type="file" accept="image/*" multiple hidden onchange="ppAdd('${mid}',this)"></label></div>
+  <div style="margin-top:14px">${shareBar(`ppStory.bind(null,'${mid}')`)}</div>
+  <div class="grid2" style="margin-top:8px"><button class="btn ghost" onclick="PP_EDIT['${mid}']=true;render()">${fi('pencil')} Editar</button><label class="btn ghost" style="cursor:pointer;text-align:center">${fi('square-plus')} Fotos<input type="file" accept="image/*" multiple hidden onchange="ppAdd('${mid}',this)"></label></div>
   <div class="mut" style="font-size:11px;margin-top:10px;line-height:1.5;text-align:center">Guardado só neste dispositivo.</div>`;
 }
 function passportUI(){
@@ -2405,6 +2405,7 @@ async function ppStoryCanvas(mid){
   const no=String((ids.findIndex(z=>String(z.id)===String(mid))+1)||1).padStart(3,'0');
   const crestLocal=async t=>t?.id?(await ppImg(`../assets/crests/${t.id}.png`))||(await ppImg(crestUrl(t))):await ppImg(crestUrl(t));
   const [hImg,aImg]=await Promise.all([crestLocal(f.home),crestLocal(f.away)]);
+  const lion=await ppImg(NB+'lion.svg');
   const photos=(await ppPhotos(mid)).slice(-3);const pImgs=await Promise.all(photos.map(p=>ppImg(URL.createObjectURL(p.blob))));
   // fundo
   const bg=x.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#0c2419');bg.addColorStop(1,'#061109');x.fillStyle=bg;x.fillRect(0,0,W,H);
@@ -2430,6 +2431,10 @@ async function ppStoryCanvas(mid){
   x.save();x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=60;x.shadowOffsetY=24;ppRR(x,CX,CY,CW,CH,40);const pg=x.createLinearGradient(CX,CY,CX+CW,CY+CH);pg.addColorStop(0,'#f5f0e1');pg.addColorStop(1,'#ebe2cb');x.fillStyle=pg;x.fill();x.restore();
   x.save();ppRR(x,CX,CY,CW,CH,40);x.clip();x.strokeStyle='rgba(18,80,52,.07)';x.lineWidth=2;for(let rr=8;rr<1400;rr+=14){x.beginPath();x.arc(CX+CW*.85,CY+260,rr,0,7);x.stroke()}
   x.strokeStyle='rgba(18,80,52,.05)';for(let i=-CH;i<CW;i+=18){x.beginPath();x.moveTo(CX+i,CY);x.lineTo(CX+i+CH*.5,CY+CH);x.stroke()}x.restore();
+  /* selo translúcido com o leão da app */
+  if(lion){const ls=Math.min(CW*.78,CH*.62),lc=document.createElement('canvas');lc.width=lc.height=Math.round(ls);const lx=lc.getContext('2d');lx.drawImage(lion,0,0,ls,ls);lx.globalCompositeOperation='source-in';lx.fillStyle='#0f5a3a';lx.fillRect(0,0,ls,ls);
+    x.save();ppRR(x,CX,CY,CW,CH,40);x.clip();x.globalAlpha=.07;x.translate(CX+CW/2,CY+CH*.56);x.rotate(-.12);x.drawImage(lc,-ls/2,-ls/2,ls,ls);x.restore();
+    x.save();x.globalAlpha=.10;x.strokeStyle='#0f5a3a';x.lineWidth=6;x.beginPath();x.arc(CX+CW/2,CY+CH*.56,ls*.58,0,7);x.stroke();x.lineWidth=2;x.beginPath();x.arc(CX+CW/2,CY+CH*.56,ls*.58-16,0,7);x.stroke();x.restore()}
   let y=CY+P;x.textAlign='left';
   x.font=`800 30px ${SANS}`;x.fillStyle='#0f5a3a';x.letterSpacing='8px';x.fillText('PASSAPORTE LEONINO',CX+P,y+30);x.letterSpacing='0px';
   x.textAlign='right';x.font=`700 32px ui-monospace, Menlo, monospace`;x.fillStyle='#0f4a2f';x.fillText(ppCode(f),CX+CW-P,y+30);
@@ -2464,18 +2469,23 @@ async function ppStoryCanvas(mid){
       const s=Math.min(im.width,im.height),iw=pw-20;x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,-pw/2+10,-pw/2+10,iw,iw);x.restore();px+=pw+gap});
     pImgs.forEach(im=>{if(im&&im.src.startsWith('blob:'))URL.revokeObjectURL(im.src)})}
   x.textAlign='center';x.font=`600 26px ${SANS}`;x.fillStyle='rgba(255,255,255,.55)';x.fillText('lionsdenscp.web.app',W/2,Math.min(H-60,CY+CH+90));
-  return cv;
+  cv._box={top:Math.max(0,CY-110),bot:Math.min(H,CY+CH+120)};return cv;
 }
+/* 3:4 (X e guardar): recorta o cartão da versão 9:16 e centra-o num fundo 1080×1440 */
+function ppTo34(cv){const W=1080,H=1440,o=document.createElement('canvas');o.width=W;o.height=H;const x=o.getContext('2d');
+  const bg=x.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#0c2419');bg.addColorStop(1,'#061109');x.fillStyle=bg;x.fillRect(0,0,W,H);
+  x.globalAlpha=.06;x.strokeStyle='#1df2a0';x.lineWidth=2;for(let i=-H;i<W;i+=46){x.beginPath();x.moveTo(i,0);x.lineTo(i+H,H);x.stroke()}x.globalAlpha=1;
+  const {top,bot}=cv._box||{top:0,bot:cv.height};const h=bot-top,k=Math.min(1,(H-50)/h),dw=W*k,dh=h*k;
+  x.drawImage(cv,0,top,W,h,(W-dw)/2,(H-dh)/2,dw,dh);return o}
 async function ppStory(mid,mode){
+  if(mode==='share')mode='ig';
   toast('<b>A preparar a imagem…</b>','',1200);
-  const cv=await ppStoryCanvas(mid);if(!cv)return;
-  cv.toBlob(async b=>{const f=IDX.fx.find(z=>String(z.id)===String(mid));const fn=`passaporte-${(f?.home?.name||'')}-${(f?.away?.name||'')}.png`.toLowerCase().replace(/[^a-z0-9.\-]+/g,'-');
-    const file=new File([b],fn,{type:'image/png'});
-    const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-    if(mode==='share'||iOS){if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'O meu passaporte leonino'});return}catch(e){if(e&&e.name==='AbortError')return}}
-      if(mode==='share')toast('<b>Este browser não deixa partilhar diretamente</b><div class="sub">A imagem foi guardada — publica-a a partir da galeria.</div>')}
-    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
-    if(mode==='save')toast('<b>Imagem guardada</b> nas Transferências');vibrate(20)},'image/png');
+  let cv=await ppStoryCanvas(mid);if(!cv)return;if(mode!=='ig')cv=ppTo34(cv);
+  const f=IDX.fx.find(z=>String(z.id)===String(mid));const name=`passaporte-${(f?.home?.name||'')}-${(f?.away?.name||'')}.png`.toLowerCase().replace(/[^a-z0-9.\-]+/g,'-');
+  const tweet=`Eu estive lá! 🦁🟢\n\n📲 O teu passaporte em ${APP_URL}`;
+  if(mode==='x')copyText(tweet);else if(mode==='ig')copyText(APP_URL);
+  cv.toBlob(b=>deliverShare(mode,b,{name,tweet,title:'O meu passaporte leonino'}),'image/png');
+  track('share_passport',{destino:mode});
 }
 /* ===== Parte 8b: estatísticas de utilização (Google Analytics 4) =====
    Só carrega depois de o utilizador aceitar (RGPD / CNPD). Sem consentimento não é enviado nada.
