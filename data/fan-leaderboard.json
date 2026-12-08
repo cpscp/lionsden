@@ -1,6 +1,6 @@
 {
   "_updated_at": "2026-12-03T18:53:57.835195+00:00",
-  "updated": "2026-12-05T08:12:28.488630+00:00",
+  "updated": "2026-12-08T23:33:50.021452+00:00",
   "scored": {
     "5887679": {
       "picks": 0,
@@ -21,20 +21,50 @@
     "5887698": {
       "picks": 1,
       "at": 1796458347
+    },
+    "6106275": {
+      "picks": 2,
+      "at": 1796772829
     }
   },
   "users": {
     "M7V4WwwZhxQ7nopcNpfBn9Jdlxi2": {
       "nick": "cmnpereira",
-      "pts": 1,
+      "pts": 6,
+      "exact": 0,
+      "played": 2,
+      "months": {
+        "2026-12": 6
+      },
+      "monthsPlayed": {
+        "2026-12": 2
+      },
+      "hist": {
+        "6106275": 5
+      },
+      "medals": {
+        "silver": 1
+      },
+      "streak": 1
+    },
+    "U3NkhxWsUfenbQfdCgY35MEo0cB3": {
+      "nick": "Estudio1906",
+      "pts": 3,
       "exact": 0,
       "played": 1,
       "months": {
-        "2026-12": 1
+        "2026-12": 3
       },
       "monthsPlayed": {
         "2026-12": 1
-      }
+      },
+      "hist": {
+        "6106275": 3
+      },
+      "medals": {
+        "bronze": 1
+      },
+      "streak": 1
     }
   }
 }
