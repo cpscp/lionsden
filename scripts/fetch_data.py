@@ -9527,7 +9527,7 @@ def compute_fan_leaderboard():
             u.setdefault("hist", {})[mid] = pts
             medal = "gold" if base_pts >= 8 else ("silver" if base_pts >= 5 else ("bronze" if base_pts >= 3 else None))
             if medal:
-                u.setdefault("medals", {})[medal] = u["medals"].get(medal, 0) + 1
+                md = u.setdefault("medals", {}); md[medal] = md.get(medal, 0) + 1
             u["streak"] = u.get("streak", 0) + 1 if pts > 0 else 0
             u["months"][month] = u["months"].get(month, 0) + pts
             u["monthsPlayed"][month] = u["monthsPlayed"].get(month, 0) + 1
