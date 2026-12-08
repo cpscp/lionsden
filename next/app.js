@@ -2608,12 +2608,19 @@ async function readPDF(file,onp){
   if(!code){const h=document.createElement('canvas');h.width=c.width;h.height=Math.round(c.height*.45);h.getContext('2d').drawImage(c,0,0);code=await readQR(h)}
   const txt=words.map(w=>w.s).join(' ');
   if(!/(PORTA|FILA|LUGAR)/i.test(txt)){onp?.(0);words=await ocrWords(await renderPage(page,2.4),onp)}
+  return tkAnalyze(words,code);
+}
+/* texto + posições → dados do bilhete (PDF ou screenshot) */
+function tkAnalyze(words,code){
   const splitW=[];words.forEach(w=>{const parts=w.s.split(/\s+/).filter(Boolean);if(parts.length<2){splitW.push(w);return}const per=(w.x1-w.x0)/w.s.length;let off=0;parts.forEach(p=>{const i=w.s.indexOf(p,off);splitW.push({s:p,x0:w.x0+i*per,x1:w.x0+(i+p.length)*per,y0:w.y0,y1:w.y1});off=i+p.length})});
   const T=words.map(w=>w.s).join(' ');
   const t={...parseText(T)};const pos=parseWords(splitW);for(const k in pos)if(!t[k]||!/\d/.test(t[k]))t[k]=pos[k];
   t.code=code;if(!t.num&&code&&/^\d{10,20}$/.test(code))t.num=code;
   t._T=T;return t;
 }
+async function imgCanvas(file,max=2200){const bmp=await createImageBitmap(file);const c=document.createElement('canvas');const k=Math.min(1,max/Math.max(bmp.width,bmp.height));c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);return c}
+/* screenshot do bilhete: QR + leitura do texto da imagem */
+async function readImageTicket(file,onp){const c=await imgCanvas(file);const code=await readQR(c);onp?.(0);const words=await ocrWords(c,onp);return tkAnalyze(words,code)}
 async function readImageQR(file){const bmp=await createImageBitmap(file);const c=document.createElement('canvas');const k=Math.min(1,1600/Math.max(bmp.width,bmp.height));c.width=bmp.width*k;c.height=bmp.height*k;c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return readQR(c)}
 
 /* ---------- adicionar / editar ---------- */
@@ -2623,12 +2630,12 @@ async function tkAdd(input){
   const f=input.files?.[0];input.value='';if(!f)return;
   openSheet(`<div class="tk-load"><div class="tk-spin"></div><b>A ler o bilhete…</b><small id="tkProg">A procurar o QR Code e os dados do lugar</small></div>`);
   try{
-    let t;if(/pdf/i.test(f.type)||/\.pdf$/i.test(f.name))t=await readPDF(f,p=>{const e=$('#tkProg');if(e)e.textContent='A ler o texto do bilhete… '+Math.round(p*100)+'%'});else t={code:await readImageQR(f)};
-    if(!t.code){tkMsg('Não encontrei o QR Code','Experimenta o PDF original do bilhete enviado pelo Sporting.');return}
+    let t;if(/pdf/i.test(f.type)||/\.pdf$/i.test(f.name))t=await readPDF(f,p=>{const e=$('#tkProg');if(e)e.textContent='A ler o texto do bilhete… '+Math.round(p*100)+'%'});else t=await readImageTicket(f,p=>{const e=$('#tkProg');if(e)e.textContent='A ler o texto do bilhete… '+Math.round(p*100)+'%'});
+    if(!t.code){tkMsg('Não encontrei o QR Code','Experimenta o PDF original ou um screenshot onde o QR Code apareça inteiro e nítido.');return}
     const fx=tkMatchFixture(t,t._T);delete t._T;
     if(fx){t.fid=String(fx.id);t.ts=t.ts||fx.date;if(!t.comp)t.comp=tkComp(fx.competition?.name)}
     t.id='t'+Date.now();t.added=Date.now();tkForm(t,true);
-  }catch(e){console.error(e);tkMsg('Não foi possível ler este ficheiro','Usa o PDF do bilhete enviado pelo Sporting.')}
+  }catch(e){console.error(e);tkMsg('Não foi possível ler este ficheiro','Usa o PDF ou um screenshot do bilhete.')}
 }
 function tkFixtureOpts(sel){const now=Date.now()/1000;
   return IDX.fx.filter(f=>Math.abs(f.date-now)<240*86400).map(f=>`<option value="${f.id}" ${String(f.id)===String(sel)?'selected':''}>${new Date(f.date*1000).toLocaleDateString('pt-PT',{day:'2-digit',month:'2-digit'})} · ${esc(f.home.name)} x ${esc(f.away.name)}</option>`).join('')}
@@ -2719,7 +2726,7 @@ route('bilhete',id=>{
     const list=TK_SUB==='ativos'?act:old;
     body=`<div class="tk-chips"><button class="${TK_SUB==='ativos'?'on':''}" onclick="tkSub('ativos')">Ativos · ${act.length}</button><button class="${TK_SUB==='inativos'?'on':''}" onclick="tkSub('inativos')">Inativos · ${old.length}</button></div>
      ${stack(list)||`<div class="tk-empty">${fi('ticket')}<b>${TK_SUB==='ativos'?'Sem bilhetes ativos':'Sem bilhetes inativos'}</b><small>${TK_SUB==='ativos'?'Adiciona o PDF do teu próximo jogo.':'Os bilhetes passam para aqui depois do dia do jogo.'}</small></div>`}
-     <label class="tk-add">${fi('square-plus')}<div><b>Adicionar bilhete</b><small>Escolhe o PDF do bilhete. A app lê o jogo, o lugar e o QR Code.</small></div><input type="file" accept="application/pdf,image/*" hidden onchange="tkAdd(this)"></label>`;
+     <label class="tk-add">${fi('square-plus')}<div><b>Adicionar bilhete</b><small>PDF ou screenshot do bilhete. A app lê o jogo, o lugar e o QR Code.</small></div><input type="file" accept="application/pdf,image/*" hidden onchange="tkAdd(this)"></label>`;
   }
   return `<div><div class="kick">Dia de jogo</div><div class="h1">O Meu Bilhete</div></div>
    <div class="tk-seg">${seg('bilhetes','Bilhetes')}${seg('gamebox','Gamebox')}</div>${body}
