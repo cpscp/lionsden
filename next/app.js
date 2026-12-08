@@ -25,6 +25,9 @@ const ago=ts=>{const s=Date.now()/1000-ts;if(s<60)return 'agora';if(s<3600)retur
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const shortName=n=>{const p=String(n||'').trim().split(/\s+/);return p.length<=2?p.join(' '):p[0]+' '+p[p.length-1]};
 const initials=n=>String(n||'').split(/\s+/).map(w=>w[0]).join('').slice(0,3).toUpperCase();
+/* limpa notícias que chegam só com o marcador do leitor ("URL Source: …") e o sufixo " - O Jogo" no título */
+function cleanData(f,d){if(f!=='news'||!d?.items)return d;const ph=/^\s*(URL Source:|Title:|Markdown Content:)/i;
+  d.items.forEach(n=>{['description','article_text'].forEach(k=>{if(ph.test(n[k]||''))delete n[k]});if(n.title)n.title=n.title.replace(/\s+[-–—|]\s*(O Jogo|Record|A Bola|ABola|Sporting CP)\s*$/,'').trim()});return d}
 const crestUrl=t=>{const o=t?.id&&D.manual?.crest_overrides?.[String(t.id)];return o?'../'+o:(t?.crest||(t?.id?`https://images.fotmob.com/image_resources/logo/teamlogo/${t.id}.png`:''))};
 const crest=(t,cls='')=>{const u=crestUrl(t);return u?`<img class="crest ${cls}" src="${esc(u)}" alt="${esc(t?.name||'')}" loading="lazy" onerror="this.outerHTML='<span class=&quot;crest ${cls} crest-fb&quot;>${esc(initials(t?.name))}</span>'">`:`<span class="crest ${cls} crest-fb">${esc(initials(t?.name))}</span>`};
 const vibrate=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch{}};
@@ -53,7 +56,7 @@ const RAW={};
 async function loadCached(list=FILES){
   if(!('caches' in window))return 0;let n=0;
   try{const c=await caches.open(DATA_CACHE);
-    await Promise.all(list.map(async f=>{try{const r=await c.match(dataURL(f));if(r){const t=await r.text();D[f]=JSON.parse(t);RAW[f]=t;n++}}catch(e){}}));
+    await Promise.all(list.map(async f=>{try{const r=await c.match(dataURL(f));if(r){const t=await r.text();D[f]=cleanData(f,JSON.parse(t));RAW[f]=t;n++}}catch(e){}}));
   }catch(e){}
   if(n)buildIndexes();return n;
 }
@@ -64,7 +67,7 @@ async function loadAll(list=FILES){
     try{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),15000);
       // revalida com ETag (304 quando não mudou) em vez de descarregar sempre tudo
       const r=await fetch(dataURL(f),{cache:'no-cache',signal:ctl.signal});clearTimeout(t);
-      if(r.ok){const txt=await r.text();if(txt!==RAW[f]){RAW[f]=txt;D[f]=JSON.parse(txt);changed++;if(c)c.put(dataURL(f),new Response(txt,{headers:{'Content-Type':'application/json'}})).catch(()=>{})}}}catch(e){}
+      if(r.ok){const txt=await r.text();if(txt!==RAW[f]){RAW[f]=txt;D[f]=cleanData(f,JSON.parse(txt));changed++;if(c)c.put(dataURL(f),new Response(txt,{headers:{'Content-Type':'application/json'}})).catch(()=>{})}}}catch(e){}
   }));
   if(changed&&(list.includes('news')||list.includes('modalidades'))){try{NEWS_ALL=[]}catch(e){}}
   if(changed)buildIndexes();
@@ -363,7 +366,7 @@ function formStrip(n=6){return '<div class="form">'+officialDone().slice(-n).map
 function ligaRow(){const t=D.standings?.table||[];return t.find(r=>r.team?.id==SPORTING_ID||/sporting/i.test(r.team?.name||''))}
 function newsCard(n){
   const ts=n.published?Date.parse(n.published)/1000:null;
-  return `<a class="panel hover news" href="${esc(n.url)}" target="_blank" rel="noopener"><div class="img" style="background-image:url('${esc(n.image||'')}')"><span class="badge b-neon src">${esc(n.source||'')}</span></div><div class="tt">${esc(n.title)}<small>${ts?ago(ts):''}</small></div></a>`;
+  return `<a class="panel hover news" href="${esc(n.url)}" target="_blank" rel="noopener"><div class="img${n.image?'':' noimg'}" style="background-image:url('${esc(n.image||'')}')"><span class="badge b-neon src">${esc(n.source||'')}</span></div><div class="tt">${esc(n.title)}<small>${ts?ago(ts):''}</small></div></a>`;
 }
 // Conferência de imprensa / antevisão do treinador (YouTube oficial), da publicação (ou direto) até ao apito inicial
 const PRESS_STOP=new Set(['sporting','clube','club','futebol','football','calcio','sad','fc','cf','sc','cs','cd','ud','ac','as','afc','sk','fk','sv','vfb','ssc','rc','ogc']);
@@ -1718,7 +1721,7 @@ function openArticle(i){
 function toggleSave(i){const n=NEWS_ALL[i];let s=LS.get('saved',[]);s=s.includes(n.url)?s.filter(x=>x!==n.url):[...s,n.url];LS.set('saved',s);openArticle(i);vibrate(15)}
 async function shareNews(i){const n=NEWS_ALL[i];try{if(navigator.share){await navigator.share({title:n.title,url:n.url});return}}catch{}try{await navigator.clipboard.writeText(n.url);toast('<b>Link copiado</b>')}catch{}}
 let NW_CAT='todas',NW_Q='',NW_N=24;
-function newsTile(n,big){const read=LS.get('read',[]).includes(n.url);return `<button class="panel hover nt ${big?'big':''} ${read?'read':''}" onclick="openArticle(${n._i})"><div class="img" style="background-image:url('${esc(n.image||'')}')"></div><div class="tx"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="badge b-neon">${esc(n.source||'')}</span><span class="badge b-mut">${{futebol:'Futebol',mercado:'Mercado',modalidades:'Modalidades',feminino:'Feminino'}[NEWS_CAT(n)]}</span></div><b>${esc(n.title)}</b><small>${n._t?ago(n._t):''} · ${readMins(n)} min${LS.get('saved',[]).includes(n.url)?' · '+fi('star',1):''}</small></div></button>`}
+function newsTile(n,big){const read=LS.get('read',[]).includes(n.url);return `<button class="panel hover nt ${big?'big':''} ${read?'read':''}" onclick="openArticle(${n._i})"><div class="img${n.image?'':' noimg'}" style="background-image:url('${esc(n.image||'')}')" data-src="${esc(n.source||'')}"></div><div class="tx"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="badge b-neon">${esc(n.source||'')}</span><span class="badge b-mut">${{futebol:'Futebol',mercado:'Mercado',modalidades:'Modalidades',feminino:'Feminino'}[NEWS_CAT(n)]}</span></div><b>${esc(n.title)}</b><small>${n._t?ago(n._t):''} · ${readMins(n)} min${LS.get('saved',[]).includes(n.url)?' · '+fi('star',1):''}</small></div></button>`}
 route('noticias',()=>{
   const all=newsItems();const saved=LS.get('saved',[]);const q=norm(NW_Q);
   let list=all.filter(n=>NW_CAT==='todas'||(NW_CAT==='guardadas'?saved.includes(n.url):NEWS_CAT(n)===NW_CAT)).filter(n=>!q||norm(n.title+' '+(n.description||'')).includes(q));

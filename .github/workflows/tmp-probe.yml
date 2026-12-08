@@ -1,0 +1,17 @@
+name: tmp-probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q -r scripts/requirements.txt
+      - run: |
+          cd scripts && python3 - <<'PY'
+          import json,fetch_data as F
+          d=json.load(open('../data/news.json'));it=[x for x in d['items'] if 'ojogo' in (x.get('url') or '')]
+          F._repair_placeholder_news(it)
+          for x in it[:8]:print('##',x.get('title')[:70],'| img:',(x.get('image') or '')[:70],'| desc:',(x.get('description') or '')[:80],'| body:',len(x.get('article_text') or ''))
+          PY

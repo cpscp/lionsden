@@ -4316,6 +4316,66 @@ def fetch_match_summary_videos():
     })
     print(f"YouTube match summaries: {len(videos)} videos written.")
 
+
+def _repair_placeholder_news(items, limit=20):
+    """Algumas notícias (sobretudo O Jogo) chegam só com o marcador do leitor
+    ("URL Source: …"), sem imagem e com " - O Jogo" no título. Limpa esses campos
+    e tenta recuperar imagem/descrição/texto pela cópia do Google Translate (em PT)."""
+    import requests as _rq
+    from urllib.parse import urlparse
+    try:
+        from bs4 import BeautifulSoup as _BS
+    except Exception:
+        _BS = None
+    ph = re.compile(r"^\s*(URL Source:|Title:|Markdown Content:)", re.I)
+    done = 0
+    for item in items:
+        for k in ("description", "article_text"):
+            if ph.match(str(item.get(k) or "")):
+                item.pop(k, None)
+        t = str(item.get("title") or "")
+        t2 = re.sub(r"\s+[-–—|]\s*(O Jogo|Record|A Bola|ABola|Sporting CP|sporting\.pt)\s*$", "", t).strip()
+        if t2:
+            item["title"] = t2
+        url = str(item.get("url") or "")
+        if done >= limit or _BS is None or "ojogo.pt" not in url or (item.get("image") and item.get("description")):
+            continue
+        done += 1
+        try:
+            pu = urlparse(url)
+            host = pu.netloc
+            if not host.endswith("translate.goog"):
+                host = host.replace("-", "--").replace(".", "-") + ".translate.goog"
+            tu = "https://" + host + pu.path + "?_x_tr_sl=auto&_x_tr_tl=pt&_x_tr_hl=pt"
+            r = _rq.get(tu, timeout=25, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36", "Accept-Language": "pt-PT,pt;q=0.9"})
+            if r.status_code != 200:
+                continue
+            soup = _BS(r.text, "html.parser")
+            def meta(*names):
+                for n in names:
+                    m = soup.find("meta", attrs={"property": n}) or soup.find("meta", attrs={"name": n})
+                    if m and m.get("content"):
+                        return m["content"].strip()
+                return ""
+            img = meta("og:image", "twitter:image")
+            if img and not item.get("image"):
+                item["image"] = img
+                item["image_source"] = "O Jogo (og:image)"
+            desc = meta("og:description", "description")
+            if desc and not ph.match(desc) and not item.get("description"):
+                item["description"] = desc
+            if not item.get("article_text"):
+                art = soup.find("article") or soup
+                paras = [p.get_text(" ", strip=True) for p in art.find_all("p")]
+                paras = [x for x in paras if len(x) > 60 and not re.search(r"(cookies|subscrev|newsletter|publicidade)", x, re.I)]
+                body = "\n\n".join(paras[:20])
+                if len(body) >= 200:
+                    item["article_text"] = body
+                elif desc:
+                    item["article_text"] = desc
+        except Exception as e:
+            print("[news] reparação O Jogo falhou:", url[:90], e)
+
 def fetch_news():
     """Fetch the three requested Sporting news sources and build one
     chronological feed. No source is prioritised; publication time is the
@@ -6022,6 +6082,7 @@ def fetch_news():
     merged.sort(key=pub_ts, reverse=True)
 
     final = merged[:120]
+    _repair_placeholder_news(final)
     for item in final:
         item["published_ts"] = pub_ts(item)
         item.pop("published_ts", None)
