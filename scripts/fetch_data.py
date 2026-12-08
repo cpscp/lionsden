@@ -9326,7 +9326,8 @@ def compute_fan_leaderboard():
     """Classificação dos palpites da Fan Zone (/next).
 
     Lê do Firestore (REST, regras de leitura pública) só os palpites dos jogos terminados ainda não
-    pontuados, aplica as regras (3 exato, 1 vencedor/empate, +1 primeiro marcador do Sporting),
+    pontuados, aplica as regras (3 exato, 1 vencedor/empate, +1 primeiro marcador do Sporting, +1 marca no jogo,
+    +1 intervalo, +2 minuto do 1.º golo, +1 cartão vermelho, +1 posse; ⚡ Duplo ×2 uma vez por mês),
     ignora palpites feitos depois do apito inicial e acumula em data/fan-leaderboard.json.
     Cada jogo é lido uma única vez, por isso o consumo do plano gratuito é mínimo."""
     key = _fan_api_key()
@@ -9358,11 +9359,32 @@ def compute_fan_leaderboard():
             print("Fan Zone:", e); continue
         home = int(f["goals"]["home"]); away = int(f["goals"]["away"])
         sp_home = int((f.get("home") or {}).get("id") or 0) == 9768 or "sporting" in ((f.get("home") or {}).get("name") or "").lower()
-        goals = [i for i in ((det.get(mid) or {}).get("incidents") or {}).get("incidents") or []
-                 if i.get("incidentType") == "goal" and bool(i.get("isHome")) == sp_home]
-        goals.sort(key=lambda i: float(i.get("time") or 0))
+        inc = ((det.get(mid) or {}).get("incidents") or {}).get("incidents") or []
+        all_goals = sorted([i for i in inc if i.get("incidentType") == "goal"], key=lambda i: float(i.get("time") or 0))
+        goals = [i for i in all_goals if bool(i.get("isHome")) == sp_home]
         first = zz_norm(((goals[0].get("player") or {}).get("name")) or "") if goals else ""
         month = datetime.fromtimestamp(f["date"], timezone.utc).strftime("%Y-%m")
+        # mercados extra (iguais aos da app, 5-fan.js → predOutcome)
+        oc = {}
+        if len(all_goals) >= home + away:
+            hs = sum(1 for i in goals if float(i.get("time") or 0) <= 45)
+            ho = sum(1 for i in all_goals if bool(i.get("isHome")) != sp_home and float(i.get("time") or 0) <= 45)
+            oc["ht"] = "W" if hs > ho else ("L" if hs < ho else "D")
+            t = float(all_goals[0].get("time") or 0) if all_goals else None
+            oc["fg"] = "0" if t is None else ("1" if t <= 15 else "2" if t <= 30 else "3" if t <= 45 else "4" if t <= 60 else "5" if t <= 75 else "6")
+            oc["ours"] = [zz_norm((i.get("player") or {}).get("name") or "") for i in goals if not i.get("ownGoal")]
+        if inc:
+            oc["rc"] = "S" if any(i.get("incidentType") == "card" and "red" in str(i.get("cardType") or "").lower() for i in inc) else "N"
+        for grp in ((((det.get(mid) or {}).get("statistics") or {}).get("statistics") or [{}])[0].get("groups") or []):
+            for it in grp.get("statisticsItems") or []:
+                if "possession" in str(it.get("name") or "").lower():
+                    try:
+                        v = float(it.get("home") if sp_home else it.get("away"))
+                        oc["pos"] = "L" if v < 45 else ("M" if v <= 55 else "H")
+                    except (TypeError, ValueError):
+                        pass
+        sp_goals, op_goals = (home, away) if sp_home else (away, home)
+        res = (sp_goals > op_goals) - (sp_goals < op_goals)
         n = 0
         for d in rows:
             F = d.get("fields") or {}
@@ -9381,7 +9403,22 @@ def compute_fan_leaderboard():
                 last = zz_norm(sc.get("name") or "").split()
                 if last and last[-1] in first:
                     pts += 1
+            ex = dict(kv.split("=", 1) for kv in str(g("extra") or "").split(";") if "=" in kv)
+            anyp = squad.get(str(ex.get("any") or ""))
+            if anyp and oc.get("ours") is not None:
+                last = zz_norm(anyp.get("name") or "").split()
+                if last and any(last[-1] in n for n in oc["ours"]):
+                    pts += 1
+            for k, val in (("ht", 1), ("fg", 2), ("rc", 1), ("pos", 1)):
+                if ex.get(k) and oc.get(k) is not None and ex[k] == oc[k]:
+                    pts += val
             u = doc["users"].setdefault(uid, {"nick": nick, "pts": 0, "exact": 0, "played": 0, "months": {}, "monthsPlayed": {}})
+            if ex.get("x2") == "1":
+                # ⚡ Duplo: só o primeiro jogo do mês (por data) em que o utilizador o usou
+                dbl = u.setdefault("doubles", {})
+                if dbl.get(month) in (None, mid):
+                    dbl[month] = mid
+                    pts *= 2
             u["nick"] = nick or u.get("nick")
             u["pts"] += pts; u["played"] += 1; u["exact"] += 1 if (h, a) == (home, away) else 0
             u["months"][month] = u["months"].get(month, 0) + pts

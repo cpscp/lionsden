@@ -1170,18 +1170,87 @@ const FORMS={'4-3-3':[[50,92],[15,72],[38,75],[62,75],[85,72],[30,50],[50,55],[7
  '3-4-3':[[50,92],[27,75],[50,77],[73,75],[12,50],[38,53],[62,53],[88,50],[20,22],[50,17],[80,22]],
  '3-5-2':[[50,92],[27,75],[50,77],[73,75],[10,50],[32,55],[50,46],[68,55],[90,50],[38,20],[62,20]]};
 const SLOT_G=f=>{const d=f.split('-').map(Number);const out=['GR'];d.forEach((n,k)=>{for(let q=0;q<n;q++)out.push(k===0?'DEF':k===d.length-1?'AV':'MED')});return out};
-function predPoints(f,pr){
-  if(!pr||!finished(f))return null;const [h,a]=scoreOf(f);if(h==null)return null;
-  let pts=0;if(pr.h===h&&pr.a===a)pts=3;else if(Math.sign(pr.h-pr.a)===Math.sign(h-a))pts=1;
-  const first=(IDX.det[String(f.id)]?.incidents?.incidents||[]).filter(i=>i.incidentType==='goal'&&(!!i.isHome===isHome(f))).sort((x,y)=>(+x.time)-(+y.time))[0];
-  if(pr.scorer&&first&&norm(first.player?.name||'').includes(norm(shortName(IDX.pByFid[pr.scorer]?.name||'')).split(' ').pop()))pts+=1;
-  return pts;
+/* ---- Palpites: o jogo ----
+   Mercados e pontos (iguais aos do servidor em scripts/fetch_data.py → compute_fan_leaderboard):
+   resultado exato 3 · vencedor/empate 1 · 1.º marcador do Sporting +1 · marca a qualquer momento +1
+   intervalo +1 · minuto do 1.º golo +2 · cartão vermelho +1 · posse de bola +1 · ⚡ Duplo ×2 (1 por mês) */
+const PM={
+  ht:{t:'Ao intervalo',pts:1,o:[['W','Sporting a ganhar'],['D','Empate'],['L','Sporting a perder']]},
+  fg:{t:'Minuto do 1.º golo do jogo',pts:2,o:[['1',"1'–15'"],['2',"16'–30'"],['3',"31'–45'+"],['4',"46'–60'"],['5',"61'–75'"],['6',"76'–90'+"],['0','Sem golos']]},
+  rc:{t:'Vai haver cartão vermelho?',pts:1,o:[['S','Sim'],['N','Não']]},
+  pos:{t:'Posse de bola do Sporting',pts:1,o:[['L','Menos de 45%'],['M','45% a 55%'],['H','Mais de 55%']]}
+};
+const PRED_MAX=3+1+1+1+2+1+1;
+function predOutcome(f){
+  if(!finished(f))return null;const [h,a]=scoreOf(f);if(h==null)return null;
+  const det=IDX.det[String(f.id)],inc=det?.incidents?.incidents||[],home=isHome(f);
+  const goals=inc.filter(i=>i.incidentType==='goal').map(i=>({...i,t:+i.time||0})).sort((x,y)=>x.t-y.t);
+  const total=h+a,haveGoals=goals.length>=total;
+  const us=home?h:a,them=home?a:h;
+  const o={h,a,res:Math.sign(us-them)};
+  if(haveGoals){
+    const sp=goals.filter(g=>!!g.isHome===home),op=goals.filter(g=>!!g.isHome!==home);
+    const hs=sp.filter(g=>g.t<=45).length,ho=op.filter(g=>g.t<=45).length;o.ht=hs>ho?'W':hs<ho?'L':'D';
+    const t=goals[0]?.t;o.fg=!goals.length?'0':t<=15?'1':t<=30?'2':t<=45?'3':t<=60?'4':t<=75?'5':'6';
+    o.first=sp[0]?norm(sp[0].player?.name||''):'';o.ours=sp.filter(g=>!g.ownGoal).map(g=>norm(g.player?.name||''));
+  }
+  if(inc.length)o.rc=inc.some(i=>i.incidentType==='card'&&/red/i.test(i.cardType||''))?'S':'N';
+  const pz=(det?.statistics?.statistics?.[0]?.groups||[]).flatMap(g=>g.statisticsItems||[]).find(i=>/possession/i.test(i.name||''));
+  if(pz){const v=parseFloat(home?pz.home:pz.away);if(!isNaN(v))o.pos=v<45?'L':v<=55?'M':'H'}
+  return o;
 }
-function savePred(id){const h=+$('#pH').textContent,a=+$('#pA').textContent,sc=$('#pS')?.value||'';LS.set('pred.'+id,{h,a,scorer:sc,at:Date.now()});vibrate(30);toast('<span style="font-size:22px;color:var(--neon)">'+fi('check')+'</span><div><b>Palpite guardado</b><div class="sub">Boa sorte, leão!</div></div>');render()}
+const surname=fid=>norm(shortName(IDX.pByFid[fid]?.name||'')).split(' ').pop();
+function predBreakdown(f,pr){
+  const o=predOutcome(f);if(!pr||!o)return null;const rows=[];
+  const exact=pr.h===o.h&&pr.a===o.a,win=Math.sign((isHome(f)?pr.h-pr.a:pr.a-pr.h))===o.res;
+  rows.push({k:'res',t:'Resultado',pick:`${pr.h}–${pr.a}`,pts:exact?3:win?1:0,ok:exact||win,note:exact?'exato':win?'vencedor certo':''});
+  if(pr.scorer&&o.first!=null){const ok=!!o.first&&o.first.includes(surname(pr.scorer));rows.push({k:'first',t:'1.º marcador',pick:shortName(IDX.pByFid[pr.scorer]?.name||''),pts:ok?1:0,ok})}
+  if(pr.any&&o.ours){const ok=o.ours.some(n=>n.includes(surname(pr.any)));rows.push({k:'any',t:'Marca no jogo',pick:shortName(IDX.pByFid[pr.any]?.name||''),pts:ok?1:0,ok})}
+  for(const k of ['ht','fg','rc','pos'])if(pr[k]&&o[k]!=null){const ok=pr[k]===o[k];rows.push({k,t:PM[k].t,pick:(PM[k].o.find(x=>x[0]===pr[k])||[])[1]||pr[k],pts:ok?PM[k].pts:0,ok})}
+  const sum=rows.reduce((s,r)=>s+r.pts,0),dbl=!!pr.x2&&predDoubleValid(f);
+  return {rows,sum,dbl,total:dbl?sum*2:sum,exact};
+}
+function predDoubleValid(f){const m=new Date(f.date*1000).toISOString().slice(0,7);
+  const first=IDX.fx.filter(x=>new Date(x.date*1000).toISOString().slice(0,7)===m&&LS.get('pred.'+x.id,null)?.x2).sort((a,b)=>a.date-b.date)[0];
+  return !first||String(first.id)===String(f.id)}
+function predPoints(f,pr){const b=predBreakdown(f,pr);return b?b.total:null}
+let PD=null; // boletim em edição
+function predDraft(nx){const id=String(nx.id);if(!PD||PD.id!==id){const pr=LS.get('pred.'+id,null)||{};PD={id,h:pr.h??(isHome(nx)?2:1),a:pr.a??(isHome(nx)?0:2),scorer:pr.scorer||'',any:pr.any||'',ht:pr.ht||'',fg:pr.fg||'',rc:pr.rc||'',pos:pr.pos||'',x2:!!pr.x2}}return PD}
+function pdSet(k,v){if(!PD)return;PD[k]=PD[k]===v&&k!=='scorer'&&k!=='any'?'':v;vibrate(8);render()}
+function pdX2(){if(!PD)return;const nx=IDX.fx.find(x=>String(x.id)===PD.id);const m=new Date(nx.date*1000).toISOString().slice(0,7);
+  const other=IDX.fx.find(x=>String(x.id)!==PD.id&&new Date(x.date*1000).toISOString().slice(0,7)===m&&LS.get('pred.'+x.id,null)?.x2);
+  if(!PD.x2&&other){toast(`<b>Já usaste o Duplo este mês</b><div class="sub">em ${esc(other.home?.name)} x ${esc(other.away?.name)}</div>`);return}
+  PD.x2=!PD.x2;vibrate(15);render()}
+function savePred(id){if(!PD||PD.id!==String(id))return;const {h,a,scorer,any,ht,fg,rc,pos,x2}=PD;
+  LS.set('pred.'+id,{h,a,scorer,any,ht,fg,rc,pos,x2,at:Date.now()});vibrate(30);
+  toast('<span style="font-size:22px;color:var(--neon)">'+fi('check')+'</span><div><b>Boletim guardado</b><div class="sub">Podes mudar até ao apito inicial. Boa sorte, leão!</div></div>');render()}
+function predCount(p){return ['scorer','any','ht','fg','rc','pos'].filter(k=>p[k]).length+1}
+function predUI(nx){
+  const p=predDraft(nx),locked=nx.date*1000<Date.now(),saved=LS.get('pred.'+nx.id,null);
+  const chips=k=>`<div class="pg-q"><div class="pg-h"><b>${PM[k].t}</b><span class="badge b-mut">+${PM[k].pts}</span></div><div class="pg-ch">${PM[k].o.map(([v,l])=>`<button class="chip ${p[k]===v?'on':''}" ${locked?'disabled':''} onclick="pdSet('${k}','${v}')">${l}</button>`).join('')}</div></div>`;
+  const opts=sel=>`<option value="">Sem palpite</option>${IDX.squad.filter(x=>posGroup(x.position)!=='GR').map(x=>`<option value="${x.fotmob_id}" ${String(sel)===String(x.fotmob_id)?'selected':''}>${esc(x.name)}</option>`).join('')}`;
+  const n=predCount(p),max=p.x2?PRED_MAX*2:PRED_MAX;
+  return `<div class="panel pad pg">
+   <div class="pg-top"><div style="display:flex;gap:8px;flex-wrap:wrap">${compBadge(nx.competition?.name)}<span class="badge b-mut">${dShort(nx.date)} · ${hhmm(nx.date)}</span></div><div class="pg-prog"><b>${n}/7</b> palpites · até <b style="color:var(--neon)">${max} pts</b></div></div>
+   <div class="pg-q"><div class="pg-h"><b>Resultado final</b><span class="badge b-mut">3 exato · 1 vencedor</span></div>
+    <div class="vs" style="margin:10px 0 4px"><div class="t">${crest(nx.home,'xl')}<span>${esc(nx.home?.name)}</span><div class="step"><button onclick="PD.h=Math.max(0,PD.h-1);render()" ${locked?'disabled':''}>−</button><b>${p.h}</b><button onclick="PD.h=Math.min(15,PD.h+1);render()" ${locked?'disabled':''}>+</button></div></div><div class="mid mut mono">VS</div><div class="t">${crest(nx.away,'xl')}<span>${esc(nx.away?.name)}</span><div class="step"><button onclick="PD.a=Math.max(0,PD.a-1);render()" ${locked?'disabled':''}>−</button><b>${p.a}</b><button onclick="PD.a=Math.min(15,PD.a+1);render()" ${locked?'disabled':''}>+</button></div></div></div></div>
+   <div class="pg-q"><div class="pg-h"><b>Primeiro marcador do Sporting</b><span class="badge b-mut">+1</span></div><select class="inp" aria-label="Primeiro marcador do Sporting" onchange="PD.scorer=this.value;render()" ${locked?'disabled':''}>${opts(p.scorer)}</select></div>
+   <div class="pg-q"><div class="pg-h"><b>Marca durante o jogo</b><span class="badge b-mut">+1</span></div><select class="inp" aria-label="Jogador do Sporting que marca" onchange="PD.any=this.value;render()" ${locked?'disabled':''}>${opts(p.any)}</select></div>
+   ${chips('ht')}${chips('fg')}${chips('rc')}${chips('pos')}
+   <button class="pg-x2 ${p.x2?'on':''}" onclick="pdX2()" ${locked?'disabled':''}><span class="pg-bolt">⚡</span><div style="flex:1;text-align:left"><b>Duplo</b><div class="sub">Os pontos deste jogo contam a dobrar · 1 vez por mês</div></div><span class="pg-sw"></span></button>
+   <button class="btn" style="width:100%;margin-top:14px" onclick="savePred('${nx.id}')" ${locked?'disabled':''}>${locked?'Palpites fechados':saved?'Atualizar boletim':'Guardar boletim'}</button>
+   <div class="mut" style="font-size:11px;margin-top:10px;text-align:center">Fecha ao apito inicial · máximo ${PRED_MAX} pontos por jogo (${PRED_MAX*2} com ⚡ Duplo)</div></div>`;
+}
+function predHistUI(hist){
+  if(!hist.length)return '';
+  return `<div class="month">Os teus boletins</div><div style="display:grid;gap:8px">${hist.slice().reverse().map(f=>{const p=LS.get('pred.'+f.id),[h,a]=scoreOf(f),b=predBreakdown(f,p);if(!b)return '';
+    return `<details class="panel pg-res"><summary><div><b>${esc(f.home?.name)} ${h}–${a} ${esc(f.away?.name)}</b><small>${dShort(f.date)}${b.dbl?' · ⚡ Duplo':''}</small></div><span class="badge ${b.total>=6?'b-gold':b.total>=3?'b-neon':b.total?'b-blue':'b-mut'}">+${b.total} pts</span></summary>
+     <div class="pg-rows">${b.rows.map(r=>`<div class="pg-row ${r.ok?'ok':'ko'}"><span class="pg-ic">${r.ok?'✓':'✗'}</span><span class="pg-t">${esc(r.t)}<small>${esc(r.pick)}${r.note?' · '+r.note:''}</small></span><b>${r.pts?'+'+r.pts:'0'}</b></div>`).join('')}${b.dbl?`<div class="pg-row ok"><span class="pg-ic">⚡</span><span class="pg-t">Duplo<small>${b.sum} × 2</small></span><b>+${b.sum}</b></div>`:''}</div></details>`}).join('')}</div>`;
+}
 function stepPred(el,d){const b=$(el);b.textContent=Math.max(0,Math.min(15,+b.textContent+d))}
 let FAN_TAB='palpite';
 function fanStats(){const hist=IDX.fx.filter(f=>LS.get('pred.'+f.id,null)&&finished(f));
-  const total=hist.reduce((s,f)=>s+(predPoints(f,LS.get('pred.'+f.id))||0),0),exact=hist.filter(f=>predPoints(f,LS.get('pred.'+f.id))>=3).length;
+  const bs=hist.map(f=>predBreakdown(f,LS.get('pred.'+f.id))).filter(Boolean);const total=bs.reduce((s,b)=>s+b.total,0),exact=bs.filter(b=>b.exact).length;
   const lvl=total>=40?['Lenda de Alvalade','b-gold','crown','var(--gold)']:total>=20?['Rugido Verde','b-neon','paw-claws','var(--neon)']:total>=8?['Leão de Bancada','b-blue','paw','#61c9ff']:['Leão Novato','b-mut','lion','var(--neon)'];
   return {hist,total,exact,lvl}}
 /* ---- A tua Trading Card (adepto) ---- */
@@ -1222,19 +1291,12 @@ function fanCardUI(){const c=fcGet(),st=fanStats(),p=fanCardP(),gk=c.pos==='GR',
    <div class="mut" style="font-size:11px">A carta e a foto ficam guardadas só neste dispositivo.</div>
   </div>`}
 route('fan',(t)=>{
-  if(t&&['palpite','ranking','passaporte','onze','carta','voto','wall'].includes(t))FAN_TAB=t;
+  if(t&&['palpite','ranking','passaporte','onze','carta','wall'].includes(t))FAN_TAB=t;
   const nx=nextMatch();
   const {hist,total,exact,lvl}=fanStats();
   let body='';
   if(FAN_TAB==='palpite'){
-    if(!nx)body='<div class="panel empty">Sem próximo jogo agendado.</div>';
-    else{const pr=LS.get('pred.'+nx.id,{h:isHome(nx)?2:1,a:isHome(nx)?0:2,scorer:''}),locked=nx.date*1000<Date.now();
-      body=`<div class="panel pad" style="text-align:center"><div style="display:flex;justify-content:center;gap:8px">${compBadge(nx.competition?.name)}<span class="badge b-mut">${dShort(nx.date)} · ${hhmm(nx.date)}</span></div>
-       <div class="vs" style="margin:18px 0 6px"><div class="t">${crest(nx.home,'xl')}<span>${esc(nx.home?.name)}</span><div class="step"><button onclick="stepPred('#pH',-1)" ${locked?'disabled':''}>−</button><b id="pH">${pr.h}</b><button onclick="stepPred('#pH',1)" ${locked?'disabled':''}>+</button></div></div><div class="mid mut mono">VS</div><div class="t">${crest(nx.away,'xl')}<span>${esc(nx.away?.name)}</span><div class="step"><button onclick="stepPred('#pA',-1)" ${locked?'disabled':''}>−</button><b id="pA">${pr.a}</b><button onclick="stepPred('#pA',1)" ${locked?'disabled':''}>+</button></div></div></div>
-       <div style="text-align:left;margin-top:14px"><div class="kick" style="margin-bottom:6px">Primeiro marcador do Sporting (+1 ponto)</div><select id="pS" class="inp" aria-label="Primeiro marcador do Sporting" ${locked?'disabled':''}><option value="">Sem palpite</option>${IDX.squad.filter(p=>posGroup(p.position)!=='GR').map(p=>`<option value="${p.fotmob_id}" ${String(pr.scorer)===String(p.fotmob_id)?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
-       <button class="btn" style="width:100%;margin-top:16px" onclick="savePred('${nx.id}')" ${locked?'disabled':''}>${locked?'Palpites fechados':'Guardar palpite'}</button>
-       <div class="mut" style="font-size:11px;margin-top:10px">3 pontos pelo resultado exato · 1 pelo vencedor/empate · +1 pelo primeiro marcador</div></div>
-      ${hist.length?`<div class="month">Os teus palpites</div><div class="panel">${hist.slice().reverse().map(f=>{const p=LS.get('pred.'+f.id),[h,a]=scoreOf(f),pt=predPoints(f,p);return `<a class="li" style="padding:12px 16px" href="#/jogo/${f.id}"><div><b>${esc(f.home?.name)} ${h}–${a} ${esc(f.away?.name)}</b><small>Palpite ${p.h}–${p.a}</small></div><span class="badge ${pt>=3?'b-neon':pt?'b-blue':'b-mut'}">+${pt} pts</span></a>`}).join('')}</div>`:''}`;}
+    body=(nx?predUI(nx):'<div class="panel empty">Sem próximo jogo agendado.</div>')+predHistUI(hist);
   }
   if(FAN_TAB==='onze'){
     const st=LS.get('xi',{f:'4-3-3',p:[]}),fm=FORMS[st.f]||FORMS['4-3-3'];
@@ -1250,20 +1312,10 @@ route('fan',(t)=>{
   if(FAN_TAB==='carta'){body=fanCardUI()}
   if(FAN_TAB==='ranking'){body=rankingUI()}
   if(FAN_TAB==='passaporte'){body=passportUI()}
-  if(FAN_TAB==='voto'){
-    const lm=lastMatch(),det=lm&&IDX.det[String(lm.id)];const us=det?.lineups&&(isHome(lm)?det.lineups.home:det.lineups.away);
-    const played=(us?.players||[]).filter(p=>!p.substitute||(det.incidents?.incidents||[]).some(i=>i.incidentType==='substitution'&&(i.swap||[]).some(s=>String(s.id)===String(p.player?.id))&&String(i.swap[0]?.id)===String(p.player?.id)));
-    const my=lm&&LS.get('motm.'+lm.id,null),off=lm&&(D.manual?.man_of_the_match||{})[String(lm.id)];
-    const top=[...played].sort((a,b)=>(+b.statistics?.rating||0)-(+a.statistics?.rating||0))[0];
-    body=!lm||!played.length?'<div class="panel empty">Sem dados do último jogo.</div>':`<div class="panel pad"><div class="kick">Último jogo</div><div style="font-weight:700;font-size:16px;margin-top:4px">${esc(lm.home?.name)} ${scoreOf(lm).join('–')} ${esc(lm.away?.name)}</div>
-     <div class="grid2" style="margin-top:12px">${off?`<div class="panel kpi"><span style="color:var(--gold)">Oficial · Sporting</span><b style="font-size:16px">${esc(off.name)}</b></div>`:''}${top?`<div class="panel kpi"><span>Melhor nota FotMob</span><b style="font-size:16px">${esc(shortName(top.player?.name))} <span class="mono" style="color:var(--neon)">${fmt1(+top.statistics?.rating)}</span></b></div>`:''}</div></div>
-     <div class="kick" style="margin:18px 0 10px">${my?'O teu voto':'Vota no teu homem do jogo'}</div>
-     <div style="display:grid;gap:8px">${played.map(p=>{const fid=String(p.player?.id),sp=IDX.pByFid[fid];return `<button class="vote ${my===fid?'on':''}" onclick="LS.set('motm.${lm.id}','${fid}');vibrate(20);render()"><img src="${photoHD(fid)}" alt="" onerror="this.style.visibility='hidden'"><div style="flex:1;text-align:left"><b>${esc(p.player?.name)}</b><div class="mut" style="font-size:11px">${sp?POS_L[posGroup(sp.position)]:''}${p.statistics?.rating?' · nota '+fmt1(+p.statistics.rating):''}</div></div>${my===fid?'<span class="badge b-neon">O teu voto</span>':''}</button>`}).join('')}</div>`;
-  }
   return `<div><div class="kick">Comunidade</div><div class="h1">Fan Zone</div></div>
   <div class="panel pad sec" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(120deg,rgba(29,242,160,.16),rgba(97,201,255,.06))"><div><span class="badge ${lvl[1]}">${fi(lvl[2],"margin-right:5px")}${lvl[0]}</span><div class="num" style="font-size:32px;font-weight:700;margin-top:6px">${total} <span class="mut" style="font-size:14px">pontos</span></div><div class="sub">${hist.length} palpites · ${exact} exatos</div></div><div style="font-size:46px;color:${lvl[3]};filter:drop-shadow(0 0 20px rgba(29,242,160,.5))">${fi(lvl[2])}</div></div>
   ${accountCard()}
-  <div class="tabs">${[['palpite','Palpite'],['ranking','Classificação'],['passaporte','Passaporte'],['onze','Onze ideal'],['carta','A tua carta'],['voto','Homem do jogo'],['wall','Wallpaper']].map(([k,l])=>`<button class="${FAN_TAB===k?'on':''}" onclick="FAN_TAB='${k}';render()">${l}</button>`).join('')}</div>${body}
+  <div class="tabs">${[['palpite','Palpites'],['ranking','Classificação'],['passaporte','Passaporte'],['onze','Onze ideal'],['carta','A tua carta'],['wall','Wallpaper']].map(([k,l])=>`<button class="${FAN_TAB===k?'on':''}" onclick="FAN_TAB='${k}';render()">${l}</button>`).join('')}</div>${body}
 `;
 });
 function pickXI(i){
@@ -2138,10 +2190,16 @@ async function confirmNick(){const nk=($('#auNick').value||'').trim();const v=ni
 /* palpites na nuvem */
 async function pushPick(mid,p){if(!USER||!PROFILE)return false;const F=await fb();if(!F)return false;
   const f=IDX.fxById?.[mid]||IDX.fx.find(x=>String(x.id)===String(mid));if(f&&f.date*1000<=Date.now())return false;
-  try{await F.S.setDoc(F.S.doc(F.db,'picks',`${mid}_${USER.uid}`),{uid:USER.uid,mid:String(mid),nick:PROFILE.nick,h:+p.h,a:+p.a,scorer:String(p.scorer||''),ts:F.S.serverTimestamp()});return true}catch(e){console.warn(e);return false}}
+  const base={uid:USER.uid,mid:String(mid),nick:PROFILE.nick,h:+p.h,a:+p.a,scorer:String(p.scorer||''),ts:F.S.serverTimestamp()};
+  const extra=predExtra(p),ref=F.S.doc(F.db,'picks',`${mid}_${USER.uid}`);
+  try{await F.S.setDoc(ref,extra?{...base,extra}:base);return true}catch(e){
+    if(extra){try{await F.S.setDoc(ref,base);return true}catch(e2){console.warn(e2)}}else console.warn(e);return false}}
+// restantes mercados num só campo de texto: "any=123;ht=W;fg=3;rc=N;pos=H;x2=1"
+function predExtra(p){return ['any','ht','fg','rc','pos'].filter(k=>p[k]).map(k=>k+'='+p[k]).concat(p.x2?['x2=1']:[]).join(';').slice(0,200)}
+function parseExtra(s){const o={};String(s||'').split(';').forEach(kv=>{const [k,v]=kv.split('=');if(k&&v)o[k]=k==='x2'?v==='1':v});return o}
 function pushLocalPicks(){IDX.fx.filter(f=>f.date*1000>Date.now()).forEach(f=>{const p=LS.get('pred.'+f.id,null);if(p)pushPick(f.id,p)})}
 async function syncPicksDown(){if(!USER)return;const F=await fb();try{const q=await F.S.getDocs(F.S.query(F.S.collection(F.db,'picks'),F.S.where('uid','==',USER.uid)));
-  q.forEach(d=>{const x=d.data();const cur=LS.get('pred.'+x.mid,null);if(!cur)LS.set('pred.'+x.mid,{h:x.h,a:x.a,scorer:x.scorer,at:x.ts?.toMillis?.()||Date.now(),cloud:true})});render()}catch{}}
+  q.forEach(d=>{const x=d.data();const cur=LS.get('pred.'+x.mid,null);if(!cur)LS.set('pred.'+x.mid,{h:x.h,a:x.a,scorer:x.scorer,...parseExtra(x.extra),at:x.ts?.toMillis?.()||Date.now(),cloud:true})});render()}catch{}}
 const _savePredLocal=savePred;
 savePred=async function(id){_savePredLocal(id);const p=LS.get('pred.'+id,null);if(p&&USER&&PROFILE){const ok=await pushPick(id,p);if(ok){p.cloud=true;LS.set('pred.'+id,p)}}};
 /* conta no topo da Fan Zone */
