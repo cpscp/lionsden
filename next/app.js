@@ -2423,8 +2423,8 @@ function ppCover(x,X,Y,W,H){x.save();x.shadowColor='rgba(0,0,0,.55)';x.shadowBlu
 function ppLeftPage(x,X,Y,W,H,f,mid,bare){ppPaper(x,X,Y,W,H,false);x.save();x.beginPath();x.rect(X,Y,W,H);x.clip();
   /* curvatura junto à lombada */const g=x.createLinearGradient(X,0,X+W,0);g.addColorStop(0,'rgba(60,45,20,.05)');g.addColorStop(.85,'rgba(60,45,20,.14)');g.addColorStop(1,'rgba(30,20,5,.45)');x.fillStyle=g;x.fillRect(X,Y,W,H);
   x.translate(X+W-30,Y+H*.5);x.rotate(-Math.PI/2);x.textAlign='center';x.font='800 20px Inter, sans-serif';x.fillStyle='rgba(15,90,58,.35)';x.letterSpacing='12px';x.fillText('VISTOS · JOGOS',0,0);x.letterSpacing='0px';x.restore();
-  if(false)ppStamp(x,X+W-82,Y+H*.24,66,.35,{top:"LION'S DEN",bot:'SPORTING CP',mid:'ALVALADE',date:'1906',font:'"Special Elite", monospace',alpha:.35});
-  if(false)ppStamp(x,X+W-78,Y+H*.78,60,-.5,{top:'PASSAPORTE',bot:'LEONINO',mid:'VISTO',date:'SCP',font:'"Special Elite", monospace',alpha:.3});
+  if(!bare)ppStamp(x,X+W-62,Y+H*.22,50,.35,{top:"LION'S DEN",bot:'SPORTING CP',mid:'ALVALADE',date:'1906',font:'"Special Elite", monospace',alpha:.35});
+  if(!bare)ppStamp(x,X+W-60,Y+H*.8,46,-.5,{top:'PASSAPORTE',bot:'LEONINO',mid:'VISTO',date:'SCP',font:'"Special Elite", monospace',alpha:.3});
   /* costura da lombada */x.save();x.strokeStyle='rgba(15,58,38,.45)';x.lineWidth=2;x.setLineDash([10,9]);x.beginPath();x.moveTo(X+W+1,Y+20);x.lineTo(X+W+1,Y+H-20);x.stroke();x.restore()}
 /* carimbo com tinta irregular (grunge) */
 function ppStamp(x,cx,cy,R,rot,o){const S=Math.ceil(R*2+24),c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');g.translate(S/2,S/2);
@@ -2442,10 +2442,10 @@ function ppStamp(x,cx,cy,R,rot,o){const S=Math.ceil(R*2+24),c=document.createEle
     g.putImageData(id,0,0)}catch{}
   g.globalCompositeOperation='destination-out';for(let i=0;i<6;i++){g.strokeStyle='rgba(0,0,0,.8)';g.lineWidth=1+Math.random()*2;g.beginPath();const a=Math.random()*7,l=R*1.6;g.moveTo(-l/2*Math.cos(a),-l/2*Math.sin(a));g.lineTo(l/2*Math.cos(a),l/2*Math.sin(a));g.stroke()}
   x.save();x.translate(cx,cy);x.rotate(rot);x.globalCompositeOperation='multiply';x.globalAlpha=o.alpha??.95;x.drawImage(c,-S/2,-S/2);x.globalAlpha=(o.alpha??.95)*.3;x.drawImage(c,-S/2+3,-S/2+2);x.restore()}
-async function ppStoryCanvas(mid){
+async function ppStoryCanvas(mid,HH=1920){
   const f=IDX.fx.find(x=>String(x.id)===String(mid)),m=ppMeta(mid)||{};if(!f)return null;
   try{await Promise.all([document.fonts.load('44px "Special Elite"'),document.fonts.load('800 40px Inter'),document.fonts.load('600 30px Inter')])}catch{}
-  const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const W=1080,H=HH,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
   const TY='"Special Elite", "Courier New", monospace',SANS='Inter, system-ui, sans-serif';
   const r=resultOf(f),[h,a]=scoreOf(f),where=(PP_WHERE.find(z=>z[0]===m.where)||['',''])[1];
   const d=new Date(f.date*1000),dd=d.toLocaleDateString('pt-PT',{day:'2-digit',month:'2-digit',year:'numeric'});
@@ -2459,7 +2459,7 @@ async function ppStoryCanvas(mid){
   const bg=x.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#0c2419');bg.addColorStop(1,'#061109');x.fillStyle=bg;x.fillRect(0,0,W,H);
   x.globalAlpha=.06;x.strokeStyle='#1df2a0';x.lineWidth=2;for(let i=-H;i<W;i+=46){x.beginPath();x.moveTo(i,0);x.lineTo(i+H,H);x.stroke()}x.globalAlpha=1;
   // layout do cartão
-  const CX=92,CW=W-120,P=56,PCX=CX+CW/2;x.font=`italic 500 34px ${SANS}`;const noteLines=m.note?ppWrap(x,m.note,CW-2*P-300).slice(0,6):[];
+  const CX=104,CW=W-132,P=56,PCX=CX+CW/2;x.font=`italic 500 34px ${SANS}`;const noteLines=m.note?ppWrap(x,m.note,CW-2*P-300).slice(0,6):[];
   const fields=[['Competição',compLabel(f.competition?.name)||'Particular'],['Data',dd],['Estádio',f.venue?.name||'—',1],['Onde vi',where||'—'],...(m.seat?[['Lugar',m.seat]]:[]),...(m.with?[['Com',m.with,1]]:[])];
   x.font=`600 38px ${SANS}`;const half=(CW-2*P-40)/2;
   const rows=[];let row=[];fields.forEach(fd=>{if(fd[2]){if(row.length){rows.push(row);row=[]}rows.push([fd])}else{row.push(fd);if(row.length===2){rows.push(row);row=[]}}});if(row.length)rows.push(row);
@@ -2477,13 +2477,13 @@ async function ppStoryCanvas(mid){
   const fixedH=()=>P+90+40+250+scBlock+rowH.reduce((s,v)=>s+v,0)+30+noteH+(noteH?0:40)+60+P+200;
   if(nP){const avail=H-fixedH();
     const row=(cnt,pw,y0)=>{const tot=cnt*pw+(cnt-1)*PG;return Array.from({length:cnt},(_,i)=>({x:PCX-tot/2+i*(pw+PG),y:y0,w:pw}))};
-    if(nP===1){const pw=Math.min(520,avail-FB);pL=row(1,pw,0);photoH=pw+FB}
-    else if(nP===2){const pw=Math.min((inW-PG)/2,avail-FB);pL=row(2,pw,0);photoH=pw+FB}
+    if(nP===1){const pw=Math.max(240,Math.min(520,avail-FB));pL=row(1,pw,0);photoH=pw+FB}
+    else if(nP===2){const pw=Math.max(240,Math.min((inW-PG)/2,avail-FB));pL=row(2,pw,0);photoH=pw+FB}
     else{/* 3 fotos: uma grande à esquerda + duas empilhadas à direita */
-      let b=Math.min((2*(inW-FB-2*PG))/3+FB+PG,avail-FB);const sm=(b-FB-PG)/2,tot=b+PG+sm,x0=PCX-tot/2;
+      let b=Math.max(300,Math.min((2*(inW-FB-2*PG))/3+FB+PG,avail-FB));const sm=(b-FB-PG)/2,tot=b+PG+sm,x0=PCX-tot/2;
       pL=[{x:x0,y:0,w:b},{x:x0+b+PG,y:0,w:sm},{x:x0+b+PG,y:sm+FB+PG,w:sm}];photoH=b+FB}}
   const CH=P+90+40+250+scBlock+rowH.reduce((s,v)=>s+v,0)+30+noteH+(noteH?0:40)+(photoH?photoH+40:0)+P;
-  const CY=Math.max(150,(H-CH)/2+20);
+  const CY=Math.max(H<1800?110:150,(H-CH)/2+20);
   x.font=`800 30px ${SANS}`;x.fillStyle='rgba(255,255,255,.85)';x.textAlign='center';x.letterSpacing='10px';x.fillText("LION'S DEN",W/2,CY-50);x.letterSpacing='0px';
   // passaporte aberto: capa, página esquerda (vistos) e página do jogo, ligeiramente rodado
   const ROT=-.022,RCX=W/2,RCY=CY+CH/2;x.save();x.translate(RCX,RCY);x.rotate(ROT);x.translate(-RCX,-RCY);
@@ -2544,7 +2544,7 @@ function ppTo34(cv){const W=1080,H=1440,o=document.createElement('canvas');o.wid
 async function ppStory(mid,mode){
   if(mode==='share')mode='ig';
   toast('<b>A preparar a imagem…</b>','',1200);
-  let cv=await ppStoryCanvas(mid);if(!cv)return;if(mode!=='ig')cv=ppTo34(cv);
+  let cv=await ppStoryCanvas(mid,mode==='ig'?1920:1640);if(!cv)return;if(mode!=='ig')cv=ppTo34(cv);
   const f=IDX.fx.find(z=>String(z.id)===String(mid));const name=`passaporte-${(f?.home?.name||'')}-${(f?.away?.name||'')}.png`.toLowerCase().replace(/[^a-z0-9.\-]+/g,'-');
   const tweet=`Eu estive lá! 🦁🟢\n\n📲 O teu passaporte em ${APP_URL}`;
   if(mode==='x')copyText(tweet);else if(mode==='ig')copyText(APP_URL);
