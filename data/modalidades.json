@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-08T08:21:21.151012+00:00",
+  "_updated_at": "2026-12-08T14:27:52.243266+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -2932,7 +2932,7 @@
           "last": "2026-12-23T19:30:00.000Z"
         }
       ],
-      "news_count": 25
+      "news_count": 24
     },
     {
       "key": "basquetebol-feminino",
@@ -3506,7 +3506,7 @@
           "last": "2026-11-11T19:30:00+00:00"
         }
       ],
-      "news_count": 23
+      "news_count": 22
     },
     {
       "key": "voleibol-feminino",
@@ -4175,26 +4175,6 @@
       "published": "2026-12-05T21:58:00Z",
       "sport": "futsal",
       "sport_label": "Futsal",
-      "source": "O Jogo"
-    },
-    {
-      "title": "Sporting continua invicto no campeonato de voleibol e Benfica sofre primeira derrota - O Jogo",
-      "summary": "Na nona jornada do campeonato nacional de voleibol, o bicampeão venceu em Viana (3-1) e equipa da Luz acabou por perder na negra (3-2) em casa do Sp. Espinho.",
-      "url": "https://www.ojogo.pt/modalidades/artigo/sporting-continua-invicto-no-campeonato-e-benfica-sofre-primeira-derrota/18155900",
-      "image": "https://staticx.noticiasilimitadas.pt/oj/fbfadbce-1f45-4b88-9ad6-ca922696dbaa_1200x675.jpg",
-      "published": "2026-12-05T19:45:00Z",
-      "sport": "voleibol",
-      "sport_label": "Voleibol",
-      "source": "O Jogo"
-    },
-    {
-      "title": "Sporting-FC Porto: acompanhe o clássico de basquetebol - O Jogo",
-      "summary": "No clássico da jornada nove do campeonato de basquetebol, o FC Porto levou a melhor sobre o Sporting, no João Rocha",
-      "url": "https://www.ojogo.pt/modalidades/artigo/sporting-fc-porto-acompanhe-o-classico-de-basquetebol/18155795",
-      "image": "https://staticx.noticiasilimitadas.pt/oj/696a3b0b-4907-4b60-82a2-0d72b3f73bde_1200x675.jpg",
-      "published": "2026-12-05T17:10:00Z",
-      "sport": "basquetebol",
-      "sport_label": "Basquetebol",
       "source": "O Jogo"
     },
     {
@@ -5235,6 +5215,26 @@
       "published": "2026-11-14T12:00:00Z",
       "sport": "basquetebol",
       "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Quase mil crianças em mais um sucesso na Corrida Jubas",
+      "summary": "Mais uma iniciativa de grande alcance organizada pela Fundação Sporting, com provas que terminaram no Estádio José Alvalade",
+      "url": "https://sporting.pt/noticias/quase-mil-criancas-em-mais-um-sucesso-na-corrida-jubas",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794697565960-Hoo2OTZg.webp",
+      "published": "2026-11-14T12:00:00Z",
+      "sport": "atletismo",
+      "sport_label": "Atletismo",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Nuno Dias: \"O Sporting CP entra sempre com o objectivo de vencer\"",
+      "summary": "Técnico Leonino e capitão Alex Merlim na antevisão à Taça Intercontinental de Futsal",
+      "url": "https://sporting.pt/noticias/nuno-dias-o-sporting-cp-entra-sempre-com-o-objectivo-de-vencer",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794573181997-7uN__P3A.webp",
+      "published": "2026-11-13T12:00:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
       "source": "Sporting.pt"
     }
   ],
