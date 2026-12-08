@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-08T20:16:27.068543+00:00",
+  "_updated_at": "2026-12-08T22:21:28.156092+00:00",
   "fixtures": {
     "5887702": {
       "home": {
@@ -60,14 +60,6 @@
         "form": [
           {
             "result": "W",
-            "score": "1 - 0",
-            "date": "2026-11-07T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Moreirense",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "4 - 0",
             "date": "2026-11-21T18:00:00.000Z",
             "competition": "Taca de Portugal",
@@ -96,6 +88,14 @@
             "date": "2026-12-04T20:15:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Marítimo",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "0 - 0",
+            "date": "2026-12-08T20:00:00.000Z",
+            "competition": "Champions League",
+            "opponent": "Roma",
             "match_id": null
           }
         ],
@@ -150,21 +150,13 @@
         "away_wins": 19,
         "total": 25
       },
-      "updated_at": "2026-12-08T20:16:18.505286+00:00"
+      "updated_at": "2026-12-08T22:21:19.972616+00:00"
     },
     "6739522": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "1 - 0",
-            "date": "2026-11-07T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Moreirense",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "4 - 0",
@@ -195,6 +187,14 @@
             "date": "2026-12-04T20:15:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Marítimo",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "0 - 0",
+            "date": "2026-12-08T20:00:00.000Z",
+            "competition": "Champions League",
+            "opponent": "Roma",
             "match_id": null
           }
         ],
@@ -259,21 +259,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-08T20:16:18.595972+00:00"
+      "updated_at": "2026-12-08T22:21:20.066274+00:00"
     },
     "5887716": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "1 - 0",
-            "date": "2026-11-07T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Moreirense",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "4 - 0",
@@ -304,6 +296,14 @@
             "date": "2026-12-04T20:15:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Marítimo",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "0 - 0",
+            "date": "2026-12-08T20:00:00.000Z",
+            "competition": "Champions League",
+            "opponent": "Roma",
             "match_id": null
           }
         ],
@@ -410,7 +410,7 @@
         "away_wins": 5,
         "total": 24
       },
-      "updated_at": "2026-12-08T20:16:18.696388+00:00"
+      "updated_at": "2026-12-08T22:21:20.171718+00:00"
     },
     "5887724": {
       "home": {
@@ -471,14 +471,6 @@
         "form": [
           {
             "result": "W",
-            "score": "1 - 0",
-            "date": "2026-11-07T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Moreirense",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "4 - 0",
             "date": "2026-11-21T18:00:00.000Z",
             "competition": "Taca de Portugal",
@@ -507,6 +499,14 @@
             "date": "2026-12-04T20:15:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Marítimo",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "0 - 0",
+            "date": "2026-12-08T20:00:00.000Z",
+            "competition": "Champions League",
+            "opponent": "Roma",
             "match_id": null
           }
         ],
@@ -561,21 +561,13 @@
         "away_wins": 13,
         "total": 46
       },
-      "updated_at": "2026-12-08T20:16:18.799720+00:00"
+      "updated_at": "2026-12-08T22:21:20.264250+00:00"
     },
     "5887734": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "1 - 0",
-            "date": "2026-11-07T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Moreirense",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "4 - 0",
@@ -606,6 +598,14 @@
             "date": "2026-12-04T20:15:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Marítimo",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "0 - 0",
+            "date": "2026-12-08T20:00:00.000Z",
+            "competition": "Champions League",
+            "opponent": "Roma",
             "match_id": null
           }
         ],
@@ -712,21 +712,13 @@
         "away_wins": 2,
         "total": 17
       },
-      "updated_at": "2026-12-08T20:16:18.891069+00:00"
+      "updated_at": "2026-12-08T22:21:20.357732+00:00"
     },
     "5985969": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "1 - 0",
-            "date": "2026-11-07T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Moreirense",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "4 - 0",
@@ -757,6 +749,14 @@
             "date": "2026-12-04T20:15:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Marítimo",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "0 - 0",
+            "date": "2026-12-08T20:00:00.000Z",
+            "competition": "Champions League",
+            "opponent": "Roma",
             "match_id": null
           }
         ],
@@ -863,21 +863,13 @@
         "away_wins": 2,
         "total": 18
       },
-      "updated_at": "2026-12-08T20:16:18.978941+00:00"
+      "updated_at": "2026-12-08T22:21:20.452486+00:00"
     },
     "5887735": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "1 - 0",
-            "date": "2026-11-07T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Moreirense",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "4 - 0",
@@ -908,6 +900,14 @@
             "date": "2026-12-04T20:15:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Marítimo",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "0 - 0",
+            "date": "2026-12-08T20:00:00.000Z",
+            "competition": "Champions League",
+            "opponent": "Roma",
             "match_id": null
           }
         ],
@@ -1014,21 +1014,13 @@
         "away_wins": 0,
         "total": 7
       },
-      "updated_at": "2026-12-08T20:16:19.078358+00:00"
+      "updated_at": "2026-12-08T22:21:20.560982+00:00"
     },
     "6106278": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "1 - 0",
-            "date": "2026-11-07T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Moreirense",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "4 - 0",
@@ -1060,12 +1052,20 @@
             "competition": "Liga Portugal",
             "opponent": "Marítimo",
             "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "0 - 0",
+            "date": "2026-12-08T20:00:00.000Z",
+            "competition": "Champions League",
+            "opponent": "Roma",
+            "match_id": null
           }
         ],
         "table": {
-          "position": 9,
-          "played": 5,
-          "points": 10,
+          "position": 10,
+          "played": 6,
+          "points": 11,
           "name": "Sporting CP"
         }
       },
@@ -1073,14 +1073,6 @@
         "id": 8634,
         "name": "Barcelona",
         "form": [
-          {
-            "result": "W",
-            "score": "3 - 2",
-            "date": "2026-11-22T13:00:00.000Z",
-            "competition": "LaLiga",
-            "opponent": "Villarreal",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "1 - 4",
@@ -1112,12 +1104,20 @@
             "competition": "LaLiga",
             "opponent": "Celta Vigo",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "2 - 1",
+            "date": "2026-12-08T20:00:00.000Z",
+            "competition": "Champions League",
+            "opponent": "Manchester City",
+            "match_id": null
           }
         ],
         "table": {
-          "position": 4,
-          "played": 5,
-          "points": 12,
+          "position": 3,
+          "played": 6,
+          "points": 13,
           "name": "Barcelona"
         }
       },
@@ -1147,7 +1147,7 @@
         "away_wins": 2,
         "total": 2
       },
-      "updated_at": "2026-12-08T20:16:19.170916+00:00"
+      "updated_at": "2026-12-08T22:21:20.799283+00:00"
     },
     "5887752": {
       "home": {
@@ -1208,14 +1208,6 @@
         "form": [
           {
             "result": "W",
-            "score": "1 - 0",
-            "date": "2026-11-07T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Moreirense",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "4 - 0",
             "date": "2026-11-21T18:00:00.000Z",
             "competition": "Taca de Portugal",
@@ -1244,6 +1236,14 @@
             "date": "2026-12-04T20:15:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Marítimo",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "0 - 0",
+            "date": "2026-12-08T20:00:00.000Z",
+            "competition": "Champions League",
+            "opponent": "Roma",
             "match_id": null
           }
         ],
@@ -1298,21 +1298,13 @@
         "away_wins": 22,
         "total": 36
       },
-      "updated_at": "2026-12-08T20:16:19.725976+00:00"
+      "updated_at": "2026-12-08T22:21:21.374219+00:00"
     },
     "6106255": {
       "home": {
         "id": 8456,
         "name": "Man City",
         "form": [
-          {
-            "result": "D",
-            "score": "1 - 1",
-            "date": "2026-11-21T12:30:00.000Z",
-            "competition": "Premier League",
-            "opponent": "Fulham",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "2 - 2",
@@ -1344,12 +1336,20 @@
             "competition": "Premier League",
             "opponent": "Brentford",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 1",
+            "date": "2026-12-08T20:00:00.000Z",
+            "competition": "Champions League",
+            "opponent": "Barcelona",
+            "match_id": null
           }
         ],
         "table": {
           "position": 8,
-          "played": 5,
-          "points": 10,
+          "played": 6,
+          "points": 11,
           "name": "Manchester City"
         }
       },
@@ -1357,14 +1357,6 @@
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "1 - 0",
-            "date": "2026-11-07T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Moreirense",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "4 - 0",
@@ -1396,12 +1388,20 @@
             "competition": "Liga Portugal",
             "opponent": "Marítimo",
             "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "0 - 0",
+            "date": "2026-12-08T20:00:00.000Z",
+            "competition": "Champions League",
+            "opponent": "Roma",
+            "match_id": null
           }
         ],
         "table": {
-          "position": 9,
-          "played": 5,
-          "points": 10,
+          "position": 10,
+          "played": 6,
+          "points": 11,
           "name": "Sporting CP"
         }
       },
@@ -1449,7 +1449,7 @@
         "away_wins": 3,
         "total": 6
       },
-      "updated_at": "2026-12-08T20:16:19.828774+00:00"
+      "updated_at": "2026-12-08T22:21:21.919144+00:00"
     },
     "5887760": {
       "home": {
@@ -1510,14 +1510,6 @@
         "form": [
           {
             "result": "W",
-            "score": "1 - 0",
-            "date": "2026-11-07T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Moreirense",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "4 - 0",
             "date": "2026-11-21T18:00:00.000Z",
             "competition": "Taca de Portugal",
@@ -1546,6 +1538,14 @@
             "date": "2026-12-04T20:15:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Marítimo",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "0 - 0",
+            "date": "2026-12-08T20:00:00.000Z",
+            "competition": "Champions League",
+            "opponent": "Roma",
             "match_id": null
           }
         ],
@@ -1600,21 +1600,13 @@
         "away_wins": 4,
         "total": 5
       },
-      "updated_at": "2026-12-08T20:16:20.245764+00:00"
+      "updated_at": "2026-12-08T22:21:22.419352+00:00"
     },
     "5887769": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "1 - 0",
-            "date": "2026-11-07T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Moreirense",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "4 - 0",
@@ -1645,6 +1637,14 @@
             "date": "2026-12-04T20:15:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Marítimo",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "0 - 0",
+            "date": "2026-12-08T20:00:00.000Z",
+            "competition": "Champions League",
+            "opponent": "Roma",
             "match_id": null
           }
         ],
@@ -1714,7 +1714,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-08T20:16:20.686645+00:00"
+      "updated_at": "2026-12-08T22:21:22.887613+00:00"
     },
     "5887778": {
       "home": {
@@ -1775,14 +1775,6 @@
         "form": [
           {
             "result": "W",
-            "score": "1 - 0",
-            "date": "2026-11-07T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Moreirense",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "4 - 0",
             "date": "2026-11-21T18:00:00.000Z",
             "competition": "Taca de Portugal",
@@ -1811,6 +1803,14 @@
             "date": "2026-12-04T20:15:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Marítimo",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "0 - 0",
+            "date": "2026-12-08T20:00:00.000Z",
+            "competition": "Champions League",
+            "opponent": "Roma",
             "match_id": null
           }
         ],
@@ -1828,21 +1828,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-08T20:16:21.415249+00:00"
+      "updated_at": "2026-12-08T22:21:23.474356+00:00"
     },
     "5887784": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "1 - 0",
-            "date": "2026-11-07T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Moreirense",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "4 - 0",
@@ -1873,6 +1865,14 @@
             "date": "2026-12-04T20:15:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Marítimo",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "0 - 0",
+            "date": "2026-12-08T20:00:00.000Z",
+            "competition": "Champions League",
+            "opponent": "Roma",
             "match_id": null
           }
         ],
@@ -1942,7 +1942,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-08T20:16:21.874125+00:00"
+      "updated_at": "2026-12-08T22:21:24.142414+00:00"
     },
     "5887796": {
       "home": {
@@ -2003,14 +2003,6 @@
         "form": [
           {
             "result": "W",
-            "score": "1 - 0",
-            "date": "2026-11-07T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Moreirense",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "4 - 0",
             "date": "2026-11-21T18:00:00.000Z",
             "competition": "Taca de Portugal",
@@ -2039,6 +2031,14 @@
             "date": "2026-12-04T20:15:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Marítimo",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "0 - 0",
+            "date": "2026-12-08T20:00:00.000Z",
+            "competition": "Champions League",
+            "opponent": "Roma",
             "match_id": null
           }
         ],
@@ -2056,21 +2056,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-08T20:16:22.776551+00:00"
+      "updated_at": "2026-12-08T22:21:24.641460+00:00"
     },
     "5887800": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "1 - 0",
-            "date": "2026-11-07T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Moreirense",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "4 - 0",
@@ -2101,6 +2093,14 @@
             "date": "2026-12-04T20:15:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Marítimo",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "0 - 0",
+            "date": "2026-12-08T20:00:00.000Z",
+            "competition": "Champions League",
+            "opponent": "Roma",
             "match_id": null
           }
         ],
@@ -2170,7 +2170,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-08T20:16:23.265211+00:00"
+      "updated_at": "2026-12-08T22:21:25.140455+00:00"
     },
     "5887814": {
       "home": {
@@ -2231,14 +2231,6 @@
         "form": [
           {
             "result": "W",
-            "score": "1 - 0",
-            "date": "2026-11-07T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Moreirense",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "4 - 0",
             "date": "2026-11-21T18:00:00.000Z",
             "competition": "Taca de Portugal",
@@ -2267,6 +2259,14 @@
             "date": "2026-12-04T20:15:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Marítimo",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "0 - 0",
+            "date": "2026-12-08T20:00:00.000Z",
+            "competition": "Champions League",
+            "opponent": "Roma",
             "match_id": null
           }
         ],
@@ -2284,21 +2284,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-08T20:16:23.698876+00:00"
+      "updated_at": "2026-12-08T22:21:25.600060+00:00"
     },
     "5887819": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "1 - 0",
-            "date": "2026-11-07T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Moreirense",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "4 - 0",
@@ -2329,6 +2321,14 @@
             "date": "2026-12-04T20:15:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Marítimo",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "0 - 0",
+            "date": "2026-12-08T20:00:00.000Z",
+            "competition": "Champions League",
+            "opponent": "Roma",
             "match_id": null
           }
         ],
@@ -2398,7 +2398,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-08T20:16:24.919888+00:00"
+      "updated_at": "2026-12-08T22:21:26.041032+00:00"
     },
     "5887832": {
       "home": {
@@ -2459,14 +2459,6 @@
         "form": [
           {
             "result": "W",
-            "score": "1 - 0",
-            "date": "2026-11-07T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Moreirense",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "4 - 0",
             "date": "2026-11-21T18:00:00.000Z",
             "competition": "Taca de Portugal",
@@ -2495,6 +2487,14 @@
             "date": "2026-12-04T20:15:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Marítimo",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "0 - 0",
+            "date": "2026-12-08T20:00:00.000Z",
+            "competition": "Champions League",
+            "opponent": "Roma",
             "match_id": null
           }
         ],
@@ -2512,21 +2512,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-08T20:16:25.503778+00:00"
+      "updated_at": "2026-12-08T22:21:26.811273+00:00"
     },
     "5887840": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "1 - 0",
-            "date": "2026-11-07T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Moreirense",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "4 - 0",
@@ -2557,6 +2549,14 @@
             "date": "2026-12-04T20:15:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Marítimo",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "0 - 0",
+            "date": "2026-12-08T20:00:00.000Z",
+            "competition": "Champions League",
+            "opponent": "Roma",
             "match_id": null
           }
         ],
@@ -2626,7 +2626,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-08T20:16:25.992887+00:00"
+      "updated_at": "2026-12-08T22:21:27.262045+00:00"
     },
     "5887851": {
       "home": {
@@ -2687,14 +2687,6 @@
         "form": [
           {
             "result": "W",
-            "score": "1 - 0",
-            "date": "2026-11-07T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Moreirense",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "4 - 0",
             "date": "2026-11-21T18:00:00.000Z",
             "competition": "Taca de Portugal",
@@ -2723,6 +2715,14 @@
             "date": "2026-12-04T20:15:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Marítimo",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "0 - 0",
+            "date": "2026-12-08T20:00:00.000Z",
+            "competition": "Champions League",
+            "opponent": "Roma",
             "match_id": null
           }
         ],
@@ -2740,21 +2740,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-08T20:16:26.637768+00:00"
+      "updated_at": "2026-12-08T22:21:27.754827+00:00"
     },
     "5887855": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "1 - 0",
-            "date": "2026-11-07T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Moreirense",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "4 - 0",
@@ -2785,6 +2777,14 @@
             "date": "2026-12-04T20:15:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Marítimo",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "0 - 0",
+            "date": "2026-12-08T20:00:00.000Z",
+            "competition": "Champions League",
+            "opponent": "Roma",
             "match_id": null
           }
         ],
@@ -2854,7 +2854,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-08T20:16:26.796677+00:00"
+      "updated_at": "2026-12-08T22:21:27.847644+00:00"
     },
     "5887869": {
       "home": {
@@ -2915,14 +2915,6 @@
         "form": [
           {
             "result": "W",
-            "score": "1 - 0",
-            "date": "2026-11-07T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Moreirense",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "4 - 0",
             "date": "2026-11-21T18:00:00.000Z",
             "competition": "Taca de Portugal",
@@ -2951,6 +2943,14 @@
             "date": "2026-12-04T20:15:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Marítimo",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "0 - 0",
+            "date": "2026-12-08T20:00:00.000Z",
+            "competition": "Champions League",
+            "opponent": "Roma",
             "match_id": null
           }
         ],
@@ -2968,21 +2968,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-08T20:16:26.887803+00:00"
+      "updated_at": "2026-12-08T22:21:27.939997+00:00"
     },
     "5887877": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "1 - 0",
-            "date": "2026-11-07T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Moreirense",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "4 - 0",
@@ -3013,6 +3005,14 @@
             "date": "2026-12-04T20:15:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Marítimo",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "0 - 0",
+            "date": "2026-12-08T20:00:00.000Z",
+            "competition": "Champions League",
+            "opponent": "Roma",
             "match_id": null
           }
         ],
@@ -3082,7 +3082,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-08T20:16:26.978131+00:00"
+      "updated_at": "2026-12-08T22:21:28.050653+00:00"
     },
     "5887887": {
       "home": {
@@ -3143,14 +3143,6 @@
         "form": [
           {
             "result": "W",
-            "score": "1 - 0",
-            "date": "2026-11-07T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Moreirense",
-            "match_id": null
-          },
-          {
-            "result": "W",
             "score": "4 - 0",
             "date": "2026-11-21T18:00:00.000Z",
             "competition": "Taca de Portugal",
@@ -3180,6 +3172,14 @@
             "competition": "Liga Portugal",
             "opponent": "Marítimo",
             "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "0 - 0",
+            "date": "2026-12-08T20:00:00.000Z",
+            "competition": "Champions League",
+            "opponent": "Roma",
+            "match_id": null
           }
         ],
         "table": {
@@ -3196,7 +3196,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-08T20:16:27.068534+00:00"
+      "updated_at": "2026-12-08T22:21:28.156083+00:00"
     }
   },
   "source": "FotMob · current standings · team form · match H2H",

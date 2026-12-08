@@ -1,32 +1,23 @@
 {
-  "_updated_at": "2026-12-08T20:16:37.929024+00:00",
+  "_updated_at": "2026-12-08T22:21:34.771224+00:00",
   "season": "2026/27",
   "team": {
-    "matches": 24,
+    "matches": 25,
     "wins": 17,
-    "draws": 4,
+    "draws": 5,
     "losses": 3,
     "goals": 60,
     "goals_against": 24,
-    "clean_sheets": 9,
+    "clean_sheets": 10,
     "form": [
-      "W",
       "W",
       "W",
       "D",
       "L",
-      "W"
+      "W",
+      "D"
     ],
     "recent_matches": [
-      {
-        "date": "2026-11-03",
-        "competition": "Champions League",
-        "venue": "Fora",
-        "result": "W",
-        "gf": 1,
-        "ga": 0,
-        "opponent": "Shakhtar Donetsk"
-      },
       {
         "date": "2026-11-07",
         "competition": "Liga Portugal",
@@ -71,12 +62,21 @@
         "gf": 3,
         "ga": 2,
         "opponent": "Marítimo"
+      },
+      {
+        "date": "2026-12-08",
+        "competition": "Champions League",
+        "venue": "Fora",
+        "result": "D",
+        "gf": 0,
+        "ga": 0,
+        "opponent": "Roma"
       }
     ],
-    "points": 55,
-    "win_rate": 70.8,
-    "goals_per_match": 2.5,
-    "goals_against_per_match": 1.0
+    "points": 56,
+    "win_rate": 68.0,
+    "goals_per_match": 2.4,
+    "goals_against_per_match": 0.96
   },
   "source": "Sporting CP fixture feed"
 }
