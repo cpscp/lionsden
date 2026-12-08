@@ -1285,3 +1285,10 @@ html.tk-vt::view-transition-old(page){animation:vtOut .07s linear both}
 /* notícia sem imagem: fundo com o leão da app em vez de um bloco vazio */
 .img.noimg{background:radial-gradient(120% 90% at 30% 20%,rgba(29,242,160,.18),transparent 60%),linear-gradient(150deg,#0d2a1d,#06140e)!important;position:relative}
 .img.noimg::after{content:"";position:absolute;inset:22%;background:rgba(255,255,255,.16);-webkit-mask:url(lion.svg) center/contain no-repeat;mask:url(lion.svg) center/contain no-repeat}
+/* cosmética: glow mais discreto nos botões de partilha e base dourada mais fina no botão do boletim */
+.share-bar .btn{box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.share-bar .sb-ig{box-shadow:0 4px 14px -6px rgba(221,42,123,.45)}
+.share-bar .sb-save{box-shadow:none}
+.pg-go{box-shadow:0 3px 0 #b8892a,0 6px 16px rgba(242,201,76,.16)}
+.pg-go:active{transform:translateY(2px);box-shadow:0 1px 0 #b8892a,0 3px 10px rgba(242,201,76,.12)}
+.tk-go{box-shadow:0 4px 14px -6px rgba(29,242,160,.45)!important}
