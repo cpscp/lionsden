@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-08T21:53:21.412820+00:00",
+  "_updated_at": "2026-12-08T21:54:15.976562+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -16225,6 +16225,42 @@
         {
           "m": 82,
           "v": 41
+        },
+        {
+          "m": 83,
+          "v": 22
+        },
+        {
+          "m": 84,
+          "v": 22
+        },
+        {
+          "m": 85,
+          "v": 16
+        },
+        {
+          "m": 86,
+          "v": -5
+        },
+        {
+          "m": 87,
+          "v": -5
+        },
+        {
+          "m": 88,
+          "v": 5
+        },
+        {
+          "m": 89,
+          "v": 27
+        },
+        {
+          "m": 90,
+          "v": 65
+        },
+        {
+          "m": 90.5,
+          "v": 44
         }
       ],
       "shots": [
@@ -16601,6 +16637,74 @@
           "situation": "RegularPlay",
           "isOwnGoal": false,
           "period": "SecondHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 8686,
+          "playerId": 1280082,
+          "playerName": "Matías Soulé",
+          "x": 80.68300970960001,
+          "y": 43.2300636892,
+          "min": 88,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.03463994339108467,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 8686,
+          "playerId": 588687,
+          "playerName": "Gianluca Mancini",
+          "x": 98.0526315785,
+          "y": 35.220000000000006,
+          "min": 90,
+          "minAdded": 0,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.33070433139801025,
+          "shotType": "Header",
+          "situation": "SetPiece",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 9768,
+          "playerId": 1088753,
+          "playerName": "Geny Catamo",
+          "x": 94.1929824545,
+          "y": 43.650445855,
+          "min": 90,
+          "minAdded": 0,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.15332911908626556,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 9768,
+          "playerId": 1070776,
+          "playerName": "Rodrigo Zalazar",
+          "x": 97.1842105256,
+          "y": 19.304968155399997,
+          "min": 90,
+          "minAdded": 2,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.031150249764323235,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
         }
       ],
       "homeTeamId": 8686,
@@ -16608,8 +16712,8 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "83‎’‎",
-        "liveLong": "82:26",
+        "liveTime": "93‎’‎",
+        "liveLong": "92:35",
         "halfs": {
           "s1": 1796763695,
           "s2": 1796767546
@@ -16627,7 +16731,7 @@
         ]
       },
       "final": false,
-      "updated": 1796766801
+      "updated": 1796766855
     }
   }
 }
