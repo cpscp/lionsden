@@ -54,7 +54,7 @@ jobs:
           if ! git rebase origin/main; then
             # During a rebase "theirs" is the commit being replayed, i.e. the
             # news fetched in this run. "ours" would keep the older remote copy.
-            git checkout --theirs -- data/news.json data/status.json
+            git checkout --theirs -- data/news.json data/status.json data/player-action.json data/youtube.json
             git add data/news.json data/status.json data/player-action.json data/youtube.json
             GIT_EDITOR=true git rebase --continue
           fi
