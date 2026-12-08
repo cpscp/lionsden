@@ -74,9 +74,10 @@ async function loadAll(list=FILES){
   if(changed)buildIndexes();
   return changed;
 }
-let IDX={};const LIVE_INC={};
+let IDX={};const LIVE_INC={},LIVE_DET={};
 function buildIndexes(){
   IDX.det=Object.fromEntries((D['match-details']?.fixtures||[]).map(x=>[String(x.match_id),x]));
+  for(const [id,dd] of Object.entries(LIVE_DET)){const cur=IDX.det[id];if(!cur||!(cur.lineups?.home?.players||[]).length||(cur.incidents?.incidents||[]).length<(dd.incidents?.incidents||[]).length)IDX.det[id]=dd}
   for(const [id,inc] of Object.entries(LIVE_INC)){const det=IDX.det[id]||(IDX.det[id]={match_id:id});if((det.incidents?.incidents||[]).length<inc.length)det.incidents={incidents:inc}}
   IDX.fx=(D.fixtures?.fixtures||[]).slice().sort((a,b)=>a.date-b.date);
   IDX.squad=(D.squad?.squad||D.squad?.players||[]).filter(p=>p.name&&p.fotmob_id);
@@ -252,10 +253,11 @@ const LIVE_API='https://lions-den-zerozero-proxy.lionsdenscp.workers.dev/fm?id='
 async function livePoll(){clearTimeout(LIVE_T);const f=liveMatch();if(!f){LIVE_T=setTimeout(livePoll,60000);return}
   if(!document.hidden){try{const r=await fetch(LIVE_API+f.id,{cache:'no-store'});if(r.ok){const d=await r.json();if(d?.live){
     const M=(D['match-extra']=D['match-extra']||{matches:{}}).matches=(D['match-extra'].matches||{});const id=String(f.id);
-    const before=snapshotScores()[id];M[id]={...(M[id]||{}),live:{...(M[id]?.live||{}),...d.live},updated:d.updated};
+    const before=snapshotScores()[id];M[id]={...(M[id]||{}),live:{...(M[id]?.live||{}),...d.live},updated:d.updated,...(d.momentum?.length?{momentum:d.momentum}:{}),...(d.shots?.length?{shots:d.shots}:{}),...(d.homeTeamId?{homeTeamId:d.homeTeamId,awayTeamId:d.awayTeamId}:{})};
+    if(d.det){const old=IDX.det[id]||{};const nd={...old,...d.det};if(!(d.det.lineups?.home?.players||[]).length&&old.lineups)nd.lineups=old.lineups;if(!(d.det.statistics?.statistics?.[0]?.groups?.[0]?.statisticsItems||[]).length&&old.statistics)nd.statistics=old.statistics;if(!(d.incidents||[]).length&&old.incidents)nd.incidents=old.incidents;IDX.det[id]=nd;LIVE_DET[id]=nd}
     if(d.incidents?.length){const det=IDX.det[id]||(IDX.det[id]={match_id:id});const old=det.incidents?.incidents||[];if(d.incidents.length>=old.length)det.incidents={incidents:d.incidents};LIVE_INC[id]=d.incidents}
     const after=snapshotScores()[id];if(before&&after&&before!==after){const [ph,pa]=before.split('-').map(Number),[h,a]=after.split('-').map(Number);if(h>ph||a>pa)notifyGoal(f,h>ph?'home':'away',h,a);LAST_SCORES[id]=after}
-    const sig=JSON.stringify([d.live.score,d.live.liveTime,d.live.finished,(d.incidents||[]).length]);updateLivePill();
+    const sig=JSON.stringify([d.live.score,d.live.liveTime,d.live.finished,(d.incidents||[]).length,(d.det?.lineups?.home?.players||[]).length,(d.momentum||[]).length,(d.shots||[]).length]);updateLivePill();
     const name=(location.hash.replace(/^#\/?/,'')||'inicio').split('/')[0];if(sig!==LIVE_SIG&&['inicio','jogos','jogo'].includes(name))softRender();LIVE_SIG=sig}}}catch{}}
   LIVE_T=setTimeout(livePoll,20000)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&liveMatch())livePoll()});

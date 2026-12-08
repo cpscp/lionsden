@@ -221,7 +221,19 @@ async function fotmobLive(id){
   const pp=JSON.parse(m[1])?.props?.pageProps||{};const h=pp.header||{},st=h.status||{},c=pp.content||{};
   const ev=(c.matchFacts?.events?.events)||[];
   const inc=ev.filter(e=>["goal","card","substitution"].includes(String(e.type||'').toLowerCase())).map(e=>{const t=String(e.type).toLowerCase();return {incidentType:t,time:e.time,player:e.player||{},isHome:e.isHome,description:e.nameStr||e.type,swap:e.swap||[],cardType:t==='card'?cardType(e):'',ownGoal:t==='goal'?!!(e.ownGoal||e.isOwnGoal):false,penalty:t==='goal'?/pen/i.test(String(e.goalDescription||e.suffix||'')):false}});
-  return {id:String(id),updated:Math.floor(Date.now()/1000),live:{started:st.started,finished:st.finished,liveTime:st.liveTime?.short||null,liveLong:st.liveTime?.long||null,score:st.scoreStr,teams:(h.teams||[]).map(t=>({id:t.id,score:t.score}))},incidents:inc};
+  /* onzes, tática, estatísticas, momentum e remates no mesmo formato de match-details.json / match-extra.json */
+  const flat=v=>Array.isArray(v)?v.flatMap(x=>Array.isArray(x)?flat(x):(x&&typeof x==='object'?[x]:[])):[];
+  const np=(p,sub)=>({player:{name:p.name||'',shortName:p.shortName||p.name||'',id:p.id},shirtNumber:p.shirtNumber??p.shirt??p.jerseyNumber??null,position:p.positionStringShort||p.position||p.role||'',substitute:sub,horizontalLayout:p.horizontalLayout||null,statistics:{rating:(p.performance&&p.performance.rating)??p.rating??null}});
+  const nt=t=>{const co=t.coach;const cn=Array.isArray(co)?(co[0]?.name||''):(co?.name||'');return {id:t.teamId||t.id,name:t.teamName||t.name||'',formation:t.formation||t.lineup||'',coach:cn,players:[...flat(t.starters||t.players||[]).filter(p=>p.name).map(p=>np(p,false)),...flat(t.subs||t.bench||[]).filter(p=>p.name).map(p=>np(p,true))]}};
+  const lr=c.lineup||{};let teams=lr.lineups||lr.lineup||[];if(!teams.length)teams=[lr.homeTeam,lr.awayTeam].filter(x=>x&&typeof x==='object');
+  const homeId=(pp.general?.homeTeam?.id)||(h.teams?.[0]?.id);let home=null,away=null;teams.map(nt).forEach(t=>{if(String(t.id)===String(homeId))home=t;else if(!away)away=t});
+  const sitems=[];for(const g of (c.stats?.Periods?.All?.stats||[]))for(const it of (g.stats||[]))if(it&&typeof it==='object'){const v=it.stats||[];sitems.push({name:it.title||'',home:v[0]??null,away:v[1]??null})}
+  const det={match_id:String(id),source:'FotMob',lineups:{home:home||{players:[]},away:away||{players:[]}},incidents:{incidents:inc},
+    statistics:{statistics:[{period:'ALL',groups:[{groupName:'FotMob',statisticsItems:sitems}]}]},managers:{homeManager:{name:home?.coach||''},awayManager:{name:away?.coach||''}}};
+  const mom=(c.matchFacts?.momentum?.main?.data||[]).map(x=>({m:x.minute,v:x.value}));
+  const shots=(c.shotmap?.shots||[]).map(sh=>{const o={};for(const k of ["eventType","teamId","playerId","playerName","x","y","min","minAdded","isOnTarget","isBlocked","expectedGoals","shotType","situation","isOwnGoal","period"])o[k]=sh[k]??null;return o});
+  return {id:String(id),updated:Math.floor(Date.now()/1000),live:{started:st.started,finished:st.finished,liveTime:st.liveTime?.short||null,liveLong:st.liveTime?.long||null,score:st.scoreStr,teams:(h.teams||[]).map(t=>({id:t.id,score:t.score}))},incidents:inc,
+    det,momentum:mom,shots,homeTeamId:pp.general?.homeTeam?.id,awayTeamId:pp.general?.awayTeam?.id};
 }
 async function handleFmLive(request,ctx){
   const u=new URL(request.url),id=(u.searchParams.get("id")||"").replace(/\D/g,"");if(!id)return json({error:"id"},400);
