@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-08T22:03:26.154232+00:00",
+  "_updated_at": "2026-12-08T22:04:21.138291+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -16152,15 +16152,15 @@
         },
         {
           "m": 64,
-          "v": -8
+          "v": -11
         },
         {
           "m": 65,
-          "v": -8
+          "v": -11
         },
         {
           "m": 66,
-          "v": -14
+          "v": -16
         },
         {
           "m": 67,
@@ -16256,11 +16256,11 @@
         },
         {
           "m": 90,
-          "v": 65
+          "v": 81
         },
         {
           "m": 90.5,
-          "v": 44
+          "v": 31
         }
       ],
       "shots": [
@@ -16683,14 +16683,14 @@
           "minAdded": 0,
           "isOnTarget": false,
           "isBlocked": false,
-          "expectedGoals": 0.15332911908626556,
+          "expectedGoals": 0.443091481924057,
           "shotType": "LeftFoot",
           "situation": "RegularPlay",
           "isOwnGoal": false,
           "period": "SecondHalf"
         },
         {
-          "eventType": "Miss",
+          "eventType": "AttemptSaved",
           "teamId": 9768,
           "playerId": 1070776,
           "playerName": "Rodrigo Zalazar",
@@ -16698,7 +16698,7 @@
           "y": 19.304968155399997,
           "min": 90,
           "minAdded": 2,
-          "isOnTarget": false,
+          "isOnTarget": true,
           "isBlocked": false,
           "expectedGoals": 0.031150249764323235,
           "shotType": "RightFoot",
@@ -16711,9 +16711,9 @@
       "awayTeamId": 9768,
       "live": {
         "started": true,
-        "finished": false,
-        "liveTime": "93‎’‎",
-        "liveLong": "92:35",
+        "finished": true,
+        "liveTime": null,
+        "liveLong": null,
         "halfs": {
           "s1": 1796763695,
           "s2": 1796767546
@@ -16730,8 +16730,8 @@
           }
         ]
       },
-      "final": false,
-      "updated": 1796767405
+      "final": true,
+      "updated": 1796767460
     }
   }
 }

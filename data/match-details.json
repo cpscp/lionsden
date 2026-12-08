@@ -29538,7 +29538,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 7.5
+                "rating": 8.2
               }
             },
             {
@@ -29576,7 +29576,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 7.2
+                "rating": 7.3
               }
             },
             {
@@ -29595,7 +29595,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 8
+                "rating": 7.9
               }
             },
             {
@@ -29614,7 +29614,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 7
+                "rating": 7.2
               }
             },
             {
@@ -29784,7 +29784,7 @@
               "substitute": true,
               "horizontalLayout": null,
               "statistics": {
-                "rating": 6
+                "rating": null
               }
             },
             {
@@ -29798,7 +29798,7 @@
               "substitute": true,
               "horizontalLayout": null,
               "statistics": {
-                "rating": 6.3
+                "rating": null
               }
             },
             {
@@ -29881,7 +29881,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 7
+                "rating": 7.3
               }
             },
             {
@@ -29919,7 +29919,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 7.3
+                "rating": 7.5
               }
             },
             {
@@ -29995,7 +29995,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 7.3
+                "rating": 7.2
               }
             },
             {
@@ -30099,7 +30099,7 @@
               "substitute": true,
               "horizontalLayout": null,
               "statistics": {
-                "rating": 6.4
+                "rating": 6.7
               }
             },
             {
@@ -30113,7 +30113,7 @@
               "substitute": true,
               "horizontalLayout": null,
               "statistics": {
-                "rating": 6
+                "rating": null
               }
             },
             {
@@ -30127,7 +30127,7 @@
               "substitute": true,
               "horizontalLayout": null,
               "statistics": {
-                "rating": 6
+                "rating": null
               }
             },
             {
@@ -30249,14 +30249,14 @@
         "incidents": [
           {
             "incidentType": "card",
-            "time": 90,
+            "time": 16,
             "player": {
-              "id": 1310480,
-              "name": "Sergi Altimira",
-              "profileUrl": "/players/1310480/sergi-altimira"
+              "id": 1648470,
+              "name": "Eduardo Felicíssimo",
+              "profileUrl": "/players/1648470/eduardo-felicissimo"
             },
             "isHome": false,
-            "description": "Sergi Altimira",
+            "description": "Eduardo Felicíssimo",
             "swap": [],
             "cardType": "yellow",
             "ownGoal": false,
@@ -30264,14 +30264,29 @@
           },
           {
             "incidentType": "card",
-            "time": 90,
+            "time": 19,
             "player": {
-              "id": 1663855,
-              "name": "João Simões",
-              "profileUrl": "/players/1663855/joao-simoes"
+              "id": 671203,
+              "name": "Mario Hermoso",
+              "profileUrl": "/players/671203/mario-hermoso"
+            },
+            "isHome": true,
+            "description": "Mario Hermoso",
+            "swap": [],
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
+          },
+          {
+            "incidentType": "card",
+            "time": 41,
+            "player": {
+              "id": 1031656,
+              "name": "Maxi Araújo",
+              "profileUrl": "/players/1031656/maxi-araujo"
             },
             "isHome": false,
-            "description": "João Simões",
+            "description": "Maxi Araújo",
             "swap": [],
             "cardType": "yellow",
             "ownGoal": false,
@@ -30279,7 +30294,7 @@
           },
           {
             "incidentType": "substitution",
-            "time": 89,
+            "time": 46,
             "player": {
               "id": null,
               "profileUrl": ""
@@ -30288,64 +30303,14 @@
             "description": "Substitution",
             "swap": [
               {
-                "name": "Gianluca Mancini",
-                "id": "588687",
-                "profileUrl": "/players/588687/gianluca-mancini"
+                "name": "Paulo Dybala",
+                "id": "325916",
+                "profileUrl": "/players/325916/paulo-dybala"
               },
               {
-                "name": "Leonardo Balerdi",
-                "id": "958464",
-                "profileUrl": "/players/958464/leonardo-balerdi"
-              }
-            ],
-            "cardType": "",
-            "ownGoal": false,
-            "penalty": false
-          },
-          {
-            "incidentType": "substitution",
-            "time": 86,
-            "player": {
-              "id": null,
-              "profileUrl": ""
-            },
-            "isHome": false,
-            "description": "Substitution",
-            "swap": [
-              {
-                "name": "João Simões",
-                "id": "1663855",
-                "profileUrl": "/players/1663855/joao-simoes"
-              },
-              {
-                "name": "Luis Suárez",
-                "id": "792303",
-                "profileUrl": "/players/792303/luis-suarez"
-              }
-            ],
-            "cardType": "",
-            "ownGoal": false,
-            "penalty": false
-          },
-          {
-            "incidentType": "substitution",
-            "time": 86,
-            "player": {
-              "id": null,
-              "profileUrl": ""
-            },
-            "isHome": false,
-            "description": "Substitution",
-            "swap": [
-              {
-                "name": "Rodrigo Zalazar",
-                "id": "1070776",
-                "profileUrl": "/players/1070776/rodrigo-zalazar"
-              },
-              {
-                "name": "Issa Doumbia",
-                "id": "1339345",
-                "profileUrl": "/players/1339345/issa-doumbia"
+                "name": "Rodrigo Mora",
+                "id": "1525065",
+                "profileUrl": "/players/1525065/rodrigo-mora"
               }
             ],
             "cardType": "",
@@ -30354,14 +30319,14 @@
           },
           {
             "incidentType": "card",
-            "time": 85,
+            "time": 46,
             "player": {
-              "id": 1800491,
-              "name": "Emanuele Lulli",
-              "profileUrl": "/players/1800491/emanuele-lulli"
+              "id": 958464,
+              "name": "Leonardo Balerdi",
+              "profileUrl": "/players/958464/leonardo-balerdi"
             },
             "isHome": true,
-            "description": "Emanuele Lulli",
+            "description": "Leonardo Balerdi",
             "swap": [],
             "cardType": "yellow",
             "ownGoal": false,
@@ -30369,7 +30334,7 @@
           },
           {
             "incidentType": "substitution",
-            "time": 84,
+            "time": 56,
             "player": {
               "id": null,
               "profileUrl": ""
@@ -30378,14 +30343,94 @@
             "description": "Substitution",
             "swap": [
               {
-                "name": "Daniele Ghilardi",
-                "id": "1386006",
-                "profileUrl": "/players/1386006/daniele-ghilardi"
+                "name": "Marten de Roon",
+                "id": "198559",
+                "profileUrl": "/players/198559/marten-de-roon"
               },
               {
-                "name": "Nahuel Molina",
-                "id": "726345",
-                "profileUrl": "/players/726345/nahuel-molina"
+                "name": "Manu Koné",
+                "id": "1016132",
+                "profileUrl": "/players/1016132/manu-kone"
+              }
+            ],
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
+          },
+          {
+            "incidentType": "substitution",
+            "time": 56,
+            "player": {
+              "id": null,
+              "profileUrl": ""
+            },
+            "isHome": true,
+            "description": "Substitution",
+            "swap": [
+              {
+                "name": "Niccolò Pisilli",
+                "id": "1451196",
+                "profileUrl": "/players/1451196/niccolo-pisilli"
+              },
+              {
+                "name": "Bryan Cristante",
+                "id": "299799",
+                "profileUrl": "/players/299799/bryan-cristante"
+              }
+            ],
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
+          },
+          {
+            "incidentType": "card",
+            "time": 58,
+            "player": {
+              "id": 1609327,
+              "name": "Ibrahima Ba",
+              "profileUrl": "/players/1609327/ibrahima-ba"
+            },
+            "isHome": false,
+            "description": "Ibrahima Ba",
+            "swap": [],
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
+          },
+          {
+            "incidentType": "card",
+            "time": 73,
+            "player": {
+              "id": 660301,
+              "name": "Donyell Malen",
+              "profileUrl": "/players/660301/donyell-malen"
+            },
+            "isHome": true,
+            "description": "Donyell Malen",
+            "swap": [],
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
+          },
+          {
+            "incidentType": "substitution",
+            "time": 75,
+            "player": {
+              "id": null,
+              "profileUrl": ""
+            },
+            "isHome": false,
+            "description": "Substitution",
+            "swap": [
+              {
+                "name": "Geny Catamo",
+                "id": "1088753",
+                "profileUrl": "/players/1088753/geny-catamo"
+              },
+              {
+                "name": "Luís Guilherme",
+                "id": "1458757",
+                "profileUrl": "/players/1458757/luis-guilherme"
               }
             ],
             "cardType": "",
@@ -30419,23 +30464,23 @@
           },
           {
             "incidentType": "substitution",
-            "time": 75,
+            "time": 84,
             "player": {
               "id": null,
               "profileUrl": ""
             },
-            "isHome": false,
+            "isHome": true,
             "description": "Substitution",
             "swap": [
               {
-                "name": "Geny Catamo",
-                "id": "1088753",
-                "profileUrl": "/players/1088753/geny-catamo"
+                "name": "Daniele Ghilardi",
+                "id": "1386006",
+                "profileUrl": "/players/1386006/daniele-ghilardi"
               },
               {
-                "name": "Luís Guilherme",
-                "id": "1458757",
-                "profileUrl": "/players/1458757/luis-guilherme"
+                "name": "Nahuel Molina",
+                "id": "726345",
+                "profileUrl": "/players/726345/nahuel-molina"
               }
             ],
             "cardType": "",
@@ -30444,29 +30489,14 @@
           },
           {
             "incidentType": "card",
-            "time": 73,
+            "time": 85,
             "player": {
-              "id": 660301,
-              "name": "Donyell Malen",
-              "profileUrl": "/players/660301/donyell-malen"
+              "id": 1800491,
+              "name": "Emanuele Lulli",
+              "profileUrl": "/players/1800491/emanuele-lulli"
             },
             "isHome": true,
-            "description": "Donyell Malen",
-            "swap": [],
-            "cardType": "yellow",
-            "ownGoal": false,
-            "penalty": false
-          },
-          {
-            "incidentType": "card",
-            "time": 58,
-            "player": {
-              "id": 1609327,
-              "name": "Ibrahima Ba",
-              "profileUrl": "/players/1609327/ibrahima-ba"
-            },
-            "isHome": false,
-            "description": "Ibrahima Ba",
+            "description": "Emanuele Lulli",
             "swap": [],
             "cardType": "yellow",
             "ownGoal": false,
@@ -30474,23 +30504,23 @@
           },
           {
             "incidentType": "substitution",
-            "time": 56,
+            "time": 86,
             "player": {
               "id": null,
               "profileUrl": ""
             },
-            "isHome": true,
+            "isHome": false,
             "description": "Substitution",
             "swap": [
               {
-                "name": "Niccolò Pisilli",
-                "id": "1451196",
-                "profileUrl": "/players/1451196/niccolo-pisilli"
+                "name": "Rodrigo Zalazar",
+                "id": "1070776",
+                "profileUrl": "/players/1070776/rodrigo-zalazar"
               },
               {
-                "name": "Bryan Cristante",
-                "id": "299799",
-                "profileUrl": "/players/299799/bryan-cristante"
+                "name": "Issa Doumbia",
+                "id": "1339345",
+                "profileUrl": "/players/1339345/issa-doumbia"
               }
             ],
             "cardType": "",
@@ -30499,47 +30529,32 @@
           },
           {
             "incidentType": "substitution",
-            "time": 56,
+            "time": 86,
             "player": {
               "id": null,
               "profileUrl": ""
             },
-            "isHome": true,
+            "isHome": false,
             "description": "Substitution",
             "swap": [
               {
-                "name": "Marten de Roon",
-                "id": "198559",
-                "profileUrl": "/players/198559/marten-de-roon"
+                "name": "João Simões",
+                "id": "1663855",
+                "profileUrl": "/players/1663855/joao-simoes"
               },
               {
-                "name": "Manu Koné",
-                "id": "1016132",
-                "profileUrl": "/players/1016132/manu-kone"
+                "name": "Luis Suárez",
+                "id": "792303",
+                "profileUrl": "/players/792303/luis-suarez"
               }
             ],
             "cardType": "",
-            "ownGoal": false,
-            "penalty": false
-          },
-          {
-            "incidentType": "card",
-            "time": 46,
-            "player": {
-              "id": 958464,
-              "name": "Leonardo Balerdi",
-              "profileUrl": "/players/958464/leonardo-balerdi"
-            },
-            "isHome": true,
-            "description": "Leonardo Balerdi",
-            "swap": [],
-            "cardType": "yellow",
             "ownGoal": false,
             "penalty": false
           },
           {
             "incidentType": "substitution",
-            "time": 46,
+            "time": 89,
             "player": {
               "id": null,
               "profileUrl": ""
@@ -30548,14 +30563,14 @@
             "description": "Substitution",
             "swap": [
               {
-                "name": "Paulo Dybala",
-                "id": "325916",
-                "profileUrl": "/players/325916/paulo-dybala"
+                "name": "Gianluca Mancini",
+                "id": "588687",
+                "profileUrl": "/players/588687/gianluca-mancini"
               },
               {
-                "name": "Rodrigo Mora",
-                "id": "1525065",
-                "profileUrl": "/players/1525065/rodrigo-mora"
+                "name": "Leonardo Balerdi",
+                "id": "958464",
+                "profileUrl": "/players/958464/leonardo-balerdi"
               }
             ],
             "cardType": "",
@@ -30564,14 +30579,14 @@
           },
           {
             "incidentType": "card",
-            "time": 41,
+            "time": 90,
             "player": {
-              "id": 1031656,
-              "name": "Maxi Araújo",
-              "profileUrl": "/players/1031656/maxi-araujo"
+              "id": 1663855,
+              "name": "João Simões",
+              "profileUrl": "/players/1663855/joao-simoes"
             },
             "isHome": false,
-            "description": "Maxi Araújo",
+            "description": "João Simões",
             "swap": [],
             "cardType": "yellow",
             "ownGoal": false,
@@ -30579,29 +30594,14 @@
           },
           {
             "incidentType": "card",
-            "time": 19,
+            "time": 90,
             "player": {
-              "id": 671203,
-              "name": "Mario Hermoso",
-              "profileUrl": "/players/671203/mario-hermoso"
-            },
-            "isHome": true,
-            "description": "Mario Hermoso",
-            "swap": [],
-            "cardType": "yellow",
-            "ownGoal": false,
-            "penalty": false
-          },
-          {
-            "incidentType": "card",
-            "time": 16,
-            "player": {
-              "id": 1648470,
-              "name": "Eduardo Felicíssimo",
-              "profileUrl": "/players/1648470/eduardo-felicissimo"
+              "id": 1310480,
+              "name": "Sergi Altimira",
+              "profileUrl": "/players/1310480/sergi-altimira"
             },
             "isHome": false,
-            "description": "Eduardo Felicíssimo",
+            "description": "Sergi Altimira",
             "swap": [],
             "cardType": "yellow",
             "ownGoal": false,
@@ -30625,22 +30625,22 @@
                   {
                     "name": "Expected goals (xG)",
                     "home": "0.91",
-                    "away": "1.23"
+                    "away": "1.52"
                   },
                   {
                     "name": "Total shots",
                     "home": 13,
-                    "away": 12
+                    "away": 13
                   },
                   {
                     "name": "Shots on target",
                     "home": 3,
-                    "away": 3
+                    "away": 4
                   },
                   {
                     "name": "Touches in opposition box",
-                    "home": 19,
-                    "away": 21
+                    "home": 21,
+                    "away": 24
                   },
                   {
                     "name": "Big chances",
@@ -30654,13 +30654,13 @@
                   },
                   {
                     "name": "Accurate passes",
-                    "home": "431 (85%)",
-                    "away": "288 (75%)"
+                    "home": "437 (85%)",
+                    "away": "291 (75%)"
                   },
                   {
                     "name": "Yellow cards",
                     "home": 4,
-                    "away": 4
+                    "away": 5
                   },
                   {
                     "name": "Corners",
@@ -30675,7 +30675,7 @@
                   {
                     "name": "Total shots",
                     "home": 13,
-                    "away": 12
+                    "away": 13
                   },
                   {
                     "name": "Shots off target",
@@ -30685,7 +30685,7 @@
                   {
                     "name": "Shots on target",
                     "home": 3,
-                    "away": 3
+                    "away": 4
                   },
                   {
                     "name": "Blocked shots",
@@ -30700,7 +30700,7 @@
                   {
                     "name": "Shots inside box",
                     "home": 6,
-                    "away": 10
+                    "away": 11
                   },
                   {
                     "name": "Shots outside box",
@@ -30715,12 +30715,12 @@
                   {
                     "name": "Expected goals (xG)",
                     "home": "0.91",
-                    "away": "1.23"
+                    "away": "1.52"
                   },
                   {
                     "name": "xG open play",
                     "home": "0.15",
-                    "away": "1.10"
+                    "away": "1.39"
                   },
                   {
                     "name": "xG set play",
@@ -30730,7 +30730,7 @@
                   {
                     "name": "xG non-penalty",
                     "home": "0.91",
-                    "away": "1.23"
+                    "away": "1.52"
                   },
                   {
                     "name": "xG on target (xGOT)",
@@ -30744,23 +30744,23 @@
                   },
                   {
                     "name": "Passes",
-                    "home": 508,
-                    "away": 385
+                    "home": 515,
+                    "away": 389
                   },
                   {
                     "name": "Accurate passes",
-                    "home": "431 (85%)",
-                    "away": "288 (75%)"
+                    "home": "437 (85%)",
+                    "away": "291 (75%)"
                   },
                   {
                     "name": "Own half",
-                    "home": 216,
+                    "home": 220,
                     "away": 167
                   },
                   {
                     "name": "Opposition half",
-                    "home": 215,
-                    "away": 121
+                    "home": 217,
+                    "away": 124
                   },
                   {
                     "name": "Accurate long balls",
@@ -30769,7 +30769,7 @@
                   },
                   {
                     "name": "Accurate crosses",
-                    "home": "3 (20%)",
+                    "home": "3 (19%)",
                     "away": "2 (15%)"
                   },
                   {
@@ -30779,8 +30779,8 @@
                   },
                   {
                     "name": "Touches in opposition box",
-                    "home": 19,
-                    "away": 21
+                    "home": 21,
+                    "away": 24
                   },
                   {
                     "name": "Offsides",
@@ -30809,12 +30809,12 @@
                   },
                   {
                     "name": "Clearances",
-                    "home": 18,
-                    "away": 15
+                    "home": 16,
+                    "away": 17
                   },
                   {
                     "name": "Keeper saves",
-                    "home": 3,
+                    "home": 4,
                     "away": 3
                   },
                   {
@@ -30824,22 +30824,22 @@
                   },
                   {
                     "name": "Duels won",
-                    "home": 48,
-                    "away": 62
+                    "home": 51,
+                    "away": 63
                   },
                   {
                     "name": "Ground duels won",
-                    "home": "39 (44%)",
-                    "away": "49 (56%)"
+                    "home": "42 (46%)",
+                    "away": "49 (54%)"
                   },
                   {
                     "name": "Aerial duels won",
-                    "home": "9 (41%)",
-                    "away": "13 (59%)"
+                    "home": "9 (39%)",
+                    "away": "14 (61%)"
                   },
                   {
                     "name": "Successful dribbles",
-                    "home": "6 (33%)",
+                    "home": "8 (40%)",
                     "away": "12 (57%)"
                   },
                   {
@@ -30850,7 +30850,7 @@
                   {
                     "name": "Yellow cards",
                     "home": 4,
-                    "away": 4
+                    "away": 5
                   },
                   {
                     "name": "Red cards",
@@ -30860,7 +30860,7 @@
                   {
                     "name": "Fouls committed",
                     "home": 21,
-                    "away": 14
+                    "away": 15
                   }
                 ]
               }
