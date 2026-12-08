@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-08T22:33:01.699652+00:00",
+  "_updated_at": "2026-12-08T23:25:02.893533+00:00",
   "fixtures": [
     {
       "match_id": 5789079,
@@ -29503,7 +29503,7 @@
         "referee": {
           "name": "István Kovács"
         },
-        "attendance": null,
+        "attendance": 62647,
         "venue": {
           "name": "Stadio Olimpico",
           "city": "Roma"
@@ -30384,7 +30384,7 @@
           },
           {
             "incidentType": "card",
-            "time": 58,
+            "time": 57,
             "player": {
               "id": 1609327,
               "name": "Ibrahima Ba",
@@ -30464,7 +30464,7 @@
           },
           {
             "incidentType": "substitution",
-            "time": 84,
+            "time": 83,
             "player": {
               "id": null,
               "profileUrl": ""
@@ -30488,23 +30488,8 @@
             "penalty": false
           },
           {
-            "incidentType": "card",
-            "time": 85,
-            "player": {
-              "id": 1800491,
-              "name": "Emanuele Lulli",
-              "profileUrl": "/players/1800491/emanuele-lulli"
-            },
-            "isHome": true,
-            "description": "Emanuele Lulli",
-            "swap": [],
-            "cardType": "yellow",
-            "ownGoal": false,
-            "penalty": false
-          },
-          {
             "incidentType": "substitution",
-            "time": 86,
+            "time": 85,
             "player": {
               "id": null,
               "profileUrl": ""
@@ -30529,7 +30514,7 @@
           },
           {
             "incidentType": "substitution",
-            "time": 86,
+            "time": 85,
             "player": {
               "id": null,
               "profileUrl": ""
@@ -30553,8 +30538,23 @@
             "penalty": false
           },
           {
+            "incidentType": "card",
+            "time": 85,
+            "player": {
+              "id": 1800491,
+              "name": "Emanuele Lulli",
+              "profileUrl": "/players/1800491/emanuele-lulli"
+            },
+            "isHome": true,
+            "description": "Emanuele Lulli",
+            "swap": [],
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
+          },
+          {
             "incidentType": "substitution",
-            "time": 89,
+            "time": 88,
             "player": {
               "id": null,
               "profileUrl": ""
@@ -30579,7 +30579,7 @@
           },
           {
             "incidentType": "card",
-            "time": 90,
+            "time": 89,
             "player": {
               "id": 1663855,
               "name": "João Simões",
