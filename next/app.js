@@ -2098,7 +2098,7 @@ function wallNoise(seed){let s=seed>>>0;const rnd=()=>(s=(s*1664525+1013904223)>
 async function wallFabric(ctx,W,H,st,fonts){
   const alt=!!st.kit&&st.kit!=='principal';
   const LIGA=st.font==='liga'&&st.kit!=='stromp'&&fonts.liga,OUT=(st.kit==='alternativo'||st.kit==='rosa')?'#ffffff':st.kit==='gr'?'#2a2a2a':'#000000';
-  const LMARK=LIGA?await wallImg('../assets/comps/liga-mark.png'):null;
+  const LMARK=null;
   /* fonte Liga Portugal (glifos vetorizados da fonte oficial, com contorno) */
   /* emblema "LP Betclic" (como nas camisolas) */
   const ligaBadge=(cx,cy,h,rot,ink)=>{const w=h*3.4;ctx.save();ctx.translate(cx,cy);ctx.rotate(rot);ctx.fillStyle='#fff';ctx.strokeStyle='#222';ctx.lineWidth=Math.max(1,h*.06);
@@ -2110,10 +2110,10 @@ async function wallFabric(ctx,W,H,st,fonts){
     const m=ctx.measureText(s.replace(/[^A-Z0-9]/g,'')||'0');size=size*capH/(m.actualBoundingBoxAscent||70);ctx.font=`${size}px ${fam}`;
     let ws=[...s].map(c=>ctx.measureText(c).width),sp=size*spacing,tw=ws.reduce((a,b)=>a+b,0)+sp*(s.length-1);
     if(tw>maxW){const k=maxW/tw;size*=k;ctx.font=`${size}px ${fam}`;ws=[...s].map(c=>ctx.measureText(c).width);sp=size*spacing;tw=ws.reduce((a,b)=>a+b,0)+sp*(s.length-1)}
-    const lw=Math.max(2,size*(NUM?.034:.05));let x=cx-tw/2;const xs=[];ctx.save();ctx.lineJoin='round';ctx.miterLimit=2;
+    const lw=Math.max(2,size*(NUM?.024:.05));let x=cx-tw/2;const xs=[];ctx.save();ctx.lineJoin='round';ctx.miterLimit=2;
     [...s].forEach((c,i)=>{xs.push(x);ctx.lineWidth=lw;ctx.strokeStyle=OUT;ctx.strokeText(c,x,base);x+=ws[i]+sp});
     [...s].forEach((c,i)=>{ctx.fillStyle=col;ctx.fillText(c,xs[i],base)});ctx.restore();
-    if(!NUM)return;
+    if(!NUM||true)return;
     /* logos da Liga em cada algarismo: "LP Betclic" no topo e o símbolo da Liga em baixo */
     const ink=st.kit==='rosa'?col:'#111';
     [...s].forEach((c,i)=>{ctx.font=`${size}px ${fam}`;const mm=ctx.measureText(c),L=Math.floor(mm.actualBoundingBoxLeft),R=Math.ceil(mm.actualBoundingBoxRight),A=Math.ceil(mm.actualBoundingBoxAscent),Dd=Math.ceil(mm.actualBoundingBoxDescent||0);
