@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-08T21:23:06.729090+00:00",
+  "_updated_at": "2026-12-08T21:24:01.424435+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -16104,7 +16104,47 @@
         },
         {
           "m": 52,
-          "v": -30
+          "v": -35
+        },
+        {
+          "m": 53,
+          "v": -24
+        },
+        {
+          "m": 54,
+          "v": 11
+        },
+        {
+          "m": 55,
+          "v": 11
+        },
+        {
+          "m": 56,
+          "v": 11
+        },
+        {
+          "m": 57,
+          "v": -5
+        },
+        {
+          "m": 58,
+          "v": -49
+        },
+        {
+          "m": 59,
+          "v": -49
+        },
+        {
+          "m": 60,
+          "v": -49
+        },
+        {
+          "m": 61,
+          "v": -22
+        },
+        {
+          "m": 62,
+          "v": -22
         }
       ],
       "shots": [
@@ -16362,6 +16402,40 @@
           "situation": "FromCorner",
           "isOwnGoal": false,
           "period": "SecondHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 8686,
+          "playerId": 325916,
+          "playerName": "Paulo Dybala",
+          "x": 86.78235294080001,
+          "y": 15.941910829,
+          "min": 55,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.026221152395009995,
+          "shotType": "LeftFoot",
+          "situation": "FromCorner",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1339345,
+          "playerName": "Issa Doumbia",
+          "x": 96.3157894727,
+          "y": 37.732,
+          "min": 59,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.3124350905418396,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
         }
       ],
       "homeTeamId": 8686,
@@ -16369,8 +16443,8 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "53‎’‎",
-        "liveLong": "52:17",
+        "liveTime": "63‎’‎",
+        "liveLong": "62:20",
         "halfs": {
           "s1": 1796763695,
           "s2": 1796767546
@@ -16388,7 +16462,7 @@
         ]
       },
       "final": false,
-      "updated": 1796764986
+      "updated": 1796765041
     }
   }
 }

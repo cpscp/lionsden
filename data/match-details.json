@@ -29538,7 +29538,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 6.8
+                "rating": 7.3
               }
             },
             {
@@ -29557,7 +29557,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 7.7
+                "rating": 7.6
               }
             },
             {
@@ -29595,7 +29595,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 7.6
+                "rating": 7.7
               }
             },
             {
@@ -29614,7 +29614,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 6.8
+                "rating": 6.7
               }
             },
             {
@@ -29633,7 +29633,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 7
+                "rating": 6.9
               }
             },
             {
@@ -29671,7 +29671,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 6.4
+                "rating": 6.5
               }
             },
             {
@@ -29690,7 +29690,7 @@
                 "width": 0.193
               },
               "statistics": {
-                "rating": 6.4
+                "rating": 6.5
               }
             },
             {
@@ -29738,6 +29738,34 @@
                 "id": 325916
               },
               "shirtNumber": "21",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": 6
+              }
+            },
+            {
+              "player": {
+                "name": "Marten de Roon",
+                "shortName": "Marten de Roon",
+                "id": 198559
+              },
+              "shirtNumber": "15",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": 5.9
+              }
+            },
+            {
+              "player": {
+                "name": "Niccolò Pisilli",
+                "shortName": "Niccolò Pisilli",
+                "id": 1451196
+              },
+              "shirtNumber": "61",
               "position": "",
               "substitute": true,
               "horizontalLayout": null,
@@ -29817,34 +29845,6 @@
             },
             {
               "player": {
-                "name": "Marten de Roon",
-                "shortName": "Marten de Roon",
-                "id": 198559
-              },
-              "shirtNumber": "15",
-              "position": "",
-              "substitute": true,
-              "horizontalLayout": null,
-              "statistics": {
-                "rating": null
-              }
-            },
-            {
-              "player": {
-                "name": "Niccolò Pisilli",
-                "shortName": "Niccolò Pisilli",
-                "id": 1451196
-              },
-              "shirtNumber": "61",
-              "position": "",
-              "substitute": true,
-              "horizontalLayout": null,
-              "statistics": {
-                "rating": null
-              }
-            },
-            {
-              "player": {
                 "name": "Santiago Castro",
                 "shortName": "Santiago Castro",
                 "id": 1282008
@@ -29900,7 +29900,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 6.6
+                "rating": 6.7
               }
             },
             {
@@ -29938,7 +29938,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 6.9
+                "rating": 6.8
               }
             },
             {
@@ -29995,7 +29995,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 7.1
+                "rating": 7.2
               }
             },
             {
@@ -30014,7 +30014,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 6.7
+                "rating": 7
               }
             },
             {
@@ -30033,7 +30033,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 6.7
+                "rating": 6.9
               }
             },
             {
@@ -30052,7 +30052,7 @@
                 "width": 0.193
               },
               "statistics": {
-                "rating": 6
+                "rating": 6.5
               }
             },
             {
@@ -30071,7 +30071,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 6.2
+                "rating": 6.4
               }
             },
             {
@@ -30249,6 +30249,71 @@
         "incidents": [
           {
             "incidentType": "card",
+            "time": 58,
+            "player": {
+              "id": 1609327,
+              "name": "Ibrahima Ba",
+              "profileUrl": "/players/1609327/ibrahima-ba"
+            },
+            "isHome": false,
+            "description": "Ibrahima Ba",
+            "swap": [],
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
+          },
+          {
+            "incidentType": "substitution",
+            "time": 56,
+            "player": {
+              "id": null,
+              "profileUrl": ""
+            },
+            "isHome": true,
+            "description": "Substitution",
+            "swap": [
+              {
+                "name": "Niccolò Pisilli",
+                "id": "1451196",
+                "profileUrl": "/players/1451196/niccolo-pisilli"
+              },
+              {
+                "name": "Bryan Cristante",
+                "id": "299799",
+                "profileUrl": "/players/299799/bryan-cristante"
+              }
+            ],
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
+          },
+          {
+            "incidentType": "substitution",
+            "time": 56,
+            "player": {
+              "id": null,
+              "profileUrl": ""
+            },
+            "isHome": true,
+            "description": "Substitution",
+            "swap": [
+              {
+                "name": "Marten de Roon",
+                "id": "198559",
+                "profileUrl": "/players/198559/marten-de-roon"
+              },
+              {
+                "name": "Manu Koné",
+                "id": "1016132",
+                "profileUrl": "/players/1016132/manu-kone"
+              }
+            ],
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
+          },
+          {
+            "incidentType": "card",
             "time": 46,
             "player": {
               "id": 958464,
@@ -30344,53 +30409,53 @@
                 "statisticsItems": [
                   {
                     "name": "Ball possession",
-                    "home": 54,
-                    "away": 46
+                    "home": 53,
+                    "away": 47
                   },
                   {
                     "name": "Expected goals (xG)",
-                    "home": "0.41",
-                    "away": "0.73"
+                    "home": "0.42",
+                    "away": "1.04"
                   },
                   {
                     "name": "Total shots",
-                    "home": 5,
-                    "away": 10
+                    "home": 6,
+                    "away": 11
                   },
                   {
                     "name": "Shots on target",
                     "home": 2,
-                    "away": 2
+                    "away": 3
                   },
                   {
                     "name": "Touches in opposition box",
-                    "home": 7,
-                    "away": 16
+                    "home": 9,
+                    "away": 19
                   },
                   {
                     "name": "Big chances",
                     "home": 2,
-                    "away": 0
+                    "away": 1
                   },
                   {
                     "name": "Big chances missed",
                     "home": 2,
-                    "away": 0
+                    "away": 1
                   },
                   {
                     "name": "Accurate passes",
-                    "home": "246 (85%)",
-                    "away": "197 (78%)"
+                    "home": "273 (83%)",
+                    "away": "228 (78%)"
                   },
                   {
                     "name": "Yellow cards",
                     "home": 2,
-                    "away": 2
+                    "away": 3
                   },
                   {
                     "name": "Corners",
-                    "home": 3,
-                    "away": 2
+                    "home": 4,
+                    "away": 4
                   },
                   {
                     "name": "Shots",
@@ -30399,18 +30464,18 @@
                   },
                   {
                     "name": "Total shots",
-                    "home": 5,
-                    "away": 10
+                    "home": 6,
+                    "away": 11
                   },
                   {
                     "name": "Shots off target",
-                    "home": 2,
+                    "home": 3,
                     "away": 2
                   },
                   {
                     "name": "Shots on target",
                     "home": 2,
-                    "away": 2
+                    "away": 3
                   },
                   {
                     "name": "Blocked shots",
@@ -30425,11 +30490,11 @@
                   {
                     "name": "Shots inside box",
                     "home": 3,
-                    "away": 8
+                    "away": 9
                   },
                   {
                     "name": "Shots outside box",
-                    "home": 2,
+                    "home": 3,
                     "away": 2
                   },
                   {
@@ -30439,28 +30504,28 @@
                   },
                   {
                     "name": "Expected goals (xG)",
-                    "home": "0.41",
-                    "away": "0.73"
+                    "home": "0.42",
+                    "away": "1.04"
                   },
                   {
                     "name": "xG open play",
                     "home": "0.06",
-                    "away": "0.61"
+                    "away": "0.92"
                   },
                   {
                     "name": "xG set play",
-                    "home": "0.35",
+                    "home": "0.36",
                     "away": "0.12"
                   },
                   {
                     "name": "xG non-penalty",
-                    "home": "0.41",
-                    "away": "0.73"
+                    "home": "0.42",
+                    "away": "1.04"
                   },
                   {
                     "name": "xG on target (xGOT)",
-                    "home": "0.03",
-                    "away": "0.33"
+                    "home": "0.21",
+                    "away": "0.70"
                   },
                   {
                     "name": "Passes",
@@ -30469,33 +30534,33 @@
                   },
                   {
                     "name": "Passes",
-                    "home": 291,
-                    "away": 252
+                    "home": 327,
+                    "away": 294
                   },
                   {
                     "name": "Accurate passes",
-                    "home": "246 (85%)",
-                    "away": "197 (78%)"
+                    "home": "273 (83%)",
+                    "away": "228 (78%)"
                   },
                   {
                     "name": "Own half",
-                    "home": 105,
-                    "away": 115
+                    "home": 128,
+                    "away": 128
                   },
                   {
                     "name": "Opposition half",
-                    "home": 141,
-                    "away": 82
+                    "home": 145,
+                    "away": 100
                   },
                   {
                     "name": "Accurate long balls",
-                    "home": "8 (42%)",
-                    "away": "7 (20%)"
+                    "home": "8 (33%)",
+                    "away": "10 (24%)"
                   },
                   {
                     "name": "Accurate crosses",
-                    "home": "1 (13%)",
-                    "away": "2 (20%)"
+                    "home": "1 (10%)",
+                    "away": "2 (15%)"
                   },
                   {
                     "name": "Throws",
@@ -30504,12 +30569,12 @@
                   },
                   {
                     "name": "Touches in opposition box",
-                    "home": 7,
-                    "away": 16
+                    "home": 9,
+                    "away": 19
                   },
                   {
                     "name": "Offsides",
-                    "home": 3,
+                    "home": 5,
                     "away": 0
                   },
                   {
@@ -30519,12 +30584,12 @@
                   },
                   {
                     "name": "Tackles",
-                    "home": 16,
-                    "away": 12
+                    "home": 17,
+                    "away": 13
                   },
                   {
                     "name": "Interceptions",
-                    "home": 7,
+                    "home": 8,
                     "away": 6
                   },
                   {
@@ -30534,12 +30599,12 @@
                   },
                   {
                     "name": "Clearances",
-                    "home": 12,
-                    "away": 6
+                    "home": 14,
+                    "away": 9
                   },
                   {
                     "name": "Keeper saves",
-                    "home": 2,
+                    "home": 3,
                     "away": 2
                   },
                   {
@@ -30549,23 +30614,23 @@
                   },
                   {
                     "name": "Duels won",
-                    "home": 33,
-                    "away": 34
+                    "home": 36,
+                    "away": 41
                   },
                   {
                     "name": "Ground duels won",
-                    "home": "29 (50%)",
-                    "away": "29 (50%)"
+                    "home": "31 (48%)",
+                    "away": "34 (52%)"
                   },
                   {
                     "name": "Aerial duels won",
-                    "home": "4 (44%)",
-                    "away": "5 (56%)"
+                    "home": "5 (42%)",
+                    "away": "7 (58%)"
                   },
                   {
                     "name": "Successful dribbles",
                     "home": "4 (36%)",
-                    "away": "5 (42%)"
+                    "away": "7 (47%)"
                   },
                   {
                     "name": "Discipline",
@@ -30575,7 +30640,7 @@
                   {
                     "name": "Yellow cards",
                     "home": 2,
-                    "away": 2
+                    "away": 3
                   },
                   {
                     "name": "Red cards",
@@ -30584,8 +30649,8 @@
                   },
                   {
                     "name": "Fouls committed",
-                    "home": 12,
-                    "away": 10
+                    "home": 14,
+                    "away": 11
                   }
                 ]
               }
