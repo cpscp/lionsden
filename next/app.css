@@ -1249,3 +1249,13 @@ select:disabled{opacity:.55}
 .tk-in .wp-detail .wp-qr{animation:qrPop .4s .15s cubic-bezier(.2,.9,.3,1.2) both}
 .tk-in .gb{animation:wpRise .4s cubic-bezier(.2,.9,.3,1) both}
 @keyframes wpIn{from{opacity:0;transform:translateY(30px)}}@keyframes wpRise{from{opacity:0;transform:translateY(20px)}}
+/* bilhete: o cartão "cresce" da carteira para o ecrã aberto (shared element) */
+::view-transition-group(tkc){animation-duration:.42s;animation-timing-function:cubic-bezier(.22,1,.36,1);z-index:5}
+::view-transition-image-pair(tkc){overflow:hidden;border-radius:20px}
+::view-transition-old(tkc),::view-transition-new(tkc){height:auto;width:100%;top:0;left:0}
+::view-transition-old(tkc){animation:vtOut .14s ease-in both}
+::view-transition-new(tkc){animation:tkcIn .26s .06s ease-out both}@keyframes tkcIn{from{opacity:0}}
+.wp-slot .wp{transition:transform .18s ease}.wp-slot:active .wp{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){::view-transition-group(tkc),::view-transition-old(tkc),::view-transition-new(tkc){animation:none}}
+.wp-slot:not(:last-child) .wp.tkc{clip-path:inset(0 0 128px 0)}
+html.tk-vt::view-transition-old(page){animation:vtOut .07s linear both}

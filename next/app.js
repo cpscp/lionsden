@@ -2666,7 +2666,7 @@ const tkWhen=ts=>{if(!ts)return['',''];const d=new Date(ts*1000);return[d.toLoca
 /* passe ao estilo Apple Wallet */
 function tkPass(v,{full=false,i=0}={}){const {t,th,home,away,ts,comp}=v;const [d,h]=tkWhen(ts);
   const f=(k,val)=>`<div class="wp-f"><small>${k}</small><b>${esc(val||'—')}</b></div>`;
-  return `<div class="wp ${full?'full':''} ${v.past?'past':''}" style="${tkStyle(th)};--i:${i}">
+  return `<div class="wp ${full?'full':''} ${v.past?'past':''}" style="${tkStyle(th)};--i:${i}${full?';view-transition-name:tkc':''}">
    <div class="wp-sheen"></div>
    <div class="wp-hd">${leagueLogo(comp)}<div class="wp-cn"><small>${esc(th.n)}</small><b>${esc(t.season?'Época '+t.season:(v.venue?'Estádio '+v.venue:''))}</b></div><div class="wp-dt"><small>${esc(d)}</small><b>${esc(h)}</b></div></div>
    <div class="wp-vs"><div class="wp-tm">${crest(home,'xl')}<b>${esc(home.name||'')}</b></div><span class="wp-x">×</span><div class="wp-tm">${crest(away,'xl')}<b>${esc(away.name||'')}</b></div></div>
@@ -2756,16 +2756,17 @@ function gbCard(g){return `<div class="gb"><i class="gb-wm" aria-hidden="true"><
   <div class="gb-qr" onclick="tkGate('gb')">${qrSVG(g.code,220)}${g.num?`<span>${esc(g.num)}</span>`:''}</div>
   <div class="gb-d"><div><small>Nome</small><b>${esc(g.nome||'—')}</b></div><div><small>Sócio n.º</small><b>${esc(g.socio||'—')}</b></div><div><small>Desde</small><b>${esc(fmtDate(toISO(g.desde)||g.desde)||'—')}</b></div></div>
   <div class="gb-s"><div><small>Sec.</small><b>${esc(g.sector||'—')}</b></div><div><small>Fila</small><b>${esc(g.fila||'—')}</b></div><div><small>Lug.</small><b>${esc(g.lugar||'—')}</b></div><div><small>Porta</small><b>${esc(g.porta||'—')}</b></div></div></div>`}
-let TK_LASTK='';const tkAnim=k=>{const a=TK_LASTK!==k;TK_LASTK=k;return a?'tk-in':''};
+let TK_LASTK='';const tkAnim=k=>{const prev=TK_LASTK;TK_LASTK=k;if(k[0]==='d')return '';return prev!==k&&prev[0]!=='d'?'tk-in':''};
 let TK_TAB=LS.get('tk.tab','gamebox'),TK_SUB='ativos';
 function tkTab(x){TK_TAB=x;LS.set('tk.tab',x);render(true)}
 function tkSub(x){TK_SUB=x;render(true)}
-function tkOpen(el,id){el.classList.add('lift');vibrate(8);setTimeout(()=>{location.hash='#/bilhete/'+id},170)}
+let TK_OPENED='';
+function tkOpen(el,id){TK_OPENED=id;document.querySelectorAll('.wp').forEach(w=>{w.style.viewTransitionName='';w.classList.remove('tkc')});const w=el.querySelector('.wp');if(w){w.style.viewTransitionName='tkc';w.classList.add('tkc')}document.documentElement.classList.add('tk-vt');setTimeout(()=>document.documentElement.classList.remove('tk-vt'),700);vibrate(8);location.hash='#/bilhete/'+id}
 route('bilhete',id=>{
   if(!window.qrcode){loadScript('qrcode-gen-2.0.4.min.js').then(()=>render(true))}
   const all=tkAll().map(tkView).sort((a,b)=>(a.ts||9e9)-(b.ts||9e9));
   if(id&&id!=='gb'){const v=all.find(x=>x.t.id===id);if(!v)return '<div class="panel empty">Bilhete não encontrado.</div>';
-    return `<div class="${tkAnim('d'+id)}"><a class="link" href="#/bilhete">‹ Carteira</a><div class="wp-detail">${tkPass(v,{full:true})}</div>
+    TK_OPENED=id;return `<div class="${tkAnim('d'+id)}"><a class="link" href="#/bilhete">‹ Carteira</a><div class="wp-detail">${tkPass(v,{full:true})}</div>
      ${v.past?'<div class="tk-off">Bilhete inativo · o dia do jogo já passou</div>':`<button class="btn tk-go" onclick="tkGate('${v.t.id}')">${fi('qrcode')} Mostrar à entrada</button>`}
      <div class="grid3" style="margin-top:10px">${v.fx?`<a class="btn ghost" href="#/jogo/${v.fx.id}">Jogo</a>`:'<span></span>'}<button class="btn ghost" onclick="tkEdit('${v.t.id}')">Editar</button><button class="btn ghost" onclick="tkAskDel('${v.t.id}')">Apagar</button></div>
      <div class="mut" style="font-size:11px;margin-top:12px;text-align:center">Toca no QR Code para o mostrar em ecrã inteiro.</div></div>`}
