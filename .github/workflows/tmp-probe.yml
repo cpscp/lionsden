@@ -1,0 +1,13 @@
+name: tmp-probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -s -X POST "https://firestore.googleapis.com/v1/projects/lionsdenscp/databases/(default)/documents:runQuery?key=AIzaSyCUSz46cs9Y_UO-j0_qUFDaZuW5wb_5YW0" -H 'Content-Type: application/json' -d '{"structuredQuery":{"from":[{"collectionId":"picks"}],"limit":50}}' | python3 -c "
+          import json,sys
+          for x in json.load(sys.stdin):
+            d=x.get('document');
+            if not d:print(x);continue
+            f=d['fields'];print(d['name'].split('/')[-1][:12],{k:list(v.values())[0] for k,v in f.items() if k!='uid'})"
