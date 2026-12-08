@@ -1261,3 +1261,9 @@ select:disabled{opacity:.55}
 html.tk-vt::view-transition-old(page){animation:vtOut .07s linear both}
 .wp-f{text-align:center}.wp-row{justify-items:center}
 .wp.full .wp-row:not(.sm){padding-bottom:0}.wp.full .wp-row.sm{margin-top:16px;grid-template-columns:1fr 1.3fr 1.3fr}
+/* dock: ocupa a largura disponível e distribui os botões com espaço */
+.dock{width:calc(100% - 20px);max-width:520px;justify-content:space-between;gap:4px;padding:7px}
+.dock a,#dockMore{flex:1 1 0;min-width:0;width:auto;padding:9px 0 8px;gap:4px;letter-spacing:0;white-space:nowrap}
+.dock a span,#dockMore span{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media (max-width:380px){.dock{width:calc(100% - 12px);gap:2px;padding:6px}.dock a,#dockMore{width:auto;font-size:9.5px}}
+@media (min-width:900px){.dock{width:auto;max-width:none}.dock a,#dockMore{flex:none;width:74px}}
