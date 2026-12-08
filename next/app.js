@@ -2416,7 +2416,14 @@ async function ppStoryCanvas(mid){
   const rows=[];let row=[];fields.forEach(fd=>{if(fd[2]){if(row.length){rows.push(row);row=[]}rows.push([fd])}else{row.push(fd);if(row.length===2){rows.push(row);row=[]}}});if(row.length)rows.push(row);
   const rowH=rows.map(rw=>Math.max(...rw.map(fd=>ppWrap(x,fd[1],rw.length===1?CW-2*P:half).length))*50+46);
   const photoH=pImgs.filter(Boolean).length?330:0;
-  const CH=P+90+40+250+rowH.reduce((s,v)=>s+v,0)+30+Math.max(noteLines.length*48+40,220)+(photoH?photoH+60:0)+P;
+  /* marcadores dos golos, por baixo de cada emblema */
+  const ogl=g=>!!(g.ownGoal||g.isOwnGoal||/owngoal/i.test(g.incidentClass||'')||/own|autogolo/i.test(g.description||''));
+  const goals=(IDX.det[String(mid)]?.incidents?.incidents||[]).filter(i=>i.incidentType==='goal').sort((p,q)=>(+p.time||0)-(+q.time||0));
+  const scL=home=>goals.filter(g=>!!g.isHome===home).map(g=>`${shortName(g.player?.name||g.description||'')} ${g.time}'${ogl(g)||(home!==isHome(f)&&!!playerByFid(g.player?.id))?' (AG)':''}${/pen/i.test(g.incidentClass||'')||g.penalty?' (g.p.)':''}`);
+  const scH=scL(true),scA=scL(false);x.font=`700 32px ${SANS}`;
+  const nameN=Math.max(ppWrap(x,f.home?.name,260).slice(0,2).length,ppWrap(x,f.away?.name,260).slice(0,2).length);
+  const scN=Math.max(scH.length,scA.length);const scBlock=scN?nameN*38-38+20+scN*36:0;
+  const CH=P+90+40+250+scBlock+rowH.reduce((s,v)=>s+v,0)+30+Math.max(noteLines.length*48+40,220)+(photoH?photoH+60:0)+P;
   const CY=Math.max(150,(H-CH)/2+20);
   x.font=`800 30px ${SANS}`;x.fillStyle='rgba(255,255,255,.85)';x.textAlign='center';x.letterSpacing='10px';x.fillText("LION'S DEN",W/2,CY-50);x.letterSpacing='0px';
   // papel
@@ -2435,7 +2442,9 @@ async function ppStoryCanvas(mid){
   drawCrest(hImg,colL,f.home);drawCrest(aImg,colR,f.away);
   x.textAlign='center';x.fillStyle='#0f2a1d';x.font=`800 130px ${SANS}`;x.fillText(h!=null?`${h}–${a}`:'vs',W/2,y+112);
   x.font=`800 24px ${SANS}`;x.fillStyle='#6b6a5c';x.letterSpacing='6px';x.fillText(r==='W'?'VITÓRIA':r==='L'?'DERROTA':r==='D'?'EMPATE':'',W/2,y+160);x.letterSpacing='0px';
-  y+=250;
+  if(scN){const sy=y+crestS+46+(nameN-1)*38+44;x.font=`500 26px ${SANS}`;x.fillStyle='#3d4a41';x.textAlign='center';
+    [[scH,colL],[scA,colR]].forEach(([l,cx])=>l.forEach((t,i)=>{x.fillText(t,cx,sy+i*36)}))}
+  y+=250+scBlock;
   // campos
   x.textAlign='left';rows.forEach((rw,i)=>{rw.forEach((fd,j)=>{const fx=CX+P+(j?half+40:0),maxW=rw.length===1?CW-2*P:half;
     x.font=`600 22px ${SANS}`;x.fillStyle='#7d7a66';x.letterSpacing='4px';x.fillText(fd[0].toUpperCase(),fx,y+22);x.letterSpacing='0px';
