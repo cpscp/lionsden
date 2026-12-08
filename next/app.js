@@ -383,7 +383,6 @@ route('inicio',()=>{
   <div><div class="kick">${greeting()}</div><div class="h1">Sporting <span style="color:var(--neon)">CP</span></div><div class="sub">Época ${esc(D.fixtures?.season||'2026/27')} · tudo sobre o leão, em tempo real.</div></div>
   <div class="cols">
    <div class="sec">${heroMatch(top,live?'Ao vivo':'Próximo jogo')}
-    ${!live&&nx?pressCard(nx):''}
     ${nx&&!pred&&!live?`<a href="#/fan" class="panel hover pad" style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px"><div><div class="kick neon">Fan Zone</div><div style="font-weight:600;margin-top:4px">Qual é o teu palpite para ${esc(opp(nx)?.name)}?</div></div><span class="btn sm">Prever</span></a>`:''}
     ${pred&&nx?`<div class="panel pad" style="margin-top:10px;display:flex;justify-content:space-between;align-items:center"><div><div class="kick">O teu palpite</div><div class="num" style="font-size:22px;font-weight:700;margin-top:2px">${esc(nx.home?.name)} ${pred.h}–${pred.a} ${esc(nx.away?.name)}</div></div><a class="link" href="#/fan">Editar</a></div>`:''}
    </div>
