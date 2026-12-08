@@ -978,8 +978,9 @@
       "kickoff_date": "2026-12-08",
       "kickoff_local_time": "20:00",
       "status": {
-        "short": "scheduled",
-        "long": "Agendado"
+        "short": "live",
+        "long": "Em direto",
+        "elapsed": "12‎’‎"
       },
       "referee": "István Kovács",
       "venue": {
@@ -1004,8 +1005,8 @@
         "name": "Sporting CP"
       },
       "goals": {
-        "home": null,
-        "away": null
+        "home": 0,
+        "away": 0
       },
       "half_time": {
         "home": null,

@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-08T20:01:54.921289+00:00",
+  "_updated_at": "2026-12-08T20:12:40.790858+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -15893,15 +15893,129 @@
       "updated": 1796424413
     },
     "6106275": {
-      "momentum": [],
-      "shots": [],
+      "momentum": [
+        {
+          "m": 1,
+          "v": 3
+        },
+        {
+          "m": 2,
+          "v": -3
+        },
+        {
+          "m": 3,
+          "v": -8
+        },
+        {
+          "m": 4,
+          "v": -11
+        },
+        {
+          "m": 5,
+          "v": 0
+        },
+        {
+          "m": 6,
+          "v": 0
+        },
+        {
+          "m": 7,
+          "v": -5
+        },
+        {
+          "m": 8,
+          "v": 16
+        },
+        {
+          "m": 9,
+          "v": 38
+        },
+        {
+          "m": 10,
+          "v": -16
+        }
+      ],
+      "shots": [
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 8686,
+          "playerId": 1525065,
+          "playerName": "Rodrigo Mora",
+          "x": 100.44827586240001,
+          "y": 46.1727388498,
+          "min": 9,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.044640302658081055,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 8686,
+          "playerId": 1016132,
+          "playerName": "Manu Koné",
+          "x": 83.49854368960001,
+          "y": 30.873749999999998,
+          "min": 9,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.049244046211242676,
+          "shotType": "RightFoot",
+          "situation": "FromCorner",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 792303,
+          "playerName": "Luis Suárez",
+          "x": 98.8245614033,
+          "y": 38.620476192,
+          "min": 11,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.1271,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1325998,
+          "playerName": "Iván Fresneda",
+          "x": 94.5789473669,
+          "y": 30.05190476,
+          "min": 11,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.0801,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        }
+      ],
       "homeTeamId": 8686,
       "awayTeamId": 9768,
       "live": {
-        "started": false,
+        "started": true,
         "finished": false,
-        "liveTime": null,
-        "score": null,
+        "liveTime": "12‎’‎",
+        "liveLong": "11:03",
+        "halfs": {
+          "s1": 1796763695
+        },
+        "score": "0 - 0",
         "teams": [
           {
             "id": 8686,
@@ -15914,7 +16028,7 @@
         ]
       },
       "final": false,
-      "updated": 1796760114
+      "updated": 1796760758
     }
   }
 }
