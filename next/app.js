@@ -2423,8 +2423,8 @@ function ppCover(x,X,Y,W,H){x.save();x.shadowColor='rgba(0,0,0,.55)';x.shadowBlu
 function ppLeftPage(x,X,Y,W,H,f,mid,bare){ppPaper(x,X,Y,W,H,false);x.save();x.beginPath();x.rect(X,Y,W,H);x.clip();
   /* curvatura junto à lombada */const g=x.createLinearGradient(X,0,X+W,0);g.addColorStop(0,'rgba(60,45,20,.05)');g.addColorStop(.85,'rgba(60,45,20,.14)');g.addColorStop(1,'rgba(30,20,5,.45)');x.fillStyle=g;x.fillRect(X,Y,W,H);
   x.translate(X+W-30,Y+H*.5);x.rotate(-Math.PI/2);x.textAlign='center';x.font='800 20px Inter, sans-serif';x.fillStyle='rgba(15,90,58,.35)';x.letterSpacing='12px';x.fillText('VISTOS · JOGOS',0,0);x.letterSpacing='0px';x.restore();
-  if(!bare)ppStamp(x,X+W-82,Y+H*.24,66,.35,{top:"LION'S DEN",bot:'SPORTING CP',mid:'ALVALADE',date:'1906',font:'"Special Elite", monospace',alpha:.35});
-  if(!bare)ppStamp(x,X+W-78,Y+H*.78,60,-.5,{top:'PASSAPORTE',bot:'LEONINO',mid:'VISTO',date:'SCP',font:'"Special Elite", monospace',alpha:.3});
+  if(false)ppStamp(x,X+W-82,Y+H*.24,66,.35,{top:"LION'S DEN",bot:'SPORTING CP',mid:'ALVALADE',date:'1906',font:'"Special Elite", monospace',alpha:.35});
+  if(false)ppStamp(x,X+W-78,Y+H*.78,60,-.5,{top:'PASSAPORTE',bot:'LEONINO',mid:'VISTO',date:'SCP',font:'"Special Elite", monospace',alpha:.3});
   /* costura da lombada */x.save();x.strokeStyle='rgba(15,58,38,.45)';x.lineWidth=2;x.setLineDash([10,9]);x.beginPath();x.moveTo(X+W+1,Y+20);x.lineTo(X+W+1,Y+H-20);x.stroke();x.restore()}
 /* carimbo com tinta irregular (grunge) */
 function ppStamp(x,cx,cy,R,rot,o){const S=Math.ceil(R*2+24),c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');g.translate(S/2,S/2);
@@ -2459,7 +2459,7 @@ async function ppStoryCanvas(mid){
   const bg=x.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#0c2419');bg.addColorStop(1,'#061109');x.fillStyle=bg;x.fillRect(0,0,W,H);
   x.globalAlpha=.06;x.strokeStyle='#1df2a0';x.lineWidth=2;for(let i=-H;i<W;i+=46){x.beginPath();x.moveTo(i,0);x.lineTo(i+H,H);x.stroke()}x.globalAlpha=1;
   // layout do cartão
-  const CX=158,CW=W-196,P=56,PCX=CX+CW/2;x.font=`italic 500 34px ${SANS}`;const noteLines=m.note?ppWrap(x,m.note,CW-2*P-300).slice(0,6):[];
+  const CX=92,CW=W-120,P=56,PCX=CX+CW/2;x.font=`italic 500 34px ${SANS}`;const noteLines=m.note?ppWrap(x,m.note,CW-2*P-300).slice(0,6):[];
   const fields=[['Competição',compLabel(f.competition?.name)||'Particular'],['Data',dd],['Estádio',f.venue?.name||'—',1],['Onde vi',where||'—'],...(m.seat?[['Lugar',m.seat]]:[]),...(m.with?[['Com',m.with,1]]:[])];
   x.font=`600 38px ${SANS}`;const half=(CW-2*P-40)/2;
   const rows=[];let row=[];fields.forEach(fd=>{if(fd[2]){if(row.length){rows.push(row);row=[]}rows.push([fd])}else{row.push(fd);if(row.length===2){rows.push(row);row=[]}}});if(row.length)rows.push(row);
@@ -2487,7 +2487,7 @@ async function ppStoryCanvas(mid){
   x.font=`800 30px ${SANS}`;x.fillStyle='rgba(255,255,255,.85)';x.textAlign='center';x.letterSpacing='10px';x.fillText("LION'S DEN",W/2,CY-50);x.letterSpacing='0px';
   // passaporte aberto: capa, página esquerda (vistos) e página do jogo, ligeiramente rodado
   const ROT=-.022,RCX=W/2,RCY=CY+CH/2;x.save();x.translate(RCX,RCY);x.rotate(ROT);x.translate(-RCX,-RCY);
-  ppCover(x,-520,CY-22,W-32+520,CH+44);
+  ppCover(x,-520,CY-22,W-10+520,CH+44);
   ppLeftPage(x,-500,CY-4,CX+500,CH+8,f,mid);
   ppPaper(x,CX,CY,CW,CH,true);
   /* selo translúcido do logo da app, no mesmo sítio e tom do passaporte na app (canto superior direito) */
@@ -2538,7 +2538,7 @@ function ppTo34(cv){const W=1080,H=1440,o=document.createElement('canvas');o.wid
   const dx=(W-dw)/2,dy=(H-dh)/2;
   /* o passaporte continua para fora da margem esquerda: prolonga a página esquerda até ao bordo */
   if(dx>0&&cv._geo){const G=cv._geo;x.save();x.beginPath();x.rect(0,0,dx+6,H);x.clip();x.translate(dx,dy);x.scale(k,k);x.translate(0,-top);
-    x.translate(G.RCX,G.RCY);x.rotate(G.ROT);x.translate(-G.RCX,-G.RCY);ppCover(x,-520,G.CY-22,G.W-32+520,G.CH+44);ppLeftPage(x,-500,G.CY-4,G.CX+500,G.CH+8,null,null,true);x.restore()}
+    x.translate(G.RCX,G.RCY);x.rotate(G.ROT);x.translate(-G.RCX,-G.RCY);ppCover(x,-520,G.CY-22,G.W-10+520,G.CH+44);ppLeftPage(x,-500,G.CY-4,G.CX+500,G.CH+8,null,null,true);x.restore()}
   x.drawImage(cv,0,top,W,h,dx,dy,dw,dh);
   return o}
 async function ppStory(mid,mode){
