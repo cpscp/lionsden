@@ -121,7 +121,7 @@ function go(h){if(location.hash!==h)location.hash=h;else render()}
 const curHash=()=>'#/'+(location.hash.replace(/^#\/?/,'')||'inicio');
 const NAV=[curHash()],NAV_SCROLL={};let NAV_BACK=false;
 const TOP_TABS=['inicio','jogos','clube','classificacao','noticias','stats','fan','modalidades','tv','estadio','bilhetes','bilhete','definicoes','fontes','mercado'];
-const NAV_LBL={inicio:'Início',jogos:'Jogos',clube:'Plantel',classificacao:'Tabelas',noticias:'Notícias',stats:'Estatísticas',fan:'Fan Zone',modalidades:'Modalidades',tv:'TV',estadio:'Estádio',bilhetes:'Bilhetes',bilhete:'O Meu Bilhete',mercado:'Mercado',treinador:'Treinador',jogo:'Jogo',jogador:'Jogador',definicoes:'Definições',fontes:'Fontes'};
+const NAV_LBL={inicio:'Início',jogos:'Jogos',clube:'Plantel',classificacao:'Tabelas',noticias:'Notícias',stats:'Estatísticas',fan:'Fan Zone',modalidades:'Modalidades',tv:'TV',estadio:'Estádio',bilhetes:'Bilheteira',bilhete:'O Meu Bilhete',mercado:'Mercado',treinador:'Treinador',jogo:'Jogo',jogador:'Jogador',definicoes:'Definições',fontes:'Fontes'};
 window.addEventListener('hashchange',e=>{const h=curHash();
   const old='#/'+((e.oldURL||'').split('#')[1]||'/inicio').replace(/^\/?/,'');
   if(NAV.length>1&&NAV[NAV.length-2]===h){NAV.pop();NAV_BACK=true}else{NAV_SCROLL[old]=window.scrollY;NAV.push(h);NAV_BACK=false}},true);
@@ -294,7 +294,7 @@ const MENU_IC={
  src:fi('book-open-cover')
 };
 $('#menuBtn')?.addEventListener('click',()=>openSheet(`<div class="kick" style="margin-bottom:12px">Mais</div><div class="menu-grid">
- <a href="#/estadio">${MENU_IC.st}Estádio</a><a href="#/tv">${MENU_IC.tv}TV</a><a href="https://tickets.sporting.pt/pt" target="_blank" rel="noopener">${MENU_IC.tk}Bilhetes</a><a href="#/bilhete">${MENU_IC.tkm}O Meu Bilhete</a>
+ <a href="#/estadio">${MENU_IC.st}Estádio</a><a href="#/tv">${MENU_IC.tv}TV</a><a href="https://tickets.sporting.pt/pt" target="_blank" rel="noopener">${MENU_IC.tk}Bilheteira</a><a href="#/bilhete">${MENU_IC.tkm}O Meu Bilhete</a>
  <a href="#/noticias">${MENU_IC.news}Notícias</a><a href="#/mercado">${MENU_IC.mk}Mercado</a><a href="#/fan">${MENU_IC.fan}Fan Zone</a>
  <a href="https://lojaverde.sporting.pt" target="_blank" rel="noopener">${MENU_IC.shop}Loja Verde</a><a href="https://sportingnumminuto.pt/pt" target="_blank" rel="noopener">${MENU_IC.soc}Sócios</a><a href="https://gamebox.sporting.pt/estadio" target="_blank" rel="noopener">${MENU_IC.gb}Gamebox</a>
  <a href="#/fontes">${MENU_IC.src}Fontes</a><a href="#/definicoes">${MENU_IC.cfg}Definições</a></div>
@@ -1526,7 +1526,7 @@ route('tv',()=>{
 });
 
 /* ---- Bilhetes ---- */
-route('bilhetes',()=>`<div><div class="kick">Bilheteira oficial do Sporting CP</div><div class="h1">Bilhetes</div></div>
+route('bilhetes',()=>`<div><div class="kick">Bilheteira oficial do Sporting CP</div><div class="h1">Bilheteira</div></div>
   <div class="panel pad sec" style="margin-top:12px;text-align:center"><p class="sub" style="margin:0 0 14px;line-height:1.5">A bilheteira do Sporting não pode ser aberta dentro da app, por isso abre no browser.</p>
   <a class="btn" href="https://tickets.sporting.pt/pt" target="_blank" rel="noopener">Abrir bilheteira${EXT}</a></div>`);
 
@@ -1567,7 +1567,7 @@ async function installApp(){
     +step('mobile-notch','Escolhe “Instalar app” ou “Adicionar ao ecrã principal”','')+step('check','Confirma em “Instalar”','A Lion\'s Den fica com ícone próprio, como as outras apps.');
   else steps=step('download','Clica no ícone de instalar na barra de endereço','No Chrome e no Edge aparece à direita do endereço. Também está no menu ⋮ → “Instalar Lion\'s Den”.')+step('mobile-notch','No telemóvel é ainda mais simples','Abre lionsdenscp.web.app no telemóvel e toca em “Instalar app” no menu Mais.');
   openSheet(`<div class="kick">Instalar app</div><div class="h2" style="margin:6px 0 4px">Lion's Den no ecrã principal</div><p class="mut" style="margin:0 0 14px;font-size:13.5px">Abre como uma app, em ecrã inteiro e mais rápida. É grátis e não ocupa quase espaço.</p><div class="inst-steps">${steps}</div>`)}
-const FLOAT_ITEMS=[['#/modalidades','mod','Modalidades'],['#/tv','tv','TV'],['#/estadio','st','Estádio'],['#/bilhete','tkm','O Meu Bilhete'],['https://tickets.sporting.pt/pt','tk','Bilhetes'],['#/mercado','mk','Mercado'],['#/fan','fan','Fan Zone'],['https://lojaverde.sporting.pt','shop','Loja Verde'],['https://sportingnumminuto.pt/pt','soc','Sócios'],['https://gamebox.sporting.pt/estadio','gb','Gamebox'],['#/fontes','src','Fontes'],['#/definicoes','cfg','Definições']];
+const FLOAT_ITEMS=[['#/modalidades','mod','Modalidades'],['#/tv','tv','TV'],['#/estadio','st','Estádio'],['#/bilhete','tkm','O Meu Bilhete'],['https://tickets.sporting.pt/pt','tk','Bilheteira'],['#/mercado','mk','Mercado'],['#/fan','fan','Fan Zone'],['https://lojaverde.sporting.pt','shop','Loja Verde'],['https://sportingnumminuto.pt/pt','soc','Sócios'],['https://gamebox.sporting.pt/estadio','gb','Gamebox'],['#/fontes','src','Fontes'],['#/definicoes','cfg','Definições']];
 function toggleFloat(force){
   const m=$('#floatMenu');const open=force!=null?force:!m.classList.contains('open');m.classList.toggle('open',open);$('#dockMore')?.classList.toggle('on-more',open);
   if(open){m.innerHTML=`<div class="fm-head"><span class="kick">Explorar</span><button class="icon-btn" onclick="toggleFloat(false);openPalette()" aria-label="Pesquisar">${fi('search')}</button></div><div class="fm-grid">${FLOAT_ITEMS.map(([h,ic,l],i)=>`<a href="${h}" ${h.startsWith('http')?'target="_blank" rel="noopener"':''} style="animation-delay:${i*.025}s" onclick="toggleFloat(false)">${MENU_IC[ic]||''}<span>${l}</span></a>`).join('')}</div>${isStandalone()?'':`<button class="fm-install" style="animation-delay:${FLOAT_ITEMS.length*.025}s" onclick="installApp()">${fi('download')}<span><b>Instalar app</b><small>Adiciona a Lion's Den ao ecrã principal</small></span>${fi('angle-small-right')}</button>`}<div class="fm-foot">${DISCLAIMER}</div>`}
