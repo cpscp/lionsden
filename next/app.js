@@ -1204,7 +1204,8 @@ function fanCardUI(){const c=fcGet(),st=fanStats(),p=fanCardP(),gk=c.pos==='GR',
     <div class="mut" style="font-size:11.5px;margin-top:8px;line-height:1.5">Holo desbloqueia com ${FC_UNLOCK.holo} pontos e Legend com ${FC_UNLOCK.legend} pontos nos palpites. As cartas Holo e Legend mostram os teus badges: nível de adepto, palpites exatos e ano de sócio.</div></div>
    <div class="mut" style="font-size:11px">A carta e a foto ficam guardadas só neste dispositivo.</div>
   </div>`}
-route('fan',()=>{
+route('fan',(t)=>{
+  if(t&&['palpite','ranking','passaporte','onze','carta','voto','wall'].includes(t))FAN_TAB=t;
   const nx=nextMatch();
   const {hist,total,exact,lvl}=fanStats();
   let body='';
@@ -1223,8 +1224,8 @@ route('fan',()=>{
     body=`<div class="chips" style="margin-bottom:12px">${Object.keys(FORMS).map(f=>`<button class="chip ${st.f===f?'on':''}" onclick="LS.set('xi',{...LS.get('xi',{p:[]}),f:'${f}'});render()">${f}</button>`).join('')}</div>
      <div class="pitch" id="xiPitch"><svg class="lines" viewBox="0 0 68 105" preserveAspectRatio="none" fill="none" stroke="rgba(255,255,255,.3)" stroke-width=".4"><path d="M0 52.5h68"/><circle cx="34" cy="52.5" r="9.15"/><path d="M13.84 0V16.5H54.16V0M13.84 105V88.5H54.16V105M24.84 0V5.5H43.16V0M24.84 105V99.5H43.16V105"/></svg>
       ${fm.map(([x,y],i)=>{const p=IDX.pByFid[st.p[i]];return `<button class="slot ${p?'full':''}" style="left:${x}%;top:${y}%" onclick="pickXI(${i})"><span class="c">${p?`<img src="${esc(photo(p))}" alt="" onerror="this.remove()">`:'+'}</span><span class="nm">${p?esc(shortName(p.name).split(' ').pop()):SLOT_G(st.f)[i]}</span></button>`}).join('')}</div>
-     <div class="seg tc-side" style="margin-top:12px">${[['story','Story 9:16'],['square','Quadrado 1:1']].map(([k,l])=>`<button class="${XI_FMT===k?'on':''}" onclick="XI_FMT='${k}';this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">${l}</button>`).join('')}</div>
-     <div class="grid2" style="margin-top:10px"><button class="btn" onclick="exportXI('share')">${fi('arrow-up-right-from-square')} Partilhar imagem</button><button class="btn ghost" onclick="exportXI('save')">${fi('camera')} Guardar imagem</button></div>
+     ${xiMatchPicker()}
+     ${shareBar('exportXI')}
      <button class="btn ghost" style="width:100%;margin-top:8px" onclick="LS.set('xi',{f:LS.get('xi',{f:'4-3-3'}).f,p:[]});render()">Limpar onze</button>
      <div class="mut" style="font-size:11px;margin-top:10px;text-align:center">Toca numa posição para escolher o jogador. Fica guardado neste dispositivo.</div>`;
   }
@@ -1254,10 +1255,45 @@ function pickXI(i){
   openSheet(`<div class="kick" style="margin-bottom:10px">Escolher · ${POS_L[g]}</div>${list.map(p=>`<button class="vote" style="width:100%;margin-bottom:6px;${st.p.includes(String(p.fotmob_id))?'opacity:.4':''}" onclick="setXI(${i},'${p.fotmob_id}')"><img src="${esc(photo(p))}" alt=""><div style="flex:1;text-align:left"><b>${esc(p.name)}</b><div class="mut" style="font-size:11px">${POS_L[posGroup(p.position)]}${ana(p)?.rating?' · '+fi('star',1)+' '+fmt1(ana(p).rating):''}</div></div><span class="mono mut">${esc(p.shirtNumber??'')}</span></button>`).join('')}`);
 }
 function setXI(i,fid){const st=LS.get('xi',{f:'4-3-3',p:[]});st.p=st.p.map(x=>x===fid?null:x);st.p[i]=fid;LS.set('xi',st);closeSheet();vibrate(15);render()}
+
+// ---- partilha: X (quadrado + tweet), Instagram (story 9:16) e guardar no telemóvel (formato wallpaper)
+const APP_URL='https://lionsdenscp.web.app';
+const SVG_X='<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.4l4.4 5.9L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg>';
+const SVG_IG='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>';
+function shareBar(fn){return `<div class="share-bar"><button class="btn sb-x" onclick="${fn}('x')">${SVG_X}<span>Partilhar no X</span></button><button class="btn sb-ig" onclick="${fn}('ig')">${SVG_IG}<span>Instagram Stories</span></button><button class="btn ghost sb-save" onclick="${fn}('save')">${fi('download')}<span>Guardar no telemóvel</span></button></div>`}
+const isIOSUA=()=>/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function shareSize(mode){if(mode==='x')return [1080,1080];if(mode==='save')return [1080,isIOSUA()?2338:2400];return [1080,1920]}
+function copyText(t){try{navigator.clipboard?.writeText(t)}catch{}}
+// entrega a imagem conforme o destino
+async function deliverShare(mode,blob,{name,tweet,title}){
+  const file=new File([blob],name,{type:'image/png'});
+  const canFiles=navigator.canShare&&navigator.canShare({files:[file]});
+  const download=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)};
+  if(mode==='x'){
+    if(canFiles){try{await navigator.share({files:[file],text:tweet,title});toast('<b>Escolhe o X</b><span class="mut">O texto também ficou copiado, se precisares de o colar.</span>','',4000);return}catch(e){if(e&&e.name==='AbortError')return}}
+    download();window.open('https://x.com/intent/post?text='+encodeURIComponent(tweet),'_blank','noopener');
+    toast('<b>Imagem guardada</b><span class="mut">Anexa-a ao tweet que abriu no X.</span>','',6000);return;
+  }
+  if(mode==='ig'){
+    if(canFiles){try{await navigator.share({files:[file],title});toast('<b>Escolhe Instagram → Story</b><span class="mut">O link da app ficou copiado para o autocolante de link.</span>','',5000);return}catch(e){if(e&&e.name==='AbortError')return}}
+    download();toast('<b>Imagem guardada</b><span class="mut">No Instagram: Story → escolhe a imagem. O link da app está copiado.</span>','',6000);return;
+  }
+  // guardar no telemóvel: no iPhone só a folha de partilha permite "Guardar imagem"
+  if(isIOSUA()&&canFiles){try{await navigator.share({files:[file],title});return}catch(e){if(e&&e.name==='AbortError')return}}
+  download();vibrate(20);toast('<b>Imagem guardada</b> no telemóvel','',3000);
+}
+function xiMatch(){const id=LS.get('xi.match',null);if(id==='none')return null;const f=id&&IDX.fx.find(x=>String(x.id)===String(id)&&!finished(x));return f||nextMatch()||null}
+function xiMatchPicker(){
+  const up=IDX.fx.filter(f=>!finished(f)&&f.date*1000>Date.now()-2.4*3600e3).slice(0,10),cur=xiMatch(),none=LS.get('xi.match',null)==='none';
+  return `<div style="margin-top:12px"><div class="kick" style="margin-bottom:6px">Jogo</div><select class="inp" aria-label="Jogo do onze" onchange="LS.set('xi.match',this.value)">${up.map(f=>`<option value="${f.id}" ${!none&&cur&&String(cur.id)===String(f.id)?'selected':''}>${esc(f.home?.name)} X ${esc(f.away?.name)} · ${dShort(f.date)}</option>`).join('')}<option value="none" ${none||!up.length?'selected':''}>Sem jogo</option></select></div>`;
+}
+function xiTweet(){const m=xiMatch();return (m?`Este é o meu onze para o ${m.home?.name} X ${m.away?.name}! 🦁`:'Este é o meu onze do Sporting! 🦁')+`\n\n📲 Faz o teu em ${APP_URL}/#/fan/onze`}
 let XI_FMT='story';
-async function exportXI(mode='share'){
+async function exportXI(mode='ig'){
+  if(mode==='share')mode='ig';
+  const tweet=xiTweet(),mt=xiMatch();if(mode==='x')copyText(tweet);if(mode==='ig')copyText(APP_URL+'/#/fan/onze');
   toast('<b>A preparar a imagem…</b>','',1200);
-  const st=LS.get('xi',{f:'4-3-3',p:[]}),fm=FORMS[st.f];const SQ=XI_FMT==='square',W=1080,H=SQ?1080:1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const st=LS.get('xi',{f:'4-3-3',p:[]}),fm=FORMS[st.f];const SQ=mode==='x',[W,H]=shareSize(mode),OY=H>1920?Math.round((H-1920)*.8):0,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   const SANS='Inter, system-ui, sans-serif';
   try{await Promise.all([document.fonts.load('900 80px Inter'),document.fonts.load('700 26px Inter')])}catch{}
   const img=src=>new Promise(r=>{if(!src)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
@@ -1266,13 +1302,13 @@ async function exportXI(mode='share'){
   const [logo,...faces]=await Promise.all([img(NB+'logo.svg'),...players.map(p=>img(localPhoto(p)))]);
   // fundo hi-tech igual ao da Trading Card
   const accA=a=>`rgba(29,242,160,${a})`;
-  await hudBackground(x,W,H,{acc:'#1df2a0',accA,watermark:st.f,left:`SCP // O MEU ONZE // ${st.f}`,right:'LIONSDEN.SYS // ONZE 26/27',tag1:'O MEU ONZE',tag2:'ÉPOCA 26/27',compact:SQ});
+  await hudBackground(x,W,H,{acc:'#1df2a0',accA,watermark:st.f,left:`SCP // O MEU ONZE // ${st.f}`,right:'LIONSDEN.SYS // ONZE 26/27',tag1:'O MEU ONZE',tag2:mt?`${String(mt.home?.name).toUpperCase()} X ${String(mt.away?.name).toUpperCase()}`.slice(0,30):'ÉPOCA 26/27',compact:SQ});
   // título
 if(!SQ){
-  x.textAlign='left';x.fillStyle='#fff';x.font=`900 78px ${SANS}`;x.fillText('O MEU',80,300);x.fillStyle='#1df2a0';x.shadowColor='rgba(29,242,160,.55)';x.shadowBlur=30;x.fillText('ONZE',80+x.measureText('O MEU ').width,300);x.shadowBlur=0;
-  x.font='700 26px ui-monospace,Menlo,monospace';x.fillStyle='rgba(233,255,246,.6)';x.fillText(`SPORTING CP // ${st.f}`,84,346);}
+  x.textAlign='left';x.fillStyle='#fff';x.font=`900 78px ${SANS}`;x.fillText('O MEU',80,300+OY);x.fillStyle='#1df2a0';x.shadowColor='rgba(29,242,160,.55)';x.shadowBlur=30;x.fillText('ONZE',80+x.measureText('O MEU ').width,300+OY);x.shadowBlur=0;
+  x.font='700 26px ui-monospace,Menlo,monospace';x.fillStyle='rgba(233,255,246,.6)';x.fillText(mt?`${String(mt.home?.name).toUpperCase()} X ${String(mt.away?.name).toUpperCase()} // ${st.f}`.slice(0,58):`SPORTING CP // ${st.f}`,84,346+OY);}
   // relvado em perspetiva
-  const top=SQ?126:430,bot=SQ?H-74:H-250,tw=SQ?1:.72,P=(sx,sy)=>{const t=sy/100,y=top+(bot-top)*t,k=tw+(1-tw)*t,hw=(W-(SQ?140:120))/2*k;return [W/2+(sx/100-.5)*2*hw,y,k]};
+  const top=SQ?126:430+OY,bot=SQ?H-74:H-250,tw=SQ?1:.72,P=(sx,sy)=>{const t=sy/100,y=top+(bot-top)*t,k=tw+(1-tw)*t,hw=(W-(SQ?140:120))/2*k;return [W/2+(sx/100-.5)*2*hw,y,k]};
   const quad=(y0,y1,fill)=>{const [l0,a0]=P(0,y0),[r0]=P(100,y0),[l1,a1]=P(0,y1),[r1]=P(100,y1);x.beginPath();x.moveTo(l0,a0);x.lineTo(r0,a0);x.lineTo(r1,a1);x.lineTo(l1,a1);x.closePath();x.fillStyle=fill;x.fill()};
   x.save();x.shadowColor='rgba(29,242,160,.55)';x.shadowBlur=70;quad(0,100,'#0f442d');x.shadowBlur=30;x.shadowColor='rgba(29,242,160,.5)';quad(0,100,'#0f442d');x.restore();
   for(let i=0;i<10;i++)quad(i*10,(i+1)*10,i%2?'#0d3b27':'#0f442d');
@@ -1301,11 +1337,8 @@ if(!SQ){
       x.fillStyle='#fff';x.fillText(nm,cx,ny+(SQ?ph/2+fs*.36:25))}
     x.textAlign='left'}
   await hudLink(x,W,H,accA,SQ?H-36:H-128,SQ);
-  const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],SQ?'o-meu-onze-quadrado.png':'o-meu-onze.png',{type:'image/png'});
-  const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  if((mode==='share'||iOS)&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'O meu onze do Sporting'});return}catch(e){if(e&&e.name==='AbortError')return}}
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='o-meu-onze.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
-  vibrate(20);toast(mode==='save'?'<b>Imagem guardada</b> nas Transferências':'<b>Imagem guardada</b><div class="sub">Este browser não deixa partilhar diretamente.</div>');
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+  await deliverShare(mode,blob,{name:mode==='x'?'o-meu-onze-x.png':mode==='save'?'o-meu-onze-wallpaper.png':'o-meu-onze-story.png',tweet,title:'O meu onze do Sporting'});
 }
 
 
@@ -2345,7 +2378,7 @@ window.addEventListener('hashchange',()=>setTimeout(gaPage,50));
 function gaWrap(name,fn){const o=window[name];if(typeof o!=='function'||o._ga)return;const w=function(...a){try{fn(...a)}catch(e){}return o.apply(this,a)};w._ga=1;window[name]=w}
 gaWrap('savePred',id=>track('prediction',{match_id:String(id)}));
 gaWrap('tcExport',(fid,mode)=>track('trading_card_export',{card:fid==='fan'?'adepto':(IDX.pByFid[String(fid)]?.name||String(fid)),mode,side:typeof TC_SIDE!=='undefined'?TC_SIDE:''}));
-gaWrap('exportXI',mode=>track('onze_export',{mode:mode||'share',format:typeof XI_FMT!=='undefined'?XI_FMT:''}));
+gaWrap('exportXI',mode=>track('onze_export',{mode:mode||'ig',destino:{x:'X',ig:'Instagram',save:'Telemóvel'}[mode]||mode}));
 gaWrap('wallSave',()=>track('wallpaper_save'));
 gaWrap('fbGoogle',()=>track('login',{method:'google'}));
 gaWrap('fbEmail',mode=>track(mode==='criar'?'sign_up':'login',{method:'email'}));
