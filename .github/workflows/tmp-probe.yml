@@ -1,0 +1,20 @@
+name: tmp-probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - run: |
+          python3 - <<'PY'
+          import sys,re
+          sys.path.insert(0,'scripts')
+          import fetch_data as fd
+          for mid in (5887558,6106280,5985964,6506259):
+              try:
+                  r=fd.fotmob_get("/api/data/matchDetails",{"matchId":mid})
+                  g=(r or {}).get("general") or {}
+                  print(mid,g.get("leagueId"),g.get("parentLeagueId"),g.get("leagueName"),g.get("parentLeagueName"))
+              except Exception as e: print(mid,"ERR",e)
+          PY
