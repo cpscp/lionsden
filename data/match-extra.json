@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-08T21:13:03.318891+00:00",
+  "_updated_at": "2026-12-08T21:13:57.550267+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -16077,6 +16077,34 @@
         {
           "m": 45.5,
           "v": 22
+        },
+        {
+          "m": 46,
+          "v": -11
+        },
+        {
+          "m": 47,
+          "v": -11
+        },
+        {
+          "m": 48,
+          "v": 27
+        },
+        {
+          "m": 49,
+          "v": 22
+        },
+        {
+          "m": 50,
+          "v": 11
+        },
+        {
+          "m": 51,
+          "v": -46
+        },
+        {
+          "m": 52,
+          "v": -30
         }
       ],
       "shots": [
@@ -16142,7 +16170,7 @@
           "minAdded": null,
           "isOnTarget": true,
           "isBlocked": true,
-          "expectedGoals": 0.10640589147806168,
+          "expectedGoals": 0.1469912976026535,
           "shotType": "RightFoot",
           "situation": "RegularPlay",
           "isOwnGoal": false,
@@ -16278,7 +16306,7 @@
           "minAdded": null,
           "isOnTarget": true,
           "isBlocked": false,
-          "expectedGoals": 0.14827166497707367,
+          "expectedGoals": 0.13105890154838562,
           "shotType": "RightFoot",
           "situation": "FromCorner",
           "isOwnGoal": false,
@@ -16300,6 +16328,40 @@
           "situation": "ThrowInSetPiece",
           "isOwnGoal": false,
           "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1609327,
+          "playerName": "Ibrahima Ba",
+          "x": 96.605263157,
+          "y": 19.725350321199997,
+          "min": 47,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.035239074379205704,
+          "shotType": "LeftFoot",
+          "situation": "SetPiece",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 9768,
+          "playerId": 792303,
+          "playerName": "Luis Suárez",
+          "x": 93.9,
+          "y": 33.00875,
+          "min": 51,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.018644878640770912,
+          "shotType": "Header",
+          "situation": "FromCorner",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
         }
       ],
       "homeTeamId": 8686,
@@ -16307,10 +16369,11 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "HT",
-        "liveLong": "Half-Time",
+        "liveTime": "53‎’‎",
+        "liveLong": "52:17",
         "halfs": {
-          "s1": 1796763695
+          "s1": 1796763695,
+          "s2": 1796767546
         },
         "score": "0 - 0",
         "teams": [
@@ -16325,7 +16388,7 @@
         ]
       },
       "final": false,
-      "updated": 1796764383
+      "updated": 1796764437
     }
   }
 }
