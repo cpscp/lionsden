@@ -358,6 +358,17 @@ function newsCard(n){
   const ts=n.published?Date.parse(n.published)/1000:null;
   return `<a class="panel hover news" href="${esc(n.url)}" target="_blank" rel="noopener"><div class="img" style="background-image:url('${esc(n.image||'')}')"><span class="badge b-neon src">${esc(n.source||'')}</span></div><div class="tt">${esc(n.title)}<small>${ts?ago(ts):''}</small></div></a>`;
 }
+// Conferência de imprensa / antevisão do treinador (YouTube oficial), da publicação (ou direto) até ao apito inicial
+const PRESS_STOP=new Set(['sporting','clube','club','futebol','football','calcio','sad','fc','cf','sc','cs','cd','ud','ac','as','afc','sk','fk','sv','vfb','ssc','rc','ogc']);
+function pressVideo(f){
+  if(!f||finished(f))return null;const now=Date.now()/1000;if(now>=f.date)return null;
+  const o=opp(f);const toks=norm(o?.name).split(/[^a-z0-9]+/).filter(t=>t.length>=3&&!PRESS_STOP.has(t));if(!toks.length)return null;
+  const vs=(D.youtube?.items||[]).filter(v=>{const t=norm(v.title);if(!/antevis|conferencia de imprensa|flash.*antes|lancamento/.test(t))return false;if(/pos-jogo|pos jogo|reacao/.test(t))return false;
+    if(!toks.some(k=>t.includes(k)))return false;const ts=v.published_ts||v.first_seen||0;return v.live||(ts>=f.date-3*86400&&ts<=f.date)});
+  return vs.sort((a,b)=>(b.live?1:0)-(a.live?1:0)||(b.published_ts||b.first_seen||0)-(a.published_ts||a.first_seen||0))[0]||null;
+}
+function pressCard(f){const v=pressVideo(f);if(!v)return '';const th=v.thumbnail&&!/hqdefault/.test(v.thumbnail)?v.thumbnail:`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+  return `<div class="panel press-card"><div class="vwrap vthumb" onclick="playYT(this,'${esc(v.id)}')" style="background-image:url('${esc(th)}')">${v.live?'<span class="badge press-live">● AO VIVO</span>':''}<span class="btn" style="width:60px;height:60px;border-radius:50%;padding:0">${IC.play}</span></div><div class="pad" style="padding:11px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center"><div><div class="kick ${v.live?'':'neon'}" style="${v.live?'color:#ff5d6c':''}">${v.live?'Conferência de imprensa · em direto':'Conferência de imprensa'}</div><div style="font-size:13px;font-weight:600;margin-top:3px">${esc(v.title)}</div></div><a class="link" href="${esc(v.url)}" target="_blank" rel="noopener" style="white-space:nowrap">YouTube</a></div></div>`}
 route('inicio',()=>{
   const live=liveMatch(),nx=nextMatch(),ls=lastMatch();
   const top=live||nx;
@@ -372,6 +383,7 @@ route('inicio',()=>{
   <div><div class="kick">${greeting()}</div><div class="h1">Sporting <span style="color:var(--neon)">CP</span></div><div class="sub">Época ${esc(D.fixtures?.season||'2026/27')} · tudo sobre o leão, em tempo real.</div></div>
   <div class="cols">
    <div class="sec">${heroMatch(top,live?'Ao vivo':'Próximo jogo')}
+    ${!live&&nx?pressCard(nx):''}
     ${nx&&!pred&&!live?`<a href="#/fan" class="panel hover pad" style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px"><div><div class="kick neon">Fan Zone</div><div style="font-weight:600;margin-top:4px">Qual é o teu palpite para ${esc(opp(nx)?.name)}?</div></div><span class="btn sm">Prever</span></a>`:''}
     ${pred&&nx?`<div class="panel pad" style="margin-top:10px;display:flex;justify-content:space-between;align-items:center"><div><div class="kick">O teu palpite</div><div class="num" style="font-size:22px;font-weight:700;margin-top:2px">${esc(nx.home?.name)} ${pred.h}–${pred.a} ${esc(nx.away?.name)}</div></div><a class="link" href="#/fan">Editar</a></div>`:''}
    </div>
@@ -1694,6 +1706,7 @@ const _jogo=ROUTES.jogo;
 route('jogo',id=>{
   let h=_jogo(id);const f=IDX.fx.find(x=>String(x.id)===String(id));if(!f)return h;
   const t=MC_TAB[id];
+  {const pc=!liveInfo(f).live?pressCard(f):'';if(pc){const k=h.indexOf('<div class="tabs');h=k>0?h.slice(0,k)+pc+h.slice(k):pc+h}}
   const vid=(D['match-videos']?.videos||[]).find(v=>String(v.match_id)===String(id));
   if(vid&&vid.video_id&&(t==null||t==='resumo')){
     h=h.replace(/<a class="panel hover pad" href="[^"]*" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:center;margin-bottom:12px"><img src="[^"]*" alt="" style="width:110px[^>]*><div><div class="kick neon">Resumo em vídeo<\/div>[\s\S]*?<\/a>/,

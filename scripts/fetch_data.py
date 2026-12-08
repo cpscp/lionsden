@@ -3823,12 +3823,33 @@ def fetch_youtube():
     items = []
     seen = set()
 
+    def _yt_meta(r):
+        """AO VIVO / agendado / data aproximada a partir do texto relativo ("há 13 horas")."""
+        blob = json.dumps(r, ensure_ascii=False)
+        live = ('"style": "LIVE"' in blob) or ("BADGE_STYLE_TYPE_LIVE_NOW" in blob)
+        up = ((r.get("upcomingEventData") or {}).get("startTime"))
+        return live, (int(up) if str(up or "").isdigit() else None)
+
+    def _rel_ts(text):
+        m = re.search(r"(\d+)\s*(segundo|minuto|hora|dia|semana|m[eê]s|meses|ano)", str(text or ""), re.I)
+        if not m:
+            return None
+        n, u = int(m.group(1)), m.group(2).lower()
+        mult = {"segundo": 1, "minuto": 60, "hora": 3600, "dia": 86400, "semana": 604800, "ano": 31536000}.get(u, 2592000)
+        return int(time.time()) - n * mult
+
+    META = {}
+
     def add_video(vid, title="", published="", thumb=""):
         vid = clean(vid)
         if not vid or vid in seen:
             return
         seen.add(vid)
+        live, upcoming = META.get(vid, (False, None))
         items.append({
+            "live": live,
+            "upcoming": upcoming,
+            "published_ts": _rel_ts(published),
             "id": vid,
             "title": clean(title) or "Sporting CP — YouTube",
             "url": f"https://www.youtube.com/watch?v={vid}",
@@ -3847,6 +3868,7 @@ def fetch_youtube():
                 ) if isinstance(owner, dict) else clean(owner)
                 if not official_only or not owner_text or "sporting" in owner_text.lower():
                     vid = clean(vr.get("videoId"))
+                    META[vid] = _yt_meta(vr)
                     runs = (vr.get("title") or {}).get("runs") or []
                     title = clean("".join(x.get("text", "") for x in runs))
                     thumbs = (vr.get("thumbnail") or {}).get("thumbnails") or []
@@ -3857,11 +3879,14 @@ def fetch_youtube():
             pvr = obj.get("playlistVideoRenderer")
             if isinstance(pvr, dict):
                 vid = clean(pvr.get("videoId"))
+                META[vid] = _yt_meta(pvr)
                 runs = (pvr.get("title") or {}).get("runs") or []
                 title = clean("".join(x.get("text", "") for x in runs))
                 thumbs = (pvr.get("thumbnail") or {}).get("thumbnails") or []
                 thumb = thumbs[-1].get("url") if thumbs else ""
-                add_video(vid, title, "", thumb)
+                info = "".join(x.get("text", "") for x in ((pvr.get("videoInfo") or {}).get("runs") or []))
+                pub = next((t.strip() for t in re.split(r"[•·]", info) if re.search(r"\bh[áa]\b|transmitido|ao vivo", t, re.I)), "")
+                add_video(vid, title, pub, thumb)
 
             for v in obj.values():
                 collect(v, official_only)
@@ -4061,6 +4086,15 @@ def fetch_youtube():
         for vid, title in fallback:
             add_video(vid, title)
 
+    prev = {v.get("id"): v for v in ((safe_existing("youtube.json") or {}).get("items") or [])}
+    now_ts = int(time.time())
+    for it in items:
+        old_it = prev.get(it["id"]) or {}
+        it["first_seen"] = old_it.get("first_seen") or now_ts
+        if old_it.get("published_ts") and it.get("published_ts") and abs(old_it["published_ts"] - it["published_ts"]) < 3 * 86400:
+            it["published_ts"] = min(old_it["published_ts"], it["published_ts"])
+        if not it.get("published_ts"):
+            it["published_ts"] = old_it.get("published_ts") or (now_ts if it.get("live") else None)
     # Keep a generous local feed for the app. The UI can show it as a gallery.
     write_json("youtube.json", {
         "channel": "Sporting CP",

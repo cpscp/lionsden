@@ -1039,3 +1039,4 @@ select:disabled{opacity:.55}
 @media(min-width:900px){.consent-bar{bottom:24px;flex-direction:row;align-items:center}.consent-btns{flex:none}}
 
 .share-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.share-bar .btn{display:flex;align-items:center;justify-content:center;gap:8px}.share-bar .sb-save{grid-column:1/-1}.share-bar .sb-x{background:#000;color:#fff;border:1px solid rgba(255,255,255,.22)}.share-bar .sb-ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b 45%,#6228d7);color:#fff;border:0}
+.press-card{margin-top:10px;overflow:hidden}.press-card .vwrap{position:relative}.press-live{position:absolute;top:10px;left:10px;background:#e5232f;color:#fff;font-weight:800;letter-spacing:.04em;animation:pressPulse 1.6s ease-in-out infinite}@keyframes pressPulse{50%{opacity:.65}}
