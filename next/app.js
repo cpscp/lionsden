@@ -2474,7 +2474,7 @@ async function ppStoryCanvas(mid,HH=1920){
   /* fotos: maiores (1 → grande, 2 → lado a lado, 3 → 2+1 se couber; senão em linha) */
   const okP=pImgs.filter(Boolean),nP=okP.length,inW=CW-2*P,PG=30,FB=46;let pL=[],photoH=0;
   const noteH=noteLines.length?Math.max(noteLines.length*48+40,220):0;
-  const fixedH=()=>P+90+40+250+scBlock+rowH.reduce((s,v)=>s+v,0)+30+noteH+(noteH?0:40)+60+P+200;
+  const fixedH=()=>P+90+40+250+scBlock+rowH.reduce((s,v)=>s+v,0)+30+noteH+(noteH?0:40)+60+P+330;
   if(nP){const avail=H-fixedH();
     const row=(cnt,pw,y0)=>{const tot=cnt*pw+(cnt-1)*PG;return Array.from({length:cnt},(_,i)=>({x:PCX-tot/2+i*(pw+PG),y:y0,w:pw}))};
     if(nP===1){const pw=Math.max(240,Math.min(520,avail-FB));pL=row(1,pw,0);photoH=pw+FB}
@@ -2483,7 +2483,7 @@ async function ppStoryCanvas(mid,HH=1920){
       let b=Math.max(300,Math.min((2*(inW-FB-2*PG))/3+FB+PG,avail-FB));const sm=(b-FB-PG)/2,tot=b+PG+sm,x0=PCX-tot/2;
       pL=[{x:x0,y:0,w:b},{x:x0+b+PG,y:0,w:sm},{x:x0+b+PG,y:sm+FB+PG,w:sm}];photoH=b+FB}}
   const CH=P+90+40+250+scBlock+rowH.reduce((s,v)=>s+v,0)+30+noteH+(noteH?0:40)+(photoH?photoH+40:0)+P;
-  const CY=Math.max(H<1800?110:150,(H-CH)/2+20);
+  const CY=Math.max(H<1800?120:160,(H-CH)/2-10);
   x.font=`800 30px ${SANS}`;x.fillStyle='rgba(255,255,255,.85)';x.textAlign='center';x.letterSpacing='10px';x.fillText("LION'S DEN",W/2,CY-50);x.letterSpacing='0px';
   // passaporte aberto: capa, página esquerda (vistos) e página do jogo, ligeiramente rodado
   const ROT=-.022,RCX=W/2,RCY=CY+CH/2;x.save();x.translate(RCX,RCY);x.rotate(ROT);x.translate(-RCX,-RCY);
@@ -2527,8 +2527,8 @@ async function ppStoryCanvas(mid,HH=1920){
       x.save();x.translate(0,-pw/2);x.rotate(i%2?.06:-.05);x.fillStyle='rgba(238,228,196,.72)';x.fillRect(-pw*.18,-16,pw*.36,34);x.fillStyle='rgba(255,255,255,.18)';x.fillRect(-pw*.18,-16,pw*.36,6);x.restore();x.restore()});
     pImgs.forEach(im=>{if(im&&im.src.startsWith('blob:'))URL.revokeObjectURL(im.src)})}
   x.restore();
-  x.textAlign='center';x.font=`600 26px ${SANS}`;x.fillStyle='rgba(255,255,255,.55)';x.fillText('lionsdenscp.web.app',W/2,Math.min(H-60,CY+CH+100));
-  cv._box={top:Math.max(0,CY-120),bot:Math.min(H,CY+CH+130)};cv._geo={CY,CH,CX,RCX,RCY,ROT,W};return cv;
+  x.textAlign='center';x.font=`600 26px ${SANS}`;x.fillStyle='rgba(255,255,255,.55)';x.fillText('lionsdenscp.web.app',W/2,CY+CH+105);
+  cv._box={top:Math.max(0,CY-120),bot:Math.min(H,CY+CH+170)};cv._geo={CY,CH,CX,RCX,RCY,ROT,W};return cv;
 }
 /* 3:4 (X e guardar): recorta o cartão da versão 9:16 e centra-o num fundo 1080×1440 */
 function ppTo34(cv){const W=1080,H=1440,o=document.createElement('canvas');o.width=W;o.height=H;const x=o.getContext('2d');
