@@ -2294,7 +2294,7 @@ async function wallFabric(ctx,W,H,st,fonts){
   const nameH=W*.08,gap=W*.085,numH=W*.58,blockH=(name?nameH+gap:0)+(num?numH:0);
   const zTop=st.clock?H*.27:H*.12;
   if(!alt){
-    const G='#12321f',WH='#e6e8e3',GOLD='#bf9a4c',GOLD120='#c9b67c';
+    const G='#1c4335',WH='#e6e8e3',GOLD='#ccb066',GOLD120='#d7bb72';
     ctx.fillStyle=G;ctx.fillRect(0,0,W,H);
     const y1=H*.79,y2=H*.855,y3=H*.925;
     ctx.fillStyle=WH;ctx.fillRect(0,y1,W,y2-y1);ctx.fillStyle=G;ctx.fillRect(0,y2,W,y3-y2);ctx.fillStyle=WH;ctx.fillRect(0,y3,W,H-y3);
@@ -2305,7 +2305,7 @@ async function wallFabric(ctx,W,H,st,fonts){
     if(name)put(name,fonts.letters,W/2,start+nameH,nameH,.07,W*.86,GOLD);
     if(num)put(num,fonts.digits,W/2,start+(name?nameH+gap:0)+numH,numH,.04,W*.88,GOLD);
   }else if(st.kit==='verde'||st.kit==='rosa'||st.kit==='gr'||st.kit==='stromp'){
-    const k=st.kit,K={verde:{bg:'#253d32',ink:'#bf9a4c',t120:'#c9b67c',above:true},rosa:{bg:'#f6f4f8',ink:'#cc0f69',t120:'#cc0f69',above:false},gr:{bg:'#17171a',ink:'#ffffff',t120:'#d6be71',above:true},stromp:{bg:'#f4f4f4',ink:'#0b0b0b',t120:'#0b0b0b',above:true}}[k];
+    const k=st.kit,K={verde:{bg:'#253d32',ink:'#ccb066',t120:'#d7bb72',above:true},rosa:{bg:'#f6f4f8',ink:'#cc0f69',t120:'#cc0f69',above:false},gr:{bg:'#17171a',ink:'#ffffff',t120:'#d6be71',above:true},stromp:{bg:'#f4f4f4',ink:'#0b0b0b',t120:'#0b0b0b',above:true}}[k];
     ctx.fillStyle=K.bg;ctx.fillRect(0,0,W,H);
     if(k==='rosa'){
       // degradé de pontos (halftone) para a base rosa
