@@ -2319,7 +2319,14 @@ function ppCode(f){
 }
 let PP_EDIT={};
 function ppSave(mid){const m=ppMeta(mid)||{where:'estadio',ts:Date.now()};m.saved=true;m.savedAt=Date.now();LS.set('pass.'+mid,m);PP_EDIT[mid]=false;vibrate([20,40,20]);toast('<b>Passaporte carimbado '+fi('check')+'</b><div class="sub">Guardado neste telemóvel.</div>');render()}
-async function ppFillView(mid){const g=document.querySelector(`.ppv-photos[data-mid="${mid}"]`);if(!g)return;const ph=await ppPhotos(mid);
+let PP_PAPER_URL=null;const PP_STAMP_URL={};
+function ppPaperURL(){if(PP_PAPER_URL)return PP_PAPER_URL;try{const c=document.createElement('canvas');c.width=760;c.height=1100;const x=c.getContext('2d');ppPaper(x,0,0,760,1100,false);PP_PAPER_URL=c.toDataURL('image/jpeg',.82)}catch{PP_PAPER_URL=''}return PP_PAPER_URL}
+function ppStampURL(mid,where,dd){const k=mid+'|'+where+'|'+dd;if(PP_STAMP_URL[k])return PP_STAMP_URL[k];try{const S=300,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');
+  ppStamp(x,S/2,S/2,128,-.2,{top:"LION'S DEN",bot:'SPORTING CP',mid:String(where||'').toUpperCase(),date:dd,font:'"Special Elite", "Courier New", monospace'});PP_STAMP_URL[k]=c.toDataURL('image/png')}catch{PP_STAMP_URL[k]=''}return PP_STAMP_URL[k]}
+function ppImmerse(mid){const v=document.querySelector(`.ppv[data-mid="${mid}"]`)||document.querySelector('.ppv');if(!v)return;const u=ppPaperURL();if(u)v.style.setProperty('--paper',`url(${u})`);
+  const st=v.querySelector('.ppv-stamp');if(st&&!st.dataset.done){const run=()=>{const url=ppStampURL(mid,st.dataset.w||'',st.dataset.d||'');if(url){st.innerHTML=`<img src="${url}" alt="">`;st.classList.add('grunge');st.dataset.done=1}};
+    (document.fonts?.load?document.fonts.load('30px "Special Elite"').catch(()=>{}):Promise.resolve()).then(run)}}
+async function ppFillView(mid){ppImmerse(mid);const g=document.querySelector(`.ppv-photos[data-mid="${mid}"]`);if(!g)return;const ph=await ppPhotos(mid);
   g.innerHTML=ph.length?ph.map((p,i)=>`<button class="ppv-pol" style="--r:${[-3,2.5,-1.5,3,-2.5,1.5][i%6]}deg" onclick="ppView(${p.id})"><img src="${ppURL(p.blob)}" alt=""></button>`).join(''):'<div class="ppv-nophoto">Sem fotos — toca em Editar para juntar as tuas.</div>';
   const n=document.querySelector(`[data-ppvn="${mid}"]`);if(n)n.textContent=ph.length}
 function passportBlock(f){
@@ -2347,7 +2354,7 @@ function passportView(f,m){
   const n=Object.keys(localStorage).filter(k=>k.startsWith('ldn.pass.')).map(k=>k.slice(9)).map(id=>IDX.fx.find(x=>String(x.id)===id)).filter(Boolean).sort((x,y)=>x.date-y.date).findIndex(x=>String(x.id)===mid)+1;
   const d=new Date(f.date*1000),dd=d.toLocaleDateString('pt-PT',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase().replace(/\./g,'');
   const code='SCP'+String(mid).slice(-6);
-  return `<div class="ppv">
+  return `<div class="ppv" data-mid="${mid}">
     <div class="ppv-top"><div><div class="ppv-k">Passaporte Leonino</div><div class="ppv-sub">Sporting Clube de Portugal · Desde 1906</div></div><div class="ppv-no">${esc(ppCode(f))}</div></div>
     <div class="ppv-match">
       <div class="ppv-team">${crest(f.home)}<span>${esc(f.home?.name)}</span></div>
@@ -2357,13 +2364,13 @@ function passportView(f,m){
     <div class="ppv-fields">
       <div><span>Competição</span><b>${esc(compLabel(f.competition?.name)||'Particular')}</b></div>
       <div><span>Data</span><b>${dd}</b></div>
-      <div class="w"><span>Estádio</span><b>${esc(f.venue?.name||'—')}</b></div>
       <div><span>Onde vi</span><b>${esc(where)}</b></div>
       ${m.seat?`<div><span>Lugar</span><b>${esc(m.seat)}</b></div>`:''}
+      <div class="${m.seat?'w':''}"><span>Estádio</span><b>${esc(f.venue?.name||'—')}</b></div>
       ${m.with?`<div class="w"><span>Com</span><b>${esc(m.with)}</b></div>`:''}
     </div>
     <div class="ppv-row">${m.note?`<blockquote class="ppv-note">${esc(m.note)}</blockquote>`:'<span style="flex:1"></span>'}
-    <div class="ppv-stamp ${r?'r'+r:''}"><div><small>${esc(where.toUpperCase())}</small><b>${dd}</b><small>LION'S DEN</small></div></div></div>
+    <div class="ppv-stamp ${r?'r'+r:''}" data-w="${esc(where)}" data-d="${esc(d.toLocaleDateString('pt-PT',{day:'2-digit',month:'2-digit',year:'numeric'}))}"><div><small>${esc(where.toUpperCase())}</small><b>${dd}</b><small>LION'S DEN</small></div></div></div>
     <div class="ppv-photos" data-mid="${mid}"></div>
     <div class="ppv-mrz">P&lt;SCP&lt;&lt;${esc((f.home?.name||'').toUpperCase().replace(/[^A-Z]/g,''))}&lt;${esc((f.away?.name||'').toUpperCase().replace(/[^A-Z]/g,''))}&lt;&lt;&lt;&lt;<br>${code}&lt;${d.toISOString().slice(2,10).replace(/-/g,'')}&lt;${h??0}${a??0}&lt;&lt;&lt;<span data-ppvn="${mid}">0</span>F&lt;&lt;&lt;&lt;</div>
   </div>
@@ -2463,7 +2470,7 @@ async function ppStoryCanvas(mid,HH=1920){
   x.globalAlpha=.06;x.strokeStyle='#1df2a0';x.lineWidth=2;for(let i=-H;i<W;i+=46){x.beginPath();x.moveTo(i,0);x.lineTo(i+H,H);x.stroke()}x.globalAlpha=1;
   // layout do cartão
   const CX=104,CW=W-132,P=56,PCX=CX+CW/2;x.font=`italic 500 34px ${SANS}`;const noteLines=m.note?ppWrap(x,m.note,CW-2*P-300).slice(0,6):[];
-  const fields=[['Competição',compLabel(f.competition?.name)||'Particular'],['Data',dd],['Estádio',f.venue?.name||'—',1],['Onde vi',where||'—'],...(m.seat?[['Lugar',m.seat]]:[]),...(m.with?[['Com',m.with,1]]:[])];
+  const fields=[['Competição',compLabel(f.competition?.name)||'Particular'],['Data',dd],['Onde vi',where||'—'],...(m.seat?[['Lugar',m.seat]]:[['Estádio',f.venue?.name||'—']]),...(m.seat?[['Estádio',f.venue?.name||'—',1]]:[]),...(m.with?[['Com',m.with,1]]:[])];
   x.font=`600 38px ${SANS}`;const half=(CW-2*P-40)/2;
   const rows=[];let row=[];fields.forEach(fd=>{if(fd[2]){if(row.length){rows.push(row);row=[]}rows.push([fd])}else{row.push(fd);if(row.length===2){rows.push(row);row=[]}}});if(row.length)rows.push(row);
   const rowH=rows.map(rw=>Math.max(...rw.map(fd=>ppWrap(x,fd[1],rw.length===1?CW-2*P:half).length))*50+46);
@@ -2477,7 +2484,7 @@ async function ppStoryCanvas(mid,HH=1920){
   /* fotos: maiores (1 → grande, 2 → lado a lado, 3 → 2+1 se couber; senão em linha) */
   const okP=pImgs.filter(Boolean),nP=okP.length,inW=CW-2*P,PG=30,FB=46;let pL=[],photoH=0;
   const noteH=noteLines.length?Math.max(noteLines.length*48+40,220):0;
-  const fixedH=()=>P+90+40+250+scBlock+rowH.reduce((s,v)=>s+v,0)+30+noteH+(noteH?0:40)+60+P+330;
+  const fixedH=()=>P+90+40+250+scBlock+rowH.reduce((s,v)=>s+v,0)+30+noteH+(noteH?0:70)+60+P+330;
   if(nP){const avail=H-fixedH();
     const row=(cnt,pw,y0)=>{const tot=cnt*pw+(cnt-1)*PG;return Array.from({length:cnt},(_,i)=>({x:PCX-tot/2+i*(pw+PG),y:y0,w:pw}))};
     if(nP===1){const pw=Math.max(240,Math.min(520,avail-FB));pL=row(1,pw,0);photoH=pw+FB}
@@ -2485,7 +2492,7 @@ async function ppStoryCanvas(mid,HH=1920){
     else{/* 3 fotos: uma grande à esquerda + duas empilhadas à direita */
       let b=Math.max(300,Math.min((2*(inW-FB-2*PG))/3+FB+PG,avail-FB));const sm=(b-FB-PG)/2,tot=b+PG+sm,x0=PCX-tot/2;
       pL=[{x:x0,y:0,w:b},{x:x0+b+PG,y:0,w:sm},{x:x0+b+PG,y:sm+FB+PG,w:sm}];photoH=b+FB}}
-  const CH=P+90+40+250+scBlock+rowH.reduce((s,v)=>s+v,0)+30+noteH+(noteH?0:40)+(photoH?photoH+40:0)+P;
+  const CH=P+90+40+250+scBlock+rowH.reduce((s,v)=>s+v,0)+30+noteH+(noteH?0:70)+(photoH?photoH+40:0)+P;
   const CY=Math.max(H<1800?120:160,(H-CH)/2-10);
   x.font=`800 30px ${SANS}`;x.fillStyle='rgba(255,255,255,.85)';x.textAlign='center';x.letterSpacing='10px';x.fillText("LION'S DEN",W/2,CY-50);x.letterSpacing='0px';
   // passaporte aberto: capa, página esquerda (vistos) e página do jogo, ligeiramente rodado
@@ -2518,11 +2525,11 @@ async function ppStoryCanvas(mid,HH=1920){
     x.font=`600 38px ${SANS}`;x.fillStyle='#1c2a22';ppWrap(x,fd[1],maxW).forEach((l,k)=>x.fillText(l,fx,y+72+k*50))});y+=rowH[i]});
   y+=30;
   // nota + carimbo
-  const stR=105,stX=CX+CW-P-stR,stY=noteH?y+noteH/2:y-30-rowH[rowH.length-1]/2+10;
+  const stR=105,stX=CX+CW-P-stR,stY=noteH?y+noteH/2:y-30+5;
   if(noteLines.length){x.fillStyle='rgba(15,90,58,.07)';x.fillRect(CX+P,y,CW-2*P-250,noteLines.length*48+30);x.fillStyle='#0f5a3a';x.fillRect(CX+P,y,6,noteLines.length*48+30);
     x.font=`italic 500 34px ${SANS}`;x.fillStyle='#2a3a30';noteLines.forEach((l,k)=>x.fillText(l,CX+P+28,y+50+k*48))}
   ppStamp(x,stX,stY,stR+22,-.2,{top:"LION'S DEN",bot:'SPORTING CP',mid:(where||'').toUpperCase(),date:dd,font:TY});
-  y+=noteH;if(!noteH)y+=50;
+  y+=noteH;if(!noteH)y+=80;
   // fotos (polaroids)
   if(nP){y+=30;const rot=[-.035,.03,-.02];
     okP.forEach((im,i)=>{const L=pL[i],pw=L.w,fr=Math.round(pw*.035)+8;x.save();x.translate(L.x+pw/2,y+L.y+pw/2);x.rotate(rot[i%3]);x.shadowColor='rgba(0,0,0,.28)';x.shadowBlur=26;x.shadowOffsetY=10;x.fillStyle='#fff';x.fillRect(-pw/2,-pw/2,pw,pw+FB-fr);x.shadowColor='transparent';

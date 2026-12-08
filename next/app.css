@@ -1295,3 +1295,7 @@ html.tk-vt::view-transition-old(page){animation:vtOut .07s linear both}
 /* glow dos botões principais mais discreto em toda a app */
 .btn:not(.ghost){box-shadow:0 4px 14px -8px rgba(29,242,160,.45)}
 .btn.ghost{box-shadow:none}
+/* passaporte na app: papel de passaporte real e carimbo com tinta irregular */
+.ppv{background:var(--paper,none) center/cover,linear-gradient(160deg,#f5f0e1,#ece4cf)!important}
+.ppv-stamp.grunge{border:0;width:112px;height:112px;transform:none;mix-blend-mode:multiply}
+.ppv-stamp.grunge img{width:100%;height:100%;display:block}
