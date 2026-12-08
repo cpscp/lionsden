@@ -2536,7 +2536,7 @@ const TK_THEME={
   champions:{a:'#0d0a3a',b:'#3b1d8f',c:'#8a5cff',n:'UEFA Champions League'},
   liga:{a:'#061335',b:'#0f2a6b',c:'#00b2e3',n:'Liga Portugal Betclic'},
   'taca-liga':{a:'#06205c',b:'#0a4fb8',c:'#33c3ff',n:'Allianz Cup'},
-  'taca-portugal':{a:'#0b2a1c',b:'#0f5132',c:'#e2b33c',n:'Taça de Portugal'},
+  'taca-portugal':{a:'#00693e',b:'#c8102e',c:'#ff5a6a',n:'Taça de Portugal'},
   supertaca:{a:'#0b2a1c',b:'#0f5132',c:'#e2b33c',n:'Supertaça'},
   europa:{a:'#2a1300',b:'#8a4300',c:'#ff8a00',n:'UEFA Europa League'},
   '':{a:'#04291a',b:'#0b6b3e',c:'#3ddc84',n:'Sporting CP'}};
@@ -2660,7 +2660,7 @@ function tkView(t){const fx=t.fid?IDX.fx.find(f=>String(f.id)===t.fid):null;
   const vn=fx?(isHome(fx)?'Estádio José Alvalade':(fx.venue?.name||'')):'Estádio José Alvalade';
   return {t,fx,comp,th,home,away,ts,venue:vn.replace(/^Est[aá]dio\s+/i,'').replace(/^Jose Alvalade$/,'José Alvalade'),past:ts?ts*1000<dayStart():false}}
 const tkStyle=th=>`--a:${th.a};--b:${th.b};--c:${th.c}`;
-const COMP_LOGO={liga:'liga-betclic.svg',champions:'champions.png','taca-liga':'taca-liga.png','taca-portugal':'taca-portugal.png'};
+const COMP_LOGO={liga:'liga-betclic.png',champions:'champions.png','taca-liga':'taca-liga.png','taca-portugal':'taca-portugal.png'};
 function leagueLogo(comp){const f=COMP_LOGO[comp];return f?`<span class="tk-lg"><img src="../assets/comps/${f}" alt=""></span>`:`<span class="tk-lg scp"><img src="${NB}logo.svg" alt=""></span>`}
 const tkWhen=ts=>{if(!ts)return['',''];const d=new Date(ts*1000);return[d.toLocaleDateString('pt-PT',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,''),d.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})]};
 /* passe ao estilo Apple Wallet */

@@ -1163,7 +1163,7 @@ select:disabled{opacity:.55}
 .wp-sheen{position:absolute;inset:-40%;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.16) 50%,transparent 60%);transform:translateX(-60%);animation:wpSheen 5s ease-in-out infinite}
 @keyframes wpSheen{0%,55%{transform:translateX(-60%)}85%,100%{transform:translateX(60%)}}
 .wp-hd{display:flex;align-items:center;gap:10px}
-.tk-lg{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:11px;background:#fff;padding:4px;box-shadow:0 2px 8px rgba(0,0,0,.25)}.tk-lg img{max-width:100%;max-height:100%;object-fit:contain}.tk-lg.scp{background:transparent;box-shadow:none;padding:0}
+.tk-lg{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:11px;background:#fff;padding:4px;box-shadow:0 2px 8px rgba(0,0,0,.25)}.tk-lg img{display:block;width:32px;height:32px;object-fit:contain}.tk-lg.scp img{width:40px;height:40px}.tk-lg.scp{background:transparent;box-shadow:none;padding:0}
 .wp-cn{flex:1;min-width:0}.wp-cn small,.wp-dt small,.wp-f small{display:block;font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 70%,#fff)}
 .wp-cn b{display:block;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wp-dt{text-align:right}.wp-dt b{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
@@ -1219,13 +1219,18 @@ select:disabled{opacity:.55}
 .gb-f{display:block;margin-bottom:10px}.gb-f span{display:block;font-size:12px;opacity:.7;margin-bottom:4px}.gb-f .inp{width:100%}
 @media (prefers-reduced-motion:reduce){.wp-sheen,.wp-slot,.wp-detail,.gb,.tk-gate{animation:none!important}}
 /* cartão base (carteira): branco com barra superior da competição */
-.wp:not(.full){background:#fff;color:#14161a;padding:0;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 14px 34px rgba(0,0,0,.5)}
-.wp:not(.full):before{display:none}.wp:not(.full):after{display:none}
-.wp:not(.full) .wp-hd{position:relative;padding:12px 14px;color:#fff;background:radial-gradient(120% 140% at 100% 0,color-mix(in srgb,var(--c) 55%,transparent),transparent 60%),linear-gradient(120deg,var(--a),var(--b));overflow:hidden}
-.wp:not(.full) .wp-hd:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.06) 0 14px,transparent 14px 34px);pointer-events:none}
-.wp:not(.full) .wp-hd>*{position:relative;z-index:1}
-.wp:not(.full) .wp-vs{margin:16px 14px 12px}.wp:not(.full) .wp-row{padding:0 14px 16px}
-.wp:not(.full) .wp-x{color:#999}.wp:not(.full) .wp-f small{color:var(--b)}.wp:not(.full) .wp-f b{color:#14161a}
-.wp:not(.full) .wp-tm .crest{filter:drop-shadow(0 4px 8px rgba(0,0,0,.18))}.wp:not(.full) .wp-tm .crest-fb{background:#eef0f3;color:#444}
-.wp:not(.full) .wp-sheen{background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%)}
+.wp{background:#fff;color:#14161a;padding:0;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 14px 34px rgba(0,0,0,.5)}
+.wp:before{display:none}.wp:after{display:none}
+.wp .wp-hd{position:relative;padding:12px 14px;color:#fff;background:radial-gradient(120% 140% at 100% 0,color-mix(in srgb,var(--c) 55%,transparent),transparent 60%),linear-gradient(120deg,var(--a),var(--b));overflow:hidden}
+.wp .wp-hd:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.06) 0 14px,transparent 14px 34px);pointer-events:none}
+.wp .wp-hd>*{position:relative;z-index:1}
+.wp .wp-vs{margin:16px 14px 12px}.wp .wp-row{padding:0 14px 16px}
+.wp .wp-x{color:#999}.wp .wp-f small{color:var(--b)}.wp .wp-f b{color:#14161a}
+.wp .wp-tm .crest{filter:drop-shadow(0 4px 8px rgba(0,0,0,.18))}.wp .wp-tm .crest-fb{background:#eef0f3;color:#444}
+.wp .wp-sheen{background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%)}
 .wp.past:not(.full){filter:grayscale(.85) brightness(.85)}
+.wp.full .wp-hd{margin:0}.wp.full .wp-row.sm{padding:0 14px}.wp.full .wp-row.sm b{color:#14161a}
+.wp.full .wp-cut{margin:18px 0 16px;border-top-color:#d9dce1}
+.wp.full .wp-qr{margin:0 auto 18px;box-shadow:none;border:1px solid #e6e8ec}
+.wp .wp-dt small,.wp .wp-cn small{color:rgba(255,255,255,.75)}
+.wp.past{filter:grayscale(.85) brightness(.9)}
