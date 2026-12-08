@@ -51,8 +51,19 @@ body.calm .aurora,body.calm .grid-floor{animation:none}
 
 /* vista */
 .view{max-width:1100px;margin:0 auto;padding:18px 16px calc(var(--dock-h) + 40px + env(safe-area-inset-bottom));outline:none}
-.view>*{animation:rise .5s var(--ease) both}
-.view>*:nth-child(2){animation-delay:.04s}.view>*:nth-child(3){animation-delay:.08s}.view>*:nth-child(4){animation-delay:.12s}.view>*:nth-child(5){animation-delay:.16s}
+/* navegação: só o conteúdo muda (cabeçalho e barra ficam parados), transição curta sem ecrã vazio */
+.view{view-transition-name:page}
+.view.enter{animation:pgIn .2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pgIn{from{opacity:.35;transform:translateY(6px)}}
+::view-transition-old(root),::view-transition-new(root){animation:none}
+#topbar{view-transition-name:topbar}#dock{view-transition-name:dock}.consent-bar{view-transition-name:consent}#toasts{view-transition-name:toasts}
+::view-transition-group(topbar),::view-transition-group(dock),::view-transition-group(consent),::view-transition-group(toasts),::view-transition-old(topbar),::view-transition-new(topbar),::view-transition-old(dock),::view-transition-new(dock),::view-transition-old(consent),::view-transition-new(consent),::view-transition-old(toasts),::view-transition-new(toasts){animation:none}
+::view-transition-group(page){animation-duration:0s}
+::view-transition-old(page){animation:vtOut .12s ease-in both}
+::view-transition-new(page){animation:vtIn .22s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vtOut{to{opacity:0}}
+@keyframes vtIn{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(page),::view-transition-new(page){animation:none}}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
 /* dock */

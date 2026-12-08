@@ -148,9 +148,11 @@ function render(soft){
   $('#dockMore')?.classList.toggle('on',!['inicio','jogos','clube','classificacao','noticias','stats'].includes(tab));
   $$('.dock a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
   const v=$('#view');
-  const same=CUR===h;CUR=h;
+  const first=CUR==null,same=CUR===h;CUR=h;
   const back=NAV_BACK;NAV_BACK=false;const doIt=()=>{const html=lazyImgs(fn(...args.map(decodeURIComponent))||'');if(soft&&same&&window.Idiomorph){try{Idiomorph.morph(v,html,{morphStyle:'innerHTML'})}catch(e){v.innerHTML=html}}else v.innerHTML=html;afterRender(v);if(!same){const y=back?(NAV_SCROLL['#/'+h]||0):0;window.scrollTo({top:y,behavior:'instant'});if(back&&y)setTimeout(()=>window.scrollTo({top:y,behavior:'instant'}),80)}};
-  if(!same&&!soft&&document.startViewTransition&&!document.body.classList.contains('calm'))document.startViewTransition(doIt);else doIt();
+  const anim=!first&&!same&&!soft&&!document.body.classList.contains('calm');
+  if(anim&&document.startViewTransition)document.startViewTransition(doIt);
+  else{doIt();if(anim){v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter')}}
 }
 const AFTER=[];
 function afterRender(v){try{lazyBgs(v)}catch(e){}while(AFTER.length){try{AFTER.shift()(v)}catch(e){console.error(e)}}}
@@ -213,7 +215,11 @@ async function checkAppVersion(){if(!APP_V||Date.now()-VCHECK<20000)return;VCHEC
   try{const h=await fetch(location.pathname.replace(/[^/]*$/,'')+'?_v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');
     const v=(h.match(/app\.min\.js\?v=([a-f0-9]+)/)||[])[1];
     if(v&&v!==APP_V){const busy=document.querySelector('.sheet-wrap.open')||/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName||'');
-      if(busy){document.addEventListener('visibilitychange',()=>{if(!document.hidden)location.reload()},{once:true})}else location.reload()}}catch{}}
+      // nunca recarregar à frente do utilizador (piscava ao abrir): recarrega quando a app sai do ecrã,
+      // ou já, se ainda estiver nos primeiros instantes do arranque
+      if(!busy&&performance.now()<1500)location.reload();
+      else if(!UPD_ARMED){UPD_ARMED=true;document.addEventListener('visibilitychange',()=>{if(document.hidden)location.reload()})}}}catch{}}
+let UPD_ARMED=false;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAppVersion()});
 setInterval(()=>{if(!document.hidden)checkAppVersion()},600000);
 async function poll(){
