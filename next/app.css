@@ -1292,3 +1292,6 @@ html.tk-vt::view-transition-old(page){animation:vtOut .07s linear both}
 .pg-go{box-shadow:0 3px 0 #b8892a,0 6px 16px rgba(242,201,76,.16)}
 .pg-go:active{transform:translateY(2px);box-shadow:0 1px 0 #b8892a,0 3px 10px rgba(242,201,76,.12)}
 .tk-go{box-shadow:0 4px 14px -6px rgba(29,242,160,.45)!important}
+/* glow dos botões principais mais discreto em toda a app */
+.btn:not(.ghost){box-shadow:0 4px 14px -8px rgba(29,242,160,.45)}
+.btn.ghost{box-shadow:none}
