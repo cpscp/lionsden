@@ -2104,7 +2104,7 @@ async function wallFabric(ctx,W,H,st,fonts){
     let ws=[...s].map(c=>ctx.measureText(c).width),sp=size*spacing,tw=ws.reduce((a,b)=>a+b,0)+sp*(s.length-1);
     if(tw>maxW){const k=maxW/tw;size*=k;ctx.font=`${size}px ${fam}`;ws=[...s].map(c=>ctx.measureText(c).width);sp=size*spacing;tw=ws.reduce((a,b)=>a+b,0)+sp*(s.length-1)}
     const lw=Math.max(2,size*.045);let x=cx-tw/2;ctx.save();ctx.lineJoin='round';ctx.miterLimit=2;
-    [...s].forEach((c,i)=>{ctx.lineWidth=lw;ctx.strokeStyle=OUT;ctx.strokeText(c,x,base);ctx.fillStyle=col;ctx.fillText(c,x,base);x+=ws[i]+sp});ctx.restore()};
+    [...s].forEach((c,i)=>{ctx.fillStyle=col;ctx.fillText(c,x,base);x+=ws[i]+sp});ctx.restore()};
   const put=(s,fam,cx,base,capH,spacing,maxW,col)=>{if(LIGA&&s!=='120'&&(fam===fonts.letters||fam===fonts.digits)){return ligaPut(s,/^\d+$/.test(s)?'N':'L',cx,base,capH,spacing,maxW,col)}ctx.textBaseline='alphabetic';ctx.textAlign='left';let size=100;ctx.font=`${size}px ${fam}`;
     const m=ctx.measureText(s.replace(/[^A-Z0-9]/g,'')||'0');size=size*capH/(m.actualBoundingBoxAscent||70);ctx.font=`${size}px ${fam}`;
     let ws=[...s].map(c=>ctx.measureText(c).width),sp=size*spacing,tw=ws.reduce((a,b)=>a+b,0)+sp*(s.length-1);
