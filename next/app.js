@@ -2425,14 +2425,16 @@ async function ppStoryCanvas(mid){
   const scN=Math.max(scH.length,scA.length);const scBlock=scN?nameN*38-38+20+scN*36:0;
   /* fotos: maiores (1 → grande, 2 → lado a lado, 3 → 2+1 se couber; senão em linha) */
   const okP=pImgs.filter(Boolean),nP=okP.length,inW=CW-2*P,PG=30,FB=46;let pL=[],photoH=0;
-  const fixedH=()=>P+90+40+250+scBlock+rowH.reduce((s,v)=>s+v,0)+30+Math.max(noteLines.length*48+40,220)+60+P+260;
+  const noteH=noteLines.length?Math.max(noteLines.length*48+40,220):0;
+  const fixedH=()=>P+90+40+250+scBlock+rowH.reduce((s,v)=>s+v,0)+30+noteH+60+P+200;
   if(nP){const avail=H-fixedH();
     const row=(cnt,pw,y0)=>{const tot=cnt*pw+(cnt-1)*PG;return Array.from({length:cnt},(_,i)=>({x:W/2-tot/2+i*(pw+PG),y:y0,w:pw}))};
     if(nP===1){const pw=Math.min(520,avail-FB);pL=row(1,pw,0);photoH=pw+FB}
     else if(nP===2){const pw=Math.min((inW-PG)/2,avail-FB);pL=row(2,pw,0);photoH=pw+FB}
-    else{const pw2=Math.min((inW-PG)/2,(avail-2*FB-PG)/2);
-      if(pw2>=300){pL=[...row(2,pw2,0),...row(1,pw2,pw2+FB+PG)];photoH=2*(pw2+FB)+PG}else{const pw=(inW-2*PG)/3;pL=row(3,pw,0);photoH=pw+FB}}}
-  const CH=P+90+40+250+scBlock+rowH.reduce((s,v)=>s+v,0)+30+Math.max(noteLines.length*48+40,220)+(photoH?photoH+40:0)+P;
+    else{/* 3 fotos: uma grande à esquerda + duas empilhadas à direita */
+      let b=Math.min((2*(inW-FB-2*PG))/3+FB+PG,avail-FB);const sm=(b-FB-PG)/2,tot=b+PG+sm,x0=W/2-tot/2;
+      pL=[{x:x0,y:0,w:b},{x:x0+b+PG,y:0,w:sm},{x:x0+b+PG,y:sm+FB+PG,w:sm}];photoH=b+FB}}
+  const CH=P+90+40+250+scBlock+rowH.reduce((s,v)=>s+v,0)+30+noteH+(photoH?photoH+40:0)+P;
   const CY=Math.max(150,(H-CH)/2+20);
   x.font=`800 30px ${SANS}`;x.fillStyle='rgba(255,255,255,.85)';x.textAlign='center';x.letterSpacing='10px';x.fillText("LION'S DEN",W/2,CY-50);x.letterSpacing='0px';
   // papel
@@ -2464,13 +2466,13 @@ async function ppStoryCanvas(mid){
     x.font=`600 38px ${SANS}`;x.fillStyle='#1c2a22';ppWrap(x,fd[1],maxW).forEach((l,k)=>x.fillText(l,fx,y+72+k*50))});y+=rowH[i]});
   y+=30;
   // nota + carimbo
-  const stR=105,stX=CX+CW-P-stR,stY=y+Math.max(noteLines.length*48+40,220)/2;
+  const stR=105,stX=CX+CW-P-stR,stY=noteH?y+noteH/2:y-30-rowH[rowH.length-1]/2+10;
   if(noteLines.length){x.fillStyle='rgba(15,90,58,.07)';x.fillRect(CX+P,y,CW-2*P-250,noteLines.length*48+30);x.fillStyle='#0f5a3a';x.fillRect(CX+P,y,6,noteLines.length*48+30);
     x.font=`italic 500 34px ${SANS}`;x.fillStyle='#2a3a30';noteLines.forEach((l,k)=>x.fillText(l,CX+P+28,y+50+k*48))}
   const ink='rgba(15,74,47,.88)';
   x.save();x.translate(stX,stY);x.rotate(-.24);x.strokeStyle=ink;x.fillStyle=ink;x.lineWidth=5;x.beginPath();x.arc(0,0,stR,0,7);x.stroke();x.lineWidth=2;x.beginPath();x.arc(0,0,stR-12,0,7);x.stroke();
   x.textAlign='center';x.font=`21px ${TY}`;x.fillText((where||'').toUpperCase(),0,-30);x.font=`27px ${TY}`;x.fillText(dd,0,10);x.font=`20px ${TY}`;x.fillText("LION'S DEN",0,48);x.restore();
-  y+=Math.max(noteLines.length*48+40,220);
+  y+=noteH;if(!noteH)y+=10;
   // fotos (polaroids)
   if(nP){y+=30;const rot=[-.035,.03,-.02];
     okP.forEach((im,i)=>{const L=pL[i],pw=L.w,fr=Math.round(pw*.035)+8;x.save();x.translate(L.x+pw/2,y+L.y+pw/2);x.rotate(rot[i%3]);x.shadowColor='rgba(0,0,0,.28)';x.shadowBlur=26;x.shadowOffsetY=10;x.fillStyle='#fff';x.fillRect(-pw/2,-pw/2,pw,pw+FB-fr);x.shadowColor='transparent';
