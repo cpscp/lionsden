@@ -2657,7 +2657,8 @@ const dayStart=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
 function tkView(t){const fx=t.fid?IDX.fx.find(f=>String(f.id)===t.fid):null;
   const comp=(fx?tkComp(fx.competition?.name):'')||t.comp||'';const th=TK_THEME[comp]||TK_THEME[''];
   const home=fx?.home||{name:t.home||'Sporting CP'},away=fx?.away||{name:t.away||'Adversário'};const ts=fx?.date||t.ts;
-  return {t,fx,comp,th,home,away,ts,past:ts?ts*1000<dayStart():false}}
+  const vn=fx?(isHome(fx)?'Estádio José Alvalade':(fx.venue?.name||'')):'Estádio José Alvalade';
+  return {t,fx,comp,th,home,away,ts,venue:vn.replace(/^Est[aá]dio\s+/i,'').replace(/^Jose Alvalade$/,'José Alvalade'),past:ts?ts*1000<dayStart():false}}
 const tkStyle=th=>`--a:${th.a};--b:${th.b};--c:${th.c}`;
 function leagueLogo(comp){const id=LEAGUE_ID[comp];if(!id)return `<img class="tk-lg" src="${NB}logo.svg" alt="">`;
   return `<img class="tk-lg" src="https://images.fotmob.com/image_resources/logo/leaguelogo/dark/${id}.png" alt="" onerror="this.onerror=null;this.src='https://images.fotmob.com/image_resources/logo/leaguelogo/${id}.png'">`}
@@ -2667,10 +2668,10 @@ function tkPass(v,{full=false,i=0}={}){const {t,th,home,away,ts,comp}=v;const [d
   const f=(k,val)=>`<div class="wp-f"><small>${k}</small><b>${esc(val||'—')}</b></div>`;
   return `<div class="wp ${full?'full':''} ${v.past?'past':''}" style="${tkStyle(th)};--i:${i}">
    <div class="wp-sheen"></div>
-   <div class="wp-hd">${leagueLogo(comp)}<div class="wp-cn"><small>${esc(th.n)}</small><b>${esc(t.season?'Época '+t.season:'Estádio José Alvalade')}</b></div><div class="wp-dt"><small>${esc(d)}</small><b>${esc(h)}</b></div></div>
+   <div class="wp-hd">${leagueLogo(comp)}<div class="wp-cn"><small>${esc(th.n)}</small><b>${esc(t.season?'Época '+t.season:(v.venue?'Estádio '+v.venue:''))}</b></div><div class="wp-dt"><small>${esc(d)}</small><b>${esc(h)}</b></div></div>
    <div class="wp-vs"><div class="wp-tm">${crest(home,'xl')}<b>${esc(home.name||'')}</b></div><span class="wp-x">×</span><div class="wp-tm">${crest(away,'xl')}<b>${esc(away.name||'')}</b></div></div>
    <div class="wp-row">${f('Porta',t.porta)}${f('Setor',t.sector)}${f('Fila',t.fila)}${f('Lugar',t.lugar)}</div>
-   ${full?`<div class="wp-row sm">${f('Piso',t.piso)}${f('Portas abrem',t.gates?t.gates.replace('H',' h ').trim()+' antes':'')}${f('Estádio','José Alvalade')}</div>
+   ${full?`<div class="wp-row sm">${f('Piso',t.piso)}${f('Portas abrem',t.gates?t.gates.replace('H',' h ').trim()+' antes':'')}${f('Estádio',v.venue)}</div>
    <div class="wp-cut"></div>
    <div class="wp-qr" onclick="tkGate('${t.id}')"><div class="wp-qri">${qrSVG(t.code,260)}</div><div class="wp-num">${esc(t.num||'')}</div></div>`:''}
   </div>`}
