@@ -2043,7 +2043,7 @@ async function wallFont(){if(WALL_FONT)return WALL_FONT;const r={letters:'Georgi
   try{const f=new FontFace('LDKitL','url('+NB+'fonts/kit-letters.ttf)');await f.load();document.fonts.add(f);r.letters='LDKitL';r.kit=true}catch{try{const f=new FontFace('LDKitF','url('+NB+'fonts/Federant-Regular.ttf)');await f.load();document.fonts.add(f);r.letters='LDKitF'}catch{}}
   if(r.kit)r.digits='LDKitL';else{try{const f=new FontFace('LDKitD','url(../assets/CustomDigits.ttf)');await f.load();document.fonts.add(f);r.digits='LDKitD'}catch{}}
   try{const f=new FontFace('LDStromp','url('+NB+'fonts/kit-stromp.ttf)');await f.load();document.fonts.add(f);r.stromp='LDStromp'}catch{r.stromp=r.letters}
-  try{const j=await (await fetch(NB+'fonts/liga-kit.json')).json();const P={};['L','N'].forEach(k=>{P[k]={};for(const c in j[k])P[k][c]={w:j[k][c].w,full:new Path2D(j[k][c].full),fill:new Path2D(j[k][c].fill)}});r.liga=P}catch(e){console.warn(e)}
+  try{const f=new FontFace('LDLiga','url('+NB+'fonts/liga-2526.ttf)');await f.load();document.fonts.add(f);r.liga='LDLiga'}catch(e){console.warn(e)}
   WALL_FONT=r;return r}
 let WALL_KIT=null;
 function wallKitImg(){if(WALL_KIT)return Promise.resolve(WALL_KIT);return new Promise(r=>{const i=new Image();i.onload=()=>{WALL_KIT=i;r(i)};i.onerror=()=>r(null);i.src='../assets/kit/costas-120.webp'})}
@@ -2099,9 +2099,12 @@ async function wallFabric(ctx,W,H,st,fonts){
   const alt=!!st.kit&&st.kit!=='principal';
   const LIGA=st.font==='liga'&&st.kit!=='stromp'&&fonts.liga,OUT=st.kit==='alternativo'?'#ffffff':'#000000';
   /* fonte Liga Portugal (glifos vetorizados da fonte oficial, com contorno) */
-  const ligaPut=(s,set,cx,base,capH,spacing,maxW,col)=>{const G=fonts.liga[set];let k=capH/1000;const gl=[...s].map(c=>G[c]||G[c.normalize('NFD').replace(/[\u0300-\u036f]/g,'')]||null);
-    const wOf=g=>g?g.w:300;let sp=1000*spacing;let tw=gl.reduce((a,g)=>a+wOf(g),0)+sp*(gl.length-1);if(tw*k>maxW)k=maxW/tw;let x=cx-tw*k/2;
-    gl.forEach(g=>{if(g){ctx.save();ctx.translate(x,base);ctx.scale(k,k);ctx.fillStyle=OUT;ctx.fill(g.full);ctx.fillStyle=col;ctx.fill(g.fill);ctx.restore()}x+=(wOf(g)+sp)*k})};
+  const ligaPut=(s,set,cx,base,capH,spacing,maxW,col)=>{const fam=fonts.liga;ctx.textBaseline='alphabetic';ctx.textAlign='left';let size=100;ctx.font=`${size}px ${fam}`;
+    const m=ctx.measureText(s.replace(/[^A-Z0-9]/g,'')||'0');size=size*capH/(m.actualBoundingBoxAscent||70);ctx.font=`${size}px ${fam}`;
+    let ws=[...s].map(c=>ctx.measureText(c).width),sp=size*spacing,tw=ws.reduce((a,b)=>a+b,0)+sp*(s.length-1);
+    if(tw>maxW){const k=maxW/tw;size*=k;ctx.font=`${size}px ${fam}`;ws=[...s].map(c=>ctx.measureText(c).width);sp=size*spacing;tw=ws.reduce((a,b)=>a+b,0)+sp*(s.length-1)}
+    const lw=Math.max(2,size*.045);let x=cx-tw/2;ctx.save();ctx.lineJoin='round';ctx.miterLimit=2;
+    [...s].forEach((c,i)=>{ctx.lineWidth=lw;ctx.strokeStyle=OUT;ctx.strokeText(c,x,base);ctx.fillStyle=col;ctx.fillText(c,x,base);x+=ws[i]+sp});ctx.restore()};
   const put=(s,fam,cx,base,capH,spacing,maxW,col)=>{if(LIGA&&s!=='120'&&(fam===fonts.letters||fam===fonts.digits)){return ligaPut(s,/^\d+$/.test(s)?'N':'L',cx,base,capH,spacing,maxW,col)}ctx.textBaseline='alphabetic';ctx.textAlign='left';let size=100;ctx.font=`${size}px ${fam}`;
     const m=ctx.measureText(s.replace(/[^A-Z0-9]/g,'')||'0');size=size*capH/(m.actualBoundingBoxAscent||70);ctx.font=`${size}px ${fam}`;
     let ws=[...s].map(c=>ctx.measureText(c).width),sp=size*spacing,tw=ws.reduce((a,b)=>a+b,0)+sp*(s.length-1);
