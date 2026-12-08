@@ -2639,10 +2639,10 @@ async function tkAdd(input){
 }
 function tkFixtureOpts(sel){const now=Date.now()/1000;
   return IDX.fx.filter(f=>Math.abs(f.date-now)<240*86400).map(f=>`<option value="${f.id}" ${String(f.id)===String(sel)?'selected':''}>${new Date(f.date*1000).toLocaleDateString('pt-PT',{day:'2-digit',month:'2-digit'})} · ${esc(f.home.name)} x ${esc(f.away.name)}</option>`).join('')}
-function tkForm(t,isNew){TK_DRAFT=t;const v=(k,l,ph='')=>`<label class="gb-f"><span>${l}</span><input class="inp" id="tf_${k}" value="${esc(t[k]||'')}" placeholder="${ph}" autocapitalize="characters"></label>`;
+function tkForm(t,isNew){TK_DRAFT=t;const PH=randPH();const v=(k,l)=>`<label class="gb-f"><span>${l}</span><input class="inp" id="tf_${k}" value="${esc(t[k]||'')}" placeholder="${esc(PH[k])}" autocapitalize="characters"></label>`;
   openSheet(`<div class="kick">${isNew?'Bilhete lido':'Editar bilhete'}</div><div class="h2" style="margin:6px 0 4px">Confirma os dados</div><p class="mut" style="margin:0 0 12px;font-size:13px">Corrige o que for preciso. QR Code ${t.code?'lido ✔':'não lido'}.</p>
    <label class="gb-f"><span>Jogo</span><select class="inp" id="tf_fid"><option value="">— escolhe o jogo —</option>${tkFixtureOpts(t.fid)}</select></label>
-   <div class="grid3">${v('porta','Porta','11')}${v('piso','Piso','4')}${v('sector','Setor','B4')}</div><div class="grid3">${v('fila','Fila','18')}${v('lugar','Lugar','31')}${v('gates','Portas abrem','2H')}</div>
+   <div class="grid3">${v('porta','Porta')}${v('piso','Piso')}${v('sector','Setor')}</div><div class="grid3">${v('fila','Fila')}${v('lugar','Lugar')}${v('gates','Portas abrem')}</div>
    <button class="btn" style="width:100%;margin-top:8px" onclick="tkCommit(${isNew?1:0})">${isNew?'Guardar na carteira':'Guardar alterações'}</button>`)}
 function tkCommit(isNew){const t={...TK_DRAFT};['porta','piso','sector','fila','lugar','gates'].forEach(k=>t[k]=($('#tf_'+k)?.value||'').trim().toUpperCase());
   const fid=$('#tf_fid')?.value||'';if(fid){const fx=IDX.fx.find(f=>String(f.id)===fid);t.fid=fid;if(fx){t.ts=fx.date;t.comp=tkComp(fx.competition?.name)||t.comp||''}}
@@ -2687,22 +2687,74 @@ async function tkGate(id){await loadScript('qrcode-gen-2.0.4.min.js');const gb=i
    ${gb&&t.nome?`<div class="tk-gn">${esc(t.nome)}${t.socio?' · Sócio n.º '+esc(t.socio):''}</div>`:''}<div class="tk-gt">Aumenta o brilho e aproxima o QR Code do leitor</div>`;
   document.body.appendChild(w);try{WAKE=await navigator.wakeLock?.request('screen')}catch{}vibrate(15)}
 function tkGateClose(){const g=document.querySelector('.tk-gate');if(g){g.classList.add('out');setTimeout(()=>g.remove(),220)}try{WAKE?.release()}catch{}WAKE=null}
-/* Gamebox */
+/* ---------- datas: guardadas em ISO (AAAA-MM-DD), mostradas em DD/MM/AAAA ---------- */
+function toISO(str){if(!str)return '';str=String(str).trim();let m;
+  if(m=str.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/))return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+  if(m=str.match(/(\d{1,2})\s?[-\/.]\s?(\d{1,2})\s?[-\/.]\s?(\d{4})/))return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+  if(m=str.match(/(\d{1,2})\s?(?:de\s)?([a-zç]{3})[a-zç]*\.?\s?(?:de\s)?(\d{4})/i)){const mo=MES[m[2].toLowerCase()];if(mo!=null)return `${m[3]}-${String(mo+1).padStart(2,'0')}-${m[1].padStart(2,'0')}`}
+  return ''}
+const fmtDate=iso=>{const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?`${m[3]}/${m[2]}/${m[1]}`:(iso||'')};
+/* calendário da app */
+let DP={};
+function dpOpen(id){const cur=$('#'+id)?.value||'';const d=cur?new Date(cur+'T12:00'):new Date();DP={id,y:d.getFullYear(),m:d.getMonth(),mode:'d'};dpDraw()}
+function dpDraw(){const box=$('#dp_'+DP.id);if(!box)return;const sel=$('#'+DP.id).value;const {y,m}=DP;
+  if(DP.mode==='y'){const now=new Date().getFullYear();let h='';for(let k=now;k>=1940;k--)h+=`<button class="${k===y?'on':''}" onclick="DP.y=${k};DP.mode='d';dpDraw()">${k}</button>`;
+    box.innerHTML=`<div class="dp-hd"><b>Escolhe o ano</b></div><div class="dp-years">${h}</div>`;box.querySelector('.dp-years .on')?.scrollIntoView({block:'center'});return}
+  const first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate();let cells='';for(let i=0;i<first;i++)cells+='<span></span>';
+  for(let d=1;d<=days;d++){const iso=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;cells+=`<button class="${iso===sel?'on':''}" onclick="dpSet('${iso}')">${d}</button>`}
+  box.innerHTML=`<div class="dp-hd"><button onclick="DP.m--;if(DP.m<0){DP.m=11;DP.y--}dpDraw()" aria-label="Mês anterior">${fi('angle-small-left')}</button><button class="dp-t" onclick="DP.mode='y';dpDraw()">${MONTHS_L[m]} ${y}</button><button onclick="DP.m++;if(DP.m>11){DP.m=0;DP.y++}dpDraw()" aria-label="Mês seguinte">${fi('angle-small-right')}</button></div>
+   <div class="dp-wd">${['S','T','Q','Q','S','S','D'].map(x=>`<span>${x}</span>`).join('')}</div><div class="dp-g">${cells}</div>`}
+function dpSet(iso){$('#'+DP.id).value=iso;$('#'+DP.id+'_v').textContent=fmtDate(iso);$('#'+DP.id+'_v').classList.remove('dp-ph');const b=$('#dp_'+DP.id);if(b)b.innerHTML='';vibrate(8)}
+function dpToggle(id){const b=$('#dp_'+id);if(b&&b.innerHTML){b.innerHTML='';return}dpOpen(id)}
+const dateField=(id,label,val,ph)=>`<div class="gb-f"><span>${label}</span><input type="hidden" id="${id}" value="${esc(val||'')}"><button type="button" class="inp dp-btn" onclick="dpToggle('${id}')"><em id="${id}_v" class="${val?'':'dp-ph'}">${val?fmtDate(val):ph}</em>${fi('calendar')}</button><div class="dp" id="dp_${id}"></div></div>`;
+/* placeholders aleatórios (só exemplos, nunca dados reais) */
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const rPick=l=>l[rnd(0,l.length-1)];
+function randPH(){const y=rnd(1975,2024);return {nome:rPick(['Ana','João','Rita','Miguel','Inês','Pedro','Sofia','Tiago','Marta','Rui'])+' '+rPick(['Silva','Santos','Ferreira','Costa','Oliveira','Martins','Sousa','Lopes']),
+  socio:`${rnd(1,199)}.${String(rnd(0,999)).padStart(3,'0')}-${rnd(0,9)}`,desde:`${String(rnd(1,28)).padStart(2,'0')}/${String(rnd(1,12)).padStart(2,'0')}/${y}`,
+  num:String(rnd(1e12,9.9e12)),sector:rPick(['A','B','C','D'])+rnd(1,24),fila:String(rnd(1,40)),lugar:String(rnd(1,45)),porta:String(rnd(1,12)),piso:String(rnd(0,4)),gates:rPick(['1H30','2H'])}}
+/* Gamebox: leitura inteligente do Cartão Digital (screenshot ou PDF) */
 const gbGet=()=>LS.get(GB_KEY,null);
-function gbForm(){const g=gbGet()||{};const f=(k,l,ph='')=>`<label class="gb-f"><span>${l}</span><input class="inp" id="gb_${k}" value="${esc(g[k]||'')}" placeholder="${ph}"></label>`;
+function lineGroups(W){const ws=[...W].sort((a,b)=>a.y0-b.y0);const L=[];ws.forEach(w=>{const h=w.y1-w.y0;const l=L.find(l=>Math.abs(l.cy-(w.y0+w.y1)/2)<h*.55);if(l){l.w.push(w)}else L.push({cy:(w.y0+w.y1)/2,w:[w]})});L.forEach(l=>l.w.sort((a,b)=>a.x0-b.x0));return L.sort((a,b)=>a.cy-b.cy)}
+function valueBelow(W,L,labels){const h=L.y1-L.y0;const row=W.filter(w=>labels.includes(w)&&w!==L&&!(L.u==='sec'&&/^(fila|lug)$/.test(w.u))&&Math.abs((w.y0+w.y1)/2-(L.y0+L.y1)/2)<h*.6&&w.x0>L.x1).sort((a,b)=>a.x0-b.x0)[0];
+  const xmax=row?row.x0-h*.5:1e9;const c=W.filter(w=>!labels.includes(w)&&w.y0>L.y1-h*.2&&w.y0<L.y1+h*3.5&&w.x0>=L.x0-h*1.2&&w.x0<xmax);if(!c.length)return '';
+  const y=Math.min(...c.map(w=>w.y0));return c.filter(w=>w.y0<y+h*.8).sort((a,b)=>a.x0-b.x0).map(w=>w.s).join(' ')}
+function gbAnalyze(words,code){
+  const W=words.filter(w=>w.s&&w.s.trim()).map(w=>({...w,s:w.s.trim(),u:norm(w.s).replace(/[^a-z]/g,'')}));const T=W.map(w=>w.s).join(' ');
+  const find=re=>W.find(w=>re.test(w.u));const lab={nome:find(/^nome$/),socio:find(/^socio$/),desde:find(/^desde$/),sec:find(/^sec$/),porta:find(/^porta$/)};
+  const labels=W.filter(w=>/^(nome|socio|numero|desde|sec|fila|lug|porta)$/.test(w.u));const g={code};
+  const v=k=>lab[k]?valueBelow(W,lab[k],labels):'';
+  g.nome=v('nome').replace(/[^A-Za-zÀ-ÿ' -]/g,'').replace(/\s+/g,' ').trim();
+  g.socio=(v('socio').match(/\d{1,3}[.,]?\d{3}\s?-\s?\d/)||T.match(/\b\d{1,3}\.\d{3}\s?-\s?\d\b/)||[''])[0].replace(/\s/g,'').replace(',','.');
+  g.desde=toISO(v('desde'))||toISO((T.match(/\d{1,2}[-\/.]\d{1,2}[-\/.]\d{4}/)||[''])[0]);
+  const sfl=(v('sec')||(T.match(/([A-Z]{1,2}\d{1,2})\s*[|Il]?\s*(\d{1,3})\s*[|Il]?\s*(\d{1,3})/)||[''])[0]).split(/[\s|]+/).map(x=>x.replace(/[^A-Za-z0-9]/g,'')).filter(Boolean);
+  [g.sector,g.fila,g.lugar]=[sfl[0]||'',sfl[1]||'',sfl[2]||''];g.sector=g.sector.toUpperCase();
+  g.porta=(v('porta').match(/\d{1,3}/)||[''])[0];
+  g.num=(T.match(/\b\d{10,20}\b/)||[''])[0]||(code&&/^\d{8,20}$/.test(code)?code:'');
+  return g}
+async function gbRead(file,onp){let c;if(/pdf/i.test(file.type)||/\.pdf$/i.test(file.name)){const lib=await pdfjs();const doc=await lib.getDocument({data:await file.arrayBuffer()}).promise;c=await renderPage(await doc.getPage(1),3)}else c=await imgCanvas(file);
+  const code=await readQR(c);onp?.(0);const words=await ocrWords(c,onp);return gbAnalyze(words,code)}
+function gbForm(pre){const g={...(gbGet()||{}),...(pre||{})};const ph=randPH();GB_CODE=pre?.code||null;
+  const f=(k,l)=>`<label class="gb-f"><span>${l}</span><input class="inp" id="gb_${k}" value="${esc(g[k]||'')}" placeholder="${esc(ph[k])}"></label>`;
   openSheet(`<div class="kick">Gamebox</div><div class="h2" style="margin:6px 0 10px">Cartão Digital</div>
-   <label class="btn ghost" style="width:100%;margin-bottom:12px">${fi('qrcode')} ${g.code?'Trocar QR Code':'Ler QR Code de uma imagem'}<input type="file" accept="image/*,application/pdf" hidden onchange="gbQR(this)"></label>
-   <div class="mut" id="gbQ" style="font-size:12px;margin:-4px 0 12px">${g.code?'QR Code guardado ✔':'Usa uma captura de ecrã do Cartão Digital da app do Sporting.'}</div>
-   ${f('nome','Nome')}<div class="grid2">${f('socio','Sócio número','98.799-7')}${f('desde','Sócio desde','11-07-2022')}</div>${f('num','Número por baixo do QR Code')}<div class="grid2">${f('sector','Setor','A17')}${f('fila','Fila','35')}</div><div class="grid2">${f('lugar','Lugar','30')}${f('porta','Porta','4')}</div>
-   <button class="btn" style="width:100%;margin-top:12px" onclick="gbSave()">Guardar</button>${g.code?`<button class="link" style="margin-top:12px;color:#ff6b7a" onclick="LS.set('${GB_KEY}',null);closeSheet();render(true)">Apagar Gamebox</button>`:''}`)}
+   <label class="tk-add" style="margin:0 0 12px">${fi('qrcode')}<div><b>${g.code?'Ler outro Cartão Digital':'Ler o Cartão Digital'}</b><small>Screenshot ou PDF do cartão: a app lê o QR Code e os dados.</small></div><input type="file" accept="image/*,application/pdf" hidden onchange="gbQR(this)"></label>
+   <div class="mut" id="gbQ" style="font-size:12px;margin:-4px 0 12px">${g.code?'QR Code guardado ✔ · confirma os dados':'Ou preenche à mão e lê só o QR Code.'}</div>
+   ${f('nome','Nome')}${f('socio','Sócio número')}${dateField('gb_desde','Sócio desde',toISO(g.desde),ph.desde)}${f('num','Número por baixo do QR Code')}
+   <div class="grid2">${f('sector','Setor')}${f('fila','Fila')}</div><div class="grid2">${f('lugar','Lugar')}${f('porta','Porta')}</div>
+   <button class="btn" id="gbSaveBtn" style="width:100%;margin-top:12px" onclick="gbSave()">Guardar</button>${gbGet()?.code?`<button class="link" style="margin-top:12px;color:#ff6b7a" onclick="LS.set('${GB_KEY}',null);closeSheet();render(true)">Apagar Gamebox</button>`:''}`)}
 let GB_CODE=null;
-async function gbQR(input){const f=input.files?.[0];input.value='';if(!f)return;$('#gbQ').textContent='A ler…';
-  try{let code;if(/pdf/i.test(f.type)){code=(await readPDF(f)).code}else code=await readImageQR(f);GB_CODE=code;$('#gbQ').textContent=code?'QR Code lido ✔':'Não encontrei QR Code nesta imagem.'}catch{$('#gbQ').textContent='Não foi possível ler esta imagem.'}}
-function gbSave(){const g=gbGet()||{};const o={...g};['num','nome','socio','desde','sector','fila','lugar','porta'].forEach(k=>o[k]=($('#gb_'+k)?.value||'').trim());if(GB_CODE)o.code=GB_CODE;
+async function gbQR(input){const f=input.files?.[0];input.value='';if(!f)return;const q=$('#gbQ');q.textContent='A ler o cartão…';
+  try{const g=await gbRead(f,p=>{const e=$('#gbQ');if(e)e.textContent='A ler os dados do cartão… '+Math.round(p*100)+'%'});
+    if(!g.code){$('#gbQ').textContent='Não encontrei o QR Code. Usa um screenshot com o QR inteiro e nítido.';return}
+    const cur={};['nome','socio','num','sector','fila','lugar','porta'].forEach(k=>{const v=($('#gb_'+k)?.value||'').trim();if(v)cur[k]=v});const d=$('#gb_desde')?.value;if(d)cur.desde=d;
+    const merged={...cur};for(const k in g)if(g[k])merged[k]=g[k];gbForm(merged);GB_CODE=g.code;
+    const n=['nome','socio','desde','sector','fila','lugar','porta'].filter(k=>g[k]).length;$('#gbQ').textContent=`QR Code lido ✔ · ${n} de 7 campos preenchidos, confirma antes de guardar`;vibrate(15)
+  }catch(e){console.error(e);$('#gbQ').textContent='Não foi possível ler este ficheiro.'}}
+function gbSave(){const g=gbGet()||{};const o={...g};['num','nome','socio','sector','fila','lugar','porta'].forEach(k=>o[k]=($('#gb_'+k)?.value||'').trim());o.desde=$('#gb_desde')?.value||'';o.sector=o.sector.toUpperCase();if(GB_CODE)o.code=GB_CODE;
   if(!o.code){$('#gbQ').textContent='Falta o QR Code do cartão.';return}LS.set(GB_KEY,o);GB_CODE=null;closeSheet();vibrate(20);toast('<b>Gamebox guardado</b>');render(true)}
-function gbCard(g){return `<div class="gb"><div class="wp-sheen"></div><div class="gb-top"><img src="${NB}logo.svg" alt=""><div><small>Sporting Clube de Portugal</small><b>Cartão Digital</b></div><span class="gb-tag">GAMEBOX</span></div>
+function gbCard(g){return `<div class="gb"><i class="gb-wm" aria-hidden="true"></i><div class="wp-sheen"></div><div class="gb-top"><img src="${NB}logo.svg" alt=""><div><small>Sporting Clube de Portugal</small><b>Cartão Digital</b></div><span class="gb-tag">GAMEBOX</span></div>
   <div class="gb-qr" onclick="tkGate('gb')">${qrSVG(g.code,220)}${g.num?`<span>${esc(g.num)}</span>`:''}</div>
-  <div class="gb-d"><div><small>Nome</small><b>${esc(g.nome||'—')}</b></div><div><small>Sócio n.º</small><b>${esc(g.socio||'—')}</b></div><div><small>Desde</small><b>${esc(g.desde||'—')}</b></div></div>
+  <div class="gb-d"><div><small>Nome</small><b>${esc(g.nome||'—')}</b></div><div><small>Sócio n.º</small><b>${esc(g.socio||'—')}</b></div><div><small>Desde</small><b>${esc(fmtDate(toISO(g.desde)||g.desde)||'—')}</b></div></div>
   <div class="gb-s"><div><small>Sec.</small><b>${esc(g.sector||'—')}</b></div><div><small>Fila</small><b>${esc(g.fila||'—')}</b></div><div><small>Lug.</small><b>${esc(g.lugar||'—')}</b></div><div><small>Porta</small><b>${esc(g.porta||'—')}</b></div></div></div>`}
 let TK_TAB=LS.get('tk.tab','bilhetes'),TK_SUB='ativos';
 function tkTab(x){TK_TAB=x;LS.set('tk.tab',x);render(true)}
