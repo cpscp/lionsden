@@ -1260,9 +1260,9 @@ function setXI(i,fid){const st=LS.get('xi',{f:'4-3-3',p:[]});st.p=st.p.map(x=>x=
 const APP_URL='https://lionsdenscp.web.app';
 const SVG_X='<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.4l4.4 5.9L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg>';
 const SVG_IG='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>';
-function shareBar(fn){return `<div class="share-bar"><button class="btn sb-x" onclick="${fn}('x')">${SVG_X}<span>Partilhar no X</span></button><button class="btn sb-ig" onclick="${fn}('ig')">${SVG_IG}<span>Instagram Stories</span></button><button class="btn ghost sb-save" onclick="${fn}('save')">${fi('download')}<span>Guardar no telemóvel</span></button></div>`}
+function shareBar(fn){return `<div class="share-bar"><button class="btn sb-x" onclick="${fn}('x')">${SVG_X}<span>Partilhar no X</span></button><button class="btn sb-ig" onclick="${fn}('ig')">${SVG_IG}<span>Instagram Stories</span></button><button class="btn ghost sb-save" onclick="${fn}('save')">${fi('download')}<span>Guardar no telemóvel (3:4)</span></button></div>`}
 const isIOSUA=()=>/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-function shareSize(mode){if(mode==='x')return [1080,1080];if(mode==='save')return [1080,isIOSUA()?2338:2400];return [1080,1920]}
+function shareSize(mode){if(mode==='x')return [1080,1080];if(mode==='save')return [1080,1440];return [1080,1920]}
 function copyText(t){try{navigator.clipboard?.writeText(t)}catch{}}
 // entrega a imagem conforme o destino
 async function deliverShare(mode,blob,{name,tweet,title}){
@@ -1293,7 +1293,7 @@ async function exportXI(mode='ig'){
   if(mode==='share')mode='ig';
   const tweet=xiTweet(),mt=xiMatch();if(mode==='x')copyText(tweet);if(mode==='ig')copyText(APP_URL+'/#/fan/onze');
   toast('<b>A preparar a imagem…</b>','',1200);
-  const st=LS.get('xi',{f:'4-3-3',p:[]}),fm=FORMS[st.f];const SQ=mode==='x',[W,H]=shareSize(mode),OY=H>1920?Math.round((H-1920)*.8):0,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const st=LS.get('xi',{f:'4-3-3',p:[]}),fm=FORMS[st.f];const SQ=mode!=='ig',[W,H]=shareSize(mode),OY=0,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   const SANS='Inter, system-ui, sans-serif';
   try{await Promise.all([document.fonts.load('900 80px Inter'),document.fonts.load('700 26px Inter')])}catch{}
   const img=src=>new Promise(r=>{if(!src)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
@@ -1338,7 +1338,7 @@ if(!SQ){
     x.textAlign='left'}
   await hudLink(x,W,H,accA,SQ?H-36:H-128,SQ);
   const blob=await new Promise(r=>c.toBlob(r,'image/png'));
-  await deliverShare(mode,blob,{name:mode==='x'?'o-meu-onze-x.png':mode==='save'?'o-meu-onze-wallpaper.png':'o-meu-onze-story.png',tweet,title:'O meu onze do Sporting'});
+  await deliverShare(mode,blob,{name:mode==='x'?'o-meu-onze-x.png':mode==='save'?'o-meu-onze-3x4.png':'o-meu-onze-story.png',tweet,title:'O meu onze do Sporting'});
 }
 
 
