@@ -591,6 +591,24 @@
       {
         "position": 15,
         "team": {
+          "id": 10205,
+          "name": "Villarreal",
+          "shortName": "Villarreal",
+          "tla": null,
+          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/10205.png"
+        },
+        "playedGames": 6,
+        "won": 3,
+        "draw": 0,
+        "lost": 3,
+        "points": 9,
+        "goalsFor": 11,
+        "goalsAgainst": 15,
+        "goalDifference": -4
+      },
+      {
+        "position": 16,
+        "team": {
           "id": 9823,
           "name": "Bayern München",
           "shortName": "Bayern München",
@@ -607,7 +625,7 @@
         "goalDifference": 6
       },
       {
-        "position": 16,
+        "position": 17,
         "team": {
           "id": 8695,
           "name": "Fenerbahçe",
@@ -625,7 +643,7 @@
         "goalDifference": -4
       },
       {
-        "position": 17,
+        "position": 18,
         "team": {
           "id": 10269,
           "name": "VfB Stuttgart",
@@ -643,7 +661,7 @@
         "goalDifference": 1
       },
       {
-        "position": 18,
+        "position": 19,
         "team": {
           "id": 9906,
           "name": "Atlético Madrid",
@@ -661,7 +679,7 @@
         "goalDifference": 1
       },
       {
-        "position": 19,
+        "position": 20,
         "team": {
           "id": 10260,
           "name": "Manchester United",
@@ -679,7 +697,25 @@
         "goalDifference": 0
       },
       {
-        "position": 20,
+        "position": 21,
+        "team": {
+          "id": 8478,
+          "name": "Viking",
+          "shortName": "Viking",
+          "tla": null,
+          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8478.png"
+        },
+        "playedGames": 6,
+        "won": 2,
+        "draw": 1,
+        "lost": 3,
+        "points": 7,
+        "goalsFor": 11,
+        "goalsAgainst": 13,
+        "goalDifference": -2
+      },
+      {
+        "position": 22,
         "team": {
           "id": 8402,
           "name": "Bodø/Glimt",
@@ -697,7 +733,7 @@
         "goalDifference": -4
       },
       {
-        "position": 21,
+        "position": 23,
         "team": {
           "id": 9977,
           "name": "LASK",
@@ -715,7 +751,7 @@
         "goalDifference": 0
       },
       {
-        "position": 22,
+        "position": 24,
         "team": {
           "id": 9773,
           "name": "FC Porto",
@@ -733,7 +769,7 @@
         "goalDifference": 0
       },
       {
-        "position": 23,
+        "position": 25,
         "team": {
           "id": 178475,
           "name": "RB Leipzig",
@@ -751,25 +787,7 @@
         "goalDifference": -4
       },
       {
-        "position": 24,
-        "team": {
-          "id": 10205,
-          "name": "Villarreal",
-          "shortName": "Villarreal",
-          "tla": null,
-          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/10205.png"
-        },
-        "playedGames": 5,
-        "won": 2,
-        "draw": 0,
-        "lost": 3,
-        "points": 6,
-        "goalsFor": 9,
-        "goalsAgainst": 14,
-        "goalDifference": -5
-      },
-      {
-        "position": 25,
+        "position": 26,
         "team": {
           "id": 8686,
           "name": "Roma",
@@ -787,7 +805,7 @@
         "goalDifference": 2
       },
       {
-        "position": 26,
+        "position": 27,
         "team": {
           "id": 9728,
           "name": "Shakhtar Donetsk",
@@ -803,24 +821,6 @@
         "goalsFor": 4,
         "goalsAgainst": 5,
         "goalDifference": -1
-      },
-      {
-        "position": 27,
-        "team": {
-          "id": 8478,
-          "name": "Viking",
-          "shortName": "Viking",
-          "tla": null,
-          "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8478.png"
-        },
-        "playedGames": 5,
-        "won": 1,
-        "draw": 1,
-        "lost": 3,
-        "points": 4,
-        "goalsFor": 9,
-        "goalsAgainst": 12,
-        "goalDifference": -3
       },
       {
         "position": 28,
@@ -903,14 +903,14 @@
           "tla": null,
           "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/10235.png"
         },
-        "playedGames": 5,
+        "playedGames": 6,
         "won": 1,
         "draw": 0,
-        "lost": 4,
+        "lost": 5,
         "points": 3,
-        "goalsFor": 4,
-        "goalsAgainst": 12,
-        "goalDifference": -8
+        "goalsFor": 5,
+        "goalsAgainst": 14,
+        "goalDifference": -9
       },
       {
         "position": 33,
@@ -921,14 +921,14 @@
           "tla": null,
           "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/951893.png"
         },
-        "playedGames": 5,
+        "playedGames": 6,
         "won": 1,
         "draw": 0,
-        "lost": 4,
+        "lost": 5,
         "points": 3,
-        "goalsFor": 5,
-        "goalsAgainst": 14,
-        "goalDifference": -9
+        "goalsFor": 6,
+        "goalsAgainst": 16,
+        "goalDifference": -10
       },
       {
         "position": 34,
@@ -1005,10 +1005,10 @@
               "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/10252.png"
             },
             "away": {
-              "id": 9977,
-              "name": "LASK",
-              "shortName": "LAS",
-              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9977.png"
+              "id": 8478,
+              "name": "Viking",
+              "shortName": "VIK",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8478.png"
             },
             "homeScore": null,
             "awayScore": null,
@@ -1028,10 +1028,10 @@
               "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8342.png"
             },
             "away": {
-              "id": 10260,
-              "name": "Manchester United",
-              "shortName": "MUN",
-              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/10260.png"
+              "id": 9906,
+              "name": "Atlético Madrid",
+              "shortName": "ATM",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9906.png"
             },
             "homeScore": null,
             "awayScore": null,
@@ -1051,10 +1051,10 @@
               "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9768.png"
             },
             "away": {
-              "id": 178475,
-              "name": "RB Leipzig",
-              "shortName": "RBL",
-              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/178475.png"
+              "id": 9977,
+              "name": "LASK",
+              "shortName": "LAS",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9977.png"
             },
             "homeScore": null,
             "awayScore": null,
@@ -1068,16 +1068,16 @@
             "stage": "playoff",
             "bestOf": 0,
             "home": {
-              "id": 9823,
-              "name": "Bayern München",
-              "shortName": "FCB",
-              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9823.png"
+              "id": 10205,
+              "name": "Villarreal",
+              "shortName": "VIL",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/10205.png"
             },
             "away": {
-              "id": 10269,
-              "name": "VfB Stuttgart",
-              "shortName": "VFB",
-              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/10269.png"
+              "id": 8695,
+              "name": "Fenerbahçe",
+              "shortName": "FB",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8695.png"
             },
             "homeScore": null,
             "awayScore": null,
@@ -1097,10 +1097,10 @@
               "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8636.png"
             },
             "away": {
-              "id": 9773,
-              "name": "FC Porto",
-              "shortName": "POR",
-              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9773.png"
+              "id": 8402,
+              "name": "Bodø/Glimt",
+              "shortName": "BOD",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8402.png"
             },
             "homeScore": null,
             "awayScore": null,
@@ -1120,10 +1120,10 @@
               "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8637.png"
             },
             "away": {
-              "id": 8402,
-              "name": "Bodø/Glimt",
-              "shortName": "BOD",
-              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8402.png"
+              "id": 10260,
+              "name": "Manchester United",
+              "shortName": "MUN",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/10260.png"
             },
             "homeScore": null,
             "awayScore": null,
@@ -1143,10 +1143,10 @@
               "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9789.png"
             },
             "away": {
-              "id": 10205,
-              "name": "Villarreal",
-              "shortName": "VIL",
-              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/10205.png"
+              "id": 9773,
+              "name": "FC Porto",
+              "shortName": "POR",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9773.png"
             },
             "homeScore": null,
             "awayScore": null,
@@ -1160,16 +1160,16 @@
             "stage": "playoff",
             "bestOf": 0,
             "home": {
-              "id": 8695,
-              "name": "Fenerbahçe",
-              "shortName": "FB",
-              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/8695.png"
+              "id": 9823,
+              "name": "Bayern München",
+              "shortName": "FCB",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9823.png"
             },
             "away": {
-              "id": 9906,
-              "name": "Atlético Madrid",
-              "shortName": "ATM",
-              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9906.png"
+              "id": 10269,
+              "name": "VfB Stuttgart",
+              "shortName": "VFB",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/10269.png"
             },
             "homeScore": null,
             "awayScore": null,
@@ -1260,7 +1260,7 @@
             "bestOf": 0,
             "home": {
               "id": -4,
-              "name": "Bayern München/Fenerbahçe",
+              "name": "Villarreal/Bayern München",
               "shortName": "TBD",
               "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/-4.png"
             },
@@ -1283,7 +1283,7 @@
             "bestOf": 0,
             "home": {
               "id": -1,
-              "name": "LASK/FC Porto",
+              "name": "Viking/Bodø/Glimt",
               "shortName": "TBD",
               "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/-1.png"
             },
@@ -1306,7 +1306,7 @@
             "bestOf": 0,
             "home": {
               "id": -2,
-              "name": "Manchester United/Bodø/Glimt",
+              "name": "Atlético Madrid/Manchester United",
               "shortName": "TBD",
               "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/-2.png"
             },
@@ -1329,7 +1329,7 @@
             "bestOf": 0,
             "home": {
               "id": -3,
-              "name": "RB Leipzig/Villarreal",
+              "name": "LASK/FC Porto",
               "shortName": "TBD",
               "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/-3.png"
             },
@@ -1352,7 +1352,7 @@
             "bestOf": 0,
             "home": {
               "id": -4,
-              "name": "VfB Stuttgart/Atlético Madrid",
+              "name": "Fenerbahçe/VfB Stuttgart",
               "shortName": "TBD",
               "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/-4.png"
             },

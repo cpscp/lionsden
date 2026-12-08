@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-08T15:17:16.750444+00:00",
+  "_updated_at": "2026-12-08T18:51:41.274251+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -1793,13 +1793,13 @@
             "pos": 7,
             "team": "AD Sanjoanense",
             "sporting": false,
-            "points": 7,
-            "played": 5,
+            "points": 8,
+            "played": 6,
             "won": 2,
-            "drawn": 1,
+            "drawn": 2,
             "lost": 2,
-            "gf": 23,
-            "ga": 22,
+            "gf": 24,
+            "ga": 23,
             "gd": 1
           },
           {
@@ -1817,19 +1817,6 @@
           },
           {
             "pos": 9,
-            "team": "J. Pacense / Des Compagnons",
-            "sporting": false,
-            "points": 7,
-            "played": 6,
-            "won": 2,
-            "drawn": 1,
-            "lost": 3,
-            "gf": 19,
-            "ga": 22,
-            "gd": -3
-          },
-          {
-            "pos": 10,
             "team": "Riba d' Ave HC / CSJ Group",
             "sporting": false,
             "points": 7,
@@ -1842,16 +1829,29 @@
             "gd": -9
           },
           {
+            "pos": 10,
+            "team": "J. Pacense / Des Compagnons",
+            "sporting": false,
+            "points": 7,
+            "played": 6,
+            "won": 2,
+            "drawn": 1,
+            "lost": 3,
+            "gf": 19,
+            "ga": 22,
+            "gd": -3
+          },
+          {
             "pos": 11,
             "team": "Candelária SC",
             "sporting": false,
-            "points": 3,
-            "played": 5,
+            "points": 4,
+            "played": 6,
             "won": 1,
-            "drawn": 0,
+            "drawn": 1,
             "lost": 4,
-            "gf": 11,
-            "ga": 19,
+            "gf": 12,
+            "ga": 20,
             "gd": -8
           },
           {
@@ -1951,7 +1951,7 @@
           "last": "2027-02-25T20:00:00.000Z"
         }
       ],
-      "news_count": 24
+      "news_count": 25
     },
     {
       "key": "basquetebol",
@@ -3494,24 +3494,12 @@
           "last": "2026-11-11T19:30:00+00:00"
         }
       ],
-      "news_count": 22
+      "news_count": 23
     },
     {
       "key": "voleibol-feminino",
       "label": "Voleibol Feminino",
       "fixtures": [
-        {
-          "sport": "voleibol-feminino",
-          "sport_label": "Voleibol Feminino",
-          "date": "2026-12-08T17:00:00+00:00",
-          "competition": "Liga Solverde.Pt",
-          "opponent": "Castelo da Maia GC",
-          "home_away": "fora",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "365scores"
-        },
         {
           "sport": "voleibol-feminino",
           "sport_label": "Voleibol Feminino",
@@ -3844,82 +3832,82 @@
         "rows": [
           {
             "pos": 1,
+            "team": "SL Benfica",
+            "sporting": false,
+            "played": 11,
+            "won": 9,
+            "drawn": 0,
+            "lost": 2,
+            "points": 28.0
+          },
+          {
+            "pos": 2,
             "team": "Fc Porto",
             "sporting": false,
-            "played": 10,
+            "played": 11,
             "won": 9,
             "drawn": 0,
             "lost": 1,
             "points": 26.0
           },
           {
-            "pos": 2,
-            "team": "SL Benfica",
+            "pos": 3,
+            "team": "Leixões S.C.",
             "sporting": false,
-            "played": 10,
-            "won": 8,
+            "played": 11,
+            "won": 9,
             "drawn": 0,
             "lost": 2,
             "points": 25.0
           },
           {
-            "pos": 3,
-            "team": "Leixões S.C.",
-            "sporting": false,
-            "played": 10,
-            "won": 8,
-            "drawn": 0,
-            "lost": 2,
-            "points": 22.0
-          },
-          {
             "pos": 4,
             "team": "Sporting CP",
             "sporting": true,
-            "played": 10,
-            "won": 7,
+            "played": 11,
+            "won": 8,
             "drawn": 0,
             "lost": 3,
-            "points": 22.0
+            "points": 25.0
           },
           {
             "pos": 5,
             "team": "S.C. Braga",
             "sporting": false,
-            "played": 9,
+            "played": 10,
             "won": 6,
             "drawn": 0,
-            "lost": 3,
-            "points": 17.0
+            "lost": 4,
+            "points": 18.0
           },
           {
             "pos": 6,
             "team": "Clube Kairos",
             "sporting": false,
             "played": 10,
-            "won": 4,
+            "won": 5,
             "drawn": 0,
             "lost": 5,
-            "points": 13.0
+            "points": 16.0
           },
           {
             "pos": 7,
             "team": "AA São Mamede",
             "sporting": false,
-            "played": 10,
-            "won": 4,
+            "played": 11,
+            "won": 5,
             "drawn": 0,
             "lost": 6,
-            "points": 12.0
+            "points": 14.0
           },
           {
             "pos": 8,
             "team": "Castelo da Maia GC",
             "sporting": false,
-            "played": 10,
+            "played": 11,
             "won": 4,
             "drawn": 0,
-            "lost": 6,
+            "lost": 7,
             "points": 12.0
           },
           {
@@ -3929,14 +3917,14 @@
             "played": 11,
             "won": 4,
             "drawn": 0,
-            "lost": 6,
+            "lost": 7,
             "points": 11.0
           },
           {
             "pos": 10,
             "team": "Vitoria SC",
             "sporting": false,
-            "played": 10,
+            "played": 11,
             "won": 3,
             "drawn": 0,
             "lost": 7,
@@ -3946,20 +3934,20 @@
             "pos": 11,
             "team": "PV 2014",
             "sporting": false,
-            "played": 10,
+            "played": 11,
             "won": 2,
             "drawn": 0,
-            "lost": 8,
+            "lost": 9,
             "points": 6.0
           },
           {
             "pos": 12,
             "team": "CD Fiães",
             "sporting": false,
-            "played": 10,
+            "played": 11,
             "won": 0,
             "drawn": 0,
-            "lost": 10,
+            "lost": 11,
             "points": 0.0
           }
         ]
@@ -3997,7 +3985,7 @@
           "last": "2026-11-04T19:30:00+00:00"
         }
       ],
-      "news_count": 23
+      "news_count": 24
     },
     {
       "key": "atletismo",
@@ -4022,9 +4010,27 @@
       "results": [],
       "standings": null,
       "news_count": 1
+    },
+    {
+      "key": "triatlo",
+      "label": "Triatlo",
+      "fixtures": [],
+      "results": [],
+      "standings": null,
+      "news_count": 1
     }
   ],
   "news": [
+    {
+      "title": "Sporting vira o foco para a Liga dos Campeões após derrota no campeonato de hóquei em patins",
+      "summary": "Leões visitam esta quarta-feira o HC Braga na prova europeia",
+      "url": "https://www.record.pt/modalidades/hoquei-em-patins/detalhe/sporting-vira-o-foco-para-a-liga-dos-campeoes-apos-derrota-no-campeonato-de-hoquei-em-patins?ref=Modalidades_BucketDestaquesPrincipais",
+      "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-08-18-16-32-2480195-im-639323506226214624.jpg",
+      "published": "2026-12-08T18:26:23Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
+      "source": "Record"
+    },
     {
       "title": "João Fernandes: \"Estamos prontos para lutar\"",
       "summary": "Leões do basquetebol visitam o Kolossos Rhodes BC para mais uma jornada europeia (quarta-feira, 16h00)",
@@ -4033,6 +4039,26 @@
       "published": "2026-12-08T12:00:00Z",
       "sport": "basquetebol",
       "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Jonas Aguenier: \"Temos de jogar juntos\"",
+      "summary": "Voleibol recebe esta quarta-feira o VfB Friedrichshafen no primeiro duelo dois dezasseis avos CEV Cup (19h30)",
+      "url": "https://sporting.pt/noticias/jonas-aguenier-temos-de-jogar-juntos",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796742927992-IISA0009-2.webp",
+      "published": "2026-12-08T12:00:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Resposta na máxima força",
+      "summary": "Leoas do voleibol vencem na visita ao Castêlo da Maia GC (0-3)",
+      "url": "https://sporting.pt/noticias/resposta-na-maxima-forca",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796755222538-IISA9222.webp",
+      "published": "2026-12-08T12:00:00Z",
+      "sport": "voleibol-feminino",
+      "sport_label": "Voleibol Feminino",
       "source": "Sporting.pt"
     },
     {
@@ -4056,23 +4082,33 @@
       "source": "Sporting.pt"
     },
     {
-      "title": "Andebol: Sporting acelera no fim e vence Benfica na Luz - O Jogo",
-      "summary": "Sporting venceu o Benfica por 33-26, na 15.ª jornada do campeonato nacional de andebol",
-      "url": "https://www.ojogo.pt/modalidades/artigo/direto-acompanhe-o-derbi-benfica-sporting-no-campeonato-de-andebol/18156205",
-      "image": "https://staticx.noticiasilimitadas.pt/oj/f3b9ab6a-add6-4d33-a894-e928e4369755_1200x675.jpg",
-      "published": "2026-12-06T22:47:00Z",
-      "sport": "andebol",
-      "sport_label": "Andebol",
-      "source": "O Jogo"
+      "title": "Triatlo deu o pontapé de saída para 2027",
+      "summary": "Leões reuniram-se para fazer o balanço de 2026 e lançar a nova temporada",
+      "url": "https://sporting.pt/noticias/triatlo-deu-o-pontape-de-saida-para-2027",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796743432977-20261208_JPM-41_1_.webp",
+      "published": "2026-12-07T12:00:00Z",
+      "sport": "triatlo",
+      "sport_label": "Triatlo",
+      "source": "Sporting.pt"
     },
     {
       "title": "Hóquei em patins: Óquei de Barcelos vence Sporting em jogo de nervos - O Jogo",
-      "summary": "Óquei de Barcelos volta à liderança do Campeonato Placard de hóquei em patins, após bater a muito custo o Sporting, num desafio muito bem disputado",
+      "summary": "URL Source: https://www.ojogo.pt/modalidades/artigo/hoquei-em-patins-oquei-de-barcelos-vence-sporting-em-jogo-de-nervos/18156206",
       "url": "https://www.ojogo.pt/modalidades/artigo/hoquei-em-patins-oquei-de-barcelos-vence-sporting-em-jogo-de-nervos/18156206",
-      "image": "https://staticx.noticiasilimitadas.pt/oj/43d0c023-c346-49dd-bd9f-c345953cf302_1200x675.jpg",
+      "image": null,
       "published": "2026-12-06T20:54:00Z",
       "sport": "hoquei-em-patins",
       "sport_label": "Hóquei em Patins",
+      "source": "O Jogo"
+    },
+    {
+      "title": "Andebol: Sporting acelera no fim e vence Benfica na Luz - O Jogo",
+      "summary": "URL Source: https://www.ojogo.pt/modalidades/artigo/direto-acompanhe-o-derbi-benfica-sporting-no-campeonato-de-andebol/18156205",
+      "url": "https://www.ojogo.pt/modalidades/artigo/direto-acompanhe-o-derbi-benfica-sporting-no-campeonato-de-andebol/18156205",
+      "image": null,
+      "published": "2026-12-06T20:48:34Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
       "source": "O Jogo"
     },
     {
@@ -5183,46 +5219,6 @@
       "published": "2026-11-14T12:00:00Z",
       "sport": "hoquei-em-patins",
       "sport_label": "Hóquei em Patins",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Leões abriram o cesto e somaram vitória concludente",
-      "summary": "Sporting CP venceu CD Póvoa por 94-69 para a 7.ª jornada da fase regular da Liga",
-      "url": "https://sporting.pt/noticias/leoes-abriram-o-cesto-e-somaram-vitoria-concludente",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794692280717-JL1_1404.webp",
-      "published": "2026-11-14T12:00:00Z",
-      "sport": "basquetebol",
-      "sport_label": "Basquetebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Bernardo Pires: \"Foi um jogo, mais uma vez, conseguido\"",
-      "summary": "Treinador da equipa de basquetebol do Sporting CP na análise ao triunfo Leonino diante do CD Póvoa",
-      "url": "https://sporting.pt/noticias/bernardo-pires-foi-um-jogo-mais-uma-vez-conseguido",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794694856444-JL2_0535_1_.webp",
-      "published": "2026-11-14T12:00:00Z",
-      "sport": "basquetebol",
-      "sport_label": "Basquetebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Quase mil crianças em mais um sucesso na Corrida Jubas",
-      "summary": "Mais uma iniciativa de grande alcance organizada pela Fundação Sporting, com provas que terminaram no Estádio José Alvalade",
-      "url": "https://sporting.pt/noticias/quase-mil-criancas-em-mais-um-sucesso-na-corrida-jubas",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794697565960-Hoo2OTZg.webp",
-      "published": "2026-11-14T12:00:00Z",
-      "sport": "atletismo",
-      "sport_label": "Atletismo",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Nuno Dias: \"O Sporting CP entra sempre com o objectivo de vencer\"",
-      "summary": "Técnico Leonino e capitão Alex Merlim na antevisão à Taça Intercontinental de Futsal",
-      "url": "https://sporting.pt/noticias/nuno-dias-o-sporting-cp-entra-sempre-com-o-objectivo-de-vencer",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794573181997-7uN__P3A.webp",
-      "published": "2026-11-13T12:00:00Z",
-      "sport": "futsal",
-      "sport_label": "Futsal",
       "source": "Sporting.pt"
     }
   ],
