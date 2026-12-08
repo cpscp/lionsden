@@ -968,6 +968,7 @@ async function hudBackground(x,W,H,o){const acc=o.acc||'#1df2a0',accA=o.accA||(a
   x.font='600 20px ui-monospace,Menlo,monospace';x.fillStyle=accA(.6);x.textAlign='left';
   x.save();x.translate(46,H*.5);x.rotate(-Math.PI/2);x.textAlign='center';x.fillText(o.left||'',0,0);x.restore();
   x.save();x.translate(W-46,H*.5);x.rotate(Math.PI/2);x.textAlign='center';x.fillText(o.right||'LIONSDEN.SYS',0,0);x.restore();
+  if(o.bgOnly)return;
   // branding compacto, como o cabeçalho da app
   const logo=await tcLoadImg([NB+'logo.svg']);
   if(o.compact){// cabeçalho numa linha só (formato 1:1): marca e título à mesma escala
@@ -2470,7 +2471,7 @@ function ppStamp(x,cx,cy,R,rot,o){const S=Math.ceil(R*2+24),c=document.createEle
     g.putImageData(id,0,0)}catch{}
   g.globalCompositeOperation='destination-out';for(let i=0;i<6;i++){g.strokeStyle='rgba(0,0,0,.8)';g.lineWidth=1+Math.random()*2;g.beginPath();const a=Math.random()*7,l=R*1.6;g.moveTo(-l/2*Math.cos(a),-l/2*Math.sin(a));g.lineTo(l/2*Math.cos(a),l/2*Math.sin(a));g.stroke()}
   x.save();x.translate(cx,cy);x.rotate(rot);x.globalCompositeOperation='multiply';x.globalAlpha=o.alpha??.95;x.drawImage(c,-S/2,-S/2);x.globalAlpha=(o.alpha??.95)*.3;x.drawImage(c,-S/2+3,-S/2+2);x.restore()}
-async function ppStoryCanvas(mid,HH=1920){
+async function ppStoryCanvas(mid,HH=1920,noBg=false){
   const f=IDX.fx.find(x=>String(x.id)===String(mid)),m=ppMeta(mid)||{};if(!f)return null;
   try{await Promise.all([document.fonts.load('44px "Special Elite"'),document.fonts.load('800 40px Inter'),document.fonts.load('600 30px Inter')])}catch{}
   const W=1080,H=HH,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
@@ -2484,8 +2485,7 @@ async function ppStoryCanvas(mid,HH=1920){
   const lion=await ppImg(NB+'logo.svg'),lionOnly=await ppImg(NB+'lion.svg');
   const photos=(await ppPhotos(mid)).slice(-3);const pImgs=await Promise.all(photos.map(p=>ppImg(URL.createObjectURL(p.blob))));
   // fundo
-  const bg=x.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#0c2419');bg.addColorStop(1,'#061109');x.fillStyle=bg;x.fillRect(0,0,W,H);
-  x.globalAlpha=.06;x.strokeStyle='#1df2a0';x.lineWidth=2;for(let i=-H;i<W;i+=46){x.beginPath();x.moveTo(i,0);x.lineTo(i+H,H);x.stroke()}x.globalAlpha=1;
+  if(!noBg)await hudBackground(x,W,H,{acc:'#1df2a0',left:'SCP // PASSAPORTE LEONINO',right:'LIONSDEN.SYS // PASSAPORTE',bgOnly:true});
   // layout do cartão
   const CX=104,CW=W-132,P=56,PCX=CX+CW/2;x.font=`italic 500 34px ${SANS}`;const noteLines=m.note?ppWrap(x,m.note,CW-2*P-300).slice(0,6):[];
   const fields=[['Competição',compLabel(f.competition?.name)||'Particular'],['Data',dd],['Onde vi',where||'—'],...(m.seat?[['Lugar',m.seat]]:[['Estádio',f.venue?.name||'—']]),...(m.seat?[['Estádio',f.venue?.name||'—',1]]:[]),...(m.with?[['Com',m.with,1]]:[])];
@@ -2505,7 +2505,7 @@ async function ppStoryCanvas(mid,HH=1920){
   /* fotos: maiores (1 → grande, 2 → lado a lado, 3 → 2+1 se couber; senão em linha) */
   const okP=pImgs.filter(Boolean),nP=okP.length,inW=CW-2*P,PG=30,FB=46;let pL=[],photoH=0;
   const noteH=noteLines.length?Math.max(noteLines.length*48+40,220):0;
-  const fixedH=()=>P+90+40+250+scBlock+rowH.reduce((s,v)=>s+v,0)+30+noteH+(noteH?0:40)+60+P+(H<1800?150:250);
+  const fixedH=()=>P+90+40+250+scBlock+rowH.reduce((s,v)=>s+v,0)+30+noteH+(noteH?0:40)+60+P+(H<1800?210:250);
   if(nP){const avail=H-fixedH();
     const row=(cnt,pw,y0)=>{const tot=cnt*pw+(cnt-1)*PG;return Array.from({length:cnt},(_,i)=>({x:PCX-tot/2+i*(pw+PG),y:y0,w:pw}))};
     if(nP===1){const pw=Math.max(240,Math.min(520,avail-FB));pL=row(1,pw,0);photoH=pw+FB}
@@ -2563,13 +2563,12 @@ async function ppStoryCanvas(mid,HH=1920){
       x.save();x.translate(0,-pw/2);x.rotate(i%2?.06:-.05);x.fillStyle='rgba(238,228,196,.72)';x.fillRect(-pw*.18,-16,pw*.36,34);x.fillStyle='rgba(255,255,255,.18)';x.fillRect(-pw*.18,-16,pw*.36,6);x.restore();x.restore()});
     pImgs.forEach(im=>{if(im&&im.src.startsWith('blob:'))URL.revokeObjectURL(im.src)})}
   x.restore();
-  x.textAlign='center';x.font=`600 26px ${SANS}`;x.fillStyle='rgba(255,255,255,.55)';x.fillText('lionsdenscp.web.app',W/2,Math.min(CY+CH+105,H-45));
-  cv._box={top:Math.max(0,CY-120),bot:Math.min(H,CY+CH+170)};cv._geo={CY,CH,CX,RCX,RCY,ROT,W};return cv;
+  x.textAlign='center';x.font=`600 26px ${SANS}`;x.fillStyle='rgba(255,255,255,.55)';x.fillText('lionsdenscp.web.app',W/2,Math.min(CY+CH+95,H-60));
+  cv._box={top:Math.max(0,CY-110),bot:Math.min(H,CY+CH+150)};cv._geo={CY,CH,CX,RCX,RCY,ROT,W};return cv;
 }
 /* 3:4 (X e guardar): recorta o cartão da versão 9:16 e centra-o num fundo 1080×1440 */
-function ppTo34(cv){const W=1080,H=1440,o=document.createElement('canvas');o.width=W;o.height=H;const x=o.getContext('2d');
-  const bg=x.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#0c2419');bg.addColorStop(1,'#061109');x.fillStyle=bg;x.fillRect(0,0,W,H);
-  x.globalAlpha=.06;x.strokeStyle='#1df2a0';x.lineWidth=2;for(let i=-H;i<W;i+=46){x.beginPath();x.moveTo(i,0);x.lineTo(i+H,H);x.stroke()}x.globalAlpha=1;
+async function ppTo34(cv){const W=1080,H=1440,o=document.createElement('canvas');o.width=W;o.height=H;const x=o.getContext('2d');
+  await hudBackground(x,W,H,{acc:'#1df2a0',left:'SCP // PASSAPORTE LEONINO',right:'LIONSDEN.SYS // PASSAPORTE',bgOnly:true});
   const {top,bot}=cv._box||{top:0,bot:cv.height};const h=bot-top,k=Math.min(1,(H-50)/h),dw=W*k,dh=h*k;
   const dx=(W-dw)/2,dy=(H-dh)/2;
   /* o passaporte continua para fora da margem esquerda: prolonga a página esquerda até ao bordo */
@@ -2580,7 +2579,7 @@ function ppTo34(cv){const W=1080,H=1440,o=document.createElement('canvas');o.wid
 async function ppStory(mid,mode){
   if(mode==='share')mode='ig';
   toast('<b>A preparar a imagem…</b>','',1200);
-  let cv=await ppStoryCanvas(mid,mode==='ig'?1920:1720);if(!cv)return;if(mode!=='ig')cv=ppTo34(cv);
+  let cv=await ppStoryCanvas(mid,mode==='ig'?1920:1720,mode!=='ig');if(!cv)return;if(mode!=='ig')cv=await ppTo34(cv);
   const f=IDX.fx.find(z=>String(z.id)===String(mid));const name=`passaporte-${(f?.home?.name||'')}-${(f?.away?.name||'')}.png`.toLowerCase().replace(/[^a-z0-9.\-]+/g,'-');
   const tweet=`Eu estive lá! 🦁🟢\n\n📲 O teu passaporte em ${APP_URL}`;
   if(mode==='x')copyText(tweet);else if(mode==='ig')copyText(APP_URL);
