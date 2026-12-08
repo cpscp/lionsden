@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-08T20:42:53.332573+00:00",
+  "_updated_at": "2026-12-08T20:43:48.237090+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -16013,6 +16013,50 @@
         {
           "m": 30,
           "v": 5
+        },
+        {
+          "m": 31,
+          "v": 0
+        },
+        {
+          "m": 32,
+          "v": -33
+        },
+        {
+          "m": 33,
+          "v": -22
+        },
+        {
+          "m": 34,
+          "v": -38
+        },
+        {
+          "m": 35,
+          "v": -22
+        },
+        {
+          "m": 36,
+          "v": -33
+        },
+        {
+          "m": 37,
+          "v": -33
+        },
+        {
+          "m": 38,
+          "v": -33
+        },
+        {
+          "m": 39,
+          "v": -11
+        },
+        {
+          "m": 40,
+          "v": 5
+        },
+        {
+          "m": 41,
+          "v": 5
         }
       ],
       "shots": [
@@ -16117,6 +16161,74 @@
           "situation": "RegularPlay",
           "isOwnGoal": false,
           "period": "FirstHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 9768,
+          "playerId": 1648470,
+          "playerName": "Eduardo Felicíssimo",
+          "x": 83.38592233039999,
+          "y": 25.591562500000002,
+          "min": 33,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.05978146567940712,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1425101,
+          "playerName": "Silas Andersen",
+          "x": 85.70882352880001,
+          "y": 31.941249999999997,
+          "min": 34,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.09546671062707901,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1165710,
+          "playerName": "Gonçalo Inácio",
+          "x": 94.7719298231,
+          "y": 39.124761905999996,
+          "min": 35,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.0179122444242239,
+          "shotType": "Header",
+          "situation": "FromCorner",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 8686,
+          "playerId": 1525065,
+          "playerName": "Rodrigo Mora",
+          "x": 82.37233009760001,
+          "y": 51.4275159223,
+          "min": 42,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.0275,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
         }
       ],
       "homeTeamId": 8686,
@@ -16124,8 +16236,8 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "32‎’‎",
-        "liveLong": "31:12",
+        "liveTime": "42‎’‎",
+        "liveLong": "41:18",
         "halfs": {
           "s1": 1796763695
         },
@@ -16142,7 +16254,7 @@
         ]
       },
       "final": false,
-      "updated": 1796762573
+      "updated": 1796762627
     }
   }
 }
