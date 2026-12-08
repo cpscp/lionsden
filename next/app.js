@@ -2756,7 +2756,8 @@ function gbCard(g){return `<div class="gb"><i class="gb-wm" aria-hidden="true"><
   <div class="gb-qr" onclick="tkGate('gb')">${qrSVG(g.code,220)}${g.num?`<span>${esc(g.num)}</span>`:''}</div>
   <div class="gb-d"><div><small>Nome</small><b>${esc(g.nome||'—')}</b></div><div><small>Sócio n.º</small><b>${esc(g.socio||'—')}</b></div><div><small>Desde</small><b>${esc(fmtDate(toISO(g.desde)||g.desde)||'—')}</b></div></div>
   <div class="gb-s"><div><small>Sec.</small><b>${esc(g.sector||'—')}</b></div><div><small>Fila</small><b>${esc(g.fila||'—')}</b></div><div><small>Lug.</small><b>${esc(g.lugar||'—')}</b></div><div><small>Porta</small><b>${esc(g.porta||'—')}</b></div></div></div>`}
-let TK_TAB=LS.get('tk.tab','bilhetes'),TK_SUB='ativos';
+let TK_LASTK='';const tkAnim=k=>{const a=TK_LASTK!==k;TK_LASTK=k;return a?'tk-in':''};
+let TK_TAB=LS.get('tk.tab','gamebox'),TK_SUB='ativos';
 function tkTab(x){TK_TAB=x;LS.set('tk.tab',x);render(true)}
 function tkSub(x){TK_SUB=x;render(true)}
 function tkOpen(el,id){el.classList.add('lift');vibrate(8);setTimeout(()=>{location.hash='#/bilhete/'+id},170)}
@@ -2764,10 +2765,10 @@ route('bilhete',id=>{
   if(!window.qrcode){loadScript('qrcode-gen-2.0.4.min.js').then(()=>render(true))}
   const all=tkAll().map(tkView).sort((a,b)=>(a.ts||9e9)-(b.ts||9e9));
   if(id&&id!=='gb'){const v=all.find(x=>x.t.id===id);if(!v)return '<div class="panel empty">Bilhete não encontrado.</div>';
-    return `<a class="link" href="#/bilhete">‹ Carteira</a><div class="wp-detail">${tkPass(v,{full:true})}</div>
+    return `<div class="${tkAnim('d'+id)}"><a class="link" href="#/bilhete">‹ Carteira</a><div class="wp-detail">${tkPass(v,{full:true})}</div>
      ${v.past?'<div class="tk-off">Bilhete inativo · o dia do jogo já passou</div>':`<button class="btn tk-go" onclick="tkGate('${v.t.id}')">${fi('qrcode')} Mostrar à entrada</button>`}
      <div class="grid3" style="margin-top:10px">${v.fx?`<a class="btn ghost" href="#/jogo/${v.fx.id}">Jogo</a>`:'<span></span>'}<button class="btn ghost" onclick="tkEdit('${v.t.id}')">Editar</button><button class="btn ghost" onclick="tkAskDel('${v.t.id}')">Apagar</button></div>
-     <div class="mut" style="font-size:11px;margin-top:12px;text-align:center">Toca no QR Code para o mostrar em ecrã inteiro.</div>`}
+     <div class="mut" style="font-size:11px;margin-top:12px;text-align:center">Toca no QR Code para o mostrar em ecrã inteiro.</div></div>`}
   const act=all.filter(v=>!v.past),old=all.filter(v=>v.past).reverse(),gb=gbGet();
   const seg=(k,l)=>`<button class="${TK_TAB===k?'on':''}" onclick="tkTab('${k}')">${l}</button>`;
   const stack=list=>list.length?`<div class="wp-stack">${list.map((v,i)=>`<div class="wp-slot" style="--i:${i}" onclick="tkOpen(this,'${v.t.id}')">${tkPass(v,{i})}</div>`).join('')}</div>`:'';
@@ -2782,9 +2783,10 @@ route('bilhete',id=>{
      <label class="tk-add">${fi('square-plus')}<div><b>Adicionar bilhete</b><small>PDF ou screenshot do bilhete. A app lê o jogo, o lugar e o QR Code.</small></div><input type="file" accept="application/pdf,image/*" hidden onchange="tkAdd(this)"></label>`;
   }
   return `<div><div class="kick">Dia de jogo</div><div class="h1">O Meu Bilhete</div></div>
-   <div class="tk-seg">${seg('bilhetes','Bilhetes')}${seg('gamebox','Gamebox')}</div>${body}
+   <div class="tk-seg">${seg('gamebox','Gamebox')}${seg('bilhetes','Bilhetes')}</div><div class="${tkAnim('l'+TK_TAB+TK_SUB)}">${body}</div>
    <div class="mut" style="font-size:11px;margin-top:18px;line-height:1.5">Fica tudo guardado só neste telemóvel. Leva sempre o original: a entrada é validada pelo QR Code.</div>`;
 });
+addEventListener('hashchange',()=>{if(!location.hash.startsWith('#/bilhete'))TK_LASTK=''});
 /* ---- arranque ---- */
 function softRender(){if(document.querySelector('.sheet-wrap.open,.palette-wrap.open')||document.activeElement?.matches('input,select,textarea'))return;document.body.classList.add('no-anim');render(true);requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove('no-anim')))}
 (async function boot(){
