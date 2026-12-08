@@ -1328,3 +1328,5 @@ html.tk-vt::view-transition-old(page){animation:vtOut .07s linear both}
 .an-wrap{margin-top:18px;display:grid;gap:22px}.an-wrap>.sec{margin-top:0}
 .an-sum{padding:18px!important}
 .an-chips{margin:12px 0 0!important}
+.an-text{display:grid;gap:16px;padding:18px!important}.an-par h3{margin:0 0 6px;font-size:15px;color:var(--neon);letter-spacing:.01em}.an-par p{margin:0;font-size:14px;line-height:1.65;color:var(--sub)}.an-par p b{color:var(--txt)}
+.an-par+.an-par{padding-top:14px;border-top:1px solid var(--line)}
