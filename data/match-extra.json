@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-08T21:43:12.818089+00:00",
+  "_updated_at": "2026-12-08T21:44:08.941674+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -16185,6 +16185,50 @@
         {
           "m": 72,
           "v": 27
+        },
+        {
+          "m": 73,
+          "v": 11
+        },
+        {
+          "m": 74,
+          "v": 27
+        },
+        {
+          "m": 75,
+          "v": 16
+        },
+        {
+          "m": 76,
+          "v": 0
+        },
+        {
+          "m": 77,
+          "v": -11
+        },
+        {
+          "m": 78,
+          "v": -16
+        },
+        {
+          "m": 79,
+          "v": 16
+        },
+        {
+          "m": 80,
+          "v": 41
+        },
+        {
+          "m": 81,
+          "v": 41
+        },
+        {
+          "m": 82,
+          "v": 41
+        },
+        {
+          "m": 83,
+          "v": 22
         }
       ],
       "shots": [
@@ -16527,6 +16571,40 @@
           "situation": "RegularPlay",
           "isOwnGoal": false,
           "period": "SecondHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 8686,
+          "playerId": 671203,
+          "playerName": "Mario Hermoso",
+          "x": 77.6422330112,
+          "y": 35.90625,
+          "min": 74,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.012210611253976822,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 8686,
+          "playerId": 660301,
+          "playerName": "Donyell Malen",
+          "x": 82.4849514568,
+          "y": 19.304968155399997,
+          "min": 80,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.012886134907603264,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
         }
       ],
       "homeTeamId": 8686,
@@ -16534,8 +16612,8 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "73‎’‎",
-        "liveLong": "72:23",
+        "liveTime": "84‎’‎",
+        "liveLong": "83:21",
         "halfs": {
           "s1": 1796763695,
           "s2": 1796767546
@@ -16553,7 +16631,7 @@
         ]
       },
       "final": false,
-      "updated": 1796766192
+      "updated": 1796766247
     }
   }
 }
