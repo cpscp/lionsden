@@ -1051,12 +1051,13 @@ async function tcCanvas(p,side='front',H0=1920){
   const d=tcData(p),W=1080,H=H0,K=H/1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
   const acc=d.legend?'#e9c46a':d.holo?'#7df3ff':'#1df2a0',accA=a=>d.legend?`rgba(233,196,106,${a})`:d.holo?`rgba(125,243,255,${a})`:`rgba(29,242,160,${a})`;
   await hudBackground(x,W,H,{tc:true,acc,accA,watermark:d.ovr,left:`SCP // ${TC_TIER(d)} // Nº ${String(p.shirtNumber??'').padStart(2,'0')} // OVR ${d.ovr??'—'}`,right:'LIONSDEN.SYS // TRADING CARD 26/27',tag1:'TRADING CARD',tag2:'ÉPOCA 26/27'});
-  // carta(s) com rotação dinâmica
-  const put=async(fn,cx,cy,cw,rot)=>{const ch=cw*88/63;x.save();x.translate(cx+cw/2,cy+ch/2);x.rotate(rot);x.shadowColor=accA(.35);x.shadowBlur=90;await fn(x,p,-cw/2,-ch/2,cw);x.restore()};
-  if(side==='both'){
-    const kk=K<.9?.8:1;await put(tcDrawBack,W*.36+(1-kk)*160,200+90*K,640*kk,.12);
-    await put(tcDrawFront,W*.02+(1-kk)*120,220+390*K,690*kk,-.08);
-  }else{const cw=H<1900?640:820,ch=cw*88/63;await put(side==='back'?tcDrawBack:tcDrawFront,(W-cw)/2,(H-ch)/2+40,cw,side==='back'?.025:-.025)}
+  // carta(s) com rotação dinâmica — o grupo é sempre ajustado à zona livre entre o cabeçalho e o link
+  const specs=side==='both'?[[tcDrawBack,W*.36,290,640,.12],[tcDrawFront,W*.02,610,690,-.08]]:[[side==='back'?tcDrawBack:tcDrawFront,(W-820)/2,0,820,side==='back'?.025:-.025]];
+  const bb=specs.map(([,cx,cy,cw,rot])=>{const ch=cw*88/63,hw=(Math.abs(Math.cos(rot))*cw+Math.abs(Math.sin(rot))*ch)/2,hh=(Math.abs(Math.sin(rot))*cw+Math.abs(Math.cos(rot))*ch)/2,mx=cx+cw/2,my=cy+ch/2;return [mx-hw,my-hh,mx+hw,my+hh]});
+  const gx0=Math.min(...bb.map(b=>b[0])),gy0=Math.min(...bb.map(b=>b[1])),gx1=Math.max(...bb.map(b=>b[2])),gy1=Math.max(...bb.map(b=>b[3]));
+  const top=225,bot=H-128-36-10-48,availH=bot-top,availW=W-140;const sc=Math.min(1,availH/(gy1-gy0),availW/(gx1-gx0));
+  const ox=W/2-(gx0+gx1)/2*sc,oy=top+(availH-(gy1-gy0)*sc)/2-gy0*sc;
+  for(const [fn,cx,cy,cw,rot] of specs){const w=cw*sc,ch=w*88/63;x.save();x.translate(ox+(cx+cw/2)*sc,oy+(cy+cw*88/63/2)*sc);x.rotate(rot);x.shadowColor=accA(.35);x.shadowBlur=90;await fn(x,p,-w/2,-ch/2,w);x.restore()}
   await hudLink(x,W,H,accA);
   return cv;
 }
