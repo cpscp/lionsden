@@ -2057,7 +2057,14 @@ function mediaBlock(f){
   const m=D['match-media']?.matches?.[String(f.id)]||{quotes:[],videos:[]};
   const hv=(D['match-videos']?.videos||[]).find(v=>String(v.match_id)===String(f.id));
   const vids=(m.videos||[]).filter(v=>v.kind!=='Resumo'&&v.id!==hv?.video_id);
-  const all=(m.quotes||[]).filter(q=>q.phase!=='Antevisão'&&q.team==='sporting');const nS=all.filter(q=>q.team==='sporting').length;
+  /* vídeos do canal do Sporting (pós-jogo, flash, conferência) mesmo que o media center ainda não os tenha recolhido */
+  {const oppT=norm((isHome(f)?f.away:f.home)?.name||'').split(/\s+/).filter(w=>w.length>3&&!/^(club|clube|futebol|sport)$/.test(w));
+   (D.youtube?.items||[]).forEach(v=>{const t=norm(v.title||''),ts=v.published_ts||v.first_seen||0;if(vids.some(x=>x.id===v.id))return;
+     if(!/pos-jogo|pos jogo|flash|conferencia|reac/.test(t)||/youth league|sub-|feminino|antevis/.test(t))return;if(!oppT.some(w=>t.includes(w)))return;if(ts<f.date-3600||ts>f.date+6*86400)return;
+     vids.push({id:v.id,title:v.title,url:v.url,kind:/flash/.test(t)?'Flash interview':/conferencia/.test(t)?'Conferência':'Pós-jogo',published:ts,channel:'Sporting CP'})})}
+  const ws=t=>new Set(norm(t).split(/\s+/).filter(w=>w.length>3));
+  const all=[];[...(m.quotes||[]).filter(q=>q.phase!=='Antevisão'&&q.team==='sporting')].sort((a,b)=>b.text.length-a.text.length).forEach(q=>{const a=ws(q.text);if(all.some(o=>{const b=ws(o.text);let c=0;a.forEach(w=>{if(b.has(w))c++});return c/Math.max(1,Math.min(a.size,b.size))>=(o.speaker===q.speaker?.33:.55)}))return;all.push(q)});
+  all.sort((a,b)=>(a.role!=='Treinador')-(b.role!=='Treinador')||(a.published||0)-(b.published||0));const nS=all.filter(q=>q.team==='sporting').length;
   const oppName=(isHome(f)?f.away:f.home)?.name||'Adversário';
   if(!finished(f))return `<div class="panel empty">O media center abre no fim do jogo, com as flash interviews, as conferências de imprensa e os vídeos oficiais.</div>`;
   if(!all.length&&!vids.length)return `<div class="panel empty">Ainda não há declarações nem vídeos deste jogo. As reações da flash interview e da conferência de imprensa aparecem aqui automaticamente à medida que são publicadas.</div>`;

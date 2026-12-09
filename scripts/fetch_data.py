@@ -9210,6 +9210,16 @@ def fetch_match_media():
         rec["quotes"].sort(key=lambda q: (q["team"] != "sporting", q["role"] != "Treinador", -len(q["text"])))
         # quando há respostas completas, os excertos curtos que já estão contidos nelas saem
         rec["quotes"] = [q for q in rec["quotes"] if not any(o is not q and len(o["text"]) > len(q["text"]) and nk(q["text"])[:50] in nk(o["text"]) for o in rec["quotes"])]
+        # a mesma declaração reescrita por jornais diferentes (palavras quase iguais): fica só a mais completa
+        def _ws(t):
+            return set(w for w in zz_norm(t).split() if len(w) > 3)
+        _kept = []
+        for q in sorted(rec["quotes"], key=lambda q: -len(q["text"])):
+            wq = _ws(q["text"])
+            if any(len(wq & _ws(o["text"])) / max(1, min(len(wq), len(_ws(o["text"])))) >= (0.33 if o["speaker"] == q["speaker"] else 0.55) for o in _kept):
+                continue
+            _kept.append(q)
+        rec["quotes"] = sorted(_kept, key=lambda q: (q["team"] != "sporting", q["role"] != "Treinador", -len(q["text"])))
         if sum(1 for q in rec["quotes"] if len(q["text"]) >= 120) >= 4:
             rec["quotes"] = [q for q in rec["quotes"] if len(q["text"]) >= 50]
         per = {}
