@@ -9212,7 +9212,7 @@ def fetch_match_media():
         rec["quotes"] = [q for q in rec["quotes"] if not any(o is not q and len(o["text"]) > len(q["text"]) and nk(q["text"])[:50] in nk(o["text"]) for o in rec["quotes"])]
         # a mesma declaração reescrita por jornais diferentes (palavras quase iguais): fica só a mais completa
         def _ws(t):
-            return set(w for w in zz_norm(t).split() if len(w) > 3)
+            return set(w for w in re.split(r"[^a-z0-9]+", zz_norm(t)) if len(w) > 3)
         _kept = []
         for q in sorted(rec["quotes"], key=lambda q: -len(q["text"])):
             wq = _ws(q["text"])
