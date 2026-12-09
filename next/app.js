@@ -1000,6 +1000,17 @@ async function hudBackground(x,W,H,o){const acc=o.acc||'#1df2a0',accA=o.accA||(a
   x.strokeStyle='rgba(255,255,255,.035)';x.lineWidth=1;for(let X=0;X<W;X+=54){x.beginPath();x.moveTo(X,0);x.lineTo(X,hy);x.stroke()}for(let Y=0;Y<hy;Y+=54){x.beginPath();x.moveTo(0,Y);x.lineTo(W,Y);x.stroke()}
   // feixes diagonais
   x.save();x.globalCompositeOperation='lighter';[[.2,.10],[.62,.07],[.85,.05]].forEach(([fx,al])=>{let lg=x.createLinearGradient(0,0,W,0);lg.addColorStop(0,'rgba(0,0,0,0)');lg.addColorStop(.5,accA(al));lg.addColorStop(1,'rgba(0,0,0,0)');x.save();x.translate(W*fx,0);x.rotate(.32);x.fillStyle=lg;x.fillRect(-90,-200,180,H*1.4);x.restore()});x.restore();
+  if(o.tc){// estilo trading card: mais escuro, raios de "pack opening", padrão hexagonal, brilhos e vinheta
+    x.fillStyle='rgba(0,3,2,.55)';x.fillRect(0,0,W,H);
+    const cx=W/2,cy=H*.5;
+    x.save();x.globalCompositeOperation='lighter';for(let i=0;i<36;i++){const a=i/36*Math.PI*2;x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,H,a,a+Math.PI/72);x.closePath();
+      const rg=x.createRadialGradient(cx,cy,0,cx,cy,H*.7);rg.addColorStop(0,accA(i%2?.10:.05));rg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=rg;x.fill()}x.restore();
+    x.save();x.strokeStyle=accA(.06);x.lineWidth=1.5;const r=34,hh=r*Math.sqrt(3);for(let yy=-hh;yy<H+hh;yy+=hh)for(let xx=-r*3,k=0;xx<W+r*3;xx+=r*1.5,k++){const oy=yy+(k%2?hh/2:0);x.beginPath();for(let j=0;j<6;j++){const a=j*Math.PI/3;const px=xx+r*.92*Math.cos(a),py=oy+r*.92*Math.sin(a);j?x.lineTo(px,py):x.moveTo(px,py)}x.closePath();x.stroke()}x.restore();
+    const halo=x.createRadialGradient(cx,cy,40,cx,cy,W*.75);halo.addColorStop(0,accA(.28));halo.addColorStop(.45,accA(.07));halo.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=halo;x.fillRect(0,0,W,H);
+    x.save();x.globalCompositeOperation='lighter';let sd=7;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;for(let i=0;i<90;i++){const px=rnd()*W,py=rnd()*H,sz=rnd()*2.6+.6,al=rnd()*.5+.15;x.fillStyle=`rgba(255,255,255,${al})`;x.beginPath();x.arc(px,py,sz,0,7);x.fill();
+      if(sz>2.6){x.strokeStyle=`rgba(255,255,255,${al*.6})`;x.lineWidth=1;x.beginPath();x.moveTo(px-sz*5,py);x.lineTo(px+sz*5,py);x.moveTo(px,py-sz*5);x.lineTo(px,py+sz*5);x.stroke()}}x.restore();
+    const vg=x.createRadialGradient(cx,cy,W*.45,cx,cy,H*.72);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.78)');x.fillStyle=vg;x.fillRect(0,0,W,H);
+  }
   // OVR gigante em marca de água
   x.save();x.font='900 620px Inter';x.textAlign='center';x.fillStyle=accA(.06);x.fillText(String(d.ovr??''),W/2,H*.5+210);x.restore();
   // linhas de varrimento
@@ -1039,7 +1050,7 @@ async function tcCanvas(p,side='front',H0=1920){
   try{await Promise.all([document.fonts.load('900 120px Inter'),document.fonts.load('800 40px Inter')])}catch{}
   const d=tcData(p),W=1080,H=H0,K=H/1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
   const acc=d.legend?'#e9c46a':d.holo?'#7df3ff':'#1df2a0',accA=a=>d.legend?`rgba(233,196,106,${a})`:d.holo?`rgba(125,243,255,${a})`:`rgba(29,242,160,${a})`;
-  await hudBackground(x,W,H,{acc,accA,watermark:d.ovr,left:`SCP // ${TC_TIER(d)} // Nº ${String(p.shirtNumber??'').padStart(2,'0')} // OVR ${d.ovr??'—'}`,right:'LIONSDEN.SYS // TRADING CARD 26/27',tag1:'TRADING CARD',tag2:'ÉPOCA 26/27'});
+  await hudBackground(x,W,H,{tc:true,acc,accA,watermark:d.ovr,left:`SCP // ${TC_TIER(d)} // Nº ${String(p.shirtNumber??'').padStart(2,'0')} // OVR ${d.ovr??'—'}`,right:'LIONSDEN.SYS // TRADING CARD 26/27',tag1:'TRADING CARD',tag2:'ÉPOCA 26/27'});
   // carta(s) com rotação dinâmica
   const put=async(fn,cx,cy,cw,rot)=>{const ch=cw*88/63;x.save();x.translate(cx+cw/2,cy+ch/2);x.rotate(rot);x.shadowColor=accA(.35);x.shadowBlur=90;await fn(x,p,-cw/2,-ch/2,cw);x.restore()};
   if(side==='both'){
