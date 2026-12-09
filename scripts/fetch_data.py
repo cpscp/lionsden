@@ -9177,7 +9177,9 @@ def fetch_match_media():
                         prev_par = [x.strip() for x in body[:para_start].split("\n") if x.strip()]
                         pre = prev_par[-1] if prev_par and prev_par[-1].endswith("?") else ""
                     gap = body[blocks[-1][2]:mm.start()] if blocks else ""
-                    near = who(body[max(0, mm.start() - 150):mm.start()], last=True)
+                    _before = body[max(0, mm.start() - 150):mm.start()]
+                    # nome que vem numa pergunta ("E o Maxi?") é o assunto, não quem responde
+                    near = None if "?" in _before[-120:] else who(_before, last=True)
                     if blocks and len(gap) < 140 and "?" not in gap and (near is None or near[0] == blocks[-1][0][0]):
                         blocks[-1][1].append(q); blocks[-1][2] = mm.end()
                         continue
@@ -9194,6 +9196,15 @@ def fetch_match_media():
                         sp = cur
                     else:
                         sp = near or cur or title_sp
+                    # um jogador não fala de si próprio na 3.ª pessoa ("O Maxi fez uma grande partida"):
+                    # nesse caso quem fala é o orador do artigo ou, por omissão, o treinador
+                    if sp and sp[3] == "Jogador":
+                        _qn = " " + zz_norm(q) + " "
+                        if any(re.search(rf"\b{re.escape(t)}\b", _qn) for t in sp[1]) or (pre and any(re.search(rf"\b{re.escape(t)}\b", zz_norm(pre)) for t in sp[1])):
+                            alt = cur if cur and cur[0] != sp[0] else (title_sp if title_sp and title_sp[0] != sp[0] else None)
+                            if not alt:
+                                alt = next((x for x in speakers if x[2] == "sporting" and x[3] == "Treinador"), None)
+                            sp = alt
                     if sp:
                         ctx = pre if (pre.endswith("?") or pre.endswith(":")) and 10 < len(pre) < 260 else ""
                         blocks.append([sp, [q], mm.end(), ctx])
@@ -9207,6 +9218,18 @@ def fetch_match_media():
                 add_quote(sp, txt[:1600], n, ts, title, ctx)
             if title_q and not used_title:
                 add_quote(title_sp, title_q, n, ts, title, "")
+        # correção de oradores já guardados: jogador citado na 3.ª pessoa ou na pergunta → é o treinador a falar
+        _coach = next((x for x in speakers if x[2] == "sporting" and x[3] == "Treinador"), None)
+        for q in rec["quotes"]:
+            if q.get("role") != "Jogador" or q.get("team") != "sporting" or not _coach:
+                continue
+            _sp = next((x for x in speakers if x[0] == q["speaker"]), None)
+            if not _sp:
+                continue
+            _t = " " + zz_norm(q["text"]) + " "
+            _c = zz_norm(q.get("context") or "")
+            if any(re.search(rf"\b{re.escape(t)}\b", _t) or re.search(rf"\b{re.escape(t)}\b", _c) for t in _sp[1]):
+                q.update({"speaker": _coach[0], "role": "Treinador", "fid": None})
         rec["quotes"].sort(key=lambda q: (q["team"] != "sporting", q["role"] != "Treinador", -len(q["text"])))
         # quando há respostas completas, os excertos curtos que já estão contidos nelas saem
         rec["quotes"] = [q for q in rec["quotes"] if not any(o is not q and len(o["text"]) > len(q["text"]) and nk(q["text"])[:50] in nk(o["text"]) for o in rec["quotes"])]
