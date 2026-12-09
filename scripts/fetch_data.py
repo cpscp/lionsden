@@ -9159,7 +9159,10 @@ def fetch_match_media():
                 if title_sp and good(m.group(2)):
                     title_q = m.group(2)
             # artigo de declarações de uma só pessoa ("Paulo Fonseca: ...", "Declarações de Farioli após ...")
-            art_sp = who(title[:70]) if re.match(r"^[^:«\"“]{2,70}:", title) or re.search(r"declara|conferencia|flash|entrevista|reac", tnorm) else None
+            # "tudo o que disse X", "as palavras de X", "a conferência de X": o artigo inteiro é dessa pessoa
+            _whole = re.search(r"(?:tudo o que (?:disse|diz|falou)|as palavras de|a conferencia de(?: imprensa de)?|o que disse)\s+(.{3,60})$", tnorm)
+            whole_sp = who(_whole.group(1)) if _whole else None
+            art_sp = whole_sp or (who(title[:70]) if re.match(r"^[^:«\"“]{2,70}:", title) or re.search(r"declara|conferencia|flash|entrevista|reac", tnorm) else None)
             if not art_sp:
                 lead = body.strip()[:220]
                 if re.search(r"declara|conferencia|flash", zz_norm(lead)):
@@ -9192,7 +9195,9 @@ def fetch_match_media():
                         hs = who(hl)
                         if hs:
                             cur = hs
-                    if cur and len(q) >= 60:
+                    if whole_sp:
+                        sp = whole_sp
+                    elif cur and len(q) >= 60:
                         sp = cur
                     else:
                         sp = near or cur or title_sp
@@ -9218,6 +9223,12 @@ def fetch_match_media():
                 add_quote(sp, txt[:1600], n, ts, title, ctx)
             if title_q and not used_title:
                 add_quote(title_sp, title_q, n, ts, title, "")
+        # artigos "tudo o que disse X": todas as declarações são de X
+        for q in rec["quotes"]:
+            _m = re.search(r"(?:tudo o que (?:disse|diz|falou)|as palavras de|a conferencia de(?: imprensa de)?|o que disse)\s+(.{3,60})$", zz_norm(q.get("title") or ""))
+            _w = who(_m.group(1)) if _m else None
+            if _w and _w[0] != q["speaker"]:
+                q.update({"speaker": _w[0], "team": _w[2], "role": _w[3], "fid": _w[4]})
         # correção de oradores já guardados: jogador citado na 3.ª pessoa ou na pergunta → é o treinador a falar
         _coach = next((x for x in speakers if x[2] == "sporting" and x[3] == "Treinador"), None)
         for q in rec["quotes"]:

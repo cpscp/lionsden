@@ -881,7 +881,7 @@ window.addEventListener('deviceorientation',e=>{if(e.gamma==null)return;TC_G=e;i
 function tcBlock(p){const d=tcData(p);
   return `${tcCardHTML(p)}
   <div class="tc-actions"><div class="seg tc-side">${[['front','Frente'],['back','Verso'],['both','Ambas']].map(([k,l])=>`<button class="${TC_SIDE===k?'on':''}" onclick="TC_SIDE='${k}';this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">${l}</button>`).join('')}</div>
-  <div class="grid2" style="margin-top:10px"><button class="btn" onclick="tcExport('${p.fotmob_id}','share')">${fi('arrow-up-right-from-square')} Partilhar</button><button class="btn ghost" onclick="tcExport('${p.fotmob_id}','save')">${fi('camera')} Guardar imagem</button></div></div>
+  <div style="margin-top:10px">${shareBar(`tcExport.bind(null,'${p.fotmob_id}')`)}</div></div>
   <div class="panel pad sec tc-info" style="margin-top:14px"><div class="kick" style="margin-bottom:8px">Como é calculado</div>
    <div class="mut" style="font-size:12.5px;line-height:1.6"><b>Overall ${d.ovr??'—'}</b>: ${d.ea?`base ${esc(D['ea-ratings'].game||'EA SPORTS FC')} (${d.ea.ovr})${d.form?` ${d.form>0?'+':''}${d.form} pelo momento`:' — momento neutro'}`:'sem rating EA — calculado só pelo rendimento'}. O momento vem da nota média FotMob desta época${d.a?.rating?` (${fmt1(d.a.rating,2)} em ${d.a.ratedMatches} jogos)`:''}, ponderada pelos minutos, e faz o Overall subir ou descer até 4 pontos<br>
    <b>Atributos</b>: ${d.ea?`os do cartão ${esc(D['ea-ratings'].game||'EA SPORTS FC')} (${d.attrs.map(x=>x.l.toLowerCase()).join(', ')})`:`posição relativa no plantel em métricas reais por 90 minutos (${d.attrs.map(x=>x.l.toLowerCase()).join(', ')}), entre jogadores com pelo menos 270 minutos`}.<br>
@@ -1035,28 +1035,28 @@ async function hudBackground(x,W,H,o){const acc=o.acc||'#1df2a0',accA=o.accA||(a
 async function hudLink(x,W,H,accA,ly=H-128,sm=false){const link='lionsdenscp.web.app',fs=sm?15:30,bh=sm?32:72,pad=sm?40:96;x.font=`800 ${fs}px Inter`;const lw=x.measureText(link).width+pad,by=ly-fs*.36-bh/2;
   x.beginPath();x.roundRect?x.roundRect(W/2-lw/2,by,lw,bh,bh/2):x.rect(W/2-lw/2,by,lw,bh);x.fillStyle='rgba(3,12,8,.85)';x.fill();x.lineWidth=2.5;x.strokeStyle=accA(.8);x.stroke();
   x.fillStyle='#e9fff6';x.textAlign='center';x.fillText(link,W/2,ly)}
-async function tcCanvas(p,side='front'){
+async function tcCanvas(p,side='front',H0=1920){
   try{await Promise.all([document.fonts.load('900 120px Inter'),document.fonts.load('800 40px Inter')])}catch{}
-  const d=tcData(p),W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const d=tcData(p),W=1080,H=H0,K=H/1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
   const acc=d.legend?'#e9c46a':d.holo?'#7df3ff':'#1df2a0',accA=a=>d.legend?`rgba(233,196,106,${a})`:d.holo?`rgba(125,243,255,${a})`:`rgba(29,242,160,${a})`;
   await hudBackground(x,W,H,{acc,accA,watermark:d.ovr,left:`SCP // ${TC_TIER(d)} // Nº ${String(p.shirtNumber??'').padStart(2,'0')} // OVR ${d.ovr??'—'}`,right:'LIONSDEN.SYS // TRADING CARD 26/27',tag1:'TRADING CARD',tag2:'ÉPOCA 26/27'});
   // carta(s) com rotação dinâmica
   const put=async(fn,cx,cy,cw,rot)=>{const ch=cw*88/63;x.save();x.translate(cx+cw/2,cy+ch/2);x.rotate(rot);x.shadowColor=accA(.35);x.shadowBlur=90;await fn(x,p,-cw/2,-ch/2,cw);x.restore()};
   if(side==='both'){
-    await put(tcDrawBack,W*.36,290,640,.12);
-    await put(tcDrawFront,W*.02,610,690,-.08);
-  }else{const cw=820,ch=cw*88/63;await put(side==='back'?tcDrawBack:tcDrawFront,(W-cw)/2,(H-ch)/2+40,cw,side==='back'?.025:-.025)}
+    const kk=K<.9?.8:1;await put(tcDrawBack,W*.36+(1-kk)*160,200+90*K,640*kk,.12);
+    await put(tcDrawFront,W*.02+(1-kk)*120,220+390*K,690*kk,-.08);
+  }else{const cw=H<1900?640:820,ch=cw*88/63;await put(side==='back'?tcDrawBack:tcDrawFront,(W-cw)/2,(H-ch)/2+40,cw,side==='back'?.025:-.025)}
   await hudLink(x,W,H,accA);
   return cv;
 }
 let TC_SIDE='front';
 async function tcExport(fid,mode){const p=fid==='fan'?fanCardP():IDX.pByFid[String(fid)];if(!p)return;toast('<b>A preparar a imagem…</b>','',1200);
-  const cv=await tcCanvas(p,TC_SIDE);cv.toBlob(async b=>{const fn=`trading-card-${shortName(p.name)}-${TC_SIDE}.png`.toLowerCase().replace(/[^a-z0-9.\-]+/g,'-');const file=new File([b],fn,{type:'image/png'});
-    const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-    if(mode==='share'||iOS){if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Trading Card · '+p.name});return}catch(e){if(e&&e.name==='AbortError')return}}
-      if(mode==='share')toast('<b>Este browser não deixa partilhar diretamente</b><div class="sub">A imagem foi guardada — publica-a a partir da galeria.</div>')}
-    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
-    if(mode==='save')toast('<b>Imagem guardada</b> nas Transferências');vibrate(20)},'image/png');
+  if(mode==='share')mode='ig';
+  const cv=await tcCanvas(p,TC_SIDE,mode==='ig'?1920:1440);
+  const fn=`trading-card-${shortName(p.name)}-${TC_SIDE}.png`.toLowerCase().replace(/[^a-z0-9.\-]+/g,'-');
+  const tweet=fid==='fan'?`Esta é a minha Trading Card de adepto do Sporting! 🦁🟢\n\n📲 Faz a tua em ${APP_URL}`:`A Trading Card de ${p.name} 🦁🟢\n\n📲 Vê todas em ${APP_URL}`;
+  if(mode==='x')copyText(tweet);else if(mode==='ig')copyText(APP_URL);
+  cv.toBlob(b=>deliverShare(mode,b,{name:fn,tweet,title:'Trading Card · '+p.name}),'image/png');vibrate(20);
 }
 /* ---- Estatísticas ---- */
 let ST_COMP='geral',ST_PERIOD=null,ST_LEAD=null;
@@ -1496,7 +1496,7 @@ function fanCardUI(){const c=fcGet(),st=fanStats(),p=fanCardP(),gk=c.pos==='GR',
   const tiers=[['base','Base',0],['holo','Holo',FC_UNLOCK.holo],['legend','Legend',FC_UNLOCK.legend]];
   return `${tcCardHTML(p)}
   <div class="tc-actions"><div class="seg tc-side">${[['front','Frente'],['back','Verso'],['both','Ambas']].map(([k,l])=>`<button class="${TC_SIDE===k?'on':''}" onclick="TC_SIDE='${k}';this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">${l}</button>`).join('')}</div>
-  <div class="grid2" style="margin-top:10px"><button class="btn" onclick="tcExport('fan','share')">${fi('arrow-up-right-from-square')} Partilhar</button><button class="btn ghost" onclick="tcExport('fan','save')">${fi('camera')} Guardar imagem</button></div></div>
+  <div style="margin-top:10px">${shareBar(`tcExport.bind(null,'fan')`)}</div></div>
   <div class="panel pad sec fc-form" style="margin-top:14px">
    <div class="kick">Cria a tua carta</div>
    <div><label>Nome na carta</label><input class="inp" maxlength="24" value="${esc(c.name)}" placeholder="Ex.: Carlos Pereira" onchange="fcSet('name',this.value)"></div>
@@ -2064,6 +2064,8 @@ function mediaBlock(f){
      vids.push({id:v.id,title:v.title,url:v.url,kind:/flash/.test(t)?'Flash interview':/conferencia/.test(t)?'Conferência':'Pós-jogo',published:ts,channel:'Sporting CP'})})}
   const ws=t=>new Set(norm(t).split(/[^a-z0-9]+/).filter(w=>w.length>3));
   /* jogador citado na 3.ª pessoa (ou na pergunta) não é quem fala: é o treinador */
+  (m.quotes||[]).forEach(q=>{const tm=norm(q.title||'').match(/(?:tudo o que (?:disse|diz|falou)|as palavras de|a conferencia de(?: imprensa de)?|o que disse)\s+(.{3,60})$/);const coach=D.squad?.coach||'Paulo Fonseca';
+    if(tm&&norm(coach).split(' ').some(w=>w.length>3&&tm[1].includes(w))&&q.speaker!==coach){q.speaker=coach;q.role='Treinador';q.fid=null}});
   (m.quotes||[]).forEach(q=>{if(q.role!=='Jogador'||q.team!=='sporting')return;const toks=norm(q.speaker).split(/[^a-z0-9]+/).filter(w=>w.length>3);const t=' '+norm(q.text)+' ',c0=norm(q.context||''),c=/descreveu|disse|afirmou|referiu|explicou|garantiu|considerou|admitiu|sublinhou|destacou|acrescentou|confessou|frisou/.test(c0)?'':c0;
     if(toks.some(w=>new RegExp('\\b'+w+'\\b').test(t)||new RegExp('\\b'+w+'\\b').test(c))){q.speaker=D.squad?.coach||'Paulo Fonseca';q.role='Treinador';q.fid=null}});
   const all=[];[...(m.quotes||[]).filter(q=>q.phase!=='Antevisão'&&q.team==='sporting')].sort((a,b)=>b.text.length-a.text.length).forEach(q=>{const a=ws(q.text);if(all.some(o=>{const b=ws(o.text);let c=0;a.forEach(w=>{if(b.has(w))c++});return c/Math.max(1,Math.min(a.size,b.size))>=(o.speaker===q.speaker?.33:.55)}))return;all.push(q)});
