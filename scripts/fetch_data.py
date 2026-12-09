@@ -9228,6 +9228,8 @@ def fetch_match_media():
                 continue
             _t = " " + zz_norm(q["text"]) + " "
             _c = zz_norm(q.get("context") or "")
+            if re.search(r"descreveu|disse|afirmou|referiu|explicou|garantiu|considerou|admitiu|sublinhou|destacou|acrescentou|confessou|frisou", _c):
+                _c = ""
             if any(re.search(rf"\b{re.escape(t)}\b", _t) or re.search(rf"\b{re.escape(t)}\b", _c) for t in _sp[1]):
                 q.update({"speaker": _coach[0], "role": "Treinador", "fid": None})
         rec["quotes"].sort(key=lambda q: (q["team"] != "sporting", q["role"] != "Treinador", -len(q["text"])))

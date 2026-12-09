@@ -2064,7 +2064,7 @@ function mediaBlock(f){
      vids.push({id:v.id,title:v.title,url:v.url,kind:/flash/.test(t)?'Flash interview':/conferencia/.test(t)?'Conferência':'Pós-jogo',published:ts,channel:'Sporting CP'})})}
   const ws=t=>new Set(norm(t).split(/[^a-z0-9]+/).filter(w=>w.length>3));
   /* jogador citado na 3.ª pessoa (ou na pergunta) não é quem fala: é o treinador */
-  (m.quotes||[]).forEach(q=>{if(q.role!=='Jogador'||q.team!=='sporting')return;const toks=norm(q.speaker).split(/[^a-z0-9]+/).filter(w=>w.length>3);const t=' '+norm(q.text)+' ',c=norm(q.context||'');
+  (m.quotes||[]).forEach(q=>{if(q.role!=='Jogador'||q.team!=='sporting')return;const toks=norm(q.speaker).split(/[^a-z0-9]+/).filter(w=>w.length>3);const t=' '+norm(q.text)+' ',c0=norm(q.context||''),c=/descreveu|disse|afirmou|referiu|explicou|garantiu|considerou|admitiu|sublinhou|destacou|acrescentou|confessou|frisou/.test(c0)?'':c0;
     if(toks.some(w=>new RegExp('\\b'+w+'\\b').test(t)||new RegExp('\\b'+w+'\\b').test(c))){q.speaker=D.squad?.coach||'Paulo Fonseca';q.role='Treinador';q.fid=null}});
   const all=[];[...(m.quotes||[]).filter(q=>q.phase!=='Antevisão'&&q.team==='sporting')].sort((a,b)=>b.text.length-a.text.length).forEach(q=>{const a=ws(q.text);if(all.some(o=>{const b=ws(o.text);let c=0;a.forEach(w=>{if(b.has(w))c++});return c/Math.max(1,Math.min(a.size,b.size))>=(o.speaker===q.speaker?.33:.55)}))return;all.push(q)});
   all.sort((a,b)=>(a.role!=='Treinador')-(b.role!=='Treinador')||(a.published||0)-(b.published||0));const nS=all.filter(q=>q.team==='sporting').length;
