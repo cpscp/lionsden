@@ -881,7 +881,7 @@ window.addEventListener('deviceorientation',e=>{if(e.gamma==null)return;TC_G=e;i
 function tcBlock(p){const d=tcData(p);
   return `${tcCardHTML(p)}
   <div class="tc-actions"><div class="seg tc-side">${[['front','Frente'],['back','Verso'],['both','Ambas']].map(([k,l])=>`<button class="${TC_SIDE===k?'on':''}" onclick="TC_SIDE='${k}';this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">${l}</button>`).join('')}</div>
-  <div style="margin-top:10px">${shareBar(`tcExport.bind(null,'${p.fotmob_id}')`)}</div></div>
+  <div style="margin-top:10px">${shareBar(`tcExport.bind(null,'${p.fotmob_id}')`)}<button class="btn ghost" style="width:100%;margin-top:8px" onclick="tcWallpaper('${p.fotmob_id}')">${fi('mobile-notch')} Guardar como wallpaper</button></div></div>
   <div class="panel pad sec tc-info" style="margin-top:14px"><div class="kick" style="margin-bottom:8px">Como é calculado</div>
    <div class="mut" style="font-size:12.5px;line-height:1.6"><b>Overall ${d.ovr??'—'}</b>: ${d.ea?`base ${esc(D['ea-ratings'].game||'EA SPORTS FC')} (${d.ea.ovr})${d.form?` ${d.form>0?'+':''}${d.form} pelo momento`:' — momento neutro'}`:'sem rating EA — calculado só pelo rendimento'}. O momento vem da nota média FotMob desta época${d.a?.rating?` (${fmt1(d.a.rating,2)} em ${d.a.ratedMatches} jogos)`:''}, ponderada pelos minutos, e faz o Overall subir ou descer até 4 pontos<br>
    <b>Atributos</b>: ${d.ea?`os do cartão ${esc(D['ea-ratings'].game||'EA SPORTS FC')} (${d.attrs.map(x=>x.l.toLowerCase()).join(', ')})`:`posição relativa no plantel em métricas reais por 90 minutos (${d.attrs.map(x=>x.l.toLowerCase()).join(', ')}), entre jogadores com pelo menos 270 minutos`}.<br>
@@ -1061,6 +1061,16 @@ async function tcCanvas(p,side='front',H0=1920){
   await hudLink(x,W,H,accA);
   return cv;
 }
+/* wallpaper: só a frente da carta, maximizada, mesmo fundo, sem textos */
+async function tcWallpaper(fid){const p=fid==='fan'?fanCardP():IDX.pByFid[String(fid)];if(!p)return;toast('<b>A preparar o wallpaper…</b>','',1200);
+  try{await Promise.all([document.fonts.load('900 120px Inter'),document.fonts.load('800 40px Inter')])}catch{}
+  const d=tcData(p),sw=Math.min(screen.width,screen.height)||390,sh=Math.max(screen.width,screen.height)||844,W=1290,H=Math.round(Math.min(2.3,Math.max(1.6,sh/sw))*W);
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const acc=d.legend?'#e9c46a':d.holo?'#7df3ff':'#1df2a0',accA=a=>d.legend?`rgba(233,196,106,${a})`:d.holo?`rgba(125,243,255,${a})`:`rgba(29,242,160,${a})`;
+  await hudBackground(x,W,H,{tc:true,acc,accA,watermark:'',left:'',right:' ',bgOnly:true});
+  const top=H*.27,bot=H*.93,cw=Math.min(W*.84,(bot-top)*63/88),ch=cw*88/63,cy=top+(bot-top-ch)/2;
+  x.save();x.translate(W/2,cy+ch/2);x.rotate(-.02);x.shadowColor=accA(.4);x.shadowBlur=110;await tcDrawFront(x,p,-cw/2,-ch/2,cw);x.restore();
+  cv.toBlob(b=>deliverShare('save',b,{name:`wallpaper-${shortName(p.name)}.png`.toLowerCase().replace(/[^a-z0-9.\-]+/g,'-'),tweet:'',title:'Wallpaper · '+p.name}),'image/png');vibrate(20)}
 let TC_SIDE='front';
 async function tcExport(fid,mode){const p=fid==='fan'?fanCardP():IDX.pByFid[String(fid)];if(!p)return;toast('<b>A preparar a imagem…</b>','',1200);
   if(mode==='share')mode='ig';
@@ -1508,7 +1518,7 @@ function fanCardUI(){const c=fcGet(),st=fanStats(),p=fanCardP(),gk=c.pos==='GR',
   const tiers=[['base','Base',0],['holo','Holo',FC_UNLOCK.holo],['legend','Legend',FC_UNLOCK.legend]];
   return `${tcCardHTML(p)}
   <div class="tc-actions"><div class="seg tc-side">${[['front','Frente'],['back','Verso'],['both','Ambas']].map(([k,l])=>`<button class="${TC_SIDE===k?'on':''}" onclick="TC_SIDE='${k}';this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">${l}</button>`).join('')}</div>
-  <div style="margin-top:10px">${shareBar(`tcExport.bind(null,'fan')`)}</div></div>
+  <div style="margin-top:10px">${shareBar(`tcExport.bind(null,'fan')`)}<button class="btn ghost" style="width:100%;margin-top:8px" onclick="tcWallpaper('fan')">${fi('mobile-notch')} Guardar como wallpaper</button></div></div>
   <div class="panel pad sec fc-form" style="margin-top:14px">
    <div class="kick">Cria a tua carta</div>
    <div><label>Nome na carta</label><input class="inp" maxlength="24" value="${esc(c.name)}" placeholder="Ex.: Carlos Pereira" onchange="fcSet('name',this.value)"></div>
