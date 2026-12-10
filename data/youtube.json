@@ -1,33 +1,9 @@
 {
-  "_updated_at": "2026-12-10T20:30:56.040409+00:00",
+  "_updated_at": "2026-12-10T20:56:14.604955+00:00",
   "channel": "Sporting CP",
   "channel_id": "UCHpcLaddGlZUVdtX302fpHA",
   "pages_fetched": 10,
   "items": [
-    {
-      "live": false,
-      "upcoming": null,
-      "published_ts": 1796504802,
-      "id": "QsjcVf8NV8U",
-      "title": "BACKSTAGE SPORTING | Sporting CP x CS Marítimo",
-      "url": "https://www.youtube.com/watch?v=QsjcVf8NV8U",
-      "published": "há 4 dias",
-      "thumbnail": "https://i.ytimg.com/vi/QsjcVf8NV8U/hq720.jpg?sqp=-oaymwEbCNAFEJQDSFryq4qpAw0IARUAAIhCGAG4AvMY&rs=AOn4CLAqaadgvBvmdWithQ9C2qWHcX4tPg",
-      "published_text": "há 4 dias",
-      "first_seen": 1796740223
-    },
-    {
-      "live": false,
-      "upcoming": null,
-      "published_ts": 1796773526,
-      "id": "AL6G8lIRVqU",
-      "title": "Pós-jogo | UEFA Champions League: AS Roma 0-0 Sporting CP",
-      "url": "https://www.youtube.com/watch?v=AL6G8lIRVqU",
-      "published": "há 1 dia",
-      "thumbnail": "https://i.ytimg.com/vi/AL6G8lIRVqU/hq720.jpg?sqp=-oaymwEbCNAFEJQDSFryq4qpAw0IARUAAIhCGAG4AvMY&rs=AOn4CLBh2wIIBC63kpBZLcyUvHC9lSgcNQ",
-      "published_text": "há 1 dia",
-      "first_seen": 1796775070
-    },
     {
       "live": false,
       "upcoming": null,
@@ -36,7 +12,7 @@
       "title": "BACKSTAGE SPORTING | AS Roma x Sporting CP",
       "url": "https://www.youtube.com/watch?v=pjs-UBsvoIM",
       "published": "há 1 dia",
-      "thumbnail": "https://i.ytimg.com/vi/pjs-UBsvoIM/hq720.jpg?sqp=-oaymwEbCNAFEJQDSFryq4qpAw0IARUAAIhCGAG4AvMY&rs=AOn4CLAHwFx0BE4Bj0RjTYtIhA9UY_4QBA",
+      "thumbnail": "https://i.ytimg.com/vi/pjs-UBsvoIM/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLClSpvSj4pBisEji8YVuNDA7vt9_w",
       "published_text": "há 1 dia",
       "first_seen": 1796838348
     },
@@ -48,21 +24,45 @@
       "title": "Antevisão | UEFA Champions League: AS Roma x Sporting CP",
       "url": "https://www.youtube.com/watch?v=xVO2Dxvwtl8",
       "published": "Transmitido há 3 dias",
-      "thumbnail": "https://i.ytimg.com/vi/xVO2Dxvwtl8/hq720.jpg?sqp=-oaymwEbCNAFEJQDSFryq4qpAw0IARUAAIhCGAG4AvMY&rs=AOn4CLDujAx_66LlqBpFbKkCbPh8e263RQ",
+      "thumbnail": "https://i.ytimg.com/vi/xVO2Dxvwtl8/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLD50mYjh_1GkKI8sQ7gVBNURm2K1A",
       "published_text": "Transmitido há 3 dias",
       "first_seen": 1796740223
     },
     {
       "live": false,
       "upcoming": null,
-      "published_ts": 1786372485,
-      "id": "QGavtEo27Fs",
-      "title": "OBRIGADO, FRANCISCO TRINCÃO!",
-      "url": "https://www.youtube.com/watch?v=QGavtEo27Fs",
-      "published": "há 4 meses",
-      "thumbnail": "https://i.ytimg.com/vi/QGavtEo27Fs/hq720.jpg?sqp=-oaymwEbCNAFEJQDSFryq4qpAw0IARUAAIhCGAG4AvMY&rs=AOn4CLBlYCjSGwgUpPO01xAuJVOL6-DtdA",
-      "published_text": "há 4 meses",
+      "published_ts": 1796773526,
+      "id": "AL6G8lIRVqU",
+      "title": "Pós-jogo | UEFA Champions League: AS Roma 0-0 Sporting CP",
+      "url": "https://www.youtube.com/watch?v=AL6G8lIRVqU",
+      "published": "há 1 dia",
+      "thumbnail": "https://i.ytimg.com/vi/AL6G8lIRVqU/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCGt8Se08nh2-9WrvChoUd_mCsTUw",
+      "published_text": "há 1 dia",
+      "first_seen": 1796775070
+    },
+    {
+      "live": false,
+      "upcoming": null,
+      "published_ts": 1796504802,
+      "id": "QsjcVf8NV8U",
+      "title": "BACKSTAGE SPORTING | Sporting CP x CS Marítimo",
+      "url": "https://www.youtube.com/watch?v=QsjcVf8NV8U",
+      "published": "há 4 dias",
+      "thumbnail": "https://i.ytimg.com/vi/QsjcVf8NV8U/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLDKsCovCKJQXJmfuN3hA8HZyZ1mfA",
+      "published_text": "há 4 dias",
       "first_seen": 1796740223
+    },
+    {
+      "live": false,
+      "upcoming": null,
+      "published_ts": 1788987016,
+      "id": "PDkW9xuzs-U",
+      "title": "OBRIGADO, POTE!",
+      "url": "https://www.youtube.com/watch?v=PDkW9xuzs-U",
+      "published": "há 3 meses",
+      "thumbnail": "https://i.ytimg.com/vi/PDkW9xuzs-U/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLAhaU_HnGaT9puShFFyZNyZePpQqQ",
+      "published_text": "há 3 meses",
+      "first_seen": 1796763022
     },
     {
       "live": false,
@@ -72,20 +72,20 @@
       "title": "Highlights | UEFA Champions League: Sporting CP 3-1 Galatasaray SK",
       "url": "https://www.youtube.com/watch?v=Sgu7UdPWsO4",
       "published": "há 2 meses",
-      "thumbnail": "https://i.ytimg.com/vi/Sgu7UdPWsO4/hq720.jpg?sqp=-oaymwEbCNAFEJQDSFryq4qpAw0IARUAAIhCGAG4AvMY&rs=AOn4CLDFIHYV7hR-vFpSIg992WSVxbK6QA",
+      "thumbnail": "https://i.ytimg.com/vi/Sgu7UdPWsO4/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLD3gycO4FEPDQ_kSMMXyX9v-A_1_g",
       "published_text": "há 2 meses",
       "first_seen": 1796740223
     },
     {
       "live": false,
       "upcoming": null,
-      "published_ts": 1386773620,
-      "id": "UfTZtTUeqV8",
-      "title": "Documentário Sporting - Gamebox 08/09",
-      "url": "https://www.youtube.com/watch?v=UfTZtTUeqV8",
-      "published": "há 13 anos",
-      "thumbnail": "https://i.ytimg.com/vi/UfTZtTUeqV8/hqdefault.jpg?sqp=-oaymwFBCOADEI4CSFryq4qpAzMIARUAAAAAGAElAADIQj0AgKJDeAHwAQH4Af4EgALgA4oCDAgAEAEYZSBlKGUwD7gC8xg=&rs=AOn4CLD55EGlrewWQAoh03_q_yn1Rb4ZTQ",
-      "published_text": "há 13 anos",
+      "published_ts": 1783781620,
+      "id": "3344RpbjuyY",
+      "title": "SCP. 120 Years. Becoming.",
+      "url": "https://www.youtube.com/watch?v=3344RpbjuyY",
+      "published": "há 5 meses",
+      "thumbnail": "https://i.ytimg.com/vi/3344RpbjuyY/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLAIkihL4LD3t6q1vHiWlGMIXicBjA",
+      "published_text": "há 5 meses",
       "first_seen": 1796740223
     },
     {
@@ -96,20 +96,8 @@
       "title": "Pós-jogo | Liga Portugal Betclic: Sporting CP 3-2 CS Marítimo",
       "url": "https://www.youtube.com/watch?v=KxIK11xSL9w",
       "published": "há 5 dias",
-      "thumbnail": "https://i.ytimg.com/vi/KxIK11xSL9w/hq720.jpg?sqp=-oaymwEbCNAFEJQDSFryq4qpAw0IARUAAIhCGAG4AvMY&rs=AOn4CLDwUl_FcWN7RXs9ggFQZf_nWz2yUA",
+      "thumbnail": "https://i.ytimg.com/vi/KxIK11xSL9w/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLBnXJoECCQK5-JufHia80-pFS33lg",
       "published_text": "há 5 dias",
-      "first_seen": 1796740223
-    },
-    {
-      "live": false,
-      "upcoming": null,
-      "published_ts": 1788964482,
-      "id": "dxpcW8HJgGo",
-      "title": "Highlights | Liga Portugal Betclic: Sporting CP 2-0 CD Nacional",
-      "url": "https://www.youtube.com/watch?v=dxpcW8HJgGo",
-      "published": "há 3 meses",
-      "thumbnail": "https://i.ytimg.com/vi/dxpcW8HJgGo/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLDBIo4mKDVFG3DNvjqphKr2Bj29NQ",
-      "published_text": "há 3 meses",
       "first_seen": 1796740223
     },
     {
@@ -127,13 +115,13 @@
     {
       "live": false,
       "upcoming": null,
-      "published_ts": 1786372218,
-      "id": "LFMfqhXv8NU",
-      "title": "Highlights | Pré-Época: Sporting CP 7-0 RC Strasbourg",
-      "url": "https://www.youtube.com/watch?v=LFMfqhXv8NU",
-      "published": "há 4 meses",
-      "thumbnail": "https://i.ytimg.com/vi/LFMfqhXv8NU/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLDqPAyayjUqiE5NDgUbTRNw0Uj5XQ",
-      "published_text": "há 4 meses",
+      "published_ts": 1795871304,
+      "id": "FcI2D091IZY",
+      "title": "Antevisão | Liga Portugal Betclic: FC Porto x Sporting CP",
+      "url": "https://www.youtube.com/watch?v=FcI2D091IZY",
+      "published": "Transmitido há 12 dias",
+      "thumbnail": "https://i.ytimg.com/vi/FcI2D091IZY/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCwJhQly_a3vg6YF9DGqzpe2Qhs9w",
+      "published_text": "Transmitido há 12 dias",
       "first_seen": 1796740223
     },
     {
@@ -151,6 +139,18 @@
     {
       "live": false,
       "upcoming": null,
+      "published_ts": 1786372218,
+      "id": "LFMfqhXv8NU",
+      "title": "Highlights | Pré-Época: Sporting CP 7-0 RC Strasbourg",
+      "url": "https://www.youtube.com/watch?v=LFMfqhXv8NU",
+      "published": "há 4 meses",
+      "thumbnail": "https://i.ytimg.com/vi/LFMfqhXv8NU/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLDqPAyayjUqiE5NDgUbTRNw0Uj5XQ",
+      "published_text": "há 4 meses",
+      "first_seen": 1796740223
+    },
+    {
+      "live": false,
+      "upcoming": null,
       "published_ts": 1788964218,
       "id": "9V0I8Ifiiho",
       "title": "Highlights | Liga Portugal Betclic: Sporting CP 3-1 FC Alverca",
@@ -158,30 +158,6 @@
       "published": "há 3 meses",
       "thumbnail": "https://i.ytimg.com/vi/9V0I8Ifiiho/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLAc2WuH1MjskfjB9zPoB6QBVk0q-Q",
       "published_text": "há 3 meses",
-      "first_seen": 1796740223
-    },
-    {
-      "live": false,
-      "upcoming": null,
-      "published_ts": 1795871304,
-      "id": "FcI2D091IZY",
-      "title": "Antevisão | Liga Portugal Betclic: FC Porto x Sporting CP",
-      "url": "https://www.youtube.com/watch?v=FcI2D091IZY",
-      "published": "Transmitido há 12 dias",
-      "thumbnail": "https://i.ytimg.com/vi/FcI2D091IZY/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCwJhQly_a3vg6YF9DGqzpe2Qhs9w",
-      "published_text": "Transmitido há 12 dias",
-      "first_seen": 1796740223
-    },
-    {
-      "live": false,
-      "upcoming": null,
-      "published_ts": 1794148218,
-      "id": "IGCc6yVZxV0",
-      "title": "Antevisão | Liga Portugal Betclic: Sporting CP x Moreirense FC",
-      "url": "https://www.youtube.com/watch?v=IGCc6yVZxV0",
-      "published": "Transmitido há 1 mês",
-      "thumbnail": "https://i.ytimg.com/vi/IGCc6yVZxV0/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLAVaeDDNE--IuYe3GYXFvbHTeY61Q",
-      "published_text": "Transmitido há 1 mês",
       "first_seen": 1796740223
     },
     {
@@ -199,13 +175,13 @@
     {
       "live": false,
       "upcoming": null,
-      "published_ts": 1794148220,
-      "id": "6CMEZUyEp28",
-      "title": "DAY 1 | Paulo Fonseca",
-      "url": "https://www.youtube.com/watch?v=6CMEZUyEp28",
-      "published": "há 1 mês",
-      "thumbnail": "https://i.ytimg.com/vi/6CMEZUyEp28/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCmIdOSpq6FohAa_MZpAr5W6O4Lqg",
-      "published_text": "há 1 mês",
+      "published_ts": 1794148218,
+      "id": "IGCc6yVZxV0",
+      "title": "Antevisão | Liga Portugal Betclic: Sporting CP x Moreirense FC",
+      "url": "https://www.youtube.com/watch?v=IGCc6yVZxV0",
+      "published": "Transmitido há 1 mês",
+      "thumbnail": "https://i.ytimg.com/vi/IGCc6yVZxV0/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLAVaeDDNE--IuYe3GYXFvbHTeY61Q",
+      "published_text": "Transmitido há 1 mês",
       "first_seen": 1796740223
     },
     {
@@ -302,6 +278,78 @@
       "published": "há 9 dias",
       "thumbnail": "https://i.ytimg.com/vi/QK63cE5yvfY/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCWzxRGoB-yoAeRSg_VcYqN6pkDdg",
       "published_text": "há 9 dias",
+      "first_seen": 1796740223
+    },
+    {
+      "live": false,
+      "upcoming": null,
+      "published_ts": 1795998932,
+      "id": "fj0EuZeQYCY",
+      "title": "Highlights | Liga Portugal Betclic: FC Porto 2-0 Sporting CP",
+      "url": "https://www.youtube.com/watch?v=fj0EuZeQYCY",
+      "published": "há 10 dias",
+      "thumbnail": "https://i.ytimg.com/vi/fj0EuZeQYCY/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLA8j5ovSaOoNayCWhnS_vgMBICuwA",
+      "published_text": "há 10 dias",
+      "first_seen": 1796740223
+    },
+    {
+      "live": false,
+      "upcoming": null,
+      "published_ts": 1795530881,
+      "id": "H9XL-AQussg",
+      "title": "Até ao Fim, Princípios.",
+      "url": "https://www.youtube.com/watch?v=H9XL-AQussg",
+      "published": "há 2 semanas",
+      "thumbnail": "https://i.ytimg.com/vi/H9XL-AQussg/hqdefault.jpg?sqp=-oaymwEjCOADEI4CSFryq4qpAxUIARUAAAAAGAElAADIQj0AgKJDeAE=&rs=AOn4CLAy3JvEa3FYufTpTUTddu_f87JFHA",
+      "published_text": "há 2 semanas",
+      "first_seen": 1796740488
+    },
+    {
+      "live": false,
+      "upcoming": null,
+      "published_ts": 1786372485,
+      "id": "QGavtEo27Fs",
+      "title": "OBRIGADO, FRANCISCO TRINCÃO!",
+      "url": "https://www.youtube.com/watch?v=QGavtEo27Fs",
+      "published": "há 4 meses",
+      "thumbnail": "https://i.ytimg.com/vi/QGavtEo27Fs/hq720.jpg?sqp=-oaymwEbCNAFEJQDSFryq4qpAw0IARUAAIhCGAG4AvMY&rs=AOn4CLBlYCjSGwgUpPO01xAuJVOL6-DtdA",
+      "published_text": "há 4 meses",
+      "first_seen": 1796740223
+    },
+    {
+      "live": false,
+      "upcoming": null,
+      "published_ts": 1386773620,
+      "id": "UfTZtTUeqV8",
+      "title": "Documentário Sporting - Gamebox 08/09",
+      "url": "https://www.youtube.com/watch?v=UfTZtTUeqV8",
+      "published": "há 13 anos",
+      "thumbnail": "https://i.ytimg.com/vi/UfTZtTUeqV8/hqdefault.jpg?sqp=-oaymwFBCOADEI4CSFryq4qpAzMIARUAAAAAGAElAADIQj0AgKJDeAHwAQH4Af4EgALgA4oCDAgAEAEYZSBlKGUwD7gC8xg=&rs=AOn4CLD55EGlrewWQAoh03_q_yn1Rb4ZTQ",
+      "published_text": "há 13 anos",
+      "first_seen": 1796740223
+    },
+    {
+      "live": false,
+      "upcoming": null,
+      "published_ts": 1788964482,
+      "id": "dxpcW8HJgGo",
+      "title": "Highlights | Liga Portugal Betclic: Sporting CP 2-0 CD Nacional",
+      "url": "https://www.youtube.com/watch?v=dxpcW8HJgGo",
+      "published": "há 3 meses",
+      "thumbnail": "https://i.ytimg.com/vi/dxpcW8HJgGo/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLDBIo4mKDVFG3DNvjqphKr2Bj29NQ",
+      "published_text": "há 3 meses",
+      "first_seen": 1796740223
+    },
+    {
+      "live": false,
+      "upcoming": null,
+      "published_ts": 1794148220,
+      "id": "6CMEZUyEp28",
+      "title": "DAY 1 | Paulo Fonseca",
+      "url": "https://www.youtube.com/watch?v=6CMEZUyEp28",
+      "published": "há 1 mês",
+      "thumbnail": "https://i.ytimg.com/vi/6CMEZUyEp28/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCmIdOSpq6FohAa_MZpAr5W6O4Lqg",
+      "published_text": "há 1 mês",
       "first_seen": 1796740223
     },
     {
@@ -451,18 +499,6 @@
     {
       "live": false,
       "upcoming": null,
-      "published_ts": 1795530881,
-      "id": "H9XL-AQussg",
-      "title": "Até ao Fim, Princípios.",
-      "url": "https://www.youtube.com/watch?v=H9XL-AQussg",
-      "published": "há 2 semanas",
-      "thumbnail": "https://i.ytimg.com/vi/H9XL-AQussg/hqdefault.jpg?sqp=-oaymwEnCOADEI4CSFryq4qpAxkIARUAAAAAGAElAADIQj0AgKJDeAG4AvcY&rs=AOn4CLDX0kF1ePV0lcO8-ajwk8jjVvpjsg",
-      "published_text": "há 2 semanas",
-      "first_seen": 1796740488
-    },
-    {
-      "live": false,
-      "upcoming": null,
       "published_ts": 1786392011,
       "id": "6cD1mAVJkho",
       "title": "“O Sporting tem um sítio no meu coração.” - Morten Hjulmand",
@@ -483,18 +519,6 @@
       "thumbnail": "https://i.ytimg.com/vi/AXXVz0rX0_8/hq720.jpg?sqp=-oaymwEbCNAFEJQDSFryq4qpAw0IARUAAIhCGAG4AvcY&rs=AOn4CLBe_cEsSIspYuGfUd8btkYMbyz0xg",
       "published_text": "há 5 meses",
       "first_seen": 1796741935
-    },
-    {
-      "live": false,
-      "upcoming": null,
-      "published_ts": 1783781620,
-      "id": "3344RpbjuyY",
-      "title": "SCP. 120 Years. Becoming.",
-      "url": "https://www.youtube.com/watch?v=3344RpbjuyY",
-      "published": "há 5 meses",
-      "thumbnail": "https://i.ytimg.com/vi/3344RpbjuyY/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLAIkihL4LD3t6q1vHiWlGMIXicBjA",
-      "published_text": "há 5 meses",
-      "first_seen": 1796740223
     },
     {
       "live": false,
@@ -643,18 +667,6 @@
     {
       "live": false,
       "upcoming": null,
-      "published_ts": 1795998932,
-      "id": "fj0EuZeQYCY",
-      "title": "Highlights | Liga Portugal Betclic: FC Porto 2-0 Sporting CP",
-      "url": "https://www.youtube.com/watch?v=fj0EuZeQYCY",
-      "published": "há 10 dias",
-      "thumbnail": "https://i.ytimg.com/vi/fj0EuZeQYCY/hq720.jpg?sqp=-oaymwEbCNAFEJQDSFryq4qpAw0IARUAAIhCGAG4AvMYovOX_wMOCPqCs9gGGODqBCDgqAE=&rs=AOn4CLC0C9n-gqVL_1pH1aClKd3i3bjcGA&usqp=CCY",
-      "published_text": "há 10 dias",
-      "first_seen": 1796740223
-    },
-    {
-      "live": false,
-      "upcoming": null,
       "published_ts": 1789155649,
       "id": "12gfq0RRM5U",
       "title": "Pós-jogo | UEFA Champions League: Sporting CP 3-1 Galatasaray SK",
@@ -723,18 +735,6 @@
       "thumbnail": "https://i.ytimg.com/vi/mWmdKR13shQ/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLBzrMqq119Z-64VmcPr1nFd7a7Q1Q",
       "published_text": "há 1 ano",
       "first_seen": 1796740223
-    },
-    {
-      "live": false,
-      "upcoming": null,
-      "published_ts": 1788987016,
-      "id": "PDkW9xuzs-U",
-      "title": "OBRIGADO, POTE!",
-      "url": "https://www.youtube.com/watch?v=PDkW9xuzs-U",
-      "published": "há 3 meses",
-      "thumbnail": "https://i.ytimg.com/vi/PDkW9xuzs-U/hq720.jpg?sqp=-oaymwEbCNAFEJQDSFryq4qpAw0IARUAAIhCGAG4AvMY&rs=AOn4CLDrMS7HlHxNiSi67UgF7Nv7kMjzOQ",
-      "published_text": "há 3 meses",
-      "first_seen": 1796763022
     },
     {
       "live": false,
