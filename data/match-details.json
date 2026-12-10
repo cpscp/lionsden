@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-09T11:48:37.615960+00:00",
+  "_updated_at": "2026-12-10T03:26:25.071787+00:00",
   "fixtures": [
     {
       "match_id": 5789079,
@@ -30736,6 +30736,36 @@
                     "name": "xG on target (xGOT)",
                     "home": "0.32",
                     "away": "0.84"
+                  },
+                  {
+                    "name": "Physical performance",
+                    "home": null,
+                    "away": null
+                  },
+                  {
+                    "name": "Distance covered",
+                    "home": 115702,
+                    "away": 120430
+                  },
+                  {
+                    "name": "Walking distance",
+                    "home": 32681,
+                    "away": 31575
+                  },
+                  {
+                    "name": "Running distance",
+                    "home": 80699,
+                    "away": 86179
+                  },
+                  {
+                    "name": "Sprinting distance",
+                    "home": 2322,
+                    "away": 2676
+                  },
+                  {
+                    "name": "Number of sprints",
+                    "home": 107,
+                    "away": 134
                   },
                   {
                     "name": "Passes",
