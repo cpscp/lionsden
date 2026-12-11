@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-11T01:24:46.406521+00:00",
+  "_updated_at": "2026-12-11T16:36:27.163893+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -496,7 +496,7 @@
           "last": "2027-02-19T12:00:00.000Z"
         }
       ],
-      "news_count": 25
+      "news_count": 26
     },
     {
       "key": "andebol",
@@ -2034,14 +2034,14 @@
         {
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
-          "date": "2026-12-19T15:00:00.000Z",
-          "competition": "Campeonato Portugal · Fase regular, Jornada 11",
-          "opponent": "CA Queluz",
+          "date": "2026-12-19T15:00:00+00:00",
+          "competition": "Liga Portuguesa · Fase regular",
+          "opponent": "Basket De Queluz",
           "home_away": "casa",
-          "venue": "Pavilhão João Rocha",
+          "venue": "",
           "labels": [],
           "tickets": null,
-          "source": "Sporting.pt"
+          "source": "365scores"
         },
         {
           "sport": "basquetebol",
@@ -2828,7 +2828,7 @@
           "last": "2026-12-23T19:30:00.000Z"
         }
       ],
-      "news_count": 30
+      "news_count": 31
     },
     {
       "key": "basquetebol-feminino",
@@ -3014,26 +3014,26 @@
         {
           "sport": "voleibol",
           "sport_label": "Voleibol",
-          "date": "2026-12-19T18:00:00.000Z",
-          "competition": "Liga · Fase regular, Jornada 11",
+          "date": "2026-12-19T17:00:00+00:00",
+          "competition": "Liga Una Seguros",
           "opponent": "SL Benfica",
           "home_away": "casa",
-          "venue": "Pavilhão João Rocha",
+          "venue": "",
           "labels": [],
           "tickets": null,
-          "source": "Sporting.pt"
+          "source": "365scores"
         },
         {
           "sport": "voleibol",
           "sport_label": "Voleibol",
-          "date": "2026-12-20T16:00:00.000Z",
-          "competition": "Liga · Fase regular, Jornada 12",
+          "date": "2026-12-20T16:00:00+00:00",
+          "competition": "Liga Una Seguros",
           "opponent": "SC Espinho",
           "home_away": "fora",
-          "venue": "Arena Tigre - Nave Municipal de Espinho",
+          "venue": "",
           "labels": [],
           "tickets": null,
-          "source": "Sporting.pt"
+          "source": "365scores"
         },
         {
           "sport": "voleibol",
@@ -3565,7 +3565,7 @@
           "last": "2026-11-11T19:30:00+00:00"
         }
       ],
-      "news_count": 27
+      "news_count": 28
     },
     {
       "key": "voleibol-feminino",
@@ -4109,9 +4109,29 @@
   ],
   "news": [
     {
+      "title": "João Rafael: \"Queremos acelerar o processo\"",
+      "summary": "Leões do voleibol partem para Guimarães em busca do pleno de dez vitórias na Liga",
+      "url": "https://sporting.pt/noticias/joao-rafael-queremos-acelerar-o-processo",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796993692965-SM1_1053.webp",
+      "published": "2026-12-11T12:00:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Rui Palhares: “Vamos com tudo para ganhar”",
+      "summary": "Sporting CP joga este sábado em casa da UD Oliveirense, a partir das 16h00, para a 10.ª jornada da Liga de basquetebol",
+      "url": "https://sporting.pt/noticias/rui-palhares-vamos-com-tudo-para-ganhar",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796996846496-0BCmsWJQ.webp",
+      "published": "2026-12-11T12:00:00Z",
+      "sport": "basquetebol",
+      "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
       "title": "Sporting perde pela terceira vez seguida na Liga dos Campeões de andebol",
       "summary": "Os leões foram derrotados por 34-33 na visita ao Kielce, na Polónia, e continuam no terceiro lugar do Grupo II da Ronda Principal, com seis pontos",
-      "url": "https://www-ojogo-pt.translate.goog/modalidades/artigo/sporting-perde-pela-terceira-vez-seguida-na-liga-dos-campeoes-de-andebol/18157613?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
+      "url": "https://www.ojogo.pt/modalidades/artigo/sporting-perde-pela-terceira-vez-seguida-na-liga-dos-campeoes-de-andebol/18157613",
       "image": "https://staticx.noticiasilimitadas.pt/oj/40140a6e-da04-42c9-8f53-a4ef5ed2b219_1200x675.jpg",
       "published": "2026-12-10T21:37:00Z",
       "sport": "andebol",
@@ -4136,6 +4156,16 @@
       "published": "2026-12-10T12:00:00Z",
       "sport": "basquetebol",
       "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Bruno Pinto: \"Ser fiéis ao nosso trabalho e continuar nesta senda\"",
+      "summary": "Sporting CP recebe o UPVN este sábado, às 18h00",
+      "url": "https://sporting.pt/noticias/bruno-pinto-ser-fieis-ao-nosso-trabalho-e-continuar-nesta-senda",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796910793362-T5xzuKzg.webp",
+      "published": "2026-12-10T12:00:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
       "source": "Sporting.pt"
     },
     {
@@ -4179,16 +4209,6 @@
       "source": "O Jogo"
     },
     {
-      "title": "Sporting mantém-se invicto na Champions de hóquei em patins após vitória em duelo luso",
-      "summary": "Leões triunfo por 4-3 no reduto do HC Braga",
-      "url": "https://www.record.pt/modalidades/hoquei-em-patins/detalhe/sporting-mantem-se-invicto-na-champions-de-hoquei-em-patins-apos-vitoria-em-duelo-luso?ref=Modalidades_DestaquesPrincipais",
-      "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-09-21-40-35-2480527.jpg",
-      "published": "2026-12-09T21:51:48Z",
-      "sport": "hoquei-em-patins",
-      "sport_label": "Hóquei em Patins",
-      "source": "Record"
-    },
-    {
       "title": "Sporting estreia-se com derrota na Taça CEV de voleibol",
       "summary": "Leões cedem em casa diante dos alemães do Friedrichshafen",
       "url": "https://www.record.pt/modalidades/voleibol/amp/sporting-estreia-se-com-derrota-na-taca-cev-de-voleibol",
@@ -4196,6 +4216,16 @@
       "published": "2026-12-09T21:51:48Z",
       "sport": "voleibol",
       "sport_label": "Voleibol",
+      "source": "Record"
+    },
+    {
+      "title": "Sporting mantém-se invicto na Champions de hóquei em patins após vitória em duelo luso",
+      "summary": "Leões triunfo por 4-3 no reduto do HC Braga",
+      "url": "https://www.record.pt/modalidades/hoquei-em-patins/detalhe/sporting-mantem-se-invicto-na-champions-de-hoquei-em-patins-apos-vitoria-em-duelo-luso?ref=Modalidades_DestaquesPrincipais",
+      "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-09-21-40-35-2480527.jpg",
+      "published": "2026-12-09T21:45:34Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
       "source": "Record"
     },
     {
@@ -5276,36 +5306,6 @@
       "published": "2026-11-19T12:00:00Z",
       "sport": "andebol",
       "sport_label": "Andebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Ricardo Costa: \"Dois pontos importantíssimos no início desta fase\"",
-      "summary": "Técnico de andebol do Sporting CP no rescaldo do triunfo Leonino na 1.ª jornada da Main Round da EHF Champions League",
-      "url": "https://sporting.pt/noticias/ricardo-costa-dois-pontos-importantissimos-no-inicio-desta-fase",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795130112422-20261119_SPORTINGCP_Dinamo_Bucuresti_JPM-112.jpg.webp",
-      "published": "2026-11-19T12:00:00Z",
-      "sport": "andebol",
-      "sport_label": "Andebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Edy Silva: \"Sabemos que é um jogo difícil\"",
-      "summary": "Andebol de regresso à EHF Champions League esta quinta-feira (19h45) com a recepção ao CS Dinamo București",
-      "url": "https://sporting.pt/noticias/edy-silva-sabemos-que-e-um-jogo-dificil",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795014023775-20261015_SPORTINGCP_PICKSZEGED-9210_1_.webp",
-      "published": "2026-11-18T12:00:00Z",
-      "sport": "andebol",
-      "sport_label": "Andebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Brayden Carter e Trevor Baskin de saída",
-      "summary": "Decisão mútua de terminar a ligação do basquetebolistas ao Clube",
-      "url": "https://sporting.pt/noticias/brayden-carter-e-trevor-baskin-de-saida",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795035162792-Verde_Transparente.webp",
-      "published": "2026-11-18T12:00:00Z",
-      "sport": "basquetebol",
-      "sport_label": "Basquetebol",
       "source": "Sporting.pt"
     }
   ],
