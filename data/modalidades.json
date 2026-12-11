@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-10T07:58:33.618904+00:00",
+  "_updated_at": "2026-12-11T01:24:46.406521+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -505,26 +505,14 @@
         {
           "sport": "andebol",
           "sport_label": "Andebol",
-          "date": "2026-12-10T19:45:00.000Z",
-          "competition": "Liga dos Campeões EHF - Grupo II - Fase Principal · Jornada 4",
-          "opponent": "Kielce",
-          "home_away": "fora",
-          "venue": "Hala Legionow",
-          "labels": [],
-          "tickets": null,
-          "source": "Sporting.pt"
-        },
-        {
-          "sport": "andebol",
-          "sport_label": "Andebol",
-          "date": "2026-12-15T20:00:00.000Z",
-          "competition": "Campeonato Nacional - 1.ª Fase · Jornada 16",
-          "opponent": "CF \"Os Belenenses\"",
+          "date": "2026-12-15T20:00:00Z",
+          "competition": "Campeonato Betclic · Jornada 16",
+          "opponent": "CF Os Belenenses",
           "home_away": "casa",
-          "venue": "Pavilhão João Rocha",
+          "venue": "",
           "labels": [],
           "tickets": null,
-          "source": "Sporting.pt"
+          "source": "Flashscore"
         },
         {
           "sport": "andebol",
@@ -648,6 +636,22 @@
         }
       ],
       "results": [
+        {
+          "sport": "andebol",
+          "sport_label": "Andebol",
+          "date": "2026-12-10T19:45:00+00:00",
+          "competition": "Liga dos Campeões",
+          "home": "Kielce",
+          "away": "Sporting CP",
+          "home_score": 34,
+          "away_score": 33,
+          "sporting_home": false,
+          "outcome": "D",
+          "date_iso": "2026-12-10T19:45:00Z",
+          "source": "365scores",
+          "id": 4906295,
+          "competition_id": 542
+        },
         {
           "sport": "andebol",
           "sport_label": "Andebol",
@@ -1180,43 +1184,43 @@
               },
               {
                 "pos": 3,
-                "team": "Sporting CP",
-                "sporting": true,
-                "played": 3,
-                "won": 1,
+                "team": "Kielce",
+                "sporting": false,
+                "played": 4,
+                "won": 2,
                 "drawn": 0,
                 "lost": 2,
-                "points": 2.0
+                "points": 4.0
               },
               {
                 "pos": 4,
-                "team": "Kielce",
+                "team": "GOG",
                 "sporting": false,
-                "played": 3,
+                "played": 4,
                 "won": 1,
-                "drawn": 0,
+                "drawn": 1,
                 "lost": 2,
-                "points": 2.0
+                "points": 3.0
               },
               {
                 "pos": 5,
-                "team": "GOG",
-                "sporting": false,
-                "played": 3,
+                "team": "Sporting CP",
+                "sporting": true,
+                "played": 4,
                 "won": 1,
                 "drawn": 0,
-                "lost": 2,
+                "lost": 3,
                 "points": 2.0
               },
               {
                 "pos": 6,
                 "team": "Dinamo Bucuresti",
                 "sporting": false,
-                "played": 3,
+                "played": 4,
                 "won": 0,
-                "drawn": 0,
+                "drawn": 1,
                 "lost": 3,
-                "points": 0.0
+                "points": 1.0
               }
             ]
           },
@@ -1321,13 +1325,15 @@
               "played": true
             },
             {
-              "date": "2026-12-10T19:45:00.000Z",
-              "stage": "Grupo II · Fase Principal · Jornada 4",
+              "date": "2026-12-10T19:45:00+00:00",
+              "stage": "",
               "home": "Kielce",
               "away": "Sporting CP",
+              "home_score": 34,
+              "away_score": 33,
               "sporting_home": false,
-              "venue": "Hala Legionow",
-              "played": false
+              "outcome": "D",
+              "played": true
             },
             {
               "date": "2027-02-11T19:45:00.000Z",
@@ -1369,7 +1375,7 @@
           "last": "2027-03-03T17:45:00.000Z"
         }
       ],
-      "news_count": 30
+      "news_count": 33
     },
     {
       "key": "hoquei-em-patins",
@@ -1702,7 +1708,7 @@
           "sporting_home": false,
           "outcome": "D",
           "source": "FPP",
-          "tv": "https://tv.fpp.pt/live?l=9960895B07BD4723826AA36AD712C8E6023015"
+          "tv": "https://tv.fpp.pt/video?videoId=e-5820&metaname=compID&metavalue=CPHP&stageId=&metaseason="
         },
         {
           "sport": "hoquei-em-patins",
@@ -1995,7 +2001,7 @@
           "last": "2027-02-25T12:00:00.000Z"
         }
       ],
-      "news_count": 29
+      "news_count": 28
     },
     {
       "key": "basquetebol",
@@ -2016,14 +2022,14 @@
         {
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
-          "date": "2026-12-16T19:30:00.000Z",
-          "competition": "FIBA Europe Cup · Fase regular, Grupo C, Jornada 9",
-          "opponent": "Ganja BC",
+          "date": "2026-12-16T18:30:00+00:00",
+          "competition": "FIBA Europe Cup · Grupo C",
+          "opponent": "Gence BC",
           "home_away": "casa",
-          "venue": "Pavilhão João Rocha",
+          "venue": "",
           "labels": [],
           "tickets": null,
-          "source": "Sporting.pt"
+          "source": "365scores"
         },
         {
           "sport": "basquetebol",
@@ -2093,6 +2099,18 @@
           "opponent": "AD Ovarense",
           "home_away": "fora",
           "venue": "Arena de Ovar",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "basquetebol",
+          "sport_label": "Basquetebol",
+          "date": "2027-02-06T12:00:00.000Z",
+          "competition": "Taça de Portugal · Dezasseis-avos-de-final",
+          "opponent": "AD Galomar",
+          "home_away": "fora",
+          "venue": "Pavilhão do Caniço",
           "labels": [],
           "tickets": null,
           "source": "Sporting.pt"
@@ -2681,21 +2699,21 @@
                 "pos": 5,
                 "team": "Rilski Sportist",
                 "sporting": false,
-                "played": 7,
+                "played": 8,
                 "won": 2,
                 "drawn": 0,
-                "lost": 5,
-                "points": 9.0
+                "lost": 6,
+                "points": 10.0
               },
               {
                 "pos": 6,
                 "team": "Gence BC",
                 "sporting": false,
-                "played": 7,
-                "won": 1,
+                "played": 8,
+                "won": 2,
                 "drawn": 0,
                 "lost": 6,
-                "points": 8.0
+                "points": 10.0
               }
             ]
           },
@@ -2789,12 +2807,12 @@
               "played": true
             },
             {
-              "date": "2026-12-16T19:30:00.000Z",
-              "stage": "Fase regular · Grupo C · Jornada 9",
+              "date": "2026-12-16T18:30:00+00:00",
+              "stage": "Grupo C",
               "home": "Sporting CP",
-              "away": "Ganja BC",
+              "away": "Gence BC",
               "sporting_home": true,
-              "venue": "Pavilhão João Rocha",
+              "venue": "",
               "played": false
             },
             {
@@ -2810,7 +2828,7 @@
           "last": "2026-12-23T19:30:00.000Z"
         }
       ],
-      "news_count": 28
+      "news_count": 30
     },
     {
       "key": "basquetebol-feminino",
@@ -2860,6 +2878,18 @@
           "opponent": "SC Coimbrões",
           "home_away": "fora",
           "venue": "Pavilhão Municipal de Coimbrões",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "basquetebol-feminino",
+          "sport_label": "Basquetebol Feminino",
+          "date": "2027-01-17T12:00:00.000Z",
+          "competition": "Taça de Portugal · Oitavos-de-final",
+          "opponent": "CP Esgueira",
+          "home_away": "casa",
+          "venue": "Pavilhão João Rocha",
           "labels": [],
           "tickets": null,
           "source": "Sporting.pt"
@@ -3535,7 +3565,7 @@
           "last": "2026-11-11T19:30:00+00:00"
         }
       ],
-      "news_count": 26
+      "news_count": 27
     },
     {
       "key": "voleibol-feminino",
@@ -4079,6 +4109,66 @@
   ],
   "news": [
     {
+      "title": "Sporting perde pela terceira vez seguida na Liga dos Campeões de andebol",
+      "summary": "Os leões foram derrotados por 34-33 na visita ao Kielce, na Polónia, e continuam no terceiro lugar do Grupo II da Ronda Principal, com seis pontos",
+      "url": "https://www-ojogo-pt.translate.goog/modalidades/artigo/sporting-perde-pela-terceira-vez-seguida-na-liga-dos-campeoes-de-andebol/18157613?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
+      "image": "https://staticx.noticiasilimitadas.pt/oj/40140a6e-da04-42c9-8f53-a4ef5ed2b219_1200x675.jpg",
+      "published": "2026-12-10T21:37:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "O Jogo"
+    },
+    {
+      "title": "Sporting reforça equipa de basquetebol com regresso de Mikyle McIntosh a Portugal",
+      "summary": "Extremo canadiano, de 32 anos, chega dos mexicanos do Panteras de Aguascalientes, depois de ter representado a Oliveirense na temporada passada. Sporting anunciou a contratação um dia após a eliminação da Taça da Europa",
+      "url": "https://www.ojogo.pt/modalidades/artigo/sporting-reforca-equipa-de-basquetebol-com-regresso-de-mikyle-mcintosh-a-portugal/18157515",
+      "image": "https://staticx.noticiasilimitadas.pt/oj/cb67d3b6-b753-49f4-8180-c52f9c62c336_1200x675.jpg",
+      "published": "2026-12-10T17:48:00Z",
+      "sport": "basquetebol",
+      "sport_label": "Basquetebol",
+      "source": "O Jogo"
+    },
+    {
+      "title": "Mikyle McIntosh reforça basquetebol do Sporting CP",
+      "summary": "Extremo jogava no México. Em Portugal já representou a UD Oliveirense",
+      "url": "https://sporting.pt/noticias/mikyle-mcintosh-reforca-basquetebol-do-sporting-cp",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796893425132-8QLPdDVA.webp",
+      "published": "2026-12-10T12:00:00Z",
+      "sport": "basquetebol",
+      "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Bilhetes para a recepção ao SL Benfica a contar para a fase regular da Liga Una Seguros",
+      "summary": "Jogo de voleibol realiza-se a 19 de Dezembro, às 18h00",
+      "url": "https://sporting.pt/noticias/bilhetes-para-a-recepcao-ao-sl-benfica-a-contar-para-a-fase-regular",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796914629109-SM2_5389.webp",
+      "published": "2026-12-10T12:00:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Esforço final esbarrou no 'muro' erigido na baliza polaca",
+      "summary": "Derrota com o KS Kielce pela margem mínima (34-33)",
+      "url": "https://sporting.pt/noticias/esforco-final-esbarrou-no-muro-erigido-na-baliza-polaca",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796938762361-FOT-67.webp",
+      "published": "2026-12-10T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Ricardo Costa: \"Podíamos ter conseguido o empate, mas não foi possível\"",
+      "summary": "Reacção ao jogo europeu na Polónia",
+      "url": "https://sporting.pt/noticias/ricardo-costa-podiamos-ter-conseguido-o-empate-mas-nao-foi-possivel",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796938920755-20261022_SPORTINGCP_IFKKRISTIANSTAD-6191_1_.webp",
+      "published": "2026-12-10T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
       "title": "Sporting vence em Braga e assume liderança provisória da Liga dos Campeões de hóquei em patins",
       "summary": "Os leões impuseram-se por 4-3 no Pavilhão das Goladas, num jogo da segunda jornada da fase de liga, e somam seis pontos em dois jogos. Facu Navarro bisou e foi a figura do encontro.",
       "url": "https://www.ojogo.pt/modalidades/artigo/sporting-vence-em-braga-e-assume-lideranca-provisoria-da-liga-dos-campeoes-de-hoquei-em-patins/18157232",
@@ -4089,23 +4179,23 @@
       "source": "O Jogo"
     },
     {
-      "title": "Sporting estreia-se com derrota na Taça CEV de voleibol",
-      "summary": "Leões cedem em casa diante dos alemães do Friedrichshafen",
-      "url": "https://www.record.pt/modalidades/voleibol/detalhe/sporting-estreia-se-com-derrota-na-taca-cev-de-voleibol?ref=Modalidades_DestaquesPrincipais",
-      "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-09-21-30-53-2480524.jpg",
-      "published": "2026-12-09T21:50:55Z",
-      "sport": "voleibol",
-      "sport_label": "Voleibol",
-      "source": "Record"
-    },
-    {
       "title": "Sporting mantém-se invicto na Champions de hóquei em patins após vitória em duelo luso",
       "summary": "Leões triunfo por 4-3 no reduto do HC Braga",
       "url": "https://www.record.pt/modalidades/hoquei-em-patins/detalhe/sporting-mantem-se-invicto-na-champions-de-hoquei-em-patins-apos-vitoria-em-duelo-luso?ref=Modalidades_DestaquesPrincipais",
       "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-09-21-40-35-2480527.jpg",
-      "published": "2026-12-09T21:48:58Z",
+      "published": "2026-12-09T21:51:48Z",
       "sport": "hoquei-em-patins",
       "sport_label": "Hóquei em Patins",
+      "source": "Record"
+    },
+    {
+      "title": "Sporting estreia-se com derrota na Taça CEV de voleibol",
+      "summary": "Leões cedem em casa diante dos alemães do Friedrichshafen",
+      "url": "https://www.record.pt/modalidades/voleibol/amp/sporting-estreia-se-com-derrota-na-taca-cev-de-voleibol",
+      "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-09-21-30-53-2480524.jpg",
+      "published": "2026-12-09T21:51:48Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
       "source": "Record"
     },
     {
@@ -4217,16 +4307,6 @@
       "sport": "voleibol",
       "sport_label": "Voleibol",
       "source": "Sporting.pt"
-    },
-    {
-      "title": "Sporting vira o foco para a Liga dos Campeões após derrota no campeonato de hóquei em patins",
-      "summary": "Leões visitam esta quarta-feira o HC Braga na prova europeia",
-      "url": "https://www.record.pt/modalidades/hoquei-em-patins/detalhe/sporting-vira-o-foco-para-a-liga-dos-campeoes-apos-derrota-no-campeonato-de-hoquei-em-patins?ref=Modalidades_BucketDestaquesPrincipais",
-      "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-08-18-16-32-2480195-im-639323506226214624.jpg",
-      "published": "2026-12-08T18:30:28Z",
-      "sport": "hoquei-em-patins",
-      "sport_label": "Hóquei em Patins",
-      "source": "Record"
     },
     {
       "title": "João Fernandes: \"Estamos prontos para lutar\"",
@@ -5226,56 +5306,6 @@
       "published": "2026-11-18T12:00:00Z",
       "sport": "basquetebol",
       "sport_label": "Basquetebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Derrota nos detalhes",
-      "summary": "Leões do basquetebol cederam perante o SCM Craiova (89-95)",
-      "url": "https://sporting.pt/noticias/derrota-nos-detalhes",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795037680151-20261118_jpm-33.webp",
-      "published": "2026-11-18T12:00:00Z",
-      "sport": "basquetebol",
-      "sport_label": "Basquetebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Bernardo Pires: \"Deixámos uma boa imagem\"",
-      "summary": "Técnico analisou o desaire europeu",
-      "url": "https://sporting.pt/noticias/bernardo-pires-deixamos-uma-boa-imagem",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795041068394-20261118_jpm-14.webp",
-      "published": "2026-11-18T12:00:00Z",
-      "sport": "basquetebol",
-      "sport_label": "Basquetebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Bernardo Pires: \"Conscientes da importância deste jogo\"",
-      "summary": "Leões do basquetebol recebem romenos do SCM Craiova esta quarta-feira (19h30) para a FIBA Europe Cup",
-      "url": "https://sporting.pt/noticias/bernardo-pires-conscientes-da-importancia-deste-jogo",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794923791629-SM1_0619.webp",
-      "published": "2026-11-17T12:00:00Z",
-      "sport": "basquetebol",
-      "sport_label": "Basquetebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Nuno Dias: \"Queremos estar na decisão\"",
-      "summary": "Lugar na final da Taça Intercontinental disputado frente ao Pato Futsal",
-      "url": "https://sporting.pt/noticias/nuno-dias-queremos-estar-na-decisao",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794948480922-55657558228_2fc449be46_o_1_.webp",
-      "published": "2026-11-17T12:00:00Z",
-      "sport": "futsal",
-      "sport_label": "Futsal",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Campeão Europeu deu a volta ao vencedor da Libertadores e segurou o primeiro lugar",
-      "summary": "Sporting CP bateu ACBF e vai invicto para as ‘meias’ da Taça Intercontinental (1-5)",
-      "url": "https://sporting.pt/noticias/campeao-europeu-deu-a-volta-ao-vencedor-da-libertadores-e-segurou-o-primeiro-lug",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1794864345845-WhatsApp_Image_2026-11-16_at_21.24.34.webp",
-      "published": "2026-11-16T12:00:00Z",
-      "sport": "futsal",
-      "sport_label": "Futsal",
       "source": "Sporting.pt"
     }
   ],
