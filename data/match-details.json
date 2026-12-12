@@ -30969,7 +30969,7 @@
                 "width": 0.385
               },
               "statistics": {
-                "rating": 6.1
+                "rating": 6
               }
             },
             {
@@ -31026,7 +31026,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 6.4
+                "rating": 6.3
               }
             },
             {
@@ -31045,7 +31045,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 6.1
+                "rating": 6.2
               }
             },
             {
@@ -31064,7 +31064,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 6.4
+                "rating": 6.8
               }
             },
             {
@@ -31083,7 +31083,7 @@
                 "width": 0.385
               },
               "statistics": {
-                "rating": 6.3
+                "rating": 6.4
               }
             },
             {
@@ -31102,7 +31102,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 6.2
+                "rating": 6.3
               }
             },
             {
@@ -31140,7 +31140,21 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 5.7
+                "rating": 5.6
+              }
+            },
+            {
+              "player": {
+                "name": "Walace França",
+                "shortName": "Walace França",
+                "id": 1927905
+              },
+              "shirtNumber": "9",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": null
               }
             },
             {
@@ -31296,20 +31310,6 @@
               "statistics": {
                 "rating": null
               }
-            },
-            {
-              "player": {
-                "name": "Walace França",
-                "shortName": "Walace França",
-                "id": 1927905
-              },
-              "shirtNumber": "9",
-              "position": "",
-              "substitute": true,
-              "horizontalLayout": null,
-              "statistics": {
-                "rating": null
-              }
             }
           ]
         },
@@ -31335,7 +31335,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 6.6
+                "rating": 8.1
               }
             },
             {
@@ -31354,7 +31354,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 7.3
+                "rating": 7.4
               }
             },
             {
@@ -31392,7 +31392,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 7.2
+                "rating": 7
               }
             },
             {
@@ -31411,7 +31411,7 @@
                 "width": 0.385
               },
               "statistics": {
-                "rating": 7.2
+                "rating": 7.3
               }
             },
             {
@@ -31487,7 +31487,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 7
+                "rating": 6.9
               }
             },
             {
@@ -31525,7 +31525,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 6.5
+                "rating": 6.6
               }
             },
             {
@@ -31539,7 +31539,7 @@
               "substitute": true,
               "horizontalLayout": null,
               "statistics": {
-                "rating": 7.1
+                "rating": 7.4
               }
             },
             {
@@ -31702,6 +31702,31 @@
       "incidents": {
         "incidents": [
           {
+            "incidentType": "substitution",
+            "time": 60,
+            "player": {
+              "id": null,
+              "profileUrl": ""
+            },
+            "isHome": true,
+            "description": "Substitution",
+            "swap": [
+              {
+                "name": "Walace França",
+                "id": "1927905",
+                "profileUrl": "/players/1927905/walace-franca"
+              },
+              {
+                "name": "Mohamed Kaba",
+                "id": "1802474",
+                "profileUrl": "/players/1802474/mohamed-kaba"
+              }
+            ],
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
+          },
+          {
             "incidentType": "goal",
             "time": 49,
             "player": {
@@ -31788,38 +31813,38 @@
                   },
                   {
                     "name": "Expected goals (xG)",
-                    "home": "0.18",
+                    "home": "1.07",
                     "away": "0.40"
                   },
                   {
                     "name": "Total shots",
-                    "home": 3,
+                    "home": 5,
                     "away": 6
                   },
                   {
                     "name": "Shots on target",
-                    "home": 1,
+                    "home": 2,
                     "away": 4
                   },
                   {
                     "name": "Touches in opposition box",
-                    "home": 5,
-                    "away": 19
+                    "home": 8,
+                    "away": 21
                   },
                   {
                     "name": "Big chances",
-                    "home": 0,
+                    "home": 2,
                     "away": 1
                   },
                   {
                     "name": "Big chances missed",
-                    "home": 0,
+                    "home": 2,
                     "away": 1
                   },
                   {
                     "name": "Accurate passes",
-                    "home": "125 (73%)",
-                    "away": "337 (89%)"
+                    "home": "146 (72%)",
+                    "away": "372 (88%)"
                   },
                   {
                     "name": "Yellow cards",
@@ -31829,7 +31854,7 @@
                   {
                     "name": "Corners",
                     "home": 1,
-                    "away": 2
+                    "away": 3
                   },
                   {
                     "name": "Shots",
@@ -31838,17 +31863,17 @@
                   },
                   {
                     "name": "Total shots",
-                    "home": 3,
+                    "home": 5,
                     "away": 6
                   },
                   {
                     "name": "Shots off target",
-                    "home": 2,
+                    "home": 3,
                     "away": 1
                   },
                   {
                     "name": "Shots on target",
-                    "home": 1,
+                    "home": 2,
                     "away": 4
                   },
                   {
@@ -31863,7 +31888,7 @@
                   },
                   {
                     "name": "Shots inside box",
-                    "home": 2,
+                    "home": 4,
                     "away": 4
                   },
                   {
@@ -31878,7 +31903,7 @@
                   },
                   {
                     "name": "Expected goals (xG)",
-                    "home": "0.18",
+                    "home": "1.07",
                     "away": "0.40"
                   },
                   {
@@ -31888,18 +31913,18 @@
                   },
                   {
                     "name": "xG set play",
-                    "home": "0.10",
+                    "home": "0.21",
                     "away": "0.07"
                   },
                   {
                     "name": "xG non-penalty",
-                    "home": "0.18",
+                    "home": "0.28",
                     "away": "0.40"
                   },
                   {
                     "name": "xG on target (xGOT)",
-                    "home": "0.19",
-                    "away": "0.40"
+                    "home": "0.98",
+                    "away": "0.42"
                   },
                   {
                     "name": "Passes",
@@ -31908,43 +31933,43 @@
                   },
                   {
                     "name": "Passes",
-                    "home": 172,
-                    "away": 378
+                    "home": 202,
+                    "away": 424
                   },
                   {
                     "name": "Accurate passes",
-                    "home": "125 (73%)",
-                    "away": "337 (89%)"
+                    "home": "146 (72%)",
+                    "away": "372 (88%)"
                   },
                   {
                     "name": "Own half",
-                    "home": 74,
-                    "away": 156
+                    "home": 84,
+                    "away": 179
                   },
                   {
                     "name": "Opposition half",
-                    "home": 51,
-                    "away": 181
+                    "home": 62,
+                    "away": 193
                   },
                   {
                     "name": "Accurate long balls",
-                    "home": "13 (41%)",
-                    "away": "17 (65%)"
+                    "home": "15 (39%)",
+                    "away": "18 (56%)"
                   },
                   {
                     "name": "Accurate crosses",
-                    "home": "2 (33%)",
-                    "away": "2 (20%)"
+                    "home": "2 (29%)",
+                    "away": "2 (18%)"
                   },
                   {
                     "name": "Throws",
-                    "home": 13,
-                    "away": 13
+                    "home": 15,
+                    "away": 16
                   },
                   {
                     "name": "Touches in opposition box",
-                    "home": 5,
-                    "away": 19
+                    "home": 8,
+                    "away": 21
                   },
                   {
                     "name": "Offsides",
@@ -31959,11 +31984,11 @@
                   {
                     "name": "Tackles",
                     "home": 8,
-                    "away": 3
+                    "away": 5
                   },
                   {
                     "name": "Interceptions",
-                    "home": 7,
+                    "home": 9,
                     "away": 4
                   },
                   {
@@ -31973,13 +31998,13 @@
                   },
                   {
                     "name": "Clearances",
-                    "home": 17,
-                    "away": 4
+                    "home": 19,
+                    "away": 5
                   },
                   {
                     "name": "Keeper saves",
                     "home": 3,
-                    "away": 1
+                    "away": 2
                   },
                   {
                     "name": "Duels",
@@ -31988,18 +32013,18 @@
                   },
                   {
                     "name": "Duels won",
-                    "home": 21,
-                    "away": 28
+                    "home": 23,
+                    "away": 33
                   },
                   {
                     "name": "Ground duels won",
-                    "home": "18 (49%)",
-                    "away": "19 (51%)"
+                    "home": "20 (48%)",
+                    "away": "22 (52%)"
                   },
                   {
                     "name": "Aerial duels won",
-                    "home": "3 (25%)",
-                    "away": "9 (75%)"
+                    "home": "3 (21%)",
+                    "away": "11 (79%)"
                   },
                   {
                     "name": "Successful dribbles",
@@ -32023,8 +32048,8 @@
                   },
                   {
                     "name": "Fouls committed",
-                    "home": 12,
-                    "away": 8
+                    "home": 13,
+                    "away": 10
                   }
                 ]
               }

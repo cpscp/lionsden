@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-12T21:55:32.209191+00:00",
+  "_updated_at": "2026-12-12T21:56:26.991520+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -16945,7 +16945,51 @@
         },
         {
           "m": 52,
+          "v": 3
+        },
+        {
+          "m": 53,
+          "v": 8
+        },
+        {
+          "m": 54,
+          "v": -14
+        },
+        {
+          "m": 55,
+          "v": 5
+        },
+        {
+          "m": 56,
           "v": 0
+        },
+        {
+          "m": 57,
+          "v": 0
+        },
+        {
+          "m": 58,
+          "v": 11
+        },
+        {
+          "m": 59,
+          "v": 5
+        },
+        {
+          "m": 60,
+          "v": -5
+        },
+        {
+          "m": 61,
+          "v": -16
+        },
+        {
+          "m": 62,
+          "v": -16
+        },
+        {
+          "m": 63,
+          "v": -5
         }
       ],
       "shots": [
@@ -17101,6 +17145,40 @@
           "situation": "FreeKick",
           "isOwnGoal": false,
           "period": "SecondHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9764,
+          "playerId": 586719,
+          "playerName": "Murilo",
+          "x": 94,
+          "y": 34,
+          "min": 57,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.7884,
+          "shotType": "LeftFoot",
+          "situation": "Penalty",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 9764,
+          "playerId": 586719,
+          "playerName": "Murilo",
+          "x": 96.7017543851,
+          "y": 34.22875,
+          "min": 57,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.49815893173217773,
+          "shotType": "LeftFoot",
+          "situation": "SetPiece",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
         }
       ],
       "homeTeamId": 9764,
@@ -17108,8 +17186,8 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "52‎’‎",
-        "liveLong": "51:40",
+        "liveTime": "63‎’‎",
+        "liveLong": "62:33",
         "halfs": {
           "s1": 1797111288,
           "s2": 1797115079
@@ -17127,7 +17205,7 @@
         ]
       },
       "final": false,
-      "updated": 1797112532
+      "updated": 1797112586
     }
   }
 }
