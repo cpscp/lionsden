@@ -30924,7 +30924,7 @@
           "current": "0"
         },
         "awayScore": {
-          "current": "3"
+          "current": "4"
         }
       },
       "lineups": {
@@ -30969,7 +30969,7 @@
                 "width": 0.385
               },
               "statistics": {
-                "rating": 5.2
+                "rating": 5.1
               }
             },
             {
@@ -30988,7 +30988,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 5.4
+                "rating": 5
               }
             },
             {
@@ -31007,7 +31007,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 5.6
+                "rating": 5.1
               }
             },
             {
@@ -31045,7 +31045,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 5.9
+                "rating": 5.8
               }
             },
             {
@@ -31083,7 +31083,7 @@
                 "width": 0.385
               },
               "statistics": {
-                "rating": 6.6
+                "rating": 6.9
               }
             },
             {
@@ -31102,7 +31102,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 6.1
+                "rating": 6
               }
             },
             {
@@ -31154,7 +31154,7 @@
               "substitute": true,
               "horizontalLayout": null,
               "statistics": {
-                "rating": 5.9
+                "rating": 6
               }
             },
             {
@@ -31168,7 +31168,7 @@
               "substitute": true,
               "horizontalLayout": null,
               "statistics": {
-                "rating": null
+                "rating": 6.1
               }
             },
             {
@@ -31182,7 +31182,7 @@
               "substitute": true,
               "horizontalLayout": null,
               "statistics": {
-                "rating": 6
+                "rating": 6.3
               }
             },
             {
@@ -31335,7 +31335,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 8.1
+                "rating": 8.2
               }
             },
             {
@@ -31373,7 +31373,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 7.9
+                "rating": 8
               }
             },
             {
@@ -31411,7 +31411,7 @@
                 "width": 0.385
               },
               "statistics": {
-                "rating": 7.4
+                "rating": 8.1
               }
             },
             {
@@ -31430,7 +31430,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 8
+                "rating": 8.1
               }
             },
             {
@@ -31449,7 +31449,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 6.6
+                "rating": 7.5
               }
             },
             {
@@ -31468,7 +31468,7 @@
                 "width": 0.193
               },
               "statistics": {
-                "rating": 7
+                "rating": 6.9
               }
             },
             {
@@ -31506,7 +31506,7 @@
                 "width": 0.385
               },
               "statistics": {
-                "rating": 6.8
+                "rating": 6.7
               }
             },
             {
@@ -31525,7 +31525,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 6.7
+                "rating": 6.8
               }
             },
             {
@@ -31539,7 +31539,7 @@
               "substitute": true,
               "horizontalLayout": null,
               "statistics": {
-                "rating": 8.7
+                "rating": 9.6
               }
             },
             {
@@ -31553,7 +31553,7 @@
               "substitute": true,
               "horizontalLayout": null,
               "statistics": {
-                "rating": null
+                "rating": 6
               }
             },
             {
@@ -31568,6 +31568,20 @@
               "horizontalLayout": null,
               "statistics": {
                 "rating": 6
+              }
+            },
+            {
+              "player": {
+                "name": "Georgios Vagiannidis",
+                "shortName": "Georgios Vagiannidis",
+                "id": 1119687
+              },
+              "shirtNumber": "13",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": 6.2
               }
             },
             {
@@ -31591,20 +31605,6 @@
                 "id": 361717
               },
               "shirtNumber": "1",
-              "position": "",
-              "substitute": true,
-              "horizontalLayout": null,
-              "statistics": {
-                "rating": null
-              }
-            },
-            {
-              "player": {
-                "name": "Georgios Vagiannidis",
-                "shortName": "Georgios Vagiannidis",
-                "id": 1119687
-              },
-              "shirtNumber": "13",
               "position": "",
               "substitute": true,
               "horizontalLayout": null,
@@ -31702,8 +31702,48 @@
       "incidents": {
         "incidents": [
           {
+            "incidentType": "substitution",
+            "time": 79,
+            "player": {
+              "id": null,
+              "profileUrl": ""
+            },
+            "isHome": false,
+            "description": "Substitution",
+            "swap": [
+              {
+                "name": "Georgios Vagiannidis",
+                "id": "1119687",
+                "profileUrl": "/players/1119687/georgios-vagiannidis"
+              },
+              {
+                "name": "Maxi Araújo",
+                "id": "1031656",
+                "profileUrl": "/players/1031656/maxi-araujo"
+              }
+            ],
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
+          },
+          {
             "incidentType": "goal",
-            "time": 74,
+            "time": 77,
+            "player": {
+              "id": 1070776,
+              "name": "Rodrigo Zalazar",
+              "profileUrl": "/players/1070776/rodrigo-zalazar"
+            },
+            "isHome": false,
+            "description": "Rodrigo Zalazar",
+            "swap": [],
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
+          },
+          {
+            "incidentType": "goal",
+            "time": 73,
             "player": {
               "id": 1070776,
               "name": "Rodrigo Zalazar",
@@ -31958,28 +31998,28 @@
                   },
                   {
                     "name": "Expected goals (xG)",
-                    "home": "1.07",
-                    "away": "1.07"
+                    "home": "1.09",
+                    "away": "1.96"
                   },
                   {
                     "name": "Total shots",
-                    "home": 5,
-                    "away": 9
+                    "home": 6,
+                    "away": 11
                   },
                   {
                     "name": "Shots on target",
                     "home": 2,
-                    "away": 7
+                    "away": 8
                   },
                   {
                     "name": "Touches in opposition box",
                     "home": 8,
-                    "away": 24
+                    "away": 28
                   },
                   {
                     "name": "Big chances",
                     "home": 2,
-                    "away": 2
+                    "away": 4
                   },
                   {
                     "name": "Big chances missed",
@@ -31988,8 +32028,8 @@
                   },
                   {
                     "name": "Accurate passes",
-                    "home": "169 (73%)",
-                    "away": "419 (88%)"
+                    "home": "192 (75%)",
+                    "away": "468 (88%)"
                   },
                   {
                     "name": "Yellow cards",
@@ -32008,37 +32048,37 @@
                   },
                   {
                     "name": "Total shots",
-                    "home": 5,
-                    "away": 9
+                    "home": 6,
+                    "away": 11
                   },
                   {
                     "name": "Shots off target",
-                    "home": 3,
+                    "home": 4,
                     "away": 1
                   },
                   {
                     "name": "Shots on target",
                     "home": 2,
-                    "away": 7
+                    "away": 8
                   },
                   {
                     "name": "Blocked shots",
                     "home": 0,
-                    "away": 1
+                    "away": 2
                   },
                   {
                     "name": "Hit woodwork",
-                    "home": 0,
+                    "home": 1,
                     "away": 0
                   },
                   {
                     "name": "Shots inside box",
                     "home": 4,
-                    "away": 6
+                    "away": 8
                   },
                   {
                     "name": "Shots outside box",
-                    "home": 1,
+                    "home": 2,
                     "away": 3
                   },
                   {
@@ -32048,13 +32088,13 @@
                   },
                   {
                     "name": "Expected goals (xG)",
-                    "home": "1.07",
-                    "away": "1.07"
+                    "home": "1.09",
+                    "away": "1.96"
                   },
                   {
                     "name": "xG open play",
-                    "home": "0.08",
-                    "away": "0.35"
+                    "home": "0.09",
+                    "away": "1.24"
                   },
                   {
                     "name": "xG set play",
@@ -32063,13 +32103,13 @@
                   },
                   {
                     "name": "xG non-penalty",
-                    "home": "0.28",
-                    "away": "1.07"
+                    "home": "0.30",
+                    "away": "1.96"
                   },
                   {
                     "name": "xG on target (xGOT)",
                     "home": "0.98",
-                    "away": "1.23"
+                    "away": "2.47"
                   },
                   {
                     "name": "Passes",
@@ -32078,28 +32118,28 @@
                   },
                   {
                     "name": "Passes",
-                    "home": 230,
-                    "away": 477
+                    "home": 256,
+                    "away": 530
                   },
                   {
                     "name": "Accurate passes",
-                    "home": "169 (73%)",
-                    "away": "419 (88%)"
+                    "home": "192 (75%)",
+                    "away": "468 (88%)"
                   },
                   {
                     "name": "Own half",
-                    "home": 103,
-                    "away": 206
+                    "home": 119,
+                    "away": 249
                   },
                   {
                     "name": "Opposition half",
-                    "home": 66,
-                    "away": 213
+                    "home": 73,
+                    "away": 219
                   },
                   {
                     "name": "Accurate long balls",
-                    "home": "16 (39%)",
-                    "away": "21 (58%)"
+                    "home": "16 (38%)",
+                    "away": "21 (57%)"
                   },
                   {
                     "name": "Accurate crosses",
@@ -32108,13 +32148,13 @@
                   },
                   {
                     "name": "Throws",
-                    "home": 15,
-                    "away": 17
+                    "home": 16,
+                    "away": 18
                   },
                   {
                     "name": "Touches in opposition box",
                     "home": 8,
-                    "away": 24
+                    "away": 28
                   },
                   {
                     "name": "Offsides",
@@ -32128,22 +32168,22 @@
                   },
                   {
                     "name": "Tackles",
-                    "home": 9,
-                    "away": 6
+                    "home": 10,
+                    "away": 7
                   },
                   {
                     "name": "Interceptions",
-                    "home": 10,
-                    "away": 4
+                    "home": 12,
+                    "away": 5
                   },
                   {
                     "name": "Blocks",
-                    "home": 1,
+                    "home": 2,
                     "away": 0
                   },
                   {
                     "name": "Clearances",
-                    "home": 21,
+                    "home": 22,
                     "away": 5
                   },
                   {
@@ -32158,13 +32198,13 @@
                   },
                   {
                     "name": "Duels won",
-                    "home": 26,
-                    "away": 37
+                    "home": 28,
+                    "away": 38
                   },
                   {
                     "name": "Ground duels won",
-                    "home": "22 (47%)",
-                    "away": "25 (53%)"
+                    "home": "24 (48%)",
+                    "away": "26 (52%)"
                   },
                   {
                     "name": "Aerial duels won",
@@ -32174,7 +32214,7 @@
                   {
                     "name": "Successful dribbles",
                     "home": "2 (33%)",
-                    "away": "4 (57%)"
+                    "away": "4 (50%)"
                   },
                   {
                     "name": "Discipline",
@@ -32194,7 +32234,7 @@
                   {
                     "name": "Fouls committed",
                     "home": 15,
-                    "away": 11
+                    "away": 12
                   }
                 ]
               }

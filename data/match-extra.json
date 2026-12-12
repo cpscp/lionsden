@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-12T22:16:30.559615+00:00",
+  "_updated_at": "2026-12-12T22:17:24.928250+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -17009,15 +17009,15 @@
         },
         {
           "m": 68,
-          "v": -100
+          "v": -30
         },
         {
           "m": 69,
-          "v": -100
+          "v": -35
         },
         {
           "m": 70,
-          "v": -100
+          "v": -24
         },
         {
           "m": 71,
@@ -17030,6 +17030,46 @@
         {
           "m": 73,
           "v": -54
+        },
+        {
+          "m": 74,
+          "v": -54
+        },
+        {
+          "m": 75,
+          "v": -49
+        },
+        {
+          "m": 76,
+          "v": 0
+        },
+        {
+          "m": 77,
+          "v": -100
+        },
+        {
+          "m": 78,
+          "v": -100
+        },
+        {
+          "m": 79,
+          "v": -100
+        },
+        {
+          "m": 80,
+          "v": 5
+        },
+        {
+          "m": 81,
+          "v": 5
+        },
+        {
+          "m": 82,
+          "v": -16
+        },
+        {
+          "m": 83,
+          "v": -16
         }
       ],
       "shots": [
@@ -17263,9 +17303,60 @@
           "y": 27.446428571,
           "min": 73,
           "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.519399106502533,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "Goal",
+          "teamId": 9768,
+          "playerId": 1070776,
+          "playerName": "Rodrigo Zalazar",
+          "x": 97.4736842099,
+          "y": 37.05,
+          "min": 77,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.3302951753139496,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "Post",
+          "teamId": 9764,
+          "playerId": 1676895,
+          "playerName": "Mohamed Bamba",
+          "x": 81.80922330160001,
+          "y": 22.878216564699997,
+          "min": 80,
+          "minAdded": null,
           "isOnTarget": false,
           "isBlocked": false,
-          "expectedGoals": 0.0639,
+          "expectedGoals": 0.016050204634666443,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1339345,
+          "playerName": "Issa Doumbia",
+          "x": 93.8,
+          "y": 47.994394901599996,
+          "min": 82,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.038146425038576126,
           "shotType": "RightFoot",
           "situation": "RegularPlay",
           "isOwnGoal": false,
@@ -17277,13 +17368,13 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "74‎’‎",
-        "liveLong": "73:28",
+        "liveTime": "84‎’‎",
+        "liveLong": "83:31",
         "halfs": {
           "s1": 1797111288,
           "s2": 1797115079
         },
-        "score": "0 - 3",
+        "score": "0 - 4",
         "teams": [
           {
             "id": 9764,
@@ -17291,12 +17382,12 @@
           },
           {
             "id": 9768,
-            "score": 3
+            "score": 4
           }
         ]
       },
       "final": false,
-      "updated": 1797113790
+      "updated": 1797113844
     }
   }
 }
