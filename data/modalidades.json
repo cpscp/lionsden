@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-11T16:36:27.163893+00:00",
+  "_updated_at": "2026-12-12T08:27:49.587288+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -400,6 +400,19 @@
             "gd": 1
           },
           {
+            "team": "Rio Ave",
+            "played": 10,
+            "won": 1,
+            "drawn": 6,
+            "lost": 3,
+            "gf": 33,
+            "ga": 40,
+            "points": 9,
+            "pos": 8,
+            "sporting": false,
+            "gd": -7
+          },
+          {
             "team": "Portimonense",
             "played": 9,
             "won": 2,
@@ -408,22 +421,9 @@
             "gf": 28,
             "ga": 32,
             "points": 8,
-            "pos": 8,
-            "sporting": false,
-            "gd": -4
-          },
-          {
-            "team": "Rio Ave",
-            "played": 9,
-            "won": 1,
-            "drawn": 5,
-            "lost": 3,
-            "gf": 27,
-            "ga": 34,
-            "points": 8,
             "pos": 9,
             "sporting": false,
-            "gd": -7
+            "gd": -4
           },
           {
             "team": "Venda Nova",
@@ -439,6 +439,19 @@
             "gd": -14
           },
           {
+            "team": "Torreense",
+            "played": 9,
+            "won": 1,
+            "drawn": 1,
+            "lost": 7,
+            "gf": 17,
+            "ga": 32,
+            "points": 4,
+            "pos": 11,
+            "sporting": false,
+            "gd": -15
+          },
+          {
             "team": "Famalicão",
             "played": 9,
             "won": 1,
@@ -447,22 +460,9 @@
             "gf": 16,
             "ga": 41,
             "points": 4,
-            "pos": 11,
-            "sporting": false,
-            "gd": -25
-          },
-          {
-            "team": "Torreense",
-            "played": 8,
-            "won": 1,
-            "drawn": 0,
-            "lost": 7,
-            "gf": 11,
-            "ga": 26,
-            "points": 3,
             "pos": 12,
             "sporting": false,
-            "gd": -15
+            "gd": -25
           }
         ],
         "computed": true
@@ -2001,7 +2001,7 @@
           "last": "2027-02-25T12:00:00.000Z"
         }
       ],
-      "news_count": 28
+      "news_count": 29
     },
     {
       "key": "basquetebol",
@@ -2828,7 +2828,7 @@
           "last": "2026-12-23T19:30:00.000Z"
         }
       ],
-      "news_count": 31
+      "news_count": 32
     },
     {
       "key": "basquetebol-feminino",
@@ -2993,7 +2993,7 @@
       ],
       "results": [],
       "standings": null,
-      "news_count": 14
+      "news_count": 15
     },
     {
       "key": "voleibol",
@@ -3014,7 +3014,7 @@
         {
           "sport": "voleibol",
           "sport_label": "Voleibol",
-          "date": "2026-12-19T17:00:00+00:00",
+          "date": "2026-12-19T18:00:00+00:00",
           "competition": "Liga Una Seguros",
           "opponent": "SL Benfica",
           "home_away": "casa",
@@ -3921,11 +3921,11 @@
             "pos": 1,
             "team": "Fc Porto",
             "sporting": false,
-            "played": 11,
-            "won": 10,
+            "played": 12,
+            "won": 11,
             "drawn": 0,
             "lost": 1,
-            "points": 29.0
+            "points": 32.0
           },
           {
             "pos": 2,
@@ -3981,10 +3981,10 @@
             "pos": 7,
             "team": "AA São Mamede",
             "sporting": false,
-            "played": 11,
+            "played": 12,
             "won": 5,
             "drawn": 0,
-            "lost": 6,
+            "lost": 7,
             "points": 14.0
           },
           {
@@ -4109,6 +4109,16 @@
   ],
   "news": [
     {
+      "title": "Ângelo Girão, antigo capitão do hóquei em patins do Sporting, processa leões: \"Estivemos anos com falsos recibos verdes\"",
+      "summary": "Guarda-redes tem processo em tribunal contra o Sporting, para ser reconhecido como trabalhador. Onze épocas na baliza, títulos europeus e, no fim, o tribunal. O JOGO teve acesso ao processo que opõe Ângelo Girão ao clube onde se tornou símbolo. O Sporting já perdeu outros iguais.",
+      "url": "https://www-ojogo-pt.translate.goog/modalidades/artigo/angelo-girao-antigo-capitao-do-hoquei-em-patins-do-sporting-processa-leoes-estivemos-anos-com-falsos-recibos-verdes/18158079?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
+      "image": "https://staticx.noticiasilimitadas.pt/oj/0df240e0-82bb-47a7-87e2-72522fd0e12e_1200x675.jpg",
+      "published": "2026-12-12T08:11:00Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
+      "source": "O Jogo"
+    },
+    {
       "title": "João Rafael: \"Queremos acelerar o processo\"",
       "summary": "Leões do voleibol partem para Guimarães em busca do pleno de dez vitórias na Liga",
       "url": "https://sporting.pt/noticias/joao-rafael-queremos-acelerar-o-processo",
@@ -4119,6 +4129,16 @@
       "source": "Sporting.pt"
     },
     {
+      "title": "Sporting CP leva entusiasmo pelo basquetebol ao Colégio Oriente",
+      "summary": "Torneio 3x3 e presença de Jayden Gomes animou manhã desportiva dos alunos",
+      "url": "https://sporting.pt/noticias/sporting-cp-leva-entusiasmo-pelo-basquetebol-ao-colegio-oriente",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796995138060-IISA9385.webp",
+      "published": "2026-12-11T12:00:00Z",
+      "sport": "basquetebol",
+      "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
       "title": "Rui Palhares: “Vamos com tudo para ganhar”",
       "summary": "Sporting CP joga este sábado em casa da UD Oliveirense, a partir das 16h00, para a 10.ª jornada da Liga de basquetebol",
       "url": "https://sporting.pt/noticias/rui-palhares-vamos-com-tudo-para-ganhar",
@@ -4126,6 +4146,16 @@
       "published": "2026-12-11T12:00:00Z",
       "sport": "basquetebol",
       "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Simone Costa: \"Acabar a primeira volta com uma vitória\"",
+      "summary": "Jogadora lançou deslocação ao reduto da AD Sanjoanense",
+      "url": "https://sporting.pt/noticias/simone-costa-acabar-a-primeira-volta-com-uma-vitoria",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797007228600-SM1_8345.webp",
+      "published": "2026-12-11T12:00:00Z",
+      "sport": "basquetebol-feminino",
+      "sport_label": "Basquetebol Feminino",
       "source": "Sporting.pt"
     },
     {
@@ -4209,6 +4239,16 @@
       "source": "O Jogo"
     },
     {
+      "title": "Sporting mantém-se invicto na Champions de hóquei em patins após vitória em duelo luso",
+      "summary": "Leões triunfo por 4-3 no reduto do HC Braga",
+      "url": "https://www.record.pt/modalidades/hoquei-em-patins/detalhe/sporting-mantem-se-invicto-na-champions-de-hoquei-em-patins-apos-vitoria-em-duelo-luso?ref=Modalidades_DestaquesPrincipais",
+      "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-09-21-40-35-2480527.jpg",
+      "published": "2026-12-09T21:51:48Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
+      "source": "Record"
+    },
+    {
       "title": "Sporting estreia-se com derrota na Taça CEV de voleibol",
       "summary": "Leões cedem em casa diante dos alemães do Friedrichshafen",
       "url": "https://www.record.pt/modalidades/voleibol/amp/sporting-estreia-se-com-derrota-na-taca-cev-de-voleibol",
@@ -4216,16 +4256,6 @@
       "published": "2026-12-09T21:51:48Z",
       "sport": "voleibol",
       "sport_label": "Voleibol",
-      "source": "Record"
-    },
-    {
-      "title": "Sporting mantém-se invicto na Champions de hóquei em patins após vitória em duelo luso",
-      "summary": "Leões triunfo por 4-3 no reduto do HC Braga",
-      "url": "https://www.record.pt/modalidades/hoquei-em-patins/detalhe/sporting-mantem-se-invicto-na-champions-de-hoquei-em-patins-apos-vitoria-em-duelo-luso?ref=Modalidades_DestaquesPrincipais",
-      "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-09-21-40-35-2480527.jpg",
-      "published": "2026-12-09T21:45:34Z",
-      "sport": "hoquei-em-patins",
-      "sport_label": "Hóquei em Patins",
       "source": "Record"
     },
     {
@@ -5276,36 +5306,6 @@
       "published": "2026-11-19T12:00:00Z",
       "sport": "futsal",
       "sport_label": "Futsal",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Nuno Dias: \"Com justiça, estamos na final\"",
-      "summary": "Treinador, Alex Merlim, Erick Mendonça e Rocha reagiram ao triunfo sobre o Pato Futsal",
-      "url": "https://sporting.pt/noticias/nuno-dias-com-justica-estamos-na-final",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795111149127-55660463392_678487962e_o_1_.webp",
-      "published": "2026-11-19T12:00:00Z",
-      "sport": "futsal",
-      "sport_label": "Futsal",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Noslen Díaz: \"Fazer um bom jogo para continuarmos a série de vitórias\"",
-      "summary": "Sporting CP recebe o Clube K esta sexta-feira, às 19h30",
-      "url": "https://sporting.pt/noticias/noslen-diaz-fazer-um-bom-jogo-para-continuarmos-a-serie-de-vitorias",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795090398507-N7e3_wlg.webp",
-      "published": "2026-11-19T12:00:00Z",
-      "sport": "voleibol",
-      "sport_label": "Voleibol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Leões arrancam Main Round da EHF Champions League com convincente triunfo",
-      "summary": "Equipa de andebol do Sporting CP venceu CS Dinamo Bucuresti por 36-27, com nova excelente exibição",
-      "url": "https://sporting.pt/noticias/leoes-arrancam-main-round-da-ehf-champions-league-com-convincente-triunfo",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795126850772-20261119_SPORTINGCP_Dinamo_Bucuresti_JPM-82.webp",
-      "published": "2026-11-19T12:00:00Z",
-      "sport": "andebol",
-      "sport_label": "Andebol",
       "source": "Sporting.pt"
     }
   ],
