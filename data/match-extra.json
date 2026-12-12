@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-12T21:01:15.459143+00:00",
+  "_updated_at": "2026-12-12T21:02:10.087029+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -16794,6 +16794,50 @@
         {
           "m": 15,
           "v": -5
+        },
+        {
+          "m": 16,
+          "v": -16
+        },
+        {
+          "m": 17,
+          "v": -43
+        },
+        {
+          "m": 18,
+          "v": -60
+        },
+        {
+          "m": 19,
+          "v": -54
+        },
+        {
+          "m": 20,
+          "v": -49
+        },
+        {
+          "m": 21,
+          "v": -38
+        },
+        {
+          "m": 22,
+          "v": 16
+        },
+        {
+          "m": 23,
+          "v": 43
+        },
+        {
+          "m": 24,
+          "v": 38
+        },
+        {
+          "m": 25,
+          "v": -33
+        },
+        {
+          "m": 26,
+          "v": -54
         }
       ],
       "shots": [
@@ -16830,6 +16874,57 @@
           "situation": "FastBreak",
           "isOwnGoal": false,
           "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1663855,
+          "playerName": "João Simões",
+          "x": 99.3070175438,
+          "y": 21.8272611502,
+          "min": 20,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.22049938142299652,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1088753,
+          "playerName": "Geny Catamo",
+          "x": 92.7,
+          "y": 15.801783440399998,
+          "min": 20,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.023725084960460663,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 9764,
+          "playerId": 1470001,
+          "playerName": "Santi García",
+          "x": 96.50877192889999,
+          "y": 38.452380954,
+          "min": 22,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.0690174326300621,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
         }
       ],
       "homeTeamId": 9764,
@@ -16837,8 +16932,8 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "16‎’‎",
-        "liveLong": "15:36",
+        "liveTime": "27‎’‎",
+        "liveLong": "26:27",
         "halfs": {
           "s1": 1797111288
         },
@@ -16855,7 +16950,7 @@
         ]
       },
       "final": false,
-      "updated": 1797109275
+      "updated": 1797109329
     }
   }
 }
