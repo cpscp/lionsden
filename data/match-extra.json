@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-12T21:12:09.117653+00:00",
+  "_updated_at": "2026-12-12T21:13:03.223743+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -16838,6 +16838,50 @@
         {
           "m": 26,
           "v": -54
+        },
+        {
+          "m": 27,
+          "v": -43
+        },
+        {
+          "m": 28,
+          "v": -5
+        },
+        {
+          "m": 29,
+          "v": -3
+        },
+        {
+          "m": 30,
+          "v": -3
+        },
+        {
+          "m": 31,
+          "v": -41
+        },
+        {
+          "m": 32,
+          "v": -27
+        },
+        {
+          "m": 33,
+          "v": -22
+        },
+        {
+          "m": 34,
+          "v": -3
+        },
+        {
+          "m": 35,
+          "v": -49
+        },
+        {
+          "m": 36,
+          "v": -71
+        },
+        {
+          "m": 37,
+          "v": -68
         }
       ],
       "shots": [
@@ -16925,6 +16969,40 @@
           "situation": "RegularPlay",
           "isOwnGoal": false,
           "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1088753,
+          "playerName": "Geny Catamo",
+          "x": 92.7,
+          "y": 18.604331212399998,
+          "min": 35,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.03250577300786972,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 792303,
+          "playerName": "Luis Suárez",
+          "x": 93.4,
+          "y": 30.873749999999998,
+          "min": 35,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.03843355178833008,
+          "shotType": "Header",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
         }
       ],
       "homeTeamId": 9764,
@@ -16932,8 +17010,8 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "27‎’‎",
-        "liveLong": "26:27",
+        "liveTime": "38‎’‎",
+        "liveLong": "37:21",
         "halfs": {
           "s1": 1797111288
         },
@@ -16950,7 +17028,7 @@
         ]
       },
       "final": false,
-      "updated": 1797109928
+      "updated": 1797109983
     }
   }
 }
