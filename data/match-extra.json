@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-12T21:23:00.434767+00:00",
+  "_updated_at": "2026-12-12T21:23:54.345729+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -16873,15 +16873,51 @@
         },
         {
           "m": 35,
-          "v": -49
+          "v": -38
         },
         {
           "m": 36,
-          "v": -71
+          "v": -60
         },
         {
           "m": 37,
-          "v": -68
+          "v": -62
+        },
+        {
+          "m": 38,
+          "v": -22
+        },
+        {
+          "m": 39,
+          "v": -11
+        },
+        {
+          "m": 40,
+          "v": -5
+        },
+        {
+          "m": 41,
+          "v": 0
+        },
+        {
+          "m": 42,
+          "v": 5
+        },
+        {
+          "m": 43,
+          "v": -16
+        },
+        {
+          "m": 44,
+          "v": -27
+        },
+        {
+          "m": 45,
+          "v": -38
+        },
+        {
+          "m": 45.5,
+          "v": -36
         }
       ],
       "shots": [
@@ -16998,9 +17034,26 @@
           "minAdded": null,
           "isOnTarget": true,
           "isBlocked": false,
-          "expectedGoals": 0.03843355178833008,
+          "expectedGoals": 0.0535491444170475,
           "shotType": "Header",
           "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 9768,
+          "playerId": 792303,
+          "playerName": "Luis Suárez",
+          "x": 81.471359224,
+          "y": 42.639687499999994,
+          "min": 39,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.021917948499321938,
+          "shotType": "RightFoot",
+          "situation": "SetPiece",
           "isOwnGoal": false,
           "period": "FirstHalf"
         }
@@ -17010,8 +17063,8 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "38‎’‎",
-        "liveLong": "37:21",
+        "liveTime": "HT",
+        "liveLong": "Half-Time",
         "halfs": {
           "s1": 1797111288
         },
@@ -17028,7 +17081,7 @@
         ]
       },
       "final": false,
-      "updated": 1797110579
+      "updated": 1797110634
     }
   }
 }
