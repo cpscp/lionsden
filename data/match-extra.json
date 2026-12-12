@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-12T22:27:23.816714+00:00",
+  "_updated_at": "2026-12-12T22:28:18.231287+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -17057,19 +17057,51 @@
         },
         {
           "m": 80,
-          "v": 5
+          "v": 0
         },
         {
           "m": 81,
-          "v": 5
+          "v": 0
         },
         {
           "m": 82,
-          "v": -16
+          "v": -22
         },
         {
           "m": 83,
           "v": -16
+        },
+        {
+          "m": 84,
+          "v": -16
+        },
+        {
+          "m": 85,
+          "v": 11
+        },
+        {
+          "m": 86,
+          "v": 22
+        },
+        {
+          "m": 87,
+          "v": 41
+        },
+        {
+          "m": 88,
+          "v": 24
+        },
+        {
+          "m": 89,
+          "v": -5
+        },
+        {
+          "m": 90,
+          "v": -30
+        },
+        {
+          "m": 90.5,
+          "v": -64
         }
       ],
       "shots": [
@@ -17356,7 +17388,109 @@
           "minAdded": null,
           "isOnTarget": true,
           "isBlocked": true,
-          "expectedGoals": 0.038146425038576126,
+          "expectedGoals": 0.02632814086973667,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 9764,
+          "playerId": 1676895,
+          "playerName": "Mohamed Bamba",
+          "x": 72.01116505120001,
+          "y": 26.111875,
+          "min": 85,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.01174131315201521,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 9764,
+          "playerId": 1160747,
+          "playerName": "Joelson Fernandes",
+          "x": 87.53382352919999,
+          "y": 15.661656051799998,
+          "min": 86,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.018902622163295746,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1119687,
+          "playerName": "Georgios Vagiannidis",
+          "x": 81.92184466079999,
+          "y": 47.0835668757,
+          "min": 90,
+          "minAdded": 0,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.020883893594145775,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 899701,
+          "playerName": "Fotis Ioannidis",
+          "x": 97.2807017537,
+          "y": 47.0835668757,
+          "min": 90,
+          "minAdded": 1,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.04810303822159767,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 899701,
+          "playerName": "Fotis Ioannidis",
+          "x": 100.1637931038,
+          "y": 44.5612738809,
+          "min": 90,
+          "minAdded": 1,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.16081157326698303,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 899701,
+          "playerName": "Fotis Ioannidis",
+          "x": 96.7017543851,
+          "y": 36.745000000000005,
+          "min": 90,
+          "minAdded": 4,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.5890811681747437,
           "shotType": "RightFoot",
           "situation": "RegularPlay",
           "isOwnGoal": false,
@@ -17367,9 +17501,9 @@
       "awayTeamId": 9768,
       "live": {
         "started": true,
-        "finished": false,
-        "liveTime": "84‎’‎",
-        "liveLong": "83:31",
+        "finished": true,
+        "liveTime": null,
+        "liveLong": null,
         "halfs": {
           "s1": 1797111288,
           "s2": 1797115079
@@ -17386,8 +17520,8 @@
           }
         ]
       },
-      "final": false,
-      "updated": 1797114443
+      "final": true,
+      "updated": 1797114497
     }
   }
 }
