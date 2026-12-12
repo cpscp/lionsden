@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-12T20:50:24.767615+00:00",
+  "_updated_at": "2026-12-12T20:51:18.875025+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -16754,6 +16754,46 @@
         {
           "m": 5,
           "v": 24
+        },
+        {
+          "m": 6,
+          "v": -41
+        },
+        {
+          "m": 7,
+          "v": -46
+        },
+        {
+          "m": 8,
+          "v": -8
+        },
+        {
+          "m": 9,
+          "v": -3
+        },
+        {
+          "m": 10,
+          "v": -24
+        },
+        {
+          "m": 11,
+          "v": -95
+        },
+        {
+          "m": 12,
+          "v": -87
+        },
+        {
+          "m": 13,
+          "v": -60
+        },
+        {
+          "m": 14,
+          "v": -16
+        },
+        {
+          "m": 15,
+          "v": -5
         }
       ],
       "shots": [
@@ -16773,6 +16813,23 @@
           "situation": "FromCorner",
           "isOwnGoal": false,
           "period": "FirstHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 9764,
+          "playerId": 586719,
+          "playerName": "Murilo",
+          "x": 49.653333335400006,
+          "y": 33.00875,
+          "min": 6,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.008073580451309681,
+          "shotType": "LeftFoot",
+          "situation": "FastBreak",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
         }
       ],
       "homeTeamId": 9764,
@@ -16780,8 +16837,8 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "5‎’‎",
-        "liveLong": "4:44",
+        "liveTime": "16‎’‎",
+        "liveLong": "15:36",
         "halfs": {
           "s1": 1797111288
         },
@@ -16798,7 +16855,7 @@
         ]
       },
       "final": false,
-      "updated": 1797108624
+      "updated": 1797108678
     }
   }
 }
