@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-12T22:06:27.592348+00:00",
+  "_updated_at": "2026-12-12T22:07:21.999457+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -16989,7 +16989,47 @@
         },
         {
           "m": 63,
+          "v": -11
+        },
+        {
+          "m": 64,
+          "v": -24
+        },
+        {
+          "m": 65,
+          "v": -19
+        },
+        {
+          "m": 66,
+          "v": -8
+        },
+        {
+          "m": 67,
           "v": -5
+        },
+        {
+          "m": 68,
+          "v": -100
+        },
+        {
+          "m": 69,
+          "v": -100
+        },
+        {
+          "m": 70,
+          "v": -100
+        },
+        {
+          "m": 71,
+          "v": 0
+        },
+        {
+          "m": 72,
+          "v": 5
+        },
+        {
+          "m": 73,
+          "v": -54
         }
       ],
       "shots": [
@@ -17179,6 +17219,57 @@
           "situation": "SetPiece",
           "isOwnGoal": false,
           "period": "SecondHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1648470,
+          "playerName": "Eduardo Felicíssimo",
+          "x": 77.7548543704,
+          "y": 27.614523809,
+          "min": 64,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.019191889092326164,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "Goal",
+          "teamId": 9768,
+          "playerId": 1165710,
+          "playerName": "Gonçalo Inácio",
+          "x": 100.9224137934,
+          "y": 35.29625000000001,
+          "min": 68,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.6563416123390198,
+          "shotType": "LeftFoot",
+          "situation": "SetPiece",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "Goal",
+          "teamId": 9768,
+          "playerId": 1070776,
+          "playerName": "Rodrigo Zalazar",
+          "x": 93.1,
+          "y": 27.446428571,
+          "min": 73,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.0639,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
         }
       ],
       "homeTeamId": 9764,
@@ -17186,13 +17277,13 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "63‎’‎",
-        "liveLong": "62:33",
+        "liveTime": "74‎’‎",
+        "liveLong": "73:28",
         "halfs": {
           "s1": 1797111288,
           "s2": 1797115079
         },
-        "score": "0 - 1",
+        "score": "0 - 3",
         "teams": [
           {
             "id": 9764,
@@ -17200,12 +17291,12 @@
           },
           {
             "id": 9768,
-            "score": 1
+            "score": 3
           }
         ]
       },
       "final": false,
-      "updated": 1797113187
+      "updated": 1797113241
     }
   }
 }
