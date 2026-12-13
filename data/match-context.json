@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-13T13:04:27.101734+00:00",
+  "_updated_at": "2026-12-13T22:02:19.943487+00:00",
   "fixtures": {
     "6739522": {
       "home": {
@@ -108,7 +108,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-13T13:04:15.886571+00:00"
+      "updated_at": "2026-12-13T22:02:11.400213+00:00"
     },
     "5887716": {
       "home": {
@@ -158,8 +158,8 @@
         ],
         "table": {
           "position": 3,
-          "played": 13,
-          "points": 27,
+          "played": 14,
+          "points": 30,
           "name": "Sporting CP"
         }
       },
@@ -210,8 +210,8 @@
         ],
         "table": {
           "position": 18,
-          "played": 12,
-          "points": 3,
+          "played": 13,
+          "points": 6,
           "name": "Estoril"
         }
       },
@@ -259,7 +259,7 @@
         "away_wins": 5,
         "total": 24
       },
-      "updated_at": "2026-12-13T13:04:16.038193+00:00"
+      "updated_at": "2026-12-13T22:02:11.497634+00:00"
     },
     "5887724": {
       "home": {
@@ -361,8 +361,8 @@
         ],
         "table": {
           "position": 3,
-          "played": 13,
-          "points": 27,
+          "played": 14,
+          "points": 30,
           "name": "Sporting CP"
         }
       },
@@ -410,7 +410,7 @@
         "away_wins": 13,
         "total": 46
       },
-      "updated_at": "2026-12-13T13:04:16.194071+00:00"
+      "updated_at": "2026-12-13T22:02:11.593164+00:00"
     },
     "5887734": {
       "home": {
@@ -460,8 +460,8 @@
         ],
         "table": {
           "position": 3,
-          "played": 13,
-          "points": 27,
+          "played": 14,
+          "points": 30,
           "name": "Sporting CP"
         }
       },
@@ -512,7 +512,7 @@
         ],
         "table": {
           "position": 4,
-          "played": 13,
+          "played": 14,
           "points": 25,
           "name": "Santa Clara"
         }
@@ -561,7 +561,7 @@
         "away_wins": 2,
         "total": 17
       },
-      "updated_at": "2026-12-13T13:04:16.345113+00:00"
+      "updated_at": "2026-12-13T22:02:11.694564+00:00"
     },
     "5985969": {
       "home": {
@@ -621,14 +621,6 @@
         "name": "Famalicão",
         "form": [
           {
-            "result": "D",
-            "score": "2 - 2",
-            "date": "2026-10-29T18:45:00.000Z",
-            "competition": "League Cup",
-            "opponent": "Braga",
-            "match_id": null
-          },
-          {
             "result": "L",
             "score": "3 - 0",
             "date": "2026-11-01T20:30:00.000Z",
@@ -659,12 +651,20 @@
             "competition": "Liga Portugal",
             "opponent": "Académico Viseu",
             "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "2 - 2",
+            "date": "2026-12-13T15:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Moreirense",
+            "match_id": null
           }
         ],
         "table": {
           "position": 10,
-          "played": 13,
-          "points": 16,
+          "played": 14,
+          "points": 17,
           "name": "Famalicão"
         }
       },
@@ -712,7 +712,7 @@
         "away_wins": 2,
         "total": 18
       },
-      "updated_at": "2026-12-13T13:04:16.502206+00:00"
+      "updated_at": "2026-12-13T22:02:11.787310+00:00"
     },
     "5887735": {
       "home": {
@@ -762,8 +762,8 @@
         ],
         "table": {
           "position": 3,
-          "played": 13,
-          "points": 27,
+          "played": 14,
+          "points": 30,
           "name": "Sporting CP"
         }
       },
@@ -863,7 +863,7 @@
         "away_wins": 0,
         "total": 7
       },
-      "updated_at": "2026-12-13T13:04:16.652437+00:00"
+      "updated_at": "2026-12-13T22:02:11.883246+00:00"
     },
     "6106278": {
       "home": {
@@ -996,21 +996,13 @@
         "away_wins": 2,
         "total": 2
       },
-      "updated_at": "2026-12-13T13:04:16.801916+00:00"
+      "updated_at": "2026-12-13T22:02:11.979107+00:00"
     },
     "5887752": {
       "home": {
         "id": 7844,
         "name": "Vitória de Guimarães",
         "form": [
-          {
-            "result": "D",
-            "score": "0 - 0",
-            "date": "2026-11-02T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Gil Vicente",
-            "match_id": null
-          },
           {
             "result": "L",
             "score": "1 - 2",
@@ -1042,10 +1034,18 @@
             "competition": "Liga Portugal",
             "opponent": "Estoril",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "2 - 1",
+            "date": "2026-12-13T18:00:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Alverca",
+            "match_id": null
           }
         ],
         "table": {
-          "position": 14,
+          "position": 15,
           "played": 13,
           "points": 11,
           "name": "Vitória de Guimarães"
@@ -1098,8 +1098,8 @@
         ],
         "table": {
           "position": 3,
-          "played": 13,
-          "points": 27,
+          "played": 14,
+          "points": 30,
           "name": "Sporting CP"
         }
       },
@@ -1147,7 +1147,7 @@
         "away_wins": 22,
         "total": 36
       },
-      "updated_at": "2026-12-13T13:04:16.951669+00:00"
+      "updated_at": "2026-12-13T22:02:12.083491+00:00"
     },
     "6106255": {
       "home": {
@@ -1298,21 +1298,13 @@
         "away_wins": 3,
         "total": 6
       },
-      "updated_at": "2026-12-13T13:04:17.565131+00:00"
+      "updated_at": "2026-12-13T22:02:13.170704+00:00"
     },
     "5887760": {
       "home": {
         "id": 9780,
         "name": "Alverca",
         "form": [
-          {
-            "result": "L",
-            "score": "0 - 1",
-            "date": "2026-10-24T17:00:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Arouca",
-            "match_id": null
-          },
           {
             "result": "L",
             "score": "1 - 0",
@@ -1343,6 +1335,14 @@
             "date": "2026-12-07T20:15:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Moreirense",
+            "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 1",
+            "date": "2026-12-13T18:00:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Vitória de Guimarães",
             "match_id": null
           }
         ],
@@ -1400,8 +1400,8 @@
         ],
         "table": {
           "position": 3,
-          "played": 13,
-          "points": 27,
+          "played": 14,
+          "points": 30,
           "name": "Sporting CP"
         }
       },
@@ -1449,7 +1449,7 @@
         "away_wins": 4,
         "total": 5
       },
-      "updated_at": "2026-12-13T13:04:18.260403+00:00"
+      "updated_at": "2026-12-13T22:02:13.995674+00:00"
     },
     "5887769": {
       "home": {
@@ -1499,8 +1499,8 @@
         ],
         "table": {
           "position": 3,
-          "played": 13,
-          "points": 27,
+          "played": 14,
+          "points": 30,
           "name": "Sporting CP"
         }
       },
@@ -1550,9 +1550,9 @@
           }
         ],
         "table": {
-          "position": 16,
-          "played": 13,
-          "points": 9,
+          "position": 14,
+          "played": 14,
+          "points": 12,
           "name": "Rio Ave"
         }
       },
@@ -1600,21 +1600,13 @@
         "away_wins": 6,
         "total": 38
       },
-      "updated_at": "2026-12-13T13:04:18.869622+00:00"
+      "updated_at": "2026-12-13T22:02:14.532666+00:00"
     },
     "5887778": {
       "home": {
         "id": 10214,
         "name": "Nacional",
         "form": [
-          {
-            "result": "W",
-            "score": "1 - 0",
-            "date": "2026-10-25T18:00:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Braga",
-            "match_id": null
-          },
           {
             "result": "L",
             "score": "1 - 0",
@@ -1645,6 +1637,14 @@
             "date": "2026-12-05T15:30:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Benfica",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "0 - 1",
+            "date": "2026-12-13T15:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Casa Pia AC",
             "match_id": null
           }
         ],
@@ -1702,8 +1702,8 @@
         ],
         "table": {
           "position": 3,
-          "played": 13,
-          "points": 27,
+          "played": 14,
+          "points": 30,
           "name": "Sporting CP"
         }
       },
@@ -1714,7 +1714,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-13T13:04:20.084359+00:00"
+      "updated_at": "2026-12-13T22:02:15.095452+00:00"
     },
     "5887784": {
       "home": {
@@ -1764,8 +1764,8 @@
         ],
         "table": {
           "position": 3,
-          "played": 13,
-          "points": 27,
+          "played": 14,
+          "points": 30,
           "name": "Sporting CP"
         }
       },
@@ -1773,14 +1773,6 @@
         "id": 1634,
         "name": "Famalicão",
         "form": [
-          {
-            "result": "D",
-            "score": "2 - 2",
-            "date": "2026-10-29T18:45:00.000Z",
-            "competition": "League Cup",
-            "opponent": "Braga",
-            "match_id": null
-          },
           {
             "result": "L",
             "score": "3 - 0",
@@ -1812,6 +1804,14 @@
             "competition": "Liga Portugal",
             "opponent": "Académico Viseu",
             "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "2 - 2",
+            "date": "2026-12-13T15:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Moreirense",
+            "match_id": null
           }
         ],
         "table": {
@@ -1828,7 +1828,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-13T13:04:21.137004+00:00"
+      "updated_at": "2026-12-13T22:02:15.842144+00:00"
     },
     "5887796": {
       "home": {
@@ -1878,8 +1878,8 @@
         ],
         "table": {
           "position": 5,
-          "played": 13,
-          "points": 21,
+          "played": 14,
+          "points": 22,
           "name": "Arouca"
         }
       },
@@ -1930,8 +1930,8 @@
         ],
         "table": {
           "position": 3,
-          "played": 13,
-          "points": 27,
+          "played": 14,
+          "points": 30,
           "name": "Sporting CP"
         }
       },
@@ -1942,7 +1942,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-13T13:04:22.111254+00:00"
+      "updated_at": "2026-12-13T22:02:16.549370+00:00"
     },
     "5887800": {
       "home": {
@@ -1992,8 +1992,8 @@
         ],
         "table": {
           "position": 3,
-          "played": 13,
-          "points": 27,
+          "played": 14,
+          "points": 30,
           "name": "Sporting CP"
         }
       },
@@ -2043,7 +2043,7 @@
           }
         ],
         "table": {
-          "position": 7,
+          "position": 6,
           "played": 13,
           "points": 21,
           "name": "Braga"
@@ -2056,7 +2056,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-13T13:04:22.952286+00:00"
+      "updated_at": "2026-12-13T22:02:17.022415+00:00"
     },
     "5887814": {
       "home": {
@@ -2106,8 +2106,8 @@
         ],
         "table": {
           "position": 8,
-          "played": 13,
-          "points": 20,
+          "played": 14,
+          "points": 21,
           "name": "Académico Viseu"
         }
       },
@@ -2158,8 +2158,8 @@
         ],
         "table": {
           "position": 3,
-          "played": 13,
-          "points": 27,
+          "played": 14,
+          "points": 30,
           "name": "Sporting CP"
         }
       },
@@ -2170,7 +2170,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-13T13:04:23.579163+00:00"
+      "updated_at": "2026-12-13T22:02:17.519991+00:00"
     },
     "5887819": {
       "home": {
@@ -2220,8 +2220,8 @@
         ],
         "table": {
           "position": 3,
-          "played": 13,
-          "points": 27,
+          "played": 14,
+          "points": 30,
           "name": "Sporting CP"
         }
       },
@@ -2229,14 +2229,6 @@
         "id": 212821,
         "name": "Casa Pia AC",
         "form": [
-          {
-            "result": "L",
-            "score": "0 - 2",
-            "date": "2026-10-30T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Sporting CP",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "1 - 1",
@@ -2268,10 +2260,18 @@
             "competition": "Liga Portugal",
             "opponent": "Rio Ave",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "0 - 1",
+            "date": "2026-12-13T15:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Nacional",
+            "match_id": null
           }
         ],
         "table": {
-          "position": 15,
+          "position": 16,
           "played": 13,
           "points": 10,
           "name": "Casa Pia AC"
@@ -2284,21 +2284,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-13T13:04:24.223464+00:00"
+      "updated_at": "2026-12-13T22:02:18.045774+00:00"
     },
     "5887832": {
       "home": {
         "id": 8348,
         "name": "Moreirense",
         "form": [
-          {
-            "result": "W",
-            "score": "1 - 3",
-            "date": "2026-10-25T15:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Estoril",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "2 - 1",
@@ -2329,6 +2321,14 @@
             "date": "2026-12-07T20:15:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Alverca",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "2 - 2",
+            "date": "2026-12-13T15:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Famalicão",
             "match_id": null
           }
         ],
@@ -2386,8 +2386,8 @@
         ],
         "table": {
           "position": 3,
-          "played": 13,
-          "points": 27,
+          "played": 14,
+          "points": 30,
           "name": "Sporting CP"
         }
       },
@@ -2398,7 +2398,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-13T13:04:24.861582+00:00"
+      "updated_at": "2026-12-13T22:02:18.576226+00:00"
     },
     "5887840": {
       "home": {
@@ -2448,8 +2448,8 @@
         ],
         "table": {
           "position": 3,
-          "played": 13,
-          "points": 27,
+          "played": 14,
+          "points": 30,
           "name": "Sporting CP"
         }
       },
@@ -2512,7 +2512,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-13T13:04:25.683311+00:00"
+      "updated_at": "2026-12-13T22:02:19.052875+00:00"
     },
     "5887851": {
       "home": {
@@ -2562,7 +2562,7 @@
         ],
         "table": {
           "position": 17,
-          "played": 12,
+          "played": 13,
           "points": 8,
           "name": "Marítimo"
         }
@@ -2614,8 +2614,8 @@
         ],
         "table": {
           "position": 3,
-          "played": 13,
-          "points": 27,
+          "played": 14,
+          "points": 30,
           "name": "Sporting CP"
         }
       },
@@ -2626,7 +2626,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-13T13:04:26.233014+00:00"
+      "updated_at": "2026-12-13T22:02:19.545931+00:00"
     },
     "5887855": {
       "home": {
@@ -2676,8 +2676,8 @@
         ],
         "table": {
           "position": 3,
-          "played": 13,
-          "points": 27,
+          "played": 14,
+          "points": 30,
           "name": "Sporting CP"
         }
       },
@@ -2727,8 +2727,8 @@
           }
         ],
         "table": {
-          "position": 6,
-          "played": 13,
+          "position": 7,
+          "played": 14,
           "points": 21,
           "name": "Gil Vicente"
         }
@@ -2740,7 +2740,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-13T13:04:26.386527+00:00"
+      "updated_at": "2026-12-13T22:02:19.641500+00:00"
     },
     "5887869": {
       "home": {
@@ -2790,8 +2790,8 @@
         ],
         "table": {
           "position": 18,
-          "played": 12,
-          "points": 3,
+          "played": 13,
+          "points": 6,
           "name": "Estoril"
         }
       },
@@ -2842,8 +2842,8 @@
         ],
         "table": {
           "position": 3,
-          "played": 13,
-          "points": 27,
+          "played": 14,
+          "points": 30,
           "name": "Sporting CP"
         }
       },
@@ -2854,7 +2854,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-13T13:04:26.537655+00:00"
+      "updated_at": "2026-12-13T22:02:19.747205+00:00"
     },
     "5887877": {
       "home": {
@@ -2904,8 +2904,8 @@
         ],
         "table": {
           "position": 3,
-          "played": 13,
-          "points": 27,
+          "played": 14,
+          "points": 30,
           "name": "Sporting CP"
         }
       },
@@ -2968,7 +2968,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-13T13:04:26.688174+00:00"
+      "updated_at": "2026-12-13T22:02:19.847348+00:00"
     },
     "5887887": {
       "home": {
@@ -3018,7 +3018,7 @@
         ],
         "table": {
           "position": 4,
-          "played": 13,
+          "played": 14,
           "points": 25,
           "name": "Santa Clara"
         }
@@ -3070,8 +3070,8 @@
         ],
         "table": {
           "position": 3,
-          "played": 13,
-          "points": 27,
+          "played": 14,
+          "points": 30,
           "name": "Sporting CP"
         }
       },
@@ -3082,7 +3082,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-13T13:04:27.101717+00:00"
+      "updated_at": "2026-12-13T22:02:19.943469+00:00"
     }
   },
   "source": "FotMob · current standings · team form · match H2H",

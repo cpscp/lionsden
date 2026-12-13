@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-13T13:52:05.773073+00:00",
+  "_updated_at": "2026-12-13T22:00:43.639719+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -323,6 +323,19 @@
             "gd": 37
           },
           {
+            "team": "Benfica",
+            "played": 9,
+            "won": 6,
+            "drawn": 3,
+            "lost": 0,
+            "gf": 36,
+            "ga": 12,
+            "points": 21,
+            "pos": 2,
+            "sporting": false,
+            "gd": 24
+          },
+          {
             "team": "Fundão",
             "played": 10,
             "won": 7,
@@ -331,35 +344,22 @@
             "gf": 34,
             "ga": 27,
             "points": 21,
-            "pos": 2,
+            "pos": 3,
             "sporting": false,
             "gd": 7
           },
           {
-            "team": "Benfica",
-            "played": 8,
-            "won": 5,
-            "drawn": 3,
-            "lost": 0,
-            "gf": 29,
-            "ga": 12,
-            "points": 18,
-            "pos": 3,
-            "sporting": false,
-            "gd": 17
-          },
-          {
             "team": "Braga",
-            "played": 9,
+            "played": 10,
             "won": 5,
             "drawn": 2,
-            "lost": 2,
+            "lost": 3,
             "gf": 38,
-            "ga": 27,
+            "ga": 34,
             "points": 17,
             "pos": 4,
             "sporting": false,
-            "gd": 11
+            "gd": 4
           },
           {
             "team": "Leões Porto Salvo",
@@ -1385,19 +1385,6 @@
         {
           "sport": "hoquei-em-patins",
           "sport_label": "Hóquei em Patins",
-          "date": "2026-12-13T19:30:00Z",
-          "competition": "Campeonato Placard · Jornada 7",
-          "opponent": "FC Porto",
-          "home_away": "casa",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "FPP",
-          "tv": "https://tv.fpp.pt/live?l=9960895B07BD4723826AA36AD712C8E6023022"
-        },
-        {
-          "sport": "hoquei-em-patins",
-          "sport_label": "Hóquei em Patins",
           "date": "2026-12-19T21:30:00.000Z",
           "competition": "Taça de Portugal · 32-avos-de-final",
           "opponent": "GD Sesimbra",
@@ -1700,6 +1687,20 @@
         {
           "sport": "hoquei-em-patins",
           "sport_label": "Hóquei em Patins",
+          "date": "2026-12-13T19:30:00Z",
+          "competition": "Campeonato Placard · Jornada 7",
+          "home": "Sporting CP",
+          "away": "FC Porto",
+          "home_score": 2,
+          "away_score": 4,
+          "sporting_home": true,
+          "outcome": "D",
+          "source": "FPP",
+          "tv": null
+        },
+        {
+          "sport": "hoquei-em-patins",
+          "sport_label": "Hóquei em Patins",
           "date": "2026-12-06T17:30:00Z",
           "competition": "Campeonato Placard · Jornada 6",
           "home": "OC Barcelos SAD",
@@ -1773,6 +1774,19 @@
         "rows": [
           {
             "pos": 1,
+            "team": "FC Porto",
+            "sporting": false,
+            "points": 16,
+            "played": 6,
+            "won": 5,
+            "drawn": 1,
+            "lost": 0,
+            "gf": 29,
+            "ga": 9,
+            "gd": 20
+          },
+          {
+            "pos": 2,
             "team": "OC Barcelos SAD",
             "sporting": false,
             "points": 16,
@@ -1785,7 +1799,7 @@
             "gd": 17
           },
           {
-            "pos": 2,
+            "pos": 3,
             "team": "UD Oliveirense / Simoldes",
             "sporting": false,
             "points": 16,
@@ -1798,20 +1812,20 @@
             "gd": 15
           },
           {
-            "pos": 3,
-            "team": "FC Porto",
+            "pos": 4,
+            "team": "HC Braga SAD/SPORMEX",
             "sporting": false,
-            "points": 13,
-            "played": 5,
+            "points": 12,
+            "played": 6,
             "won": 4,
-            "drawn": 1,
-            "lost": 0,
+            "drawn": 0,
+            "lost": 2,
             "gf": 25,
-            "ga": 7,
-            "gd": 18
+            "ga": 23,
+            "gd": 2
           },
           {
-            "pos": 4,
+            "pos": 5,
             "team": "SL Benfica",
             "sporting": false,
             "points": 11,
@@ -1824,30 +1838,17 @@
             "gd": 9
           },
           {
-            "pos": 5,
+            "pos": 6,
             "team": "Sporting CP",
             "sporting": true,
             "points": 10,
-            "played": 5,
+            "played": 6,
             "won": 3,
             "drawn": 1,
-            "lost": 1,
-            "gf": 23,
-            "ga": 12,
-            "gd": 11
-          },
-          {
-            "pos": 6,
-            "team": "HC Braga SAD/SPORMEX",
-            "sporting": false,
-            "points": 9,
-            "played": 5,
-            "won": 3,
-            "drawn": 0,
             "lost": 2,
-            "gf": 20,
-            "ga": 19,
-            "gd": 1
+            "gf": 25,
+            "ga": 16,
+            "gd": 9
           },
           {
             "pos": 7,
@@ -1880,13 +1881,13 @@
             "team": "Riba d' Ave HC / CSJ Group",
             "sporting": false,
             "points": 7,
-            "played": 6,
+            "played": 7,
             "won": 2,
             "drawn": 1,
-            "lost": 3,
-            "gf": 13,
-            "ga": 22,
-            "gd": -9
+            "lost": 4,
+            "gf": 17,
+            "ga": 27,
+            "gd": -10
           },
           {
             "pos": 10,
@@ -2002,7 +2003,7 @@
           "last": "2027-02-25T12:00:00.000Z"
         }
       ],
-      "news_count": 28
+      "news_count": 30
     },
     {
       "key": "basquetebol",
@@ -3555,18 +3556,6 @@
         {
           "sport": "voleibol-feminino",
           "sport_label": "Voleibol Feminino",
-          "date": "2026-12-13T15:00:00.000Z",
-          "competition": "Liga · Fase regular, Jornada 12",
-          "opponent": "CD Fiães",
-          "home_away": "casa",
-          "venue": "Pavilhão João Rocha",
-          "labels": [],
-          "tickets": null,
-          "source": "Sporting.pt"
-        },
-        {
-          "sport": "voleibol-feminino",
-          "sport_label": "Voleibol Feminino",
           "date": "2026-12-20T19:00:00.000Z",
           "competition": "Liga · Fase regular, Jornada 13",
           "opponent": "Clube Kairós",
@@ -3686,6 +3675,22 @@
         }
       ],
       "results": [
+        {
+          "sport": "voleibol-feminino",
+          "sport_label": "Voleibol Feminino",
+          "date": "2026-12-13T15:00:00+00:00",
+          "competition": "Liga Solverde.Pt",
+          "home": "Sporting CP",
+          "away": "CD Fiães",
+          "home_score": 3,
+          "away_score": 0,
+          "sporting_home": true,
+          "outcome": "V",
+          "date_iso": "2026-12-13T15:00:00Z",
+          "source": "365scores",
+          "id": 4802417,
+          "competition_id": 8383
+        },
         {
           "sport": "voleibol-feminino",
           "sport_label": "Voleibol Feminino",
@@ -3912,50 +3917,50 @@
             "pos": 2,
             "team": "SL Benfica",
             "sporting": false,
-            "played": 11,
-            "won": 9,
+            "played": 12,
+            "won": 10,
             "drawn": 0,
             "lost": 2,
-            "points": 28.0
+            "points": 31.0
           },
           {
             "pos": 3,
             "team": "Leixões S.C.",
             "sporting": false,
-            "played": 11,
-            "won": 9,
+            "played": 12,
+            "won": 10,
             "drawn": 0,
             "lost": 2,
-            "points": 25.0
+            "points": 28.0
           },
           {
             "pos": 4,
             "team": "Sporting CP",
             "sporting": true,
-            "played": 11,
-            "won": 8,
+            "played": 12,
+            "won": 9,
             "drawn": 0,
             "lost": 3,
-            "points": 25.0
+            "points": 28.0
           },
           {
             "pos": 5,
             "team": "S.C. Braga",
             "sporting": false,
-            "played": 10,
+            "played": 11,
             "won": 6,
             "drawn": 0,
-            "lost": 4,
+            "lost": 5,
             "points": 18.0
           },
           {
             "pos": 6,
             "team": "Clube Kairos",
             "sporting": false,
-            "played": 10,
+            "played": 11,
             "won": 5,
             "drawn": 0,
-            "lost": 5,
+            "lost": 6,
             "points": 16.0
           },
           {
@@ -3972,50 +3977,50 @@
             "pos": 8,
             "team": "Castelo da Maia GC",
             "sporting": false,
-            "played": 11,
-            "won": 4,
+            "played": 12,
+            "won": 5,
             "drawn": 0,
             "lost": 7,
-            "points": 12.0
+            "points": 14.0
           },
           {
             "pos": 9,
             "team": "Vilacondense",
             "sporting": false,
-            "played": 11,
+            "played": 12,
             "won": 4,
             "drawn": 0,
-            "lost": 7,
+            "lost": 8,
             "points": 11.0
           },
           {
             "pos": 10,
             "team": "Vitoria SC",
             "sporting": false,
-            "played": 11,
+            "played": 12,
             "won": 3,
             "drawn": 0,
-            "lost": 8,
-            "points": 11.0
+            "lost": 9,
+            "points": 12.0
           },
           {
             "pos": 11,
             "team": "PV 2014",
             "sporting": false,
-            "played": 11,
-            "won": 2,
+            "played": 12,
+            "won": 3,
             "drawn": 0,
             "lost": 9,
-            "points": 6.0
+            "points": 9.0
           },
           {
             "pos": 12,
             "team": "CD Fiães",
             "sporting": false,
-            "played": 11,
+            "played": 12,
             "won": 0,
             "drawn": 0,
-            "lost": 11,
+            "lost": 12,
             "points": 0.0
           }
         ]
@@ -4053,7 +4058,7 @@
           "last": "2026-11-04T19:30:00+00:00"
         }
       ],
-      "news_count": 25
+      "news_count": 27
     },
     {
       "key": "atletismo",
@@ -4089,6 +4094,46 @@
     }
   ],
   "news": [
+    {
+      "title": "Margem máxima na vitória e mais três pontos na classificação",
+      "summary": "Equipa feminina de voleibol do Sporting CP venceu CD Fiães por 3-0, no último jogo das Leoas no Pavilhão João Rocha no ano civil de 2026",
+      "url": "https://sporting.pt/noticias/margem-maxima-na-vitoria-e-mais-tres-pontos-na-classificacao",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797182980359-vmwwhajw.webp",
+      "published": "2026-12-13T12:00:00Z",
+      "sport": "voleibol-feminino",
+      "sport_label": "Voleibol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Tiago Sineiro: \"Continuar a crescer enquanto grupo\"",
+      "summary": "Rescaldo ao triunfo da equipa feminina de voleibol do Sporting CP por 3-0 frente ao CD Fiães",
+      "url": "https://sporting.pt/noticias/tiago-sineiro-continuar-a-crescer-enquanto-grupo",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797184545292-mBluzYZQ.webp",
+      "published": "2026-12-13T12:00:00Z",
+      "sport": "voleibol-feminino",
+      "sport_label": "Voleibol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Leões pecaram na eficácia e pagaram no resultado",
+      "summary": "Desaire do Sporting CP frente ao FC Porto (2-4), em jogo com resultado muito penalizador para a exibição realizada",
+      "url": "https://sporting.pt/noticias/leoes-pecaram-na-eficacia-e-pagaram-no-resultado",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797196280051-OQ19MVOg.webp",
+      "published": "2026-12-13T12:00:00Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Edo Bosch: \"Tivemos muito mais oportunidades de passar para a frente\"",
+      "summary": "Rescaldo do treinador de hóquei em patins do Sporting CP ao jogo frente ao FC Porto (2-4)",
+      "url": "https://sporting.pt/noticias/edo-bosch-tivemos-muito-mais-oportunidades-de-passar-para-a-frente",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797198750756-oqWWHz5Q.webp",
+      "published": "2026-12-13T12:00:00Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
+      "source": "Sporting.pt"
+    },
     {
       "title": "Rafael Bessa: “Estamos preparados”",
       "summary": "Sporting CP recebe FC Porto, domingo, às 19h30, para a 7.ª jornada do Campeonato Nacional de hóquei em patins",
@@ -5247,46 +5292,6 @@
       "published": "2026-11-21T12:00:00Z",
       "sport": "voleibol-feminino",
       "sport_label": "Voleibol Feminino",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Bernardo Pires: \"Soubemos gerir os momentos de maior dificuldade\"",
-      "summary": "Reacções ao triunfo do Sporting CP frente ao Portimonense SC para a 8.ª jornada da Liga de basquetebol",
-      "url": "https://sporting.pt/noticias/bernardo-pires-soubemos-gerir-os-momentos-de-maior-dificuldade",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795293159517-20261121_jpm-08.webp",
-      "published": "2026-11-21T12:00:00Z",
-      "sport": "basquetebol",
-      "sport_label": "Basquetebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Depois da Europa, o Mundo!",
-      "summary": "Sporting CP vence Taça Intercontinental de futsal após bater o IB Palma Futsal por 4-5",
-      "url": "https://sporting.pt/noticias/depois-da-europa-o-mundo",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795135264074-WhatsApp_Image_2026-11-20_at_00.39.02.webp",
-      "published": "2026-11-20T12:00:00Z",
-      "sport": "futsal",
-      "sport_label": "Futsal",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "As reacções dos Campeões do Mundo!",
-      "summary": "Nuno Dias e jogadores falaram depois de conquistarem a Taça Intercontinental",
-      "url": "https://sporting.pt/noticias/as-reaccoes-dos-campeoes-do-mundo",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795136221700-WhatsApp_Image_2026-11-19_at_22.44.06.webp",
-      "published": "2026-11-20T12:00:00Z",
-      "sport": "futsal",
-      "sport_label": "Futsal",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "João Embaló: \"Em casa temos jogado muito, temos de continuar assim\"",
-      "summary": "Sporting CP joga, este sábado, frente ao Portimonense SC no João Rocha (15h00)",
-      "url": "https://sporting.pt/noticias/joao-embalo",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795185233046-SM1_1010.webp",
-      "published": "2026-11-20T12:00:00Z",
-      "sport": "basquetebol",
-      "sport_label": "Basquetebol",
       "source": "Sporting.pt"
     }
   ],
