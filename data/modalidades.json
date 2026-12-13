@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-13T00:29:34.561859+00:00",
+  "_updated_at": "2026-12-13T13:02:22.555255+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -1376,7 +1376,7 @@
           "last": "2027-03-03T17:45:00.000Z"
         }
       ],
-      "news_count": 32
+      "news_count": 31
     },
     {
       "key": "hoquei-em-patins",
@@ -4250,16 +4250,6 @@
       "source": "Sporting.pt"
     },
     {
-      "title": "Sporting perde pela terceira vez seguida na Liga dos Campeões de andebol",
-      "summary": "Os leões foram derrotados por 34-33 na visita ao Kielce, na Polónia, e continuam no terceiro lugar do Grupo II da Ronda Principal, com seis pontos",
-      "url": "https://www.ojogo.pt/modalidades/artigo/sporting-perde-pela-terceira-vez-seguida-na-liga-dos-campeoes-de-andebol/18157613",
-      "image": "https://staticx.noticiasilimitadas.pt/oj/40140a6e-da04-42c9-8f53-a4ef5ed2b219_1200x675.jpg",
-      "published": "2026-12-10T21:37:00Z",
-      "sport": "andebol",
-      "sport_label": "Andebol",
-      "source": "O Jogo"
-    },
-    {
       "title": "Mikyle McIntosh reforça basquetebol do Sporting CP",
       "summary": "Extremo jogava no México. Em Portugal já representou a UD Oliveirense",
       "url": "https://sporting.pt/noticias/mikyle-mcintosh-reforca-basquetebol-do-sporting-cp",
@@ -5287,6 +5277,16 @@
       "published": "2026-11-20T12:00:00Z",
       "sport": "futsal",
       "sport_label": "Futsal",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "João Embaló: \"Em casa temos jogado muito, temos de continuar assim\"",
+      "summary": "Sporting CP joga, este sábado, frente ao Portimonense SC no João Rocha (15h00)",
+      "url": "https://sporting.pt/noticias/joao-embalo",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795185233046-SM1_1010.webp",
+      "published": "2026-11-20T12:00:00Z",
+      "sport": "basquetebol",
+      "sport_label": "Basquetebol",
       "source": "Sporting.pt"
     }
   ],

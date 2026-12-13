@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-10T03:28:33.761229+00:00",
+  "_updated_at": "2026-12-13T13:07:35.384641+00:00",
   "team_id": 9768,
   "fixtures": [
     {
@@ -1026,10 +1026,9 @@
       "venue": {
         "name": "Estádio Cidade de Barcelos",
         "city": "Barcelos",
-        "lat": 41.551129336,
-        "lon": -8.623033762,
-        "capacity": 12046.0,
-        "country": "Portugal"
+        "lat": 41.55123,
+        "lon": -8.62311,
+        "capacity": null
       },
       "competition": {
         "name": "Liga Portugal",
@@ -1353,11 +1352,12 @@
       },
       "referee": null,
       "venue": {
-        "name": "",
+        "name": "Estadio D. Afonso Henriques",
         "city": "",
         "lat": null,
         "lon": null,
-        "capacity": null
+        "capacity": null,
+        "country": ""
       },
       "competition": {
         "name": "Liga Portugal",

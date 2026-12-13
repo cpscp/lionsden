@@ -1,171 +1,12 @@
 {
-  "_updated_at": "2026-12-10T03:25:51.502114+00:00",
+  "_updated_at": "2026-12-13T13:04:27.101734+00:00",
   "fixtures": {
-    "5887702": {
-      "home": {
-        "id": 9764,
-        "name": "Gil Vicente",
-        "form": [
-          {
-            "result": "D",
-            "score": "0 - 0",
-            "date": "2026-11-02T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Vitória de Guimarães",
-            "match_id": null
-          },
-          {
-            "result": "W",
-            "score": "1 - 2",
-            "date": "2026-11-08T15:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Santa Clara",
-            "match_id": null
-          },
-          {
-            "result": "W",
-            "score": "3 - 1",
-            "date": "2026-11-22T14:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "Olhanense",
-            "match_id": null
-          },
-          {
-            "result": "W",
-            "score": "4 - 1",
-            "date": "2026-11-29T18:00:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Estoril",
-            "match_id": null
-          },
-          {
-            "result": "L",
-            "score": "1 - 0",
-            "date": "2026-12-06T15:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Estrela da Amadora",
-            "match_id": null
-          }
-        ],
-        "table": {
-          "position": 6,
-          "played": 13,
-          "points": 21,
-          "name": "Gil Vicente"
-        }
-      },
-      "away": {
-        "id": 9768,
-        "name": "Sporting CP",
-        "form": [
-          {
-            "result": "W",
-            "score": "4 - 0",
-            "date": "2026-11-21T18:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "União Serra",
-            "match_id": null
-          },
-          {
-            "result": "D",
-            "score": "2 - 2",
-            "date": "2026-11-25T20:00:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Manchester United",
-            "match_id": null
-          },
-          {
-            "result": "L",
-            "score": "2 - 0",
-            "date": "2026-11-29T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "FC Porto",
-            "match_id": null
-          },
-          {
-            "result": "W",
-            "score": "3 - 2",
-            "date": "2026-12-04T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Marítimo",
-            "match_id": null
-          },
-          {
-            "result": "D",
-            "score": "0 - 0",
-            "date": "2026-12-08T20:00:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Roma",
-            "match_id": null
-          }
-        ],
-        "table": {
-          "position": 3,
-          "played": 13,
-          "points": 27,
-          "name": "Sporting CP"
-        }
-      },
-      "h2h": {
-        "matches": [
-          {
-            "id": null,
-            "date": "2026-05-16T19:30:00.000Z",
-            "home": "Sporting CP",
-            "away": "Gil Vicente",
-            "home_score": 3,
-            "away_score": 0,
-            "competition": "Liga Portugal"
-          },
-          {
-            "id": null,
-            "date": "2026-01-02T18:45:00.000Z",
-            "home": "Gil Vicente",
-            "away": "Sporting CP",
-            "home_score": 1,
-            "away_score": 1,
-            "competition": "Liga Portugal"
-          },
-          {
-            "id": null,
-            "date": "2025-05-04T19:30:00.000Z",
-            "home": "Sporting CP",
-            "away": "Gil Vicente",
-            "home_score": 2,
-            "away_score": 1,
-            "competition": "Liga Portugal"
-          },
-          {
-            "id": null,
-            "date": "2025-02-27T20:45:00.000Z",
-            "home": "Gil Vicente",
-            "away": "Sporting CP",
-            "home_score": 0,
-            "away_score": 1,
-            "competition": "Taca de Portugal"
-          }
-        ],
-        "home_wins": 3,
-        "draws": 3,
-        "away_wins": 19,
-        "total": 25
-      },
-      "updated_at": "2026-12-10T03:25:37.772424+00:00"
-    },
     "6739522": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
           {
-            "result": "W",
-            "score": "4 - 0",
-            "date": "2026-11-21T18:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "União Serra",
-            "match_id": null
-          },
-          {
             "result": "D",
             "score": "2 - 2",
             "date": "2026-11-25T20:00:00.000Z",
@@ -196,12 +37,20 @@
             "competition": "Champions League",
             "opponent": "Roma",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "0 - 4",
+            "date": "2026-12-12T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Gil Vicente",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 13,
-          "points": 27,
+          "played": 14,
+          "points": 30,
           "name": "Sporting CP"
         }
       },
@@ -209,14 +58,6 @@
         "id": 4665,
         "name": "Atlético",
         "form": [
-          {
-            "result": "W",
-            "score": "3 - 1",
-            "date": "2026-10-31T15:00:00.000Z",
-            "competition": "Liga 3 Zona B",
-            "opponent": "Santarém",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "0 - 1",
@@ -248,6 +89,14 @@
             "competition": "Liga 3 Zona B",
             "opponent": "Mafra",
             "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "2 - 2",
+            "date": "2026-12-12T15:00:00.000Z",
+            "competition": "Liga 3 Zona B",
+            "opponent": "Sporting Covilhã",
+            "match_id": null
           }
         ],
         "table": null
@@ -259,21 +108,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-10T03:25:37.871736+00:00"
+      "updated_at": "2026-12-13T13:04:15.886571+00:00"
     },
     "5887716": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "4 - 0",
-            "date": "2026-11-21T18:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "União Serra",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "2 - 2",
@@ -305,6 +146,14 @@
             "competition": "Champions League",
             "opponent": "Roma",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "0 - 4",
+            "date": "2026-12-12T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Gil Vicente",
+            "match_id": null
           }
         ],
         "table": {
@@ -318,14 +167,6 @@
         "id": 7842,
         "name": "Estoril",
         "form": [
-          {
-            "result": "L",
-            "score": "1 - 3",
-            "date": "2026-10-25T15:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Moreirense",
-            "match_id": null
-          },
           {
             "result": "L",
             "score": "4 - 0",
@@ -356,6 +197,14 @@
             "date": "2026-12-06T18:00:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Vitória de Guimarães",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "2 - 0",
+            "date": "2026-12-12T15:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Santa Clara",
             "match_id": null
           }
         ],
@@ -410,21 +259,13 @@
         "away_wins": 5,
         "total": 24
       },
-      "updated_at": "2026-12-10T03:25:37.965557+00:00"
+      "updated_at": "2026-12-13T13:04:16.038193+00:00"
     },
     "5887724": {
       "home": {
         "id": 9772,
         "name": "Benfica",
         "form": [
-          {
-            "result": "W",
-            "score": "2 - 3",
-            "date": "2026-11-08T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Estrela da Amadora",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "1 - 3",
@@ -456,6 +297,14 @@
             "competition": "Liga Portugal",
             "opponent": "Nacional",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "6 - 1",
+            "date": "2026-12-10T20:00:00.000Z",
+            "competition": "Europa League",
+            "opponent": "OFI Crete",
+            "match_id": null
           }
         ],
         "table": {
@@ -469,14 +318,6 @@
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "4 - 0",
-            "date": "2026-11-21T18:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "União Serra",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "2 - 2",
@@ -507,6 +348,14 @@
             "date": "2026-12-08T20:00:00.000Z",
             "competition": "Champions League",
             "opponent": "Roma",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "0 - 4",
+            "date": "2026-12-12T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Gil Vicente",
             "match_id": null
           }
         ],
@@ -561,21 +410,13 @@
         "away_wins": 13,
         "total": 46
       },
-      "updated_at": "2026-12-10T03:25:38.061254+00:00"
+      "updated_at": "2026-12-13T13:04:16.194071+00:00"
     },
     "5887734": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "4 - 0",
-            "date": "2026-11-21T18:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "União Serra",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "2 - 2",
@@ -607,6 +448,14 @@
             "competition": "Champions League",
             "opponent": "Roma",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "0 - 4",
+            "date": "2026-12-12T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Gil Vicente",
+            "match_id": null
           }
         ],
         "table": {
@@ -620,14 +469,6 @@
         "id": 1567,
         "name": "Santa Clara",
         "form": [
-          {
-            "result": "L",
-            "score": "1 - 2",
-            "date": "2026-10-26T18:45:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Benfica",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "0 - 2",
@@ -658,6 +499,14 @@
             "date": "2026-12-05T18:00:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "FC Porto",
+            "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-12-12T15:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Estoril",
             "match_id": null
           }
         ],
@@ -712,21 +561,13 @@
         "away_wins": 2,
         "total": 17
       },
-      "updated_at": "2026-12-10T03:25:38.155064+00:00"
+      "updated_at": "2026-12-13T13:04:16.345113+00:00"
     },
     "5985969": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "4 - 0",
-            "date": "2026-11-21T18:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "União Serra",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "2 - 2",
@@ -758,12 +599,20 @@
             "competition": "Champions League",
             "opponent": "Roma",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "0 - 4",
+            "date": "2026-12-12T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Gil Vicente",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 13,
-          "points": 27,
+          "played": 14,
+          "points": 30,
           "name": "Sporting CP"
         }
       },
@@ -863,21 +712,13 @@
         "away_wins": 2,
         "total": 18
       },
-      "updated_at": "2026-12-10T03:25:38.259745+00:00"
+      "updated_at": "2026-12-13T13:04:16.502206+00:00"
     },
     "5887735": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "4 - 0",
-            "date": "2026-11-21T18:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "União Serra",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "2 - 2",
@@ -908,6 +749,14 @@
             "date": "2026-12-08T20:00:00.000Z",
             "competition": "Champions League",
             "opponent": "Roma",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "0 - 4",
+            "date": "2026-12-12T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Gil Vicente",
             "match_id": null
           }
         ],
@@ -1014,21 +863,13 @@
         "away_wins": 0,
         "total": 7
       },
-      "updated_at": "2026-12-10T03:25:38.364150+00:00"
+      "updated_at": "2026-12-13T13:04:16.652437+00:00"
     },
     "6106278": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "4 - 0",
-            "date": "2026-11-21T18:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "União Serra",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "2 - 2",
@@ -1060,6 +901,14 @@
             "competition": "Champions League",
             "opponent": "Roma",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "0 - 4",
+            "date": "2026-12-12T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Gil Vicente",
+            "match_id": null
           }
         ],
         "table": {
@@ -1073,14 +922,6 @@
         "id": 8634,
         "name": "Barcelona",
         "form": [
-          {
-            "result": "W",
-            "score": "1 - 4",
-            "date": "2026-11-25T17:45:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Sabah FK",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "1 - 5",
@@ -1112,10 +953,18 @@
             "competition": "Champions League",
             "opponent": "Manchester City",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "0 - 6",
+            "date": "2026-12-12T17:30:00.000Z",
+            "competition": "LaLiga",
+            "opponent": "Málaga",
+            "match_id": null
           }
         ],
         "table": {
-          "position": 1,
+          "position": 2,
           "played": 6,
           "points": 15,
           "name": "Barcelona"
@@ -1147,7 +996,7 @@
         "away_wins": 2,
         "total": 2
       },
-      "updated_at": "2026-12-10T03:25:38.608699+00:00"
+      "updated_at": "2026-12-13T13:04:16.801916+00:00"
     },
     "5887752": {
       "home": {
@@ -1207,14 +1056,6 @@
         "name": "Sporting CP",
         "form": [
           {
-            "result": "W",
-            "score": "4 - 0",
-            "date": "2026-11-21T18:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "União Serra",
-            "match_id": null
-          },
-          {
             "result": "D",
             "score": "2 - 2",
             "date": "2026-11-25T20:00:00.000Z",
@@ -1244,6 +1085,14 @@
             "date": "2026-12-08T20:00:00.000Z",
             "competition": "Champions League",
             "opponent": "Roma",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "0 - 4",
+            "date": "2026-12-12T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Gil Vicente",
             "match_id": null
           }
         ],
@@ -1298,21 +1147,13 @@
         "away_wins": 22,
         "total": 36
       },
-      "updated_at": "2026-12-10T03:25:39.391885+00:00"
+      "updated_at": "2026-12-13T13:04:16.951669+00:00"
     },
     "6106255": {
       "home": {
         "id": 8456,
         "name": "Man City",
         "form": [
-          {
-            "result": "D",
-            "score": "2 - 2",
-            "date": "2026-11-24T20:00:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Napoli",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "2 - 2",
@@ -1344,10 +1185,18 @@
             "competition": "Champions League",
             "opponent": "Barcelona",
             "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "3 - 3",
+            "date": "2026-12-12T17:30:00.000Z",
+            "competition": "Premier League",
+            "opponent": "Chelsea",
+            "match_id": null
           }
         ],
         "table": {
-          "position": 10,
+          "position": 11,
           "played": 6,
           "points": 10,
           "name": "Manchester City"
@@ -1357,14 +1206,6 @@
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "4 - 0",
-            "date": "2026-11-21T18:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "União Serra",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "2 - 2",
@@ -1395,6 +1236,14 @@
             "date": "2026-12-08T20:00:00.000Z",
             "competition": "Champions League",
             "opponent": "Roma",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "0 - 4",
+            "date": "2026-12-12T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Gil Vicente",
             "match_id": null
           }
         ],
@@ -1449,7 +1298,7 @@
         "away_wins": 3,
         "total": 6
       },
-      "updated_at": "2026-12-10T03:25:40.503552+00:00"
+      "updated_at": "2026-12-13T13:04:17.565131+00:00"
     },
     "5887760": {
       "home": {
@@ -1509,14 +1358,6 @@
         "name": "Sporting CP",
         "form": [
           {
-            "result": "W",
-            "score": "4 - 0",
-            "date": "2026-11-21T18:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "União Serra",
-            "match_id": null
-          },
-          {
             "result": "D",
             "score": "2 - 2",
             "date": "2026-11-25T20:00:00.000Z",
@@ -1546,6 +1387,14 @@
             "date": "2026-12-08T20:00:00.000Z",
             "competition": "Champions League",
             "opponent": "Roma",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "0 - 4",
+            "date": "2026-12-12T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Gil Vicente",
             "match_id": null
           }
         ],
@@ -1600,21 +1449,13 @@
         "away_wins": 4,
         "total": 5
       },
-      "updated_at": "2026-12-10T03:25:41.713422+00:00"
+      "updated_at": "2026-12-13T13:04:18.260403+00:00"
     },
     "5887769": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "4 - 0",
-            "date": "2026-11-21T18:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "União Serra",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "2 - 2",
@@ -1646,6 +1487,14 @@
             "competition": "Champions League",
             "opponent": "Roma",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "0 - 4",
+            "date": "2026-12-12T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Gil Vicente",
+            "match_id": null
           }
         ],
         "table": {
@@ -1659,14 +1508,6 @@
         "id": 7841,
         "name": "Rio Ave",
         "form": [
-          {
-            "result": "L",
-            "score": "2 - 1",
-            "date": "2026-11-01T18:00:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Académico Viseu",
-            "match_id": null
-          },
           {
             "result": "L",
             "score": "0 - 1",
@@ -1697,6 +1538,14 @@
             "date": "2026-12-06T15:30:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Casa Pia AC",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "1 - 2",
+            "date": "2026-12-12T18:00:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Marítimo",
             "match_id": null
           }
         ],
@@ -1751,7 +1600,7 @@
         "away_wins": 6,
         "total": 38
       },
-      "updated_at": "2026-12-10T03:25:42.281254+00:00"
+      "updated_at": "2026-12-13T13:04:18.869622+00:00"
     },
     "5887778": {
       "home": {
@@ -1811,14 +1660,6 @@
         "name": "Sporting CP",
         "form": [
           {
-            "result": "W",
-            "score": "4 - 0",
-            "date": "2026-11-21T18:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "União Serra",
-            "match_id": null
-          },
-          {
             "result": "D",
             "score": "2 - 2",
             "date": "2026-11-25T20:00:00.000Z",
@@ -1848,6 +1689,14 @@
             "date": "2026-12-08T20:00:00.000Z",
             "competition": "Champions League",
             "opponent": "Roma",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "0 - 4",
+            "date": "2026-12-12T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Gil Vicente",
             "match_id": null
           }
         ],
@@ -1865,21 +1714,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-10T03:25:43.154776+00:00"
+      "updated_at": "2026-12-13T13:04:20.084359+00:00"
     },
     "5887784": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "4 - 0",
-            "date": "2026-11-21T18:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "União Serra",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "2 - 2",
@@ -1910,6 +1751,14 @@
             "date": "2026-12-08T20:00:00.000Z",
             "competition": "Champions League",
             "opponent": "Roma",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "0 - 4",
+            "date": "2026-12-12T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Gil Vicente",
             "match_id": null
           }
         ],
@@ -1979,21 +1828,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-10T03:25:44.576441+00:00"
+      "updated_at": "2026-12-13T13:04:21.137004+00:00"
     },
     "5887796": {
       "home": {
         "id": 158085,
         "name": "Arouca",
         "form": [
-          {
-            "result": "W",
-            "score": "1 - 0",
-            "date": "2026-11-01T15:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Nacional",
-            "match_id": null
-          },
           {
             "result": "L",
             "score": "1 - 0",
@@ -2025,6 +1866,14 @@
             "competition": "Liga Portugal",
             "opponent": "Braga",
             "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "1 - 1",
+            "date": "2026-12-11T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Académico Viseu",
+            "match_id": null
           }
         ],
         "table": {
@@ -2038,14 +1887,6 @@
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "4 - 0",
-            "date": "2026-11-21T18:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "União Serra",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "2 - 2",
@@ -2076,6 +1917,14 @@
             "date": "2026-12-08T20:00:00.000Z",
             "competition": "Champions League",
             "opponent": "Roma",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "0 - 4",
+            "date": "2026-12-12T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Gil Vicente",
             "match_id": null
           }
         ],
@@ -2093,21 +1942,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-10T03:25:45.362113+00:00"
+      "updated_at": "2026-12-13T13:04:22.111254+00:00"
     },
     "5887800": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "4 - 0",
-            "date": "2026-11-21T18:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "União Serra",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "2 - 2",
@@ -2139,6 +1980,14 @@
             "competition": "Champions League",
             "opponent": "Roma",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "0 - 4",
+            "date": "2026-12-12T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Gil Vicente",
+            "match_id": null
           }
         ],
         "table": {
@@ -2152,14 +2001,6 @@
         "id": 10264,
         "name": "Braga",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 1",
-            "date": "2026-11-08T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Rio Ave",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "0 - 2",
@@ -2191,6 +2032,14 @@
             "competition": "Liga Portugal",
             "opponent": "Arouca",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "1 - 0",
+            "date": "2026-12-10T17:45:00.000Z",
+            "competition": "Conference League",
+            "opponent": "Brann",
+            "match_id": null
           }
         ],
         "table": {
@@ -2207,21 +2056,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-10T03:25:46.086600+00:00"
+      "updated_at": "2026-12-13T13:04:22.952286+00:00"
     },
     "5887814": {
       "home": {
         "id": 1786,
         "name": "Académico Viseu",
         "form": [
-          {
-            "result": "L",
-            "score": "1 - 0",
-            "date": "2026-10-28T20:30:00.000Z",
-            "competition": "League Cup",
-            "opponent": "FC Porto",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "2 - 1",
@@ -2253,6 +2094,14 @@
             "competition": "Liga Portugal",
             "opponent": "Famalicão",
             "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "1 - 1",
+            "date": "2026-12-11T20:15:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Arouca",
+            "match_id": null
           }
         ],
         "table": {
@@ -2266,14 +2115,6 @@
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "4 - 0",
-            "date": "2026-11-21T18:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "União Serra",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "2 - 2",
@@ -2304,6 +2145,14 @@
             "date": "2026-12-08T20:00:00.000Z",
             "competition": "Champions League",
             "opponent": "Roma",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "0 - 4",
+            "date": "2026-12-12T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Gil Vicente",
             "match_id": null
           }
         ],
@@ -2321,21 +2170,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-10T03:25:47.345269+00:00"
+      "updated_at": "2026-12-13T13:04:23.579163+00:00"
     },
     "5887819": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "4 - 0",
-            "date": "2026-11-21T18:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "União Serra",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "2 - 2",
@@ -2366,6 +2207,14 @@
             "date": "2026-12-08T20:00:00.000Z",
             "competition": "Champions League",
             "opponent": "Roma",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "0 - 4",
+            "date": "2026-12-12T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Gil Vicente",
             "match_id": null
           }
         ],
@@ -2435,7 +2284,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-10T03:25:48.613116+00:00"
+      "updated_at": "2026-12-13T13:04:24.223464+00:00"
     },
     "5887832": {
       "home": {
@@ -2495,14 +2344,6 @@
         "name": "Sporting CP",
         "form": [
           {
-            "result": "W",
-            "score": "4 - 0",
-            "date": "2026-11-21T18:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "União Serra",
-            "match_id": null
-          },
-          {
             "result": "D",
             "score": "2 - 2",
             "date": "2026-11-25T20:00:00.000Z",
@@ -2532,6 +2373,14 @@
             "date": "2026-12-08T20:00:00.000Z",
             "competition": "Champions League",
             "opponent": "Roma",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "0 - 4",
+            "date": "2026-12-12T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Gil Vicente",
             "match_id": null
           }
         ],
@@ -2549,21 +2398,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-10T03:25:49.752157+00:00"
+      "updated_at": "2026-12-13T13:04:24.861582+00:00"
     },
     "5887840": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "4 - 0",
-            "date": "2026-11-21T18:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "União Serra",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "2 - 2",
@@ -2594,6 +2435,14 @@
             "date": "2026-12-08T20:00:00.000Z",
             "competition": "Champions League",
             "opponent": "Roma",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "0 - 4",
+            "date": "2026-12-12T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Gil Vicente",
             "match_id": null
           }
         ],
@@ -2663,21 +2512,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-10T03:25:50.521898+00:00"
+      "updated_at": "2026-12-13T13:04:25.683311+00:00"
     },
     "5887851": {
       "home": {
         "id": 10212,
         "name": "Marítimo",
         "form": [
-          {
-            "result": "L",
-            "score": "2 - 1",
-            "date": "2026-10-27T20:15:00.000Z",
-            "competition": "League Cup",
-            "opponent": "Sporting CP",
-            "match_id": null
-          },
           {
             "result": "L",
             "score": "0 - 2",
@@ -2709,6 +2550,14 @@
             "competition": "Liga Portugal",
             "opponent": "Sporting CP",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "1 - 2",
+            "date": "2026-12-12T18:00:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Rio Ave",
+            "match_id": null
           }
         ],
         "table": {
@@ -2722,14 +2571,6 @@
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "4 - 0",
-            "date": "2026-11-21T18:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "União Serra",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "2 - 2",
@@ -2760,6 +2601,14 @@
             "date": "2026-12-08T20:00:00.000Z",
             "competition": "Champions League",
             "opponent": "Roma",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "0 - 4",
+            "date": "2026-12-12T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Gil Vicente",
             "match_id": null
           }
         ],
@@ -2777,21 +2626,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-10T03:25:50.966311+00:00"
+      "updated_at": "2026-12-13T13:04:26.233014+00:00"
     },
     "5887855": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "4 - 0",
-            "date": "2026-11-21T18:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "União Serra",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "2 - 2",
@@ -2823,6 +2664,14 @@
             "competition": "Champions League",
             "opponent": "Roma",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "0 - 4",
+            "date": "2026-12-12T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Gil Vicente",
+            "match_id": null
           }
         ],
         "table": {
@@ -2836,14 +2685,6 @@
         "id": 9764,
         "name": "Gil Vicente",
         "form": [
-          {
-            "result": "D",
-            "score": "0 - 0",
-            "date": "2026-11-02T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Vitória de Guimarães",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "1 - 2",
@@ -2875,6 +2716,14 @@
             "competition": "Liga Portugal",
             "opponent": "Estrela da Amadora",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "0 - 4",
+            "date": "2026-12-12T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Sporting CP",
+            "match_id": null
           }
         ],
         "table": {
@@ -2891,21 +2740,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-10T03:25:51.061141+00:00"
+      "updated_at": "2026-12-13T13:04:26.386527+00:00"
     },
     "5887869": {
       "home": {
         "id": 7842,
         "name": "Estoril",
         "form": [
-          {
-            "result": "L",
-            "score": "1 - 3",
-            "date": "2026-10-25T15:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Moreirense",
-            "match_id": null
-          },
           {
             "result": "L",
             "score": "4 - 0",
@@ -2937,6 +2778,14 @@
             "competition": "Liga Portugal",
             "opponent": "Vitória de Guimarães",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "2 - 0",
+            "date": "2026-12-12T15:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Santa Clara",
+            "match_id": null
           }
         ],
         "table": {
@@ -2950,14 +2799,6 @@
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "4 - 0",
-            "date": "2026-11-21T18:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "União Serra",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "2 - 2",
@@ -2988,6 +2829,14 @@
             "date": "2026-12-08T20:00:00.000Z",
             "competition": "Champions League",
             "opponent": "Roma",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "0 - 4",
+            "date": "2026-12-12T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Gil Vicente",
             "match_id": null
           }
         ],
@@ -3005,21 +2854,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-10T03:25:51.155091+00:00"
+      "updated_at": "2026-12-13T13:04:26.537655+00:00"
     },
     "5887877": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "4 - 0",
-            "date": "2026-11-21T18:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "União Serra",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "2 - 2",
@@ -3051,6 +2892,14 @@
             "competition": "Champions League",
             "opponent": "Roma",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "0 - 4",
+            "date": "2026-12-12T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Gil Vicente",
+            "match_id": null
           }
         ],
         "table": {
@@ -3064,14 +2913,6 @@
         "id": 9772,
         "name": "Benfica",
         "form": [
-          {
-            "result": "W",
-            "score": "2 - 3",
-            "date": "2026-11-08T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Estrela da Amadora",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "1 - 3",
@@ -3103,6 +2944,14 @@
             "competition": "Liga Portugal",
             "opponent": "Nacional",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "6 - 1",
+            "date": "2026-12-10T20:00:00.000Z",
+            "competition": "Europa League",
+            "opponent": "OFI Crete",
+            "match_id": null
           }
         ],
         "table": {
@@ -3119,21 +2968,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-10T03:25:51.249275+00:00"
+      "updated_at": "2026-12-13T13:04:26.688174+00:00"
     },
     "5887887": {
       "home": {
         "id": 1567,
         "name": "Santa Clara",
         "form": [
-          {
-            "result": "L",
-            "score": "1 - 2",
-            "date": "2026-10-26T18:45:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Benfica",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "0 - 2",
@@ -3165,6 +3006,14 @@
             "competition": "Liga Portugal",
             "opponent": "FC Porto",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-12-12T15:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Estoril",
+            "match_id": null
           }
         ],
         "table": {
@@ -3178,14 +3027,6 @@
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "4 - 0",
-            "date": "2026-11-21T18:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "União Serra",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "2 - 2",
@@ -3217,6 +3058,14 @@
             "competition": "Champions League",
             "opponent": "Roma",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "0 - 4",
+            "date": "2026-12-12T20:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Gil Vicente",
+            "match_id": null
           }
         ],
         "table": {
@@ -3233,7 +3082,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-10T03:25:51.502096+00:00"
+      "updated_at": "2026-12-13T13:04:27.101717+00:00"
     }
   },
   "source": "FotMob · current standings · team form · match H2H",

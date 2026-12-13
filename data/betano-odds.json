@@ -1,28 +1,8 @@
 {
-  "_updated_at": "2026-12-10T03:25:53.461579+00:00",
-  "fixtures": {
-    "5887702": {
-      "updated_at": "2026-12-10T03:25:53.406526+00:00",
-      "source": "SportyTrader public odds comparator",
-      "bookmaker_name": "Mercado",
-      "bookmakers": {
-        "Mercado": [
-          {
-            "name": "ML",
-            "odds": [
-              {
-                "home": "4.80",
-                "draw": "3.95",
-                "away": "1.70"
-              }
-            ]
-          }
-        ]
-      }
-    }
-  },
+  "_updated_at": "2026-12-13T13:04:30.726521+00:00",
+  "fixtures": {},
   "source": "SportyTrader public odds comparator",
   "status": "public_fallback",
-  "coverage": 1,
+  "coverage": 0,
   "error": "400 Client Error: Bad Request for url: https://api.oddspapi.io/v4/odds-by-tournaments?bookmaker=betano&tournamentIds=7%2C238%2C239%2C463%2C668%2C696%2C1054%2C1222%2C2468%2C32303%2C32361%2C34900%2C41488%2C42985%2C49214%2C53328%2C53330%2C53340%2C53386%2C53388%2C53390%2C53652%2C53692&apiKey=c8b1f61d-f0ef-4fa4-9d1f-8adda151b932&oddsFormat=decimal"
 }
