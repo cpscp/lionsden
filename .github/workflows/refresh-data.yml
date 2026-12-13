@@ -101,12 +101,18 @@ jobs:
 
           git commit -m 'dados: atualização automática'
 
-          git fetch origin main
-          if ! git rebase origin/main; then
-            echo "Conflito durante o rebase; mantendo os dados gerados nesta execução."
-            git checkout --theirs -- data/*.json || true
-            git add data/*.json
-            GIT_EDITOR=true git rebase --continue
-          fi
-
-          git push origin HEAD:main
+          # ficheiros fora de data/ alterados pelo script não podem bloquear o rebase
+          git checkout -- . 2>/dev/null || true
+          git clean -fdq -- . ':!data' 2>/dev/null || true
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              echo "Conflito durante o rebase; mantendo os dados gerados nesta execução."
+              git checkout --theirs -- data/*.json || true
+              git add data/*.json
+              GIT_EDITOR=true git rebase --continue || { git rebase --abort; git reset --soft origin/main; git commit -qm 'dados: atualização automática'; }
+            fi
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((i*7))
+          done
+          exit 1
