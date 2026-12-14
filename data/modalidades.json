@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-14T14:46:58.208015+00:00",
+  "_updated_at": "2026-12-14T21:39:38.597437+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -2048,14 +2048,14 @@
         {
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
-          "date": "2026-12-30T19:30:00+00:00",
-          "competition": "Liga Portuguesa · Fase regular",
-          "opponent": "Benfica",
+          "date": "2026-12-30T19:30:00.000Z",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 12",
+          "opponent": "SL Benfica",
           "home_away": "casa",
-          "venue": "",
+          "venue": "Pavilhão João Rocha",
           "labels": [],
           "tickets": null,
-          "source": "365scores"
+          "source": "Sporting.pt"
         },
         {
           "sport": "basquetebol",
@@ -3040,6 +3040,18 @@
         {
           "sport": "voleibol",
           "sport_label": "Voleibol",
+          "date": "2027-01-10T16:00:00.000Z",
+          "competition": "Taça de Portugal · Oitavos-de-final",
+          "opponent": "AA Espinho",
+          "home_away": "casa",
+          "venue": "Pavilhão João Rocha",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "voleibol",
+          "sport_label": "Voleibol",
           "date": "2027-01-16T18:00:00.000Z",
           "competition": "Liga · Fase regular, Jornada 15",
           "opponent": "Castêlo Maia GC",
@@ -3585,6 +3597,18 @@
           "opponent": "SC Braga",
           "home_away": "casa",
           "venue": "Pavilhão João Rocha",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "voleibol-feminino",
+          "sport_label": "Voleibol Feminino",
+          "date": "2027-01-16T17:00:00.000Z",
+          "competition": "Taça de Portugal · Oitavos-de-Final",
+          "opponent": "Castêlo da Maia GC",
+          "home_away": "fora",
+          "venue": "Pavilhão do Castêlo da Maia GC",
           "labels": [],
           "tickets": null,
           "source": "Sporting.pt"
