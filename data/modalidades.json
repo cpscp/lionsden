@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-14T04:42:19.888174+00:00",
+  "_updated_at": "2026-12-14T14:46:58.208015+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -530,14 +530,14 @@
         {
           "sport": "andebol",
           "sport_label": "Andebol",
-          "date": "2026-12-21T19:00:00.000Z",
-          "competition": "Campeonato Nacional - 1.ª Fase · Jornada 18",
-          "opponent": "CS Marítimo",
+          "date": "2026-12-21T19:00:00Z",
+          "competition": "Campeonato Betclic · Jornada 18",
+          "opponent": "Maritimo",
           "home_away": "casa",
-          "venue": "Pavilhão João Rocha",
+          "venue": "",
           "labels": [],
           "tickets": null,
-          "source": "Sporting.pt"
+          "source": "Flashscore"
         },
         {
           "sport": "andebol",
@@ -1376,7 +1376,7 @@
           "last": "2027-03-03T17:45:00.000Z"
         }
       ],
-      "news_count": 31
+      "news_count": 32
     },
     {
       "key": "hoquei-em-patins",
@@ -2003,7 +2003,7 @@
           "last": "2027-02-25T12:00:00.000Z"
         }
       ],
-      "news_count": 30
+      "news_count": 29
     },
     {
       "key": "basquetebol",
@@ -2048,14 +2048,14 @@
         {
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
-          "date": "2026-12-30T19:30:00.000Z",
-          "competition": "Campeonato Portugal · Fase regular, Jornada 12",
-          "opponent": "SL Benfica",
+          "date": "2026-12-30T19:30:00+00:00",
+          "competition": "Liga Portuguesa · Fase regular",
+          "opponent": "Benfica",
           "home_away": "casa",
-          "venue": "Pavilhão João Rocha",
+          "venue": "",
           "labels": [],
           "tickets": null,
-          "source": "Sporting.pt"
+          "source": "365scores"
         },
         {
           "sport": "basquetebol",
@@ -4095,6 +4095,16 @@
   ],
   "news": [
     {
+      "title": "Diogo Branquinho: \"Jogos antes do Natal são muito importantes\"",
+      "summary": "Andebol recebe CF \"Os Belenenses\" às 20h00 desta terça-feira",
+      "url": "https://sporting.pt/noticias/diogo-branquinho-jogos-antes-do-natal-sao-muito-importantes",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797252373165-SM1_6845.webp",
+      "published": "2026-12-14T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
       "title": "Margem máxima na vitória e mais três pontos na classificação",
       "summary": "Equipa feminina de voleibol do Sporting CP venceu CD Fiães por 3-0, no último jogo das Leoas no Pavilhão João Rocha no ano civil de 2026",
       "url": "https://sporting.pt/noticias/margem-maxima-na-vitoria-e-mais-tres-pontos-na-classificacao",
@@ -4233,16 +4243,6 @@
       "sport": "ginastica",
       "sport_label": "Ginástica",
       "source": "Sporting.pt"
-    },
-    {
-      "title": "Ângelo Girão, antigo capitão do hóquei em patins do Sporting, processa leões: \"Estivemos anos com falsos recibos verdes\"",
-      "summary": "Guarda-redes tem processo em tribunal contra o Sporting, para ser reconhecido como trabalhador. Onze épocas na baliza, títulos europeus e, no fim, o tribunal. O JOGO teve acesso ao processo que opõe Ângelo Girão ao clube onde se tornou símbolo. O Sporting já perdeu outros iguais.",
-      "url": "https://www.ojogo.pt/modalidades/artigo/angelo-girao-antigo-capitao-do-hoquei-em-patins-do-sporting-processa-leoes-estivemos-anos-com-falsos-recibos-verdes/18158079",
-      "image": "https://staticx.noticiasilimitadas.pt/oj/0df240e0-82bb-47a7-87e2-72522fd0e12e_1200x675.jpg",
-      "published": "2026-12-12T08:11:00Z",
-      "sport": "hoquei-em-patins",
-      "sport_label": "Hóquei em Patins",
-      "source": "O Jogo"
     },
     {
       "title": "João Rafael: \"Queremos acelerar o processo\"",

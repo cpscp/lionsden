@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-13T22:01:25.747857+00:00",
+  "_updated_at": "2026-12-14T14:47:47.485339+00:00",
   "team": "Sporting Clube de Portugal",
   "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9768.png",
   "coach": "Paulo Fonseca",
@@ -2051,7 +2051,7 @@
         {
           "season": "2026/27",
           "club": "Sporting CP B",
-          "matches": 10,
+          "matches": 11,
           "goals": 0,
           "assists": 0,
           "competitions": [
@@ -2336,7 +2336,7 @@
         {
           "season": "2026/27",
           "club": "Sporting CP B",
-          "matches": 6,
+          "matches": 7,
           "goals": 0,
           "assists": 0,
           "competitions": [
@@ -2685,6 +2685,213 @@
       "height": 185,
       "foot": "right",
       "marketValueFotmob": 17012331,
+      "weight": 76
+    },
+    {
+      "fotmob_id": 1648470,
+      "name": "Eduardo Felicíssimo",
+      "position": "DF",
+      "nationality": "Portugal",
+      "photo": "https://images.fotmob.com/image_resources/playerimages/1648470.png",
+      "stats": {
+        "matches": 5,
+        "byCompetition": {
+          "Liga Portugal": {
+            "matches": 1,
+            "minutes": 90,
+            "goals": 0,
+            "assists": 1,
+            "yellow": 0,
+            "red": 0
+          },
+          "Champions League": {
+            "matches": 2,
+            "minutes": 165,
+            "goals": 0,
+            "assists": 0,
+            "yellow": 1,
+            "red": 0
+          },
+          "Taça de Portugal": {
+            "matches": 1,
+            "minutes": 90,
+            "goals": 0,
+            "assists": 0,
+            "yellow": 0,
+            "red": 0
+          },
+          "Taça da Liga": {
+            "matches": 1,
+            "minutes": 90,
+            "goals": 0,
+            "assists": 0,
+            "yellow": 0,
+            "red": 0
+          }
+        },
+        "minutes": 435,
+        "goals": 0,
+        "assists": 1,
+        "yellow": 1,
+        "red": 0
+      },
+      "shirtNumber": 73,
+      "career": [
+        {
+          "period": "2024-12-21T00:00:00",
+          "club": "Sporting CP"
+        },
+        {
+          "period": "2024-07-01T00:00:00",
+          "club": "Sporting CP B"
+        },
+        {
+          "period": "2026/2027",
+          "club": "Sporting CP"
+        },
+        {
+          "period": "2025/2026",
+          "club": "Sporting CP"
+        },
+        {
+          "period": "2024/2025",
+          "club": "Sporting CP"
+        },
+        {
+          "period": "2026/2027",
+          "club": "Sporting CP B"
+        },
+        {
+          "period": "2025/2026",
+          "club": "Sporting CP B"
+        },
+        {
+          "period": "2024/2025",
+          "club": "Sporting CP B"
+        },
+        {
+          "period": "2024-09-16T00:00:00 → 2026-09-07T00:00:00",
+          "club": "Sporting CP U19"
+        },
+        {
+          "period": "2024-07-01T00:00:00 → 2026-06-30T00:00:00",
+          "club": "Sporting Clube de Portugal Under 21"
+        },
+        {
+          "period": "2025/2026",
+          "club": "Sporting CP U19"
+        },
+        {
+          "period": "2024/2025",
+          "club": "Sporting CP U19"
+        }
+      ],
+      "careerStats": [
+        {
+          "season": "2026/27",
+          "club": "Sporting CP",
+          "matches": 5,
+          "goals": 0,
+          "assists": 1,
+          "competitions": [
+            "Liga Portugal",
+            "League Cup",
+            "Taça de Portugal",
+            "Champions League"
+          ]
+        },
+        {
+          "season": "2026/27",
+          "club": "Sporting CP B",
+          "matches": 7,
+          "goals": 0,
+          "assists": 0,
+          "competitions": [
+            "Liga Portugal 2"
+          ]
+        },
+        {
+          "season": "2025/26",
+          "club": "Sporting CP",
+          "matches": 1,
+          "goals": 0,
+          "assists": 0,
+          "competitions": [
+            "Liga Portugal"
+          ]
+        },
+        {
+          "season": "2025/26",
+          "club": "Sporting CP B",
+          "matches": 24,
+          "goals": 0,
+          "assists": 0,
+          "competitions": [
+            "Liga Portugal 2"
+          ]
+        },
+        {
+          "season": "2025/26",
+          "club": "Sporting CP U19",
+          "matches": 8,
+          "goals": 0,
+          "assists": 0,
+          "competitions": [
+            "UEFA Youth League"
+          ]
+        },
+        {
+          "season": "2024/25",
+          "club": "Sporting CP",
+          "matches": 7,
+          "goals": 0,
+          "assists": 0,
+          "competitions": [
+            "Liga Portugal",
+            "Taça de Portugal"
+          ]
+        },
+        {
+          "season": "2024/25",
+          "club": "Sporting CP B",
+          "matches": 22,
+          "goals": 0,
+          "assists": 0,
+          "competitions": [
+            "Liga 3"
+          ]
+        },
+        {
+          "season": "2024/25",
+          "club": "Sporting CP U19",
+          "matches": 7,
+          "goals": 2,
+          "assists": 1,
+          "competitions": [
+            "UEFA Youth League"
+          ]
+        }
+      ],
+      "dateOfBirth": "2007-01-08T00:00:00.000Z",
+      "sofascore_id": 1586645,
+      "zerozero_url": "https://www.zerozero.pt/jogador/eduardo-felicissimo/847874",
+      "sportingTrophies": [
+        {
+          "name": "Taça de Portugal",
+          "seasons": [
+            "2024/2025"
+          ]
+        },
+        {
+          "name": "Liga Portugal",
+          "seasons": [
+            "2024/2025"
+          ]
+        }
+      ],
+      "height": 186,
+      "foot": "right",
+      "marketValueFotmob": 2074472,
       "weight": 76
     },
     {
@@ -3756,213 +3963,6 @@
       "weight": 78
     },
     {
-      "fotmob_id": 1648470,
-      "name": "Eduardo Felicíssimo",
-      "position": "DF",
-      "nationality": "Portugal",
-      "photo": "https://images.fotmob.com/image_resources/playerimages/1648470.png",
-      "stats": {
-        "matches": 5,
-        "byCompetition": {
-          "Liga Portugal": {
-            "matches": 1,
-            "minutes": 90,
-            "goals": 0,
-            "assists": 1,
-            "yellow": 0,
-            "red": 0
-          },
-          "Champions League": {
-            "matches": 2,
-            "minutes": 165,
-            "goals": 0,
-            "assists": 0,
-            "yellow": 1,
-            "red": 0
-          },
-          "Taça de Portugal": {
-            "matches": 1,
-            "minutes": 90,
-            "goals": 0,
-            "assists": 0,
-            "yellow": 0,
-            "red": 0
-          },
-          "Taça da Liga": {
-            "matches": 1,
-            "minutes": 90,
-            "goals": 0,
-            "assists": 0,
-            "yellow": 0,
-            "red": 0
-          }
-        },
-        "minutes": 435,
-        "goals": 0,
-        "assists": 1,
-        "yellow": 1,
-        "red": 0
-      },
-      "shirtNumber": 73,
-      "career": [
-        {
-          "period": "2024-12-21T00:00:00",
-          "club": "Sporting CP"
-        },
-        {
-          "period": "2024-07-01T00:00:00",
-          "club": "Sporting CP B"
-        },
-        {
-          "period": "2026/2027",
-          "club": "Sporting CP"
-        },
-        {
-          "period": "2025/2026",
-          "club": "Sporting CP"
-        },
-        {
-          "period": "2024/2025",
-          "club": "Sporting CP"
-        },
-        {
-          "period": "2026/2027",
-          "club": "Sporting CP B"
-        },
-        {
-          "period": "2025/2026",
-          "club": "Sporting CP B"
-        },
-        {
-          "period": "2024/2025",
-          "club": "Sporting CP B"
-        },
-        {
-          "period": "2024-09-16T00:00:00 → 2026-09-07T00:00:00",
-          "club": "Sporting CP U19"
-        },
-        {
-          "period": "2024-07-01T00:00:00 → 2026-06-30T00:00:00",
-          "club": "Sporting Clube de Portugal Under 21"
-        },
-        {
-          "period": "2025/2026",
-          "club": "Sporting CP U19"
-        },
-        {
-          "period": "2024/2025",
-          "club": "Sporting CP U19"
-        }
-      ],
-      "careerStats": [
-        {
-          "season": "2026/27",
-          "club": "Sporting CP",
-          "matches": 5,
-          "goals": 0,
-          "assists": 1,
-          "competitions": [
-            "Liga Portugal",
-            "League Cup",
-            "Taça de Portugal",
-            "Champions League"
-          ]
-        },
-        {
-          "season": "2026/27",
-          "club": "Sporting CP B",
-          "matches": 7,
-          "goals": 0,
-          "assists": 0,
-          "competitions": [
-            "Liga Portugal 2"
-          ]
-        },
-        {
-          "season": "2025/26",
-          "club": "Sporting CP",
-          "matches": 1,
-          "goals": 0,
-          "assists": 0,
-          "competitions": [
-            "Liga Portugal"
-          ]
-        },
-        {
-          "season": "2025/26",
-          "club": "Sporting CP B",
-          "matches": 24,
-          "goals": 0,
-          "assists": 0,
-          "competitions": [
-            "Liga Portugal 2"
-          ]
-        },
-        {
-          "season": "2025/26",
-          "club": "Sporting CP U19",
-          "matches": 8,
-          "goals": 0,
-          "assists": 0,
-          "competitions": [
-            "UEFA Youth League"
-          ]
-        },
-        {
-          "season": "2024/25",
-          "club": "Sporting CP",
-          "matches": 7,
-          "goals": 0,
-          "assists": 0,
-          "competitions": [
-            "Liga Portugal",
-            "Taça de Portugal"
-          ]
-        },
-        {
-          "season": "2024/25",
-          "club": "Sporting CP B",
-          "matches": 22,
-          "goals": 0,
-          "assists": 0,
-          "competitions": [
-            "Liga 3"
-          ]
-        },
-        {
-          "season": "2024/25",
-          "club": "Sporting CP U19",
-          "matches": 7,
-          "goals": 2,
-          "assists": 1,
-          "competitions": [
-            "UEFA Youth League"
-          ]
-        }
-      ],
-      "dateOfBirth": "2007-01-08T00:00:00.000Z",
-      "sofascore_id": 1586645,
-      "zerozero_url": "https://www.zerozero.pt/jogador/eduardo-felicissimo/847874",
-      "sportingTrophies": [
-        {
-          "name": "Taça de Portugal",
-          "seasons": [
-            "2024/2025"
-          ]
-        },
-        {
-          "name": "Liga Portugal",
-          "seasons": [
-            "2024/2025"
-          ]
-        }
-      ],
-      "height": 186,
-      "foot": "right",
-      "marketValueFotmob": 2074472,
-      "weight": 76
-    },
-    {
       "fotmob_id": 1339345,
       "name": "Issa Doumbia",
       "position": "MF",
@@ -4449,8 +4449,8 @@
         {
           "season": "2026/27",
           "club": "Sporting CP B",
-          "matches": 6,
-          "goals": 3,
+          "matches": 7,
+          "goals": 5,
           "assists": 0,
           "competitions": [
             "Liga Portugal 2"
@@ -5981,7 +5981,7 @@
         {
           "season": "2026/27",
           "club": "Sporting CP B",
-          "matches": 13,
+          "matches": 14,
           "goals": 0,
           "assists": 0,
           "competitions": [
