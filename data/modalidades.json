@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-14T21:39:38.597437+00:00",
+  "_updated_at": "2026-12-15T14:13:48.905590+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -497,7 +497,7 @@
           "last": "2027-02-19T12:00:00.000Z"
         }
       ],
-      "news_count": 28
+      "news_count": 29
     },
     {
       "key": "andebol",
@@ -1376,7 +1376,7 @@
           "last": "2027-03-03T17:45:00.000Z"
         }
       ],
-      "news_count": 32
+      "news_count": 33
     },
     {
       "key": "hoquei-em-patins",
@@ -2818,7 +2818,7 @@
           "last": "2026-12-23T19:30:00.000Z"
         }
       ],
-      "news_count": 32
+      "news_count": 33
     },
     {
       "key": "basquetebol-feminino",
@@ -4119,6 +4119,36 @@
   ],
   "news": [
     {
+      "title": "Yasser Saif chega do Egipto para reforçar a equipa de andebol",
+      "summary": "Pivot, de 26 anos, pode entrar já nas opções de Ricardo Costa",
+      "url": "https://sporting.pt/noticias/yasser-saif-chega-do-egipto-para-reforcar-a-equipa-de-andebol",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797328525859-JL1_1383.webp",
+      "published": "2026-12-15T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Gabe Kalscheur: \"Deixar para trás o que aconteceu e concentrarmo-nos no presente\"",
+      "summary": "Leões do basquetebol recebem, nesta quarta-feira, o Gence BK em mais um jogo europeu",
+      "url": "https://sporting.pt/noticias/gabe-kalscheur-deixar-para-tras-o-que-aconteceu-e-concentrarmo-nos-no-presente",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797330414673-S60w6fog.webp",
+      "published": "2026-12-15T12:00:00Z",
+      "sport": "basquetebol",
+      "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Felipe Valério: \"Vamos lá para conseguir os três pontos\"",
+      "summary": "Leão fez a antevisão à deslocação a Ferreira do Zêzere",
+      "url": "https://sporting.pt/noticias/felipe-valerio-vamos-la-para-conseguir-os-tres-pontos",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797343076482-ISAA0437.webp",
+      "published": "2026-12-15T12:00:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "Sporting.pt"
+    },
+    {
       "title": "Diogo Branquinho: \"Jogos antes do Natal são muito importantes\"",
       "summary": "Andebol recebe CF \"Os Belenenses\" às 20h00 desta terça-feira",
       "url": "https://sporting.pt/noticias/diogo-branquinho-jogos-antes-do-natal-sao-muito-importantes",
@@ -5286,36 +5316,6 @@
       "published": "2026-11-21T12:00:00Z",
       "sport": "hoquei-em-patins",
       "sport_label": "Hóquei em Patins",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Víctor Romero: \"Vontade de continuar a ganhar\"",
-      "summary": "Pivô lançou deslocação ao reduto da AA Avanca",
-      "url": "https://sporting.pt/noticias/victor-romero-vontade-de-continuar-a-ganhar",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795273860688-20260913_jpm-297.webp",
-      "published": "2026-11-21T12:00:00Z",
-      "sport": "andebol",
-      "sport_label": "Andebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Em casa manda o Leão",
-      "summary": "Triunfo do Sporting CP frente ao Portimonense SC por 74-65 na 8.ª jornada da Liga de basquetebol",
-      "url": "https://sporting.pt/noticias/em-casa-manda-o-leao",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795280328032-5cuk_Cwg.webp",
-      "published": "2026-11-21T12:00:00Z",
-      "sport": "basquetebol",
-      "sport_label": "Basquetebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Gabi Lopes: \"Voltar às vitórias e ganhar confiança\"",
-      "summary": "Leoas do voleibol jogam este domingo em São Mamede de Infesta",
-      "url": "https://sporting.pt/noticias/gabi-lopes-voltar-as-vitorias-e-ganhar-confianca",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795280782034-SM1_8751.webp",
-      "published": "2026-11-21T12:00:00Z",
-      "sport": "voleibol-feminino",
-      "sport_label": "Voleibol Feminino",
       "source": "Sporting.pt"
     }
   ],
