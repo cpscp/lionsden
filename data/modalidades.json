@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-16T18:17:09.929278+00:00",
+  "_updated_at": "2026-12-16T21:18:12.976660+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -310,6 +310,19 @@
         "competition": "Liga Placard",
         "rows": [
           {
+            "team": "Benfica",
+            "played": 10,
+            "won": 7,
+            "drawn": 3,
+            "lost": 0,
+            "gf": 41,
+            "ga": 14,
+            "points": 24,
+            "pos": 1,
+            "sporting": false,
+            "gd": 27
+          },
+          {
             "team": "Sporting CP",
             "played": 9,
             "won": 7,
@@ -318,22 +331,9 @@
             "gf": 48,
             "ga": 11,
             "points": 23,
-            "pos": 1,
+            "pos": 2,
             "sporting": true,
             "gd": 37
-          },
-          {
-            "team": "Benfica",
-            "played": 9,
-            "won": 6,
-            "drawn": 3,
-            "lost": 0,
-            "gf": 36,
-            "ga": 12,
-            "points": 21,
-            "pos": 2,
-            "sporting": false,
-            "gd": 24
           },
           {
             "team": "Fundão",
@@ -441,16 +441,16 @@
           },
           {
             "team": "Torreense",
-            "played": 9,
+            "played": 10,
             "won": 1,
             "drawn": 1,
-            "lost": 7,
-            "gf": 17,
-            "ga": 32,
+            "lost": 8,
+            "gf": 19,
+            "ga": 37,
             "points": 4,
             "pos": 11,
             "sporting": false,
-            "gd": -15
+            "gd": -18
           },
           {
             "team": "Famalicão",
@@ -2000,18 +2000,6 @@
         {
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
-          "date": "2026-12-16T18:30:00+00:00",
-          "competition": "FIBA Europe Cup · Grupo C",
-          "opponent": "Gence BC",
-          "home_away": "casa",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "365scores"
-        },
-        {
-          "sport": "basquetebol",
-          "sport_label": "Basquetebol",
           "date": "2026-12-19T15:00:00+00:00",
           "competition": "Liga Portuguesa · Fase regular",
           "opponent": "Basket De Queluz",
@@ -2024,14 +2012,14 @@
         {
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
-          "date": "2026-12-23T19:30:00.000Z",
-          "competition": "FIBA Europe Cup · Fase regular, Grupo C, Jornada 10",
-          "opponent": "E. Erokspor FK",
+          "date": "2026-12-23T19:30:00+00:00",
+          "competition": "FIBA Europe Cup · Grupo C",
+          "opponent": "Esenler Erokspor",
           "home_away": "casa",
-          "venue": "Pavilhão João Rocha",
+          "venue": "",
           "labels": [],
           "tickets": null,
-          "source": "Sporting.pt"
+          "source": "365scores"
         },
         {
           "sport": "basquetebol",
@@ -2179,6 +2167,22 @@
         }
       ],
       "results": [
+        {
+          "sport": "basquetebol",
+          "sport_label": "Basquetebol",
+          "date": "2026-12-16T18:30:00+00:00",
+          "competition": "FIBA Europe Cup · Grupo C",
+          "home": "Sporting CP",
+          "away": "Gence BC",
+          "home_score": 81,
+          "away_score": 66,
+          "sporting_home": true,
+          "outcome": "V",
+          "date_iso": "2026-12-16T18:30:00Z",
+          "source": "365scores",
+          "id": 4894738,
+          "competition_id": 6282
+        },
         {
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
@@ -2482,22 +2486,6 @@
           "source": "365scores",
           "id": 4864617,
           "competition_id": 7767
-        },
-        {
-          "sport": "basquetebol",
-          "sport_label": "Basquetebol",
-          "date": "2026-09-19T18:30:00+01:00",
-          "competition": "Club Friendlies",
-          "home": "Sporting CP",
-          "away": "SC Braga",
-          "home_score": 97,
-          "away_score": 94,
-          "sporting_home": true,
-          "outcome": "V",
-          "date_iso": "2026-09-19T17:30:00Z",
-          "source": "365scores",
-          "id": 4859441,
-          "competition_id": 7271
         }
       ],
       "standings": {
@@ -2655,6 +2643,16 @@
               },
               {
                 "pos": 3,
+                "team": "Sporting CP",
+                "sporting": true,
+                "played": 9,
+                "won": 4,
+                "drawn": 0,
+                "lost": 5,
+                "points": 13.0
+              },
+              {
+                "pos": 4,
                 "team": "CSU Craiova",
                 "sporting": false,
                 "played": 9,
@@ -2664,7 +2662,7 @@
                 "points": 12.0
               },
               {
-                "pos": 4,
+                "pos": 5,
                 "team": "Rilski Sportist",
                 "sporting": false,
                 "played": 9,
@@ -2674,24 +2672,14 @@
                 "points": 12.0
               },
               {
-                "pos": 5,
-                "team": "Sporting CP",
-                "sporting": true,
-                "played": 8,
-                "won": 3,
-                "drawn": 0,
-                "lost": 5,
-                "points": 11.0
-              },
-              {
                 "pos": 6,
                 "team": "Gence BC",
                 "sporting": false,
-                "played": 8,
+                "played": 9,
                 "won": 2,
                 "drawn": 0,
-                "lost": 6,
-                "points": 10.0
+                "lost": 7,
+                "points": 11.0
               }
             ]
           },
@@ -2789,24 +2777,26 @@
               "stage": "Grupo C",
               "home": "Sporting CP",
               "away": "Gence BC",
+              "home_score": 81,
+              "away_score": 66,
+              "sporting_home": true,
+              "outcome": "V",
+              "played": true
+            },
+            {
+              "date": "2026-12-23T19:30:00+00:00",
+              "stage": "Grupo C",
+              "home": "Sporting CP",
+              "away": "Esenler Erokspor",
               "sporting_home": true,
               "venue": "",
               "played": false
-            },
-            {
-              "date": "2026-12-23T19:30:00.000Z",
-              "stage": "Fase regular · Grupo C · Jornada 10",
-              "home": "Sporting CP",
-              "away": "E. Erokspor FK",
-              "sporting_home": true,
-              "venue": "Pavilhão João Rocha",
-              "played": false
             }
           ],
-          "last": "2026-12-23T19:30:00.000Z"
+          "last": "2026-12-23T19:30:00+00:00"
         }
       ],
-      "news_count": 33
+      "news_count": 35
     },
     {
       "key": "basquetebol-feminino",
@@ -3957,23 +3947,23 @@
           },
           {
             "pos": 5,
-            "team": "S.C. Braga",
+            "team": "Clube Kairos",
             "sporting": false,
-            "played": 11,
+            "played": 12,
             "won": 6,
             "drawn": 0,
-            "lost": 5,
-            "points": 18.0
+            "lost": 6,
+            "points": 19.0
           },
           {
             "pos": 6,
-            "team": "Clube Kairos",
+            "team": "S.C. Braga",
             "sporting": false,
-            "played": 11,
-            "won": 5,
+            "played": 12,
+            "won": 6,
             "drawn": 0,
             "lost": 6,
-            "points": 16.0
+            "points": 18.0
           },
           {
             "pos": 7,
@@ -4125,8 +4115,28 @@
       "source": "Sporting.pt"
     },
     {
+      "title": "De volta aos triunfos na Europa",
+      "summary": "Leões do basquetebol bateram Gence BC por 81-66 na FIBA Europe Cup",
+      "url": "https://sporting.pt/noticias/de-volta-aos-triunfos-na-europa",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797453417125-20261212_JPM_SPORTINGCP_GENCE_BK-12.webp",
+      "published": "2026-12-16T12:00:00Z",
+      "sport": "basquetebol",
+      "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Bernardo Pires: \"O Sporting CP esteve mais coeso\"",
+      "summary": "Reacção à vitória do basqueteobol sobre o Gence BC",
+      "url": "https://sporting.pt/noticias/bernardo-pires-o-sporting-cp-esteve-mais-coeso",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797454015584-20261212_JPM_SPORTINGCP_GENCE_BK-13.webp",
+      "published": "2026-12-16T12:00:00Z",
+      "sport": "basquetebol",
+      "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
       "title": "Internacional egípcio é reforço para o andebol do Sporting: \"Falei com o Mohamed Aly antes de vir...\"",
-      "summary": "Sporting anunciou Yasser Saif como reforço para a equipa de andebol",
+      "summary": "",
       "url": "https://www.ojogo.pt/modalidades/artigo/internacional-egipcio-e-reforco-para-o-andebol-do-sporting-falei-com-o-mohamed-aly-antes-de-vir/18159231",
       "image": "https://staticx.noticiasilimitadas.pt/oj/84870521-2277-4b13-b342-a1ef6c7d7096_1200x675.jpg",
       "published": "2026-12-15T18:01:00Z",
@@ -5292,26 +5302,6 @@
       "published": "2026-11-22T12:00:00Z",
       "sport": "voleibol-feminino",
       "sport_label": "Voleibol Feminino",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Missão cumprida no Campeonato antes do regresso ao palco europeu",
-      "summary": "Arranque fulminante e domínio absoluto diante da AA Avanca (25-41)",
-      "url": "https://sporting.pt/noticias/missao-cumprida-no-campeonato-antes-do-regresso-ao-palco-europeu",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795372855435-ISAA0913.webp",
-      "published": "2026-11-22T12:00:00Z",
-      "sport": "andebol",
-      "sport_label": "Andebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Nuno Dias: \"Fazer um bom jogo e obter um bom resultado\"",
-      "summary": "Antevisão do treinador ao jogo em casa do TFK Beitar Riga para a primeira mão dos oitavos-de-final da UEFA Futsal Champions League",
-      "url": "https://sporting.pt/noticias/nuno-dias-fazer-um-bom-jogo-e-obter-um-bom-resultado",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795375745224-ISAA1282_1_.webp",
-      "published": "2026-11-22T12:00:00Z",
-      "sport": "futsal",
-      "sport_label": "Futsal",
       "source": "Sporting.pt"
     }
   ],
