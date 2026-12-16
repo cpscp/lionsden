@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-16T08:45:41.413233+00:00",
+  "_updated_at": "2026-12-16T18:17:09.929278+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -2637,24 +2637,44 @@
                 "pos": 1,
                 "team": "Esenler Erokspor",
                 "sporting": false,
-                "played": 8,
-                "won": 8,
+                "played": 9,
+                "won": 9,
                 "drawn": 0,
                 "lost": 0,
-                "points": 16.0
+                "points": 18.0
               },
               {
                 "pos": 2,
                 "team": "Kolossos Rhodes",
                 "sporting": false,
-                "played": 8,
+                "played": 9,
                 "won": 6,
                 "drawn": 0,
-                "lost": 2,
-                "points": 14.0
+                "lost": 3,
+                "points": 15.0
               },
               {
                 "pos": 3,
+                "team": "CSU Craiova",
+                "sporting": false,
+                "played": 9,
+                "won": 3,
+                "drawn": 0,
+                "lost": 6,
+                "points": 12.0
+              },
+              {
+                "pos": 4,
+                "team": "Rilski Sportist",
+                "sporting": false,
+                "played": 9,
+                "won": 3,
+                "drawn": 0,
+                "lost": 6,
+                "points": 12.0
+              },
+              {
+                "pos": 5,
                 "team": "Sporting CP",
                 "sporting": true,
                 "played": 8,
@@ -2662,26 +2682,6 @@
                 "drawn": 0,
                 "lost": 5,
                 "points": 11.0
-              },
-              {
-                "pos": 4,
-                "team": "CSU Craiova",
-                "sporting": false,
-                "played": 8,
-                "won": 3,
-                "drawn": 0,
-                "lost": 5,
-                "points": 11.0
-              },
-              {
-                "pos": 5,
-                "team": "Rilski Sportist",
-                "sporting": false,
-                "played": 8,
-                "won": 2,
-                "drawn": 0,
-                "lost": 6,
-                "points": 10.0
               },
               {
                 "pos": 6,
@@ -2959,7 +2959,7 @@
       ],
       "results": [],
       "standings": null,
-      "news_count": 17
+      "news_count": 18
     },
     {
       "key": "voleibol",
@@ -2980,7 +2980,7 @@
         {
           "sport": "voleibol",
           "sport_label": "Voleibol",
-          "date": "2026-12-20T18:00:00+00:00",
+          "date": "2026-12-20T16:00:00+00:00",
           "competition": "Liga Una Seguros",
           "opponent": "SC Espinho",
           "home_away": "fora",
@@ -4114,6 +4114,16 @@
     }
   ],
   "news": [
+    {
+      "title": "Gabby Elliott de saída do Sporting CP",
+      "summary": "Clube e atleta tomaram a decisão de forma mútua",
+      "url": "https://sporting.pt/noticias/gabby-elliott-de-saida-do-sporting-cp",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797424314876-Imagem_SCP_verde.webp",
+      "published": "2026-12-16T12:00:00Z",
+      "sport": "basquetebol-feminino",
+      "sport_label": "Basquetebol Feminino",
+      "source": "Sporting.pt"
+    },
     {
       "title": "Internacional egípcio é reforço para o andebol do Sporting: \"Falei com o Mohamed Aly antes de vir...\"",
       "summary": "Sporting anunciou Yasser Saif como reforço para a equipa de andebol",
@@ -5302,16 +5312,6 @@
       "published": "2026-11-22T12:00:00Z",
       "sport": "futsal",
       "sport_label": "Futsal",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Seis títulos colectivos nos Nacionais de corta-mato",
-      "summary": "Seniores femininos terminaram no segundo lugar e equipa masculina no terceiro posto",
-      "url": "https://sporting.pt/noticias/cinco-titulos-colectivos-nos-nacionais-de-corta-mato",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795378601040-Corta-Mato_Valenc_a_TG_FPA_2026-217.webp",
-      "published": "2026-11-22T12:00:00Z",
-      "sport": "atletismo",
-      "sport_label": "Atletismo",
       "source": "Sporting.pt"
     }
   ],
