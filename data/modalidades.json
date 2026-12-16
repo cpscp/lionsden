@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-15T15:44:57.814220+00:00",
+  "_updated_at": "2026-12-16T07:31:10.654985+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -506,18 +506,6 @@
         {
           "sport": "andebol",
           "sport_label": "Andebol",
-          "date": "2026-12-15T20:00:00Z",
-          "competition": "Campeonato Betclic · Jornada 16",
-          "opponent": "CF Os Belenenses",
-          "home_away": "casa",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "Flashscore"
-        },
-        {
-          "sport": "andebol",
-          "sport_label": "Andebol",
           "date": "2026-12-19T18:00:00.000Z",
           "competition": "Campeonato Nacional - 1.ª Fase · Jornada 17",
           "opponent": "AD Carvalhos",
@@ -637,6 +625,19 @@
         }
       ],
       "results": [
+        {
+          "sport": "andebol",
+          "sport_label": "Andebol",
+          "date": "2026-12-15T20:00:00Z",
+          "competition": "Campeonato Betclic · Jornada 16",
+          "home": "Sporting CP",
+          "away": "CF Os Belenenses",
+          "home_score": 44,
+          "away_score": 29,
+          "sporting_home": true,
+          "outcome": "V",
+          "source": "Flashscore"
+        },
         {
           "sport": "andebol",
           "sport_label": "Andebol",
@@ -978,19 +979,6 @@
           "sporting_home": true,
           "outcome": "V",
           "source": "Flashscore"
-        },
-        {
-          "sport": "andebol",
-          "sport_label": "Andebol",
-          "date": "2026-08-26T19:00:00Z",
-          "competition": "Campeonato Betclic · Jornada 2",
-          "home": "Sporting CP",
-          "away": "AA Avanca",
-          "home_score": 46,
-          "away_score": 23,
-          "sporting_home": true,
-          "outcome": "V",
-          "source": "Flashscore"
         }
       ],
       "standings": {
@@ -998,29 +986,29 @@
         "rows": [
           {
             "team": "FC Porto",
-            "played": 15,
-            "won": 15,
+            "played": 16,
+            "won": 16,
             "drawn": 0,
             "lost": 0,
-            "gf": 619,
-            "ga": 400,
-            "points": 45,
+            "gf": 667,
+            "ga": 426,
+            "points": 48,
             "pos": 1,
             "sporting": false,
-            "gd": 219
+            "gd": 241
           },
           {
             "team": "Sporting CP",
-            "played": 15,
-            "won": 14,
+            "played": 16,
+            "won": 15,
             "drawn": 0,
             "lost": 1,
-            "gf": 601,
-            "ga": 404,
-            "points": 43,
+            "gf": 645,
+            "ga": 433,
+            "points": 46,
             "pos": 2,
             "sporting": true,
-            "gd": 197
+            "gd": 212
           },
           {
             "team": "Maritimo",
@@ -1102,16 +1090,16 @@
           },
           {
             "team": "CF Os Belenenses",
-            "played": 14,
+            "played": 15,
             "won": 5,
             "drawn": 0,
-            "lost": 9,
-            "gf": 391,
-            "ga": 446,
-            "points": 24,
+            "lost": 10,
+            "gf": 420,
+            "ga": 490,
+            "points": 25,
             "pos": 9,
             "sporting": false,
-            "gd": -55
+            "gd": -70
           },
           {
             "team": "GC Santo Tirso",
@@ -1141,16 +1129,16 @@
           },
           {
             "team": "Carvalhos",
-            "played": 15,
+            "played": 16,
             "won": 1,
             "drawn": 1,
-            "lost": 13,
-            "gf": 387,
-            "ga": 502,
-            "points": 18,
+            "lost": 14,
+            "gf": 413,
+            "ga": 550,
+            "points": 19,
             "pos": 12,
             "sporting": false,
-            "gd": -115
+            "gd": -137
           }
         ],
         "computed": true
@@ -1376,7 +1364,7 @@
           "last": "2027-03-03T17:45:00.000Z"
         }
       ],
-      "news_count": 33
+      "news_count": 36
     },
     {
       "key": "hoquei-em-patins",
@@ -2547,23 +2535,23 @@
           },
           {
             "pos": 4,
-            "team": "Sporting CP",
-            "sporting": true,
+            "team": "UD Oliveirense",
+            "sporting": false,
             "played": 10,
-            "won": 5,
+            "won": 7,
             "drawn": 0,
-            "lost": 5,
-            "points": 15.0
+            "lost": 3,
+            "points": 17.0
           },
           {
             "pos": 5,
-            "team": "UD Oliveirense",
+            "team": "Basket De Queluz",
             "sporting": false,
-            "played": 9,
+            "played": 10,
             "won": 6,
             "drawn": 0,
-            "lost": 3,
-            "points": 15.0
+            "lost": 4,
+            "points": 16.0
           },
           {
             "pos": 6,
@@ -2577,12 +2565,12 @@
           },
           {
             "pos": 7,
-            "team": "Basket De Queluz",
-            "sporting": false,
-            "played": 9,
-            "won": 6,
+            "team": "Sporting CP",
+            "sporting": true,
+            "played": 10,
+            "won": 5,
             "drawn": 0,
-            "lost": 3,
+            "lost": 5,
             "points": 15.0
           },
           {
@@ -4093,6 +4081,14 @@
       "news_count": 6
     },
     {
+      "key": "natacao",
+      "label": "Natação",
+      "fixtures": [],
+      "results": [],
+      "standings": null,
+      "news_count": 1
+    },
+    {
       "key": "judo",
       "label": "Judo",
       "fixtures": [],
@@ -4118,6 +4114,16 @@
     }
   ],
   "news": [
+    {
+      "title": "Internacional egípcio é reforço para o andebol do Sporting: \"Falei com o Mohamed Aly antes de vir...\"",
+      "summary": "Sporting anunciou Yasser Saif como reforço para a equipa de andebol",
+      "url": "https://www.ojogo.pt/modalidades/artigo/internacional-egipcio-e-reforco-para-o-andebol-do-sporting-falei-com-o-mohamed-aly-antes-de-vir/18159231",
+      "image": "https://staticx.noticiasilimitadas.pt/oj/84870521-2277-4b13-b342-a1ef6c7d7096_1200x675.jpg",
+      "published": "2026-12-15T18:01:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "O Jogo"
+    },
     {
       "title": "Yasser Saif chega do Egipto para reforçar a equipa de andebol",
       "summary": "Pivot, de 26 anos, pode entrar já nas opções de Ricardo Costa",
@@ -4146,6 +4152,36 @@
       "published": "2026-12-15T12:00:00Z",
       "sport": "futsal",
       "sport_label": "Futsal",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Curso Intensivo de Natação regressa nas férias de Natal",
+      "summary": "Iniciativa destinada a crianças dos cinco aos 13 anos",
+      "url": "https://sporting.pt/noticias/curso-intensivo-de-natacao-regressa-nas-ferias-de-natal",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797350244815-Imagem_CIN.webp",
+      "published": "2026-12-15T12:00:00Z",
+      "sport": "natacao",
+      "sport_label": "Natação",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Mais um triunfo convincente",
+      "summary": "Andebol vence CF \"Os Belenenses\" por 44-29",
+      "url": "https://sporting.pt/noticias/mais-um-triunfo-convincente",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797370012813-JL1_2032_1_.webp",
+      "published": "2026-12-15T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Ricardo Costa: \"Vitória é inquestionável\"",
+      "summary": "Técnico verde e branco satisfeito com a intensidade da sua equipa",
+      "url": "https://sporting.pt/noticias/ricardo-costa-vitoria-e-inquestionavel",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797376189047-JL1_1993_1_.webp",
+      "published": "2026-12-15T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
       "source": "Sporting.pt"
     },
     {
@@ -5276,46 +5312,6 @@
       "published": "2026-11-22T12:00:00Z",
       "sport": "atletismo",
       "sport_label": "Atletismo",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Dérbi com 12 golos acaba empatado",
-      "summary": "Sporting CP e SL Benfica dividem pontos no Pavilhão João Rocha",
-      "url": "https://sporting.pt/noticias/derbi-com-12-golos-acaba-empatado",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795381999678-ISAA9130.webp",
-      "published": "2026-11-22T12:00:00Z",
-      "sport": "hoquei-em-patins",
-      "sport_label": "Hóquei em Patins",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Edo Bosch: \"Faltou aquela 'estrelinha'\"",
-      "summary": "Reacções ao empate a seis bolas com o SL Benfica",
-      "url": "https://sporting.pt/noticias/edo-bosch",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795382221044-ISAA0335.webp",
-      "published": "2026-11-22T12:00:00Z",
-      "sport": "hoquei-em-patins",
-      "sport_label": "Hóquei em Patins",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Campeões do Mundo de futsal do Sporting CP já estão de regresso a Lisboa",
-      "summary": "Equipa recebida no Aeroporto por muitos Sportinguistas, depois da brilhante conquista no Brasil",
-      "url": "https://sporting.pt/noticias/campeoes-do-mundo-de-futsal-do-sporting-cp-ja-estao-de-regresso-a-lisboa",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795252152150-20261120_jpm-81.webp",
-      "published": "2026-11-21T12:00:00Z",
-      "sport": "futsal",
-      "sport_label": "Futsal",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Gonzalo Romero: \"Estar a 100 por cento defensivamente e ser sólidos e eficazes no ataque\"",
-      "summary": "Sporting CP recebe SL Benfica, este domingo, às 19h30, na 3.ª jornada do Campeonato Nacional de hóquei em patins",
-      "url": "https://sporting.pt/noticias/gonzalo-romero-estar-a-100-por-cento-defensivamente-e-ser-solidos-e-eficazes-no",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795267405455-JL2_0947_1_.webp",
-      "published": "2026-11-21T12:00:00Z",
-      "sport": "hoquei-em-patins",
-      "sport_label": "Hóquei em Patins",
       "source": "Sporting.pt"
     }
   ],
