@@ -1,11 +1,9 @@
 {
-  "_updated_at": "2026-12-16T08:47:49.985895+00:00",
-  "mode": "football",
-  "errors": [
-    "fotmob-core: 403 Client Error: Forbidden for url: https://www.fotmob.com/api/data/teams?id=9768&ccode3=PRT"
-  ],
+  "_updated_at": "2026-12-16T09:02:36.365298+00:00",
+  "mode": "news",
+  "errors": [],
   "sources": {
-    "football_api": true,
+    "football_api": false,
     "fbref": true,
     "news": true,
     "maps": true
