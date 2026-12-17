@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-17T00:50:22.944299+00:00",
+  "_updated_at": "2026-12-17T06:21:24.948136+00:00",
   "fixtures": [
     {
       "match_id": 5789079,
@@ -32347,7 +32347,7 @@
       "source": "FotMob",
       "event": {
         "referee": {
-          "name": "Luís Carlos Lopes da Costa"
+          "name": "Anzhony Rodrigues"
         },
         "attendance": null,
         "venue": {
@@ -33160,78 +33160,6 @@
             "incidentType": "substitution",
             "time": 61,
             "player": {
-              "name": "Caleb Santos Jordao Rocha Carvalho"
-            },
-            "isHome": false,
-            "description": "Substitution",
-            "playerIn": {
-              "name": "Caleb Santos Jordao Rocha Carvalho"
-            },
-            "playerOut": {
-              "name": "Vicente Polido Durand"
-            },
-            "swap": [
-              {
-                "name": "Caleb Santos Jordao Rocha Carvalho"
-              },
-              {
-                "name": "Vicente Polido Durand"
-              }
-            ],
-            "cardType": ""
-          },
-          {
-            "incidentType": "substitution",
-            "time": 61,
-            "player": {
-              "name": "Bernardo Martins Lourenco"
-            },
-            "isHome": false,
-            "description": "Substitution",
-            "playerIn": {
-              "name": "Bernardo Martins Lourenco"
-            },
-            "playerOut": {
-              "name": "César Sousa"
-            },
-            "swap": [
-              {
-                "name": "Bernardo Martins Lourenco"
-              },
-              {
-                "name": "César Sousa"
-              }
-            ],
-            "cardType": ""
-          },
-          {
-            "incidentType": "substitution",
-            "time": 61,
-            "player": {
-              "name": "Eduardo Monteiro"
-            },
-            "isHome": false,
-            "description": "Substitution",
-            "playerIn": {
-              "name": "Eduardo Monteiro"
-            },
-            "playerOut": {
-              "name": "Alison Calegari"
-            },
-            "swap": [
-              {
-                "name": "Eduardo Monteiro"
-              },
-              {
-                "name": "Alison Calegari"
-              }
-            ],
-            "cardType": ""
-          },
-          {
-            "incidentType": "substitution",
-            "time": 62,
-            "player": {
               "name": "Silas Andersen"
             },
             "isHome": true,
@@ -33254,7 +33182,7 @@
           },
           {
             "incidentType": "substitution",
-            "time": 62,
+            "time": 61,
             "player": {
               "name": "Eduardo Quaresma"
             },
@@ -33278,7 +33206,7 @@
           },
           {
             "incidentType": "substitution",
-            "time": 62,
+            "time": 61,
             "player": {
               "name": "Rafael Nel"
             },
@@ -33301,6 +33229,78 @@
             "cardType": ""
           },
           {
+            "incidentType": "substitution",
+            "time": 61,
+            "player": {
+              "name": "Bernardo Lourenço"
+            },
+            "isHome": false,
+            "description": "Substitution",
+            "playerIn": {
+              "name": "Bernardo Lourenço"
+            },
+            "playerOut": {
+              "name": "Vicente Durand"
+            },
+            "swap": [
+              {
+                "name": "Bernardo Lourenço"
+              },
+              {
+                "name": "Vicente Durand"
+              }
+            ],
+            "cardType": ""
+          },
+          {
+            "incidentType": "substitution",
+            "time": 61,
+            "player": {
+              "name": "Caleb"
+            },
+            "isHome": false,
+            "description": "Substitution",
+            "playerIn": {
+              "name": "Caleb"
+            },
+            "playerOut": {
+              "name": "César Sousa"
+            },
+            "swap": [
+              {
+                "name": "Caleb"
+              },
+              {
+                "name": "César Sousa"
+              }
+            ],
+            "cardType": ""
+          },
+          {
+            "incidentType": "substitution",
+            "time": 61,
+            "player": {
+              "name": "Edu Monteiro"
+            },
+            "isHome": false,
+            "description": "Substitution",
+            "playerIn": {
+              "name": "Edu Monteiro"
+            },
+            "playerOut": {
+              "name": "Alison Calegari"
+            },
+            "swap": [
+              {
+                "name": "Edu Monteiro"
+              },
+              {
+                "name": "Alison Calegari"
+              }
+            ],
+            "cardType": ""
+          },
+          {
             "incidentType": "goal",
             "time": 64,
             "player": {
@@ -33317,7 +33317,7 @@
           },
           {
             "incidentType": "substitution",
-            "time": 72,
+            "time": 71,
             "player": {
               "name": "Pedro Lima"
             },
@@ -33325,37 +33325,13 @@
             "description": "Substitution",
             "playerIn": {
               "name": "Pedro Lima"
-            },
-            "playerOut": {
-              "name": "Nestory Irankunda"
-            },
-            "swap": [
-              {
-                "name": "Pedro Lima"
-              },
-              {
-                "name": "Nestory Irankunda"
-              }
-            ],
-            "cardType": ""
-          },
-          {
-            "incidentType": "substitution",
-            "time": 72,
-            "player": {
-              "name": "Jesse Derry"
-            },
-            "isHome": true,
-            "description": "Substitution",
-            "playerIn": {
-              "name": "Jesse Derry"
             },
             "playerOut": {
               "name": "Rodrigo Zalazar"
             },
             "swap": [
               {
-                "name": "Jesse Derry"
+                "name": "Pedro Lima"
               },
               {
                 "name": "Rodrigo Zalazar"
@@ -33365,7 +33341,31 @@
           },
           {
             "incidentType": "substitution",
-            "time": 79,
+            "time": 71,
+            "player": {
+              "name": "Jesse Derry"
+            },
+            "isHome": true,
+            "description": "Substitution",
+            "playerIn": {
+              "name": "Jesse Derry"
+            },
+            "playerOut": {
+              "name": "Nestory Irankunda"
+            },
+            "swap": [
+              {
+                "name": "Jesse Derry"
+              },
+              {
+                "name": "Nestory Irankunda"
+              }
+            ],
+            "cardType": ""
+          },
+          {
+            "incidentType": "substitution",
+            "time": 78,
             "player": {
               "name": "Nuno Gaspar"
             },
@@ -33389,7 +33389,7 @@
           },
           {
             "incidentType": "substitution",
-            "time": 79,
+            "time": 78,
             "player": {
               "name": "Rafael Tavares"
             },
@@ -33399,14 +33399,14 @@
               "name": "Rafael Tavares"
             },
             "playerOut": {
-              "name": "Joao Martins"
+              "name": "Janico"
             },
             "swap": [
               {
                 "name": "Rafael Tavares"
               },
               {
-                "name": "Joao Martins"
+                "name": "Janico"
               }
             ],
             "cardType": ""
