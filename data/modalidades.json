@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-17T06:18:50.234392+00:00",
+  "_updated_at": "2026-12-17T11:58:01.567573+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -510,7 +510,7 @@
           "last": "2027-02-19T12:00:00.000Z"
         }
       ],
-      "news_count": 31
+      "news_count": 33
     },
     {
       "key": "andebol",
@@ -4118,6 +4118,26 @@
   ],
   "news": [
     {
+      "title": "Sporting CP vence cinco 'óscares' do futsal mundial",
+      "summary": "Clube, Felipe Rufino, Oleksandr Sukhov, Nuno Dias e Rodrigo Pais de Almeida premiados no Brasil",
+      "url": "https://sporting.pt/noticias/sporting-cp-vence-cinco-oscares-do-futsal-mundial",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797504308032-WhatsApp_Image_2026-12-17_at_10.44.36.webp",
+      "published": "2026-12-17T12:00:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Sporting em destaque na Gala Mundo do Futsal: leões levam cinco troféus para casa",
+      "summary": "Nuno Dias, Felipe Rufino, Sukhov e Rodrigo Pais de Almeida e o próprio clube foram distinguidos",
+      "url": "https://www.record.pt/futebol/futsal/detalhe/sporting-em-destaque-na-gala-mundo-do-futsal-leoes-levam-cinco-trofeus-para-casa?ref=Futebol Feminino_1BlocoAreasemDestaques",
+      "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-17-10-14-47-2482355.png",
+      "published": "2026-12-17T10:19:58Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "Record"
+    },
+    {
       "title": "Gabby Elliott de saída do Sporting CP",
       "summary": "Clube e atleta tomaram a decisão de forma mútua",
       "url": "https://sporting.pt/noticias/gabby-elliott-de-saida-do-sporting-cp",
@@ -4161,7 +4181,7 @@
       "title": "Filipe Rodrigues: \"Fomos muito competentes\"",
       "summary": "Reacção do treinador-adjunto de futsal do Sporting CP, a mais um triunfo, desta vez em casa do SC Ferreira do Zêzere (1-4)",
       "url": "https://sporting.pt/noticias/filipe-rodrigues-fomos-muito-competentes",
-      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797463673215-5F7uw49A.webp",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797503127992-f3782c12-d827-472e-b5fc-639073aa39ed.webp",
       "published": "2026-12-16T12:00:00Z",
       "sport": "futsal",
       "sport_label": "Futsal",
@@ -5295,26 +5315,6 @@
       "published": "2026-11-24T12:00:00Z",
       "sport": "andebol",
       "sport_label": "Andebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Da Letónia com vista para os quartos-de-final",
-      "summary": "Goleada sobre o TFK Beitar Riga dá vantagem muito folgada para a segunda mão (2-18)",
-      "url": "https://sporting.pt/noticias/da-letonia-com-vista-para-os-quartos-de-final",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795459657546-ISAA5066.webp",
-      "published": "2026-11-23T12:00:00Z",
-      "sport": "futsal",
-      "sport_label": "Futsal",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Filipe Rodrigues: \"Era importante conseguir aqui uma grande diferença\"",
-      "summary": "Reacção do adjunto à entrada a vencer na fase a eliminar da Champions",
-      "url": "https://sporting.pt/noticias/filipe-rodrigues-era-importante-conseguir-aqui-uma-grande-diferenca",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795464157528-20260801_jpm_-169.webp",
-      "published": "2026-11-23T12:00:00Z",
-      "sport": "futsal",
-      "sport_label": "Futsal",
       "source": "Sporting.pt"
     }
   ],
