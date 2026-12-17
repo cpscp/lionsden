@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-17T16:53:38.160739+00:00",
+  "_updated_at": "2026-12-17T17:14:03.102245+00:00",
   "channel": "Sporting CP",
   "channel_id": "UCHpcLaddGlZUVdtX302fpHA",
   "pages_fetched": 10,
@@ -43,18 +43,6 @@
     {
       "live": false,
       "upcoming": null,
-      "published_ts": 1789738490,
-      "id": "Sgu7UdPWsO4",
-      "title": "Highlights | UEFA Champions League: Sporting CP 3-1 Galatasaray SK",
-      "url": "https://www.youtube.com/watch?v=Sgu7UdPWsO4",
-      "published": "há 3 meses",
-      "thumbnail": "https://i.ytimg.com/vi/Sgu7UdPWsO4/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLD3gycO4FEPDQ_kSMMXyX9v-A_1_g",
-      "published_text": "há 3 meses",
-      "first_seen": 1796740223
-    },
-    {
-      "live": false,
-      "upcoming": null,
       "published_ts": 1797119975,
       "id": "-0EJ8Xpsr1o",
       "title": "Pós-jogo | Liga Portugal Betclic: Gil Vicente FC 0-4 Sporting CP",
@@ -63,6 +51,18 @@
       "thumbnail": "https://i.ytimg.com/vi/-0EJ8Xpsr1o/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCmbUVRfvQr74K-g7NGg-3ccMj9bQ",
       "published_text": "há 4 dias",
       "first_seen": 1797121301
+    },
+    {
+      "live": false,
+      "upcoming": null,
+      "published_ts": 1789738490,
+      "id": "Sgu7UdPWsO4",
+      "title": "Highlights | UEFA Champions League: Sporting CP 3-1 Galatasaray SK",
+      "url": "https://www.youtube.com/watch?v=Sgu7UdPWsO4",
+      "published": "há 3 meses",
+      "thumbnail": "https://i.ytimg.com/vi/Sgu7UdPWsO4/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLD3gycO4FEPDQ_kSMMXyX9v-A_1_g",
+      "published_text": "há 3 meses",
+      "first_seen": 1796740223
     },
     {
       "live": false,
@@ -84,7 +84,7 @@
       "title": "Antevisão | Liga Portugal Betclic: Gil Vicente FC x Sporting CP",
       "url": "https://www.youtube.com/watch?v=-RD5UxQkaNI",
       "published": "Transmitido há 6 dias",
-      "thumbnail": "https://i.ytimg.com/vi/-RD5UxQkaNI/hq720.jpg?sqp=-oaymwEbCNAFEJQDSFryq4qpAw0IARUAAIhCGAG4AvcY&rs=AOn4CLDFwil7-3qMXBreZzGsoFicKqYHrQ",
+      "thumbnail": "https://i.ytimg.com/vi/-RD5UxQkaNI/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCt6pyu_gPhSP95x075QVBWPKkEnQ",
       "published_text": "Transmitido há 6 dias",
       "first_seen": 1796987351
     },
@@ -96,7 +96,7 @@
       "title": "Antevisão | Liga Portugal Betclic: Sporting CP x CS Marítimo",
       "url": "https://www.youtube.com/watch?v=9-gQXSJiIi4",
       "published": "Transmitido há 2 semanas",
-      "thumbnail": "https://i.ytimg.com/vi/9-gQXSJiIi4/hq720.jpg?sqp=-oaymwEbCNAFEJQDSFryq4qpAw0IARUAAIhCGAG4AvcY&rs=AOn4CLCimhtjEUuu0U6QpYv-d4FLkKUw2Q",
+      "thumbnail": "https://i.ytimg.com/vi/9-gQXSJiIi4/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLDfjg32e5qL4cKyPvu5RsNH460VPg",
       "published_text": "Transmitido há 2 semanas",
       "first_seen": 1796740223
     },
@@ -108,19 +108,7 @@
       "title": "Highlights | Pré-Época: Sporting CP 7-0 RC Strasbourg",
       "url": "https://www.youtube.com/watch?v=LFMfqhXv8NU",
       "published": "há 4 meses",
-      "thumbnail": "https://i.ytimg.com/vi/LFMfqhXv8NU/hq720.jpg?sqp=-oaymwEbCNAFEJQDSFryq4qpAw0IARUAAIhCGAG4AvcY&rs=AOn4CLAONA7m5DUUXuV-lWbHqkO8z-a5Aw",
-      "published_text": "há 4 meses",
-      "first_seen": 1796740223
-    },
-    {
-      "live": false,
-      "upcoming": null,
-      "published_ts": 1787153655,
-      "id": "bwME0BZ16eM",
-      "title": "Highlights | Troféu Cinco Violinos: Sporting CP 2-0 AS Monaco",
-      "url": "https://www.youtube.com/watch?v=bwME0BZ16eM",
-      "published": "há 4 meses",
-      "thumbnail": "https://i.ytimg.com/vi/bwME0BZ16eM/hq720.jpg?sqp=-oaymwEbCNAFEJQDSFryq4qpAw0IARUAAIhCGAG4AvcY&rs=AOn4CLDWVUK1YlSGuGKPUaJNObyyU45jYA",
+      "thumbnail": "https://i.ytimg.com/vi/LFMfqhXv8NU/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLDqPAyayjUqiE5NDgUbTRNw0Uj5XQ",
       "published_text": "há 4 meses",
       "first_seen": 1796740223
     },
@@ -132,8 +120,20 @@
       "title": "Pós-jogo | Liga Portugal Betclic: FC Porto 2-0 Sporting CP",
       "url": "https://www.youtube.com/watch?v=hicqV7Jk7jM",
       "published": "há 2 semanas",
-      "thumbnail": "https://i.ytimg.com/vi/hicqV7Jk7jM/hq720.jpg?sqp=-oaymwEbCNAFEJQDSFryq4qpAw0IARUAAIhCGAG4AvcY&rs=AOn4CLBhl17xqFUROvcQURNhyj2zrOgYTw",
+      "thumbnail": "https://i.ytimg.com/vi/hicqV7Jk7jM/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCfiZCYZFgfTQ93Rn5d0Umd2ogVuw",
       "published_text": "há 2 semanas",
+      "first_seen": 1796740223
+    },
+    {
+      "live": false,
+      "upcoming": null,
+      "published_ts": 1787153655,
+      "id": "bwME0BZ16eM",
+      "title": "Highlights | Troféu Cinco Violinos: Sporting CP 2-0 AS Monaco",
+      "url": "https://www.youtube.com/watch?v=bwME0BZ16eM",
+      "published": "há 4 meses",
+      "thumbnail": "https://i.ytimg.com/vi/bwME0BZ16eM/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCFmIbLz9g1Fc6BP_Gicmeh1hSYRQ",
+      "published_text": "há 4 meses",
       "first_seen": 1796740223
     },
     {
@@ -144,7 +144,7 @@
       "title": "Highlights | Liga Portugal Betclic: Sporting CP 3-1 FC Alverca",
       "url": "https://www.youtube.com/watch?v=9V0I8Ifiiho",
       "published": "há 3 meses",
-      "thumbnail": "https://i.ytimg.com/vi/9V0I8Ifiiho/hq720.jpg?sqp=-oaymwEbCNAFEJQDSFryq4qpAw0IARUAAIhCGAG4AvcY&rs=AOn4CLB3_qa6KWcvfjSAfksLxe9R4jjPDQ",
+      "thumbnail": "https://i.ytimg.com/vi/9V0I8Ifiiho/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLAc2WuH1MjskfjB9zPoB6QBVk0q-Q",
       "published_text": "há 3 meses",
       "first_seen": 1796740223
     },
@@ -167,9 +167,9 @@
       "id": "DxQxosq1ZbA",
       "title": "🎄 JUNTAR DE LEÕES 🍻",
       "url": "https://www.youtube.com/watch?v=DxQxosq1ZbA",
-      "published": "há 1 dia",
+      "published": "há 2 dias",
       "thumbnail": "https://i.ytimg.com/vi/DxQxosq1ZbA/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLB7BIZVTbGqAJ10kfZcGGDz-_mLPQ",
-      "published_text": "há 1 dia",
+      "published_text": "há 2 dias",
       "first_seen": 1797354571
     },
     {
@@ -223,14 +223,26 @@
     {
       "live": false,
       "upcoming": null,
-      "published_ts": 1797462932,
-      "id": "MSrIPC-d3jc",
-      "title": "MISSÃO CUMPRIDA EM NOITE DE LUIS GUILHERME🟢 | Sporting 7-1 Atlético Análise Pós jogo | Taça 26/27🦁",
-      "url": "https://www.youtube.com/watch?v=MSrIPC-d3jc",
-      "published": "há 17 horas",
-      "thumbnail": "https://i.ytimg.com/vi/MSrIPC-d3jc/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCpIZqqFIUU6-E4pkCRiyy4n3aC-g",
-      "published_text": "há 17 horas",
-      "first_seen": 1797464451
+      "published_ts": 1796773526,
+      "id": "AL6G8lIRVqU",
+      "title": "Pós-jogo | UEFA Champions League: AS Roma 0-0 Sporting CP",
+      "url": "https://www.youtube.com/watch?v=AL6G8lIRVqU",
+      "published": "há 8 dias",
+      "thumbnail": "https://i.ytimg.com/vi/AL6G8lIRVqU/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCGt8Se08nh2-9WrvChoUd_mCsTUw",
+      "published_text": "há 8 dias",
+      "first_seen": 1796775070
+    },
+    {
+      "live": false,
+      "upcoming": null,
+      "published_ts": 1784322317,
+      "id": "8udadYKiSwM",
+      "title": "CHECK-IN QUIZ 26/27 | Silas Andersen, Sergi Altimira, Issa Doumbia & Pedro Lima",
+      "url": "https://www.youtube.com/watch?v=8udadYKiSwM",
+      "published": "há 5 meses",
+      "thumbnail": "https://i.ytimg.com/vi/8udadYKiSwM/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLAfwJnZcpDL44B4j2dApA219MX_BQ",
+      "published_text": "há 5 meses",
+      "first_seen": 1796740488
     },
     {
       "live": false,
@@ -243,6 +255,18 @@
       "thumbnail": "https://i.ytimg.com/vi/QsjcVf8NV8U/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLDKsCovCKJQXJmfuN3hA8HZyZ1mfA",
       "published_text": "há 11 dias",
       "first_seen": 1796740223
+    },
+    {
+      "live": false,
+      "upcoming": null,
+      "published_ts": 1797462932,
+      "id": "MSrIPC-d3jc",
+      "title": "MISSÃO CUMPRIDA EM NOITE DE LUIS GUILHERME🟢 | Sporting 7-1 Atlético Análise Pós jogo | Taça 26/27🦁",
+      "url": "https://www.youtube.com/watch?v=MSrIPC-d3jc",
+      "published": "há 17 horas",
+      "thumbnail": "https://i.ytimg.com/vi/MSrIPC-d3jc/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCpIZqqFIUU6-E4pkCRiyy4n3aC-g",
+      "published_text": "há 17 horas",
+      "first_seen": 1797464451
     },
     {
       "live": false,
@@ -327,18 +351,6 @@
       "thumbnail": "https://i.ytimg.com/vi/ji1CG6XUjTY/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCC7gOcae5QtIyQ63Ps9sUZKUU6xg",
       "published_text": "há 1 ano",
       "first_seen": 1796743031
-    },
-    {
-      "live": false,
-      "upcoming": null,
-      "published_ts": 1784322317,
-      "id": "8udadYKiSwM",
-      "title": "CHECK-IN QUIZ 26/27 | Silas Andersen, Sergi Altimira, Issa Doumbia & Pedro Lima",
-      "url": "https://www.youtube.com/watch?v=8udadYKiSwM",
-      "published": "há 5 meses",
-      "thumbnail": "https://i.ytimg.com/vi/8udadYKiSwM/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLAfwJnZcpDL44B4j2dApA219MX_BQ",
-      "published_text": "há 5 meses",
-      "first_seen": 1796740488
     },
     {
       "live": false,
@@ -435,18 +447,6 @@
       "thumbnail": "https://i.ytimg.com/vi/CVTsx1FyFz4/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLBhz3nYoa6kjJQMuVVQob0YRIqiEw",
       "published_text": "há 3 meses",
       "first_seen": 1796740223
-    },
-    {
-      "live": false,
-      "upcoming": null,
-      "published_ts": 1796773526,
-      "id": "AL6G8lIRVqU",
-      "title": "Pós-jogo | UEFA Champions League: AS Roma 0-0 Sporting CP",
-      "url": "https://www.youtube.com/watch?v=AL6G8lIRVqU",
-      "published": "há 8 dias",
-      "thumbnail": "https://i.ytimg.com/vi/AL6G8lIRVqU/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCGt8Se08nh2-9WrvChoUd_mCsTUw",
-      "published_text": "há 8 dias",
-      "first_seen": 1796775070
     },
     {
       "live": false,
