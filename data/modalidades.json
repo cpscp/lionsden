@@ -1,23 +1,11 @@
 {
-  "_updated_at": "2026-12-16T21:18:12.976660+00:00",
+  "_updated_at": "2026-12-17T00:12:58.912071+00:00",
   "season": "2026/27",
   "sports": [
     {
       "key": "futsal",
       "label": "Futsal",
       "fixtures": [
-        {
-          "sport": "futsal",
-          "sport_label": "Futsal",
-          "date": "2026-12-16T20:30:00.000Z",
-          "competition": "Liga Portugal · Fase regular, Jornada 8",
-          "opponent": "SC Ferreira Zêzere",
-          "home_away": "fora",
-          "venue": "Pavilhão Municipal de Ferreira do Zêzere",
-          "labels": [],
-          "tickets": null,
-          "source": "Sporting.pt"
-        },
         {
           "sport": "futsal",
           "sport_label": "Futsal",
@@ -41,6 +29,18 @@
           "labels": [],
           "tickets": null,
           "source": "Sporting.pt"
+        },
+        {
+          "sport": "futsal",
+          "sport_label": "Futsal",
+          "date": "2027-01-13T20:30:00Z",
+          "competition": "Liga Placard · Jornada 14",
+          "opponent": "Benfica",
+          "home_away": "fora",
+          "venue": "",
+          "labels": [],
+          "tickets": null,
+          "source": "Flashscore"
         },
         {
           "sport": "futsal",
@@ -191,6 +191,19 @@
         {
           "sport": "futsal",
           "sport_label": "Futsal",
+          "date": "2026-12-16T20:30:00Z",
+          "competition": "Liga Placard · Jornada 8",
+          "home": "Ferreira do Zêzere",
+          "away": "Sporting CP",
+          "home_score": 1,
+          "away_score": 4,
+          "sporting_home": false,
+          "outcome": "V",
+          "source": "Flashscore"
+        },
+        {
+          "sport": "futsal",
+          "sport_label": "Futsal",
           "date": "2026-12-12T18:00:00Z",
           "competition": "Liga Placard · Jornada 10",
           "home": "Sporting CP",
@@ -310,6 +323,19 @@
         "competition": "Liga Placard",
         "rows": [
           {
+            "team": "Sporting CP",
+            "played": 10,
+            "won": 8,
+            "drawn": 2,
+            "lost": 0,
+            "gf": 52,
+            "ga": 12,
+            "points": 26,
+            "pos": 1,
+            "sporting": true,
+            "gd": 40
+          },
+          {
             "team": "Benfica",
             "played": 10,
             "won": 7,
@@ -318,22 +344,9 @@
             "gf": 41,
             "ga": 14,
             "points": 24,
-            "pos": 1,
+            "pos": 2,
             "sporting": false,
             "gd": 27
-          },
-          {
-            "team": "Sporting CP",
-            "played": 9,
-            "won": 7,
-            "drawn": 2,
-            "lost": 0,
-            "gf": 48,
-            "ga": 11,
-            "points": 23,
-            "pos": 2,
-            "sporting": true,
-            "gd": 37
           },
           {
             "team": "Fundão",
@@ -389,16 +402,16 @@
           },
           {
             "team": "Ferreira do Zêzere",
-            "played": 9,
+            "played": 10,
             "won": 3,
             "drawn": 4,
-            "lost": 2,
-            "gf": 24,
-            "ga": 23,
+            "lost": 3,
+            "gf": 25,
+            "ga": 27,
             "points": 13,
             "pos": 7,
             "sporting": false,
-            "gd": 1
+            "gd": -2
           },
           {
             "team": "Portimonense",
@@ -497,7 +510,7 @@
           "last": "2027-02-19T12:00:00.000Z"
         }
       ],
-      "news_count": 29
+      "news_count": 31
     },
     {
       "key": "andebol",
@@ -1024,6 +1037,19 @@
             "gd": 55
           },
           {
+            "team": "Benfica",
+            "played": 16,
+            "won": 10,
+            "drawn": 0,
+            "lost": 6,
+            "gf": 517,
+            "ga": 457,
+            "points": 36,
+            "pos": 4,
+            "sporting": false,
+            "gd": 60
+          },
+          {
             "team": "Póvoa AC",
             "played": 16,
             "won": 10,
@@ -1032,61 +1058,48 @@
             "gf": 502,
             "ga": 499,
             "points": 36,
-            "pos": 4,
+            "pos": 5,
             "sporting": false,
             "gd": 3
           },
           {
-            "team": "Benfica",
-            "played": 15,
-            "won": 9,
-            "drawn": 0,
-            "lost": 6,
-            "gf": 490,
-            "ga": 431,
-            "points": 33,
-            "pos": 5,
-            "sporting": false,
-            "gd": 59
-          },
-          {
             "team": "Águas Santas",
-            "played": 14,
-            "won": 6,
+            "played": 15,
+            "won": 7,
             "drawn": 1,
             "lost": 7,
-            "gf": 394,
-            "ga": 420,
-            "points": 27,
+            "gf": 418,
+            "ga": 442,
+            "points": 30,
             "pos": 6,
             "sporting": false,
-            "gd": -26
-          },
-          {
-            "team": "Vitoria SC",
-            "played": 15,
-            "won": 5,
-            "drawn": 1,
-            "lost": 9,
-            "gf": 424,
-            "ga": 473,
-            "points": 26,
-            "pos": 7,
-            "sporting": false,
-            "gd": -49
+            "gd": -24
           },
           {
             "team": "ABC Braga",
-            "played": 15,
-            "won": 5,
+            "played": 16,
+            "won": 6,
             "drawn": 0,
             "lost": 10,
-            "gf": 426,
-            "ga": 486,
-            "points": 25,
+            "gf": 454,
+            "ga": 513,
+            "points": 28,
+            "pos": 7,
+            "sporting": false,
+            "gd": -59
+          },
+          {
+            "team": "Vitoria SC",
+            "played": 16,
+            "won": 5,
+            "drawn": 1,
+            "lost": 10,
+            "gf": 446,
+            "ga": 497,
+            "points": 27,
             "pos": 8,
             "sporting": false,
-            "gd": -60
+            "gd": -51
           },
           {
             "team": "CF Os Belenenses",
@@ -1103,29 +1116,29 @@
           },
           {
             "team": "GC Santo Tirso",
-            "played": 15,
+            "played": 16,
             "won": 3,
             "drawn": 0,
-            "lost": 12,
-            "gf": 385,
-            "ga": 488,
-            "points": 21,
+            "lost": 13,
+            "gf": 412,
+            "ga": 516,
+            "points": 22,
             "pos": 10,
             "sporting": false,
-            "gd": -103
+            "gd": -104
           },
           {
             "team": "AA Avanca",
-            "played": 15,
+            "played": 16,
             "won": 2,
             "drawn": 1,
-            "lost": 12,
-            "gf": 368,
-            "ga": 493,
-            "points": 20,
+            "lost": 13,
+            "gf": 394,
+            "ga": 520,
+            "points": 21,
             "pos": 11,
             "sporting": false,
-            "gd": -125
+            "gd": -126
           },
           {
             "team": "Carvalhos",
@@ -1762,6 +1775,19 @@
         "rows": [
           {
             "pos": 1,
+            "team": "UD Oliveirense / Simoldes",
+            "sporting": false,
+            "points": 19,
+            "played": 7,
+            "won": 6,
+            "drawn": 1,
+            "lost": 0,
+            "gf": 34,
+            "ga": 16,
+            "gd": 18
+          },
+          {
+            "pos": 2,
             "team": "FC Porto",
             "sporting": false,
             "points": 16,
@@ -1774,33 +1800,33 @@
             "gd": 20
           },
           {
-            "pos": 2,
+            "pos": 3,
             "team": "OC Barcelos SAD",
             "sporting": false,
             "points": 16,
-            "played": 6,
+            "played": 7,
             "won": 5,
             "drawn": 1,
-            "lost": 0,
-            "gf": 31,
-            "ga": 14,
-            "gd": 17
-          },
-          {
-            "pos": 3,
-            "team": "UD Oliveirense / Simoldes",
-            "sporting": false,
-            "points": 16,
-            "played": 6,
-            "won": 5,
-            "drawn": 1,
-            "lost": 0,
-            "gf": 30,
-            "ga": 15,
-            "gd": 15
+            "lost": 1,
+            "gf": 32,
+            "ga": 18,
+            "gd": 14
           },
           {
             "pos": 4,
+            "team": "SL Benfica",
+            "sporting": false,
+            "points": 14,
+            "played": 7,
+            "won": 4,
+            "drawn": 2,
+            "lost": 1,
+            "gf": 37,
+            "ga": 21,
+            "gd": 16
+          },
+          {
+            "pos": 5,
             "team": "HC Braga SAD/SPORMEX",
             "sporting": false,
             "points": 12,
@@ -1811,19 +1837,6 @@
             "gf": 25,
             "ga": 23,
             "gd": 2
-          },
-          {
-            "pos": 5,
-            "team": "SL Benfica",
-            "sporting": false,
-            "points": 11,
-            "played": 6,
-            "won": 3,
-            "drawn": 2,
-            "lost": 1,
-            "gf": 29,
-            "ga": 20,
-            "gd": 9
           },
           {
             "pos": 6,
@@ -1840,32 +1853,45 @@
           },
           {
             "pos": 7,
-            "team": "AD Sanjoanense",
+            "team": "J. Pacense / Des Compagnons",
             "sporting": false,
-            "points": 8,
-            "played": 6,
-            "won": 2,
-            "drawn": 2,
-            "lost": 2,
-            "gf": 24,
-            "ga": 23,
-            "gd": 1
+            "points": 10,
+            "played": 7,
+            "won": 3,
+            "drawn": 1,
+            "lost": 3,
+            "gf": 21,
+            "ga": 22,
+            "gd": -1
           },
           {
             "pos": 8,
-            "team": "AD Valongo / Colquímica",
+            "team": "AD Sanjoanense",
             "sporting": false,
-            "points": 7,
-            "played": 6,
+            "points": 8,
+            "played": 7,
             "won": 2,
-            "drawn": 1,
+            "drawn": 2,
             "lost": 3,
-            "gf": 15,
-            "ga": 18,
-            "gd": -3
+            "gf": 25,
+            "ga": 31,
+            "gd": -6
           },
           {
             "pos": 9,
+            "team": "AD Valongo / Colquímica",
+            "sporting": false,
+            "points": 8,
+            "played": 7,
+            "won": 2,
+            "drawn": 2,
+            "lost": 3,
+            "gf": 17,
+            "ga": 20,
+            "gd": -3
+          },
+          {
+            "pos": 10,
             "team": "Riba d' Ave HC / CSJ Group",
             "sporting": false,
             "points": 7,
@@ -1878,29 +1904,16 @@
             "gd": -10
           },
           {
-            "pos": 10,
-            "team": "J. Pacense / Des Compagnons",
-            "sporting": false,
-            "points": 7,
-            "played": 6,
-            "won": 2,
-            "drawn": 1,
-            "lost": 3,
-            "gf": 19,
-            "ga": 22,
-            "gd": -3
-          },
-          {
             "pos": 11,
             "team": "Candelária SC",
             "sporting": false,
-            "points": 4,
-            "played": 6,
+            "points": 5,
+            "played": 7,
             "won": 1,
-            "drawn": 1,
+            "drawn": 2,
             "lost": 4,
-            "gf": 12,
-            "ga": 20,
+            "gf": 14,
+            "ga": 22,
             "gd": -8
           },
           {
@@ -1934,13 +1947,13 @@
             "team": "AD Oeiras",
             "sporting": false,
             "points": 0,
-            "played": 6,
+            "played": 7,
             "won": 0,
             "drawn": 0,
-            "lost": 6,
+            "lost": 7,
             "gf": 14,
-            "ga": 37,
-            "gd": -23
+            "ga": 39,
+            "gd": -25
           }
         ]
       },
@@ -4135,6 +4148,26 @@
       "source": "Sporting.pt"
     },
     {
+      "title": "Categoria Leonina resolveu na 1.ª parte",
+      "summary": "Campeões da Europa e do Mundo venceram por 1-4 em casa do SC Ferreira do Zêzere, na 8.ª jornada, em atraso da Liga",
+      "url": "https://sporting.pt/noticias/categoria-leonina-resolveu-na-1-parte",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797458416716-KMWsZKpw.webp",
+      "published": "2026-12-16T12:00:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Filipe Rodrigues: \"Fomos muito competentes\"",
+      "summary": "Reacção do treinador-adjunto de futsal do Sporting CP, a mais um triunfo, desta vez em casa do SC Ferreira do Zêzere (1-4)",
+      "url": "https://sporting.pt/noticias/filipe-rodrigues-fomos-muito-competentes",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797463673215-5F7uw49A.webp",
+      "published": "2026-12-16T12:00:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "Sporting.pt"
+    },
+    {
       "title": "Internacional egípcio é reforço para o andebol do Sporting: \"Falei com o Mohamed Aly antes de vir...\"",
       "summary": "",
       "url": "https://www.ojogo.pt/modalidades/artigo/internacional-egipcio-e-reforco-para-o-andebol-do-sporting-falei-com-o-mohamed-aly-antes-de-vir/18159231",
@@ -5282,26 +5315,6 @@
       "published": "2026-11-23T12:00:00Z",
       "sport": "futsal",
       "sport_label": "Futsal",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Boas sensações recuperadas em São Mamede de Infesta",
-      "summary": "Solidez e triunfo frente à AA São Mamede (0-3)",
-      "url": "https://sporting.pt/noticias/boas-sensacoes-recuperadas-em-sao-mamede-de-infesta",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795362002201-IISA8660.webp",
-      "published": "2026-11-22T12:00:00Z",
-      "sport": "voleibol-feminino",
-      "sport_label": "Voleibol Feminino",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Tiago Sineiro: \"Era importante recuperar os níveis de confiança\"",
-      "summary": "Reacção ao regresso às vitórias",
-      "url": "https://sporting.pt/noticias/tiago-sineiro-era-importante-recuperar-os-niveis-de-confianca",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795365604853-ISAA0438.webp",
-      "published": "2026-11-22T12:00:00Z",
-      "sport": "voleibol-feminino",
-      "sport_label": "Voleibol Feminino",
       "source": "Sporting.pt"
     }
   ],
