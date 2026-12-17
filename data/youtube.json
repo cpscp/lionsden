@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-17T15:09:16.472586+00:00",
+  "_updated_at": "2026-12-17T15:34:18.430176+00:00",
   "channel": "Sporting CP",
   "channel_id": "UCHpcLaddGlZUVdtX302fpHA",
   "pages_fetched": 10,
@@ -43,6 +43,18 @@
     {
       "live": false,
       "upcoming": null,
+      "published_ts": 1784322317,
+      "id": "8udadYKiSwM",
+      "title": "CHECK-IN QUIZ 26/27 | Silas Andersen, Sergi Altimira, Issa Doumbia & Pedro Lima",
+      "url": "https://www.youtube.com/watch?v=8udadYKiSwM",
+      "published": "há 5 meses",
+      "thumbnail": "https://i.ytimg.com/vi/8udadYKiSwM/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLAfwJnZcpDL44B4j2dApA219MX_BQ",
+      "published_text": "há 5 meses",
+      "first_seen": 1796740488
+    },
+    {
+      "live": false,
+      "upcoming": null,
       "published_ts": 1797119975,
       "id": "-0EJ8Xpsr1o",
       "title": "Pós-jogo | Liga Portugal Betclic: Gil Vicente FC 0-4 Sporting CP",
@@ -63,18 +75,6 @@
       "thumbnail": "https://i.ytimg.com/vi/Sgu7UdPWsO4/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLD3gycO4FEPDQ_kSMMXyX9v-A_1_g",
       "published_text": "há 3 meses",
       "first_seen": 1796740223
-    },
-    {
-      "live": false,
-      "upcoming": null,
-      "published_ts": 1796993251,
-      "id": "-RD5UxQkaNI",
-      "title": "Antevisão | Liga Portugal Betclic: Gil Vicente FC x Sporting CP",
-      "url": "https://www.youtube.com/watch?v=-RD5UxQkaNI",
-      "published": "Transmitido há 6 dias",
-      "thumbnail": "https://i.ytimg.com/vi/-RD5UxQkaNI/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCt6pyu_gPhSP95x075QVBWPKkEnQ",
-      "published_text": "Transmitido há 6 dias",
-      "first_seen": 1796987351
     },
     {
       "live": false,
@@ -103,6 +103,18 @@
     {
       "live": false,
       "upcoming": null,
+      "published_ts": 1796993251,
+      "id": "-RD5UxQkaNI",
+      "title": "Antevisão | Liga Portugal Betclic: Gil Vicente FC x Sporting CP",
+      "url": "https://www.youtube.com/watch?v=-RD5UxQkaNI",
+      "published": "Transmitido há 6 dias",
+      "thumbnail": "https://i.ytimg.com/vi/-RD5UxQkaNI/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCt6pyu_gPhSP95x075QVBWPKkEnQ",
+      "published_text": "Transmitido há 6 dias",
+      "first_seen": 1796987351
+    },
+    {
+      "live": false,
+      "upcoming": null,
       "published_ts": 1796301859,
       "id": "9-gQXSJiIi4",
       "title": "Antevisão | Liga Portugal Betclic: Sporting CP x CS Marítimo",
@@ -115,48 +127,12 @@
     {
       "live": false,
       "upcoming": null,
-      "published_ts": 1786893239,
-      "id": "LFMfqhXv8NU",
-      "title": "Highlights | Pré-Época: Sporting CP 7-0 RC Strasbourg",
-      "url": "https://www.youtube.com/watch?v=LFMfqhXv8NU",
-      "published": "há 4 meses",
-      "thumbnail": "https://i.ytimg.com/vi/LFMfqhXv8NU/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLDqPAyayjUqiE5NDgUbTRNw0Uj5XQ",
-      "published_text": "há 4 meses",
-      "first_seen": 1796740223
-    },
-    {
-      "live": false,
-      "upcoming": null,
-      "published_ts": 1786893239,
-      "id": "bwME0BZ16eM",
-      "title": "Highlights | Troféu Cinco Violinos: Sporting CP 2-0 AS Monaco",
-      "url": "https://www.youtube.com/watch?v=bwME0BZ16eM",
-      "published": "há 4 meses",
-      "thumbnail": "https://i.ytimg.com/vi/bwME0BZ16eM/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCFmIbLz9g1Fc6BP_Gicmeh1hSYRQ",
-      "published_text": "há 4 meses",
-      "first_seen": 1796740223
-    },
-    {
-      "live": false,
-      "upcoming": null,
-      "published_ts": 1796272921,
-      "id": "hicqV7Jk7jM",
-      "title": "Pós-jogo | Liga Portugal Betclic: FC Porto 2-0 Sporting CP",
-      "url": "https://www.youtube.com/watch?v=hicqV7Jk7jM",
-      "published": "há 2 semanas",
-      "thumbnail": "https://i.ytimg.com/vi/hicqV7Jk7jM/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCfiZCYZFgfTQ93Rn5d0Umd2ogVuw",
-      "published_text": "há 2 semanas",
-      "first_seen": 1796740223
-    },
-    {
-      "live": false,
-      "upcoming": null,
-      "published_ts": 1789495815,
-      "id": "dxpcW8HJgGo",
-      "title": "Highlights | Liga Portugal Betclic: Sporting CP 2-0 CD Nacional",
-      "url": "https://www.youtube.com/watch?v=dxpcW8HJgGo",
+      "published_ts": 1789745653,
+      "id": "9V0I8Ifiiho",
+      "title": "Highlights | Liga Portugal Betclic: Sporting CP 3-1 FC Alverca",
+      "url": "https://www.youtube.com/watch?v=9V0I8Ifiiho",
       "published": "há 3 meses",
-      "thumbnail": "https://i.ytimg.com/vi/dxpcW8HJgGo/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLDBIo4mKDVFG3DNvjqphKr2Bj29NQ",
+      "thumbnail": "https://i.ytimg.com/vi/9V0I8Ifiiho/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLAc2WuH1MjskfjB9zPoB6QBVk0q-Q",
       "published_text": "há 3 meses",
       "first_seen": 1796740223
     },
@@ -167,9 +143,9 @@
       "id": "rzg4u_zD2KY",
       "title": "Highlights | Taça de Portugal: Sporting CP 7-1 Atlético CP",
       "url": "https://www.youtube.com/watch?v=rzg4u_zD2KY",
-      "published": "há 15 horas",
+      "published": "há 16 horas",
       "thumbnail": "https://i.ytimg.com/vi/rzg4u_zD2KY/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLC3bTcbCLYhLdTsSgnKZF6N2ci1oA",
-      "published_text": "há 15 horas",
+      "published_text": "há 16 horas",
       "first_seen": 1797464451
     },
     {
@@ -223,6 +199,78 @@
     {
       "live": false,
       "upcoming": null,
+      "published_ts": 1796272921,
+      "id": "hicqV7Jk7jM",
+      "title": "Pós-jogo | Liga Portugal Betclic: FC Porto 2-0 Sporting CP",
+      "url": "https://www.youtube.com/watch?v=hicqV7Jk7jM",
+      "published": "há 2 semanas",
+      "thumbnail": "https://i.ytimg.com/vi/hicqV7Jk7jM/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCfiZCYZFgfTQ93Rn5d0Umd2ogVuw",
+      "published_text": "há 2 semanas",
+      "first_seen": 1796740223
+    },
+    {
+      "live": false,
+      "upcoming": null,
+      "published_ts": 1787153655,
+      "id": "LFMfqhXv8NU",
+      "title": "Highlights | Pré-Época: Sporting CP 7-0 RC Strasbourg",
+      "url": "https://www.youtube.com/watch?v=LFMfqhXv8NU",
+      "published": "há 4 meses",
+      "thumbnail": "https://i.ytimg.com/vi/LFMfqhXv8NU/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLDqPAyayjUqiE5NDgUbTRNw0Uj5XQ",
+      "published_text": "há 4 meses",
+      "first_seen": 1796740223
+    },
+    {
+      "live": false,
+      "upcoming": null,
+      "published_ts": 1787153655,
+      "id": "bwME0BZ16eM",
+      "title": "Highlights | Troféu Cinco Violinos: Sporting CP 2-0 AS Monaco",
+      "url": "https://www.youtube.com/watch?v=bwME0BZ16eM",
+      "published": "há 4 meses",
+      "thumbnail": "https://i.ytimg.com/vi/bwME0BZ16eM/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCFmIbLz9g1Fc6BP_Gicmeh1hSYRQ",
+      "published_text": "há 4 meses",
+      "first_seen": 1796740223
+    },
+    {
+      "live": false,
+      "upcoming": null,
+      "published_ts": 1796131413,
+      "id": "FcI2D091IZY",
+      "title": "Antevisão | Liga Portugal Betclic: FC Porto x Sporting CP",
+      "url": "https://www.youtube.com/watch?v=FcI2D091IZY",
+      "published": "Transmitido há 2 semanas",
+      "thumbnail": "https://i.ytimg.com/vi/FcI2D091IZY/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCwJhQly_a3vg6YF9DGqzpe2Qhs9w",
+      "published_text": "Transmitido há 2 semanas",
+      "first_seen": 1796740223
+    },
+    {
+      "live": false,
+      "upcoming": null,
+      "published_ts": 1796837830,
+      "id": "pjs-UBsvoIM",
+      "title": "BACKSTAGE SPORTING | AS Roma x Sporting CP",
+      "url": "https://www.youtube.com/watch?v=pjs-UBsvoIM",
+      "published": "há 7 dias",
+      "thumbnail": "https://i.ytimg.com/vi/pjs-UBsvoIM/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLClSpvSj4pBisEji8YVuNDA7vt9_w",
+      "published_text": "há 7 dias",
+      "first_seen": 1796838348
+    },
+    {
+      "live": false,
+      "upcoming": null,
+      "published_ts": 1789495815,
+      "id": "dxpcW8HJgGo",
+      "title": "Highlights | Liga Portugal Betclic: Sporting CP 2-0 CD Nacional",
+      "url": "https://www.youtube.com/watch?v=dxpcW8HJgGo",
+      "published": "há 3 meses",
+      "thumbnail": "https://i.ytimg.com/vi/dxpcW8HJgGo/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLDBIo4mKDVFG3DNvjqphKr2Bj29NQ",
+      "published_text": "há 3 meses",
+      "first_seen": 1796740223
+    },
+    {
+      "live": false,
+      "upcoming": null,
       "published_ts": 1796425592,
       "id": "EuEk7IUQt_g",
       "title": "Highlights | Liga Portugal Betclic: Sporting CP 3-2 CS Marítimo",
@@ -243,18 +291,6 @@
       "thumbnail": "https://i.ytimg.com/vi/G9z0oDXBx78/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLDRbuzPoBDoPVR3tgofWUyU5X30PA",
       "published_text": "há 5 meses",
       "first_seen": 1796740223
-    },
-    {
-      "live": false,
-      "upcoming": null,
-      "published_ts": 1784322317,
-      "id": "8udadYKiSwM",
-      "title": "CHECK-IN QUIZ 26/27 | Silas Andersen, Sergi Altimira, Issa Doumbia & Pedro Lima",
-      "url": "https://www.youtube.com/watch?v=8udadYKiSwM",
-      "published": "há 5 meses",
-      "thumbnail": "https://i.ytimg.com/vi/8udadYKiSwM/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLAfwJnZcpDL44B4j2dApA219MX_BQ",
-      "published_text": "há 5 meses",
-      "first_seen": 1796740488
     },
     {
       "live": false,
@@ -423,42 +459,6 @@
       "thumbnail": "https://i.ytimg.com/vi/CzsYbWADykI/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLC9BYJi1wmP21H7Xm69ZnJ6Y4UasQ",
       "published_text": "há 2 anos",
       "first_seen": 1796740488
-    },
-    {
-      "live": false,
-      "upcoming": null,
-      "published_ts": 1789485239,
-      "id": "9V0I8Ifiiho",
-      "title": "Highlights | Liga Portugal Betclic: Sporting CP 3-1 FC Alverca",
-      "url": "https://www.youtube.com/watch?v=9V0I8Ifiiho",
-      "published": "há 3 meses",
-      "thumbnail": "https://i.ytimg.com/vi/9V0I8Ifiiho/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLAc2WuH1MjskfjB9zPoB6QBVk0q-Q",
-      "published_text": "há 3 meses",
-      "first_seen": 1796740223
-    },
-    {
-      "live": false,
-      "upcoming": null,
-      "published_ts": 1796837830,
-      "id": "pjs-UBsvoIM",
-      "title": "BACKSTAGE SPORTING | AS Roma x Sporting CP",
-      "url": "https://www.youtube.com/watch?v=pjs-UBsvoIM",
-      "published": "há 7 dias",
-      "thumbnail": "https://i.ytimg.com/vi/pjs-UBsvoIM/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLClSpvSj4pBisEji8YVuNDA7vt9_w",
-      "published_text": "há 7 dias",
-      "first_seen": 1796838348
-    },
-    {
-      "live": false,
-      "upcoming": null,
-      "published_ts": 1796131413,
-      "id": "FcI2D091IZY",
-      "title": "Antevisão | Liga Portugal Betclic: FC Porto x Sporting CP",
-      "url": "https://www.youtube.com/watch?v=FcI2D091IZY",
-      "published": "Transmitido há 2 semanas",
-      "thumbnail": "https://i.ytimg.com/vi/FcI2D091IZY/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCwJhQly_a3vg6YF9DGqzpe2Qhs9w",
-      "published_text": "Transmitido há 2 semanas",
-      "first_seen": 1796740223
     },
     {
       "live": false,
