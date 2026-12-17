@@ -31,14 +31,14 @@
           "tla": null,
           "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9772.png"
         },
-        "playedGames": 13,
-        "won": 11,
+        "playedGames": 14,
+        "won": 12,
         "draw": 1,
         "lost": 1,
-        "points": 34,
-        "goalsFor": 38,
-        "goalsAgainst": 10,
-        "goalDifference": 28
+        "points": 37,
+        "goalsFor": 41,
+        "goalsAgainst": 12,
+        "goalDifference": 29
       },
       {
         "position": 3,
@@ -103,14 +103,14 @@
           "tla": null,
           "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/10264.png"
         },
-        "playedGames": 13,
+        "playedGames": 14,
         "won": 6,
         "draw": 3,
-        "lost": 4,
+        "lost": 5,
         "points": 21,
-        "goalsFor": 17,
-        "goalsAgainst": 14,
-        "goalDifference": 3
+        "goalsFor": 19,
+        "goalsAgainst": 17,
+        "goalDifference": 2
       },
       {
         "position": 7,
@@ -1379,7 +1379,7 @@
     "table": [],
     "type": "knockout",
     "note": "Percurso do Sporting na prova (o quadro completo aparece quando for publicado).",
-    "source": "FotMob + jogos do Sporting + jogos do Sporting + jogos do Sporting + jogos do Sporting + jogos do Sporting",
+    "source": "FotMob + jogos do Sporting",
     "tournament_id": 186,
     "rounds": [
       {
@@ -1413,8 +1413,8 @@
         ]
       },
       {
-        "stage": "Eliminatória",
-        "label": "Eliminatória",
+        "stage": "5.ª eliminatória",
+        "label": "5.ª eliminatória",
         "participantCount": null,
         "matchups": [
           {
@@ -1430,8 +1430,8 @@
               "shortName": "ATL",
               "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/4665.png"
             },
-            "homeScore": null,
-            "awayScore": null,
+            "homeScore": 7,
+            "awayScore": 1,
             "matches": [
               {
                 "match_id": 6739522,

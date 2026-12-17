@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-17T00:13:41.581922+00:00",
+  "_updated_at": "2026-12-17T00:48:32.964949+00:00",
   "team_id": 9768,
   "fixtures": [
     {
@@ -1059,17 +1059,16 @@
       "kickoff_date": "2026-12-16",
       "kickoff_local_time": "20:45",
       "status": {
-        "short": "scheduled",
-        "long": "Agendado"
+        "short": "finished",
+        "long": "Terminado"
       },
       "referee": null,
       "venue": {
         "name": "Estádio José Alvalade",
         "city": "Lisboa",
-        "lat": 38.761207228,
-        "lon": -9.160875678,
-        "capacity": 52095.0,
-        "country": "Portugal"
+        "lat": 38.761207,
+        "lon": -9.160876,
+        "capacity": null
       },
       "competition": {
         "name": "Taca de Portugal",
@@ -1085,8 +1084,8 @@
         "name": "Atlético"
       },
       "goals": {
-        "home": null,
-        "away": null
+        "home": 7,
+        "away": 1
       },
       "half_time": {
         "home": null,
@@ -1393,11 +1392,12 @@
       },
       "referee": null,
       "venue": {
-        "name": "",
-        "city": "",
-        "lat": null,
-        "lon": null,
-        "capacity": null
+        "name": "Etihad Stadium",
+        "city": "Manchester",
+        "lat": 53.483152259,
+        "lon": -2.200409174,
+        "capacity": 61470.0,
+        "country": "England"
       },
       "competition": {
         "name": "Champions League",

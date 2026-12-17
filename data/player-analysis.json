@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-17T00:13:46.412345+00:00",
+  "_updated_at": "2026-12-17T00:47:58.889268+00:00",
   "season": "2026/27",
   "scope": "Jogos oficiais da equipa principal (Liga, Champions, Taça de Portugal, Taça da Liga)",
   "source": "FotMob (estatísticas por jogo)",
@@ -38453,6 +38453,11 @@
           }
         }
       }
+    },
+    "6739522": {
+      "comp": "taca-portugal",
+      "date": 1797453900,
+      "players": {}
     }
   }
 }
