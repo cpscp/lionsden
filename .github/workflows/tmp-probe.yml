@@ -18,6 +18,6 @@ jobs:
           for mid in (6739522,):
               try:
                   r = fd.fotmob_get("/api/data/matchDetails", {"matchId": mid})
-                  print(mid, json.dumps(r.get("header",{}).get("status"))[:500], json.dumps([t.get("score") for t in r.get("header",{}).get("teams",[])]))
+                  print(mid, json.dumps((r.get("header") or r.get("general") or {}).get("status"))[:500], json.dumps([t.get("score") for t in r.get("header",{}).get("teams",[])]))
               except Exception as e: print("ERR", mid, e)
           PY

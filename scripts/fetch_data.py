@@ -675,8 +675,9 @@ def fotmob_get(path, params=None):
         "Referer": "https://www.fotmob.com/"
     }
     r = session.get(url, params=params or {}, headers=headers, timeout=25)
-    if r.status_code == 401:
-        # Desde dez/2026 a API da FotMob exige o cabeçalho assinado x-mas.
+    if r.status_code in (401, 403, 429):
+        # Desde dez/2026 a API da FotMob exige o cabeçalho assinado x-mas (401)
+        # e por vezes bloqueia os IPs do GitHub (403).
         # As páginas públicas trazem o mesmo JSON em __NEXT_DATA__.
         page = _fotmob_page_data(path, params or {})
         if page is not None:
