@@ -1,8 +1,8 @@
 {
-  "_updated_at": "2026-12-17T13:42:00.293789+00:00",
+  "_updated_at": "2026-12-17T22:20:30.124056+00:00",
   "fixtures": {
     "5887716": {
-      "updated_at": "2026-12-17T13:42:00.255045+00:00",
+      "updated_at": "2026-12-17T22:20:30.079348+00:00",
       "source": "SportyTrader public odds comparator",
       "bookmaker_name": "Mercado",
       "bookmakers": {
@@ -13,7 +13,7 @@
               {
                 "home": "1.21",
                 "draw": "7.50",
-                "away": "12.00"
+                "away": "12.25"
               }
             ]
           }
