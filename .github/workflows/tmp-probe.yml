@@ -1,0 +1,23 @@
+name: tmp-probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q -r requirements.txt 2>/dev/null || pip install -q requests
+      - run: |
+          cd scripts && python3 - <<'PY'
+          import json, fetch_data as fd
+          p = fd.fotmob_get("/api/data/teams", {"id": 9768, "ccode3": "PRT"})
+          fx = fd._first_list(fd._first_dict(fd._first_dict(p,"fixtures"),"allFixtures"),"fixtures")
+          for x in fx:
+              if "2026-12-1" in str(x.get("status",{}).get("utcTime","")): print(json.dumps(x)[:700])
+          for mid in (6739522,):
+              try:
+                  r = fd.fotmob_get("/api/data/matchDetails", {"matchId": mid})
+                  print(mid, json.dumps(r.get("header",{}).get("status"))[:500], json.dumps([t.get("score") for t in r.get("header",{}).get("teams",[])]))
+              except Exception as e: print("ERR", mid, e)
+          PY
