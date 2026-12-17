@@ -7,7 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - run: pip install -q -r requirements.txt 2>/dev/null || pip install -q requests
+      - run: pip install -q -r scripts/requirements.txt
       - run: |
           cd scripts && python3 - <<'PY'
           import json, fetch_data as fd
