@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-17T13:40:09.345756+00:00",
+  "_updated_at": "2026-12-17T17:52:30.790030+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -510,7 +510,7 @@
           "last": "2027-02-19T12:00:00.000Z"
         }
       ],
-      "news_count": 33
+      "news_count": 34
     },
     {
       "key": "andebol",
@@ -1697,7 +1697,7 @@
           "sporting_home": true,
           "outcome": "D",
           "source": "FPP",
-          "tv": null
+          "tv": "https://tv.fpp.pt/video?videoId=e-5917&metaname=VideoChannel&metavalue=&stageId=&metaseason=2026"
         },
         {
           "sport": "hoquei-em-patins",
@@ -4118,6 +4118,16 @@
   ],
   "news": [
     {
+      "title": "Sporting eleito o melhor do futsal mundial, entre outros prémios",
+      "summary": "Sporting conquistou cinco distinções na sexta edição da Gala Mundo do Futsal",
+      "url": "https://www.ojogo.pt/modalidades/artigo/sporting-eleito-o-melhor-do-futsal-mundial-entre-outros-premios/18160009",
+      "image": "https://staticx.noticiasilimitadas.pt/oj/4bbca02f-dbe0-47f5-8ddb-0aafea4cec7d_1200x675.jpg",
+      "published": "2026-12-17T15:11:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "O Jogo"
+    },
+    {
       "title": "Sporting CP vence cinco 'óscares' do futsal mundial",
       "summary": "Clube, Felipe Rufino, Oleksandr Sukhov, Nuno Dias e Rodrigo Pais de Almeida premiados no Brasil",
       "url": "https://sporting.pt/noticias/sporting-cp-vence-cinco-oscares-do-futsal-mundial",
@@ -5305,16 +5315,6 @@
       "published": "2026-11-24T12:00:00Z",
       "sport": "futsal",
       "sport_label": "Futsal",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Ricardo Costa: “Dar a nossa melhor versão e procurar a vitória”",
-      "summary": "Leões do andebol viajam até Magdeburg, onde disputam mais uma jornada da EHF Champions League (quarta-feira, 19h45)",
-      "url": "https://sporting.pt/noticias/ricardo-costa-dar-a-nossa-melhor-versao-e-procurar-a-vitoria",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795523697047-20261025_jpm-248_1_.webp",
-      "published": "2026-11-24T12:00:00Z",
-      "sport": "andebol",
-      "sport_label": "Andebol",
       "source": "Sporting.pt"
     }
   ],
