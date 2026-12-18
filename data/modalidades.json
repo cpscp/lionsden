@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-18T06:25:19.740858+00:00",
+  "_updated_at": "2026-12-18T13:08:51.559796+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -21,11 +21,11 @@
         {
           "sport": "futsal",
           "sport_label": "Futsal",
-          "date": "2027-01-02T17:00:00.000Z",
+          "date": "2027-01-04T20:00:00.000Z",
           "competition": "Liga Portugal · Fase regular, Jornada 12",
           "opponent": "Portimonense SC",
           "home_away": "fora",
-          "venue": "Pavilhão Gimnodesportivo de Portimão",
+          "venue": "Portimão Arena",
           "labels": [],
           "tickets": null,
           "source": "Sporting.pt"
@@ -33,35 +33,23 @@
         {
           "sport": "futsal",
           "sport_label": "Futsal",
-          "date": "2027-01-13T20:30:00Z",
-          "competition": "Liga Placard · Jornada 14",
-          "opponent": "Benfica",
-          "home_away": "fora",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "Flashscore"
-        },
-        {
-          "sport": "futsal",
-          "sport_label": "Futsal",
-          "date": "2027-01-30T17:00:00.000Z",
-          "competition": "Liga Portugal · Fase regular, Jornada 13",
-          "opponent": "FC Famalicão",
-          "home_away": "casa",
-          "venue": "Pavilhão João Rocha",
-          "labels": [],
-          "tickets": null,
-          "source": "Sporting.pt"
-        },
-        {
-          "sport": "futsal",
-          "sport_label": "Futsal",
-          "date": "2027-02-06T17:00:00.000Z",
+          "date": "2027-01-13T20:30:00.000Z",
           "competition": "Liga Portugal · Fase regular, Jornada 14",
           "opponent": "SL Benfica",
           "home_away": "fora",
           "venue": "Pavilhão n.º 1 do SL Benfica",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "futsal",
+          "sport_label": "Futsal",
+          "date": "2027-01-30T18:30:00.000Z",
+          "competition": "Liga Portugal · Fase regular, Jornada 13",
+          "opponent": "FC Famalicão",
+          "home_away": "casa",
+          "venue": "Pavilhão João Rocha",
           "labels": [],
           "tickets": null,
           "source": "Sporting.pt"
@@ -510,7 +498,7 @@
           "last": "2027-02-19T12:00:00.000Z"
         }
       ],
-      "news_count": 34
+      "news_count": 35
     },
     {
       "key": "andebol",
@@ -539,6 +527,18 @@
           "labels": [],
           "tickets": null,
           "source": "Flashscore"
+        },
+        {
+          "sport": "andebol",
+          "sport_label": "Andebol",
+          "date": "2027-02-06T12:00:00.000Z",
+          "competition": "Taça de Portugal · Oitavos-de-final",
+          "opponent": "Estarreja AC",
+          "home_away": "fora",
+          "venue": "Pavilhão Municipal de Estarreja",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
         },
         {
           "sport": "andebol",
@@ -1377,7 +1377,7 @@
           "last": "2027-03-03T17:45:00.000Z"
         }
       ],
-      "news_count": 35
+      "news_count": 36
     },
     {
       "key": "hoquei-em-patins",
@@ -2854,7 +2854,7 @@
         {
           "sport": "basquetebol-feminino",
           "sport_label": "Basquetebol Feminino",
-          "date": "2027-01-17T12:00:00.000Z",
+          "date": "2027-01-17T11:30:00.000Z",
           "competition": "Taça de Portugal · Oitavos-de-final",
           "opponent": "CP Esgueira",
           "home_away": "casa",
@@ -4118,6 +4118,16 @@
   ],
   "news": [
     {
+      "title": "Futsal: Benfica-Sporting muda de data e terá transmissão na Sport TV",
+      "summary": "O encontro, inicialmente previsto para 6 de fevereiro de 2027, vai disputar-se a 13 de janeiro, com emissão na Sport TV e no Canal 11.",
+      "url": "https://www-ojogo-pt.translate.goog/modalidades/artigo/futsal-benfica-sporting-muda-de-data-e-tera-transmissao-na-sport-tv/18160359?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
+      "image": "https://staticx.noticiasilimitadas.pt/oj/8a4304f3-0173-473c-b0ec-15056d3916ec_1200x675.jpg",
+      "published": "2026-12-18T12:01:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "O Jogo"
+    },
+    {
       "title": "Sporting eleito o melhor do futsal mundial, entre outros prémios",
       "summary": "Sporting conquistou cinco distinções na sexta edição da Gala Mundo do Futsal",
       "url": "https://www.ojogo.pt/modalidades/artigo/sporting-eleito-o-melhor-do-futsal-mundial-entre-outros-premios/18160009",
@@ -4135,6 +4145,16 @@
       "published": "2026-12-17T12:00:00Z",
       "sport": "futsal",
       "sport_label": "Futsal",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "André Kristensen: \"Todos os jogos contam\"",
+      "summary": "Andebol enfrenta AD Carvalhos fora de portas (sábado, 18h00)",
+      "url": "https://sporting.pt/noticias/andre-kristensen-todos-os-jogos-contam",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797525974808-20261112_jpm-110.webp",
+      "published": "2026-12-17T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
       "source": "Sporting.pt"
     },
     {
@@ -5293,26 +5313,6 @@
       "url": "https://sporting.pt/noticias/ricardo-costa-na-segunda-parte-fomos-mais-intensos",
       "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795646551929-20261022_SPORTINGCP_IFKKRISTIANSTAD-6191.webp",
       "published": "2026-11-25T12:00:00Z",
-      "sport": "andebol",
-      "sport_label": "Andebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Bilhetes para a recepção ao TFK Beitar Riga",
-      "summary": "Jogo da segunda mão dos oitavos-de-final da UEFA Futsal Champions League realiza-se a 5 de Dezembro, às 20h00",
-      "url": "https://sporting.pt/noticias/bilhetes-para-a-recepcao-ao-tfk-beitar-riga",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795517188902-ISAA1106.webp",
-      "published": "2026-11-24T12:00:00Z",
-      "sport": "futsal",
-      "sport_label": "Futsal",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Ricardo Costa: “Dar a nossa melhor versão e procurar a vitória”",
-      "summary": "Leões do andebol viajam até Magdeburg, onde disputam mais uma jornada da EHF Champions League (quarta-feira, 19h45)",
-      "url": "https://sporting.pt/noticias/ricardo-costa-dar-a-nossa-melhor-versao-e-procurar-a-vitoria",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795523697047-20261025_jpm-248_1_.webp",
-      "published": "2026-11-24T12:00:00Z",
       "sport": "andebol",
       "sport_label": "Andebol",
       "source": "Sporting.pt"
