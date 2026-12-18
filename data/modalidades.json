@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-18T13:08:51.559796+00:00",
+  "_updated_at": "2026-12-18T18:06:28.313421+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -498,7 +498,7 @@
           "last": "2027-02-19T12:00:00.000Z"
         }
       ],
-      "news_count": 35
+      "news_count": 37
     },
     {
       "key": "andebol",
@@ -2004,7 +2004,7 @@
           "last": "2027-02-25T12:00:00.000Z"
         }
       ],
-      "news_count": 29
+      "news_count": 30
     },
     {
       "key": "basquetebol",
@@ -2809,7 +2809,7 @@
           "last": "2026-12-23T19:30:00+00:00"
         }
       ],
-      "news_count": 35
+      "news_count": 36
     },
     {
       "key": "basquetebol-feminino",
@@ -3550,7 +3550,7 @@
           "last": "2026-11-11T19:30:00+00:00"
         }
       ],
-      "news_count": 29
+      "news_count": 30
     },
     {
       "key": "voleibol-feminino",
@@ -4118,14 +4118,54 @@
   ],
   "news": [
     {
+      "title": "Taça de Portugal de futsal: FC Porto e Sporting jogam fora, Benfica visita AMSAC",
+      "summary": "Nesta fase da prova participam os 20 clubes apurados na eliminatória anterior, aos quais se juntam os 12 representantes da Liga Placard. O sorteio definiu 16 encontros, agendados para o fim de semana de 16 e 17 de janeiro.",
+      "url": "https://www-ojogo-pt.translate.goog/modalidades/artigo/taca-de-portugal-de-futsal-fc-porto-e-sporting-jogam-fora-benfica-visita-amsac/18160497?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
+      "image": "https://staticx.noticiasilimitadas.pt/oj/9fc9432a-5f28-4f1c-9583-210745bf5f22_1200x675.jpg",
+      "published": "2026-12-18T16:41:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "O Jogo"
+    },
+    {
       "title": "Futsal: Benfica-Sporting muda de data e terá transmissão na Sport TV",
       "summary": "O encontro, inicialmente previsto para 6 de fevereiro de 2027, vai disputar-se a 13 de janeiro, com emissão na Sport TV e no Canal 11.",
-      "url": "https://www-ojogo-pt.translate.goog/modalidades/artigo/futsal-benfica-sporting-muda-de-data-e-tera-transmissao-na-sport-tv/18160359?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
+      "url": "https://www.ojogo.pt/modalidades/artigo/futsal-benfica-sporting-muda-de-data-e-tera-transmissao-na-sport-tv/18160359",
       "image": "https://staticx.noticiasilimitadas.pt/oj/8a4304f3-0173-473c-b0ec-15056d3916ec_1200x675.jpg",
       "published": "2026-12-18T12:01:00Z",
       "sport": "futsal",
       "sport_label": "Futsal",
       "source": "O Jogo"
+    },
+    {
+      "title": "Francisco Amarante: \"Marcar o nosso ritmo e a nossa intensidade\"",
+      "summary": "Leões do basquetebol recebem CA Queluz este sábado, às 15h00",
+      "url": "https://sporting.pt/noticias/francisco-amarante-marcar-o-nosso-ritmo-e-a-nossa-intensidade",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797603460115-1794309557383-g2HfZI0A.webp",
+      "published": "2026-12-18T12:00:00Z",
+      "sport": "basquetebol",
+      "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Edson Valencia: \"Chegar o mais preparados possível e fazer o nosso melhor jogo\"",
+      "summary": "Leões do voleibol recebem o SL Benfica este sábado, às 18h00",
+      "url": "https://sporting.pt/noticias/edson-valencia-chegar-o-mais-preparados-possivel-e-fazer-o-nosso-melhor-jogo",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797605099128-l0abgjsw.webp",
+      "published": "2026-12-18T12:00:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Sporting CP desloca-se a casa da ACR de Lordelo",
+      "summary": "Sorteio da 4.ª eliminatória da Taça de Portugal de futsal",
+      "url": "https://sporting.pt/noticias/sporting-cp-desloca-se-a-casa-da-acr-de-lordelo",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797613084979-ommAWT5w.webp",
+      "published": "2026-12-18T12:00:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "Sporting.pt"
     },
     {
       "title": "Sporting eleito o melhor do futsal mundial, entre outros prémios",
@@ -4145,6 +4185,16 @@
       "published": "2026-12-17T12:00:00Z",
       "sport": "futsal",
       "sport_label": "Futsal",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Diogo Barata: \"É uma prova que queremos voltar a conquistar\"",
+      "summary": "Entrada na Taça de Portugal dá-se em casa do GD Sesimbra",
+      "url": "https://sporting.pt/noticias/diogo-barata-e-uma-prova-que-queremos-voltar-a-conquistar",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797524469082-JL2_0652_1_.webp",
+      "published": "2026-12-17T12:00:00Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
       "source": "Sporting.pt"
     },
     {
@@ -5265,56 +5315,6 @@
       "published": "2026-11-26T12:00:00Z",
       "sport": "ginastica",
       "sport_label": "Ginástica",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Leões começam WSE Champions League com vitória categórica",
-      "summary": "Sporting CP triunfa por 4-2 frente ao OC Barcelos, com muito boa exibição e reviravolta no marcador",
-      "url": "https://sporting.pt/noticias/leoes-comecam-wse-champions-league-com-vitoria-categorica",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795729303413-bUbkGURA.webp",
-      "published": "2026-11-26T12:00:00Z",
-      "sport": "hoquei-em-patins",
-      "sport_label": "Hóquei em Patins",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Edo Bosch: \"Estivemos muito bem e merecemos a vitória\"",
-      "summary": "Técnico no rescaldo da vitória europeia da equipa de hóquei em patins do Sporting CP",
-      "url": "https://sporting.pt/noticias/edo-bosch-estivemos-muito-bem-e-merecemos-a-vitoria",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795731798772-ISAA4734.webp",
-      "published": "2026-11-26T12:00:00Z",
-      "sport": "hoquei-em-patins",
-      "sport_label": "Hóquei em Patins",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Xano Edo: \"Estamos confiantes\"",
-      "summary": "Hóquei em patins dá 'stickada de saída' na WSE Champions League (quinta-feira, 20h00)",
-      "url": "https://sporting.pt/noticias/xano-edo-estamos-confiantes",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795627197873-IISA8822.webp",
-      "published": "2026-11-25T12:00:00Z",
-      "sport": "hoquei-em-patins",
-      "sport_label": "Hóquei em Patins",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Primeira parte ditou a diferença",
-      "summary": "Sporting CP perdeu na casa do SC Magdeburg (37-31), na 2.ª jornada da Main Round da EHF Champions League de andebol",
-      "url": "https://sporting.pt/noticias/primeira-parte-ditou-a-diferenca",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795642887364-20261119_SPORTINGCP_Dinamo_Bucuresti_JPM-127.webp",
-      "published": "2026-11-25T12:00:00Z",
-      "sport": "andebol",
-      "sport_label": "Andebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Ricardo Costa: \"Na segunda parte fomos mais intensos\"",
-      "summary": "Técnico da equipa de andebol do Sporting CP no rescaldo ao jogo em Magdeburg da EHF Champions League",
-      "url": "https://sporting.pt/noticias/ricardo-costa-na-segunda-parte-fomos-mais-intensos",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795646551929-20261022_SPORTINGCP_IFKKRISTIANSTAD-6191.webp",
-      "published": "2026-11-25T12:00:00Z",
-      "sport": "andebol",
-      "sport_label": "Andebol",
       "source": "Sporting.pt"
     }
   ],
