@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-17T22:19:33.851175+00:00",
+  "_updated_at": "2026-12-18T05:41:27.203262+00:00",
   "team": "Sporting Clube de Portugal",
   "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9768.png",
   "coach": "Paulo Fonseca",
@@ -504,6 +504,10 @@
           "club": "Sporting CP B"
         },
         {
+          "period": "2026/2027",
+          "club": "Sporting CP"
+        },
+        {
           "period": "2025/2026",
           "club": "Sporting CP B"
         },
@@ -543,66 +547,93 @@
       "careerStats": [
         {
           "season": "2026/27",
-          "club": "Sporting",
+          "club": "Sporting CP",
           "matches": 1,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "competitions": [
+            "Taça de Portugal"
+          ]
         },
         {
           "season": "2025/26",
-          "club": "Sporting",
-          "matches": 0,
-          "goals": 0,
-          "assists": 0
-        },
-        {
-          "season": "2025/26",
-          "club": "Sporting [B]",
+          "club": "Sporting CP B",
           "matches": 25,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "competitions": [
+            "Liga Portugal 2"
+          ]
         },
         {
           "season": "2024/25",
-          "club": "Sporting",
-          "matches": 0,
-          "goals": 0,
-          "assists": 0
-        },
-        {
-          "season": "2024/25",
-          "club": "Sporting [B]",
+          "club": "Sporting CP B",
           "matches": 12,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "competitions": [
+            "Liga 3"
+          ]
         },
         {
           "season": "2023/24",
-          "club": "Feirense (E) [Sporting]",
+          "club": "Feirense",
           "matches": 11,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "competitions": [
+            "Liga Portugal 2"
+          ]
         },
         {
           "season": "2023/24",
-          "club": "Sporting",
-          "matches": 0,
-          "goals": 0,
-          "assists": 0
-        },
-        {
-          "season": "2023/24",
-          "club": "Sporting [B]",
+          "club": "Sporting CP B",
           "matches": 12,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "competitions": [
+            "Liga 3"
+          ]
         },
         {
           "season": "2022/23",
-          "club": "Sporting",
-          "matches": 0,
+          "club": "Sporting CP B",
+          "matches": 25,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "competitions": [
+            "Liga 3"
+          ]
+        },
+        {
+          "season": "2022/23",
+          "club": "Sporting CP U19",
+          "matches": 7,
+          "goals": 0,
+          "assists": 0,
+          "competitions": [
+            "UEFA Youth League"
+          ]
+        },
+        {
+          "season": "2021/22",
+          "club": "Sporting CP B",
+          "matches": 17,
+          "goals": 0,
+          "assists": 0,
+          "competitions": [
+            "Liga 3"
+          ]
+        },
+        {
+          "season": "2021/22",
+          "club": "Sporting CP U19",
+          "matches": 8,
+          "goals": 0,
+          "assists": 0,
+          "competitions": [
+            "UEFA Youth League"
+          ]
         }
       ],
       "dateOfBirth": "2004-07-18T00:00:00.000Z",
@@ -978,7 +1009,7 @@
         {
           "season": "2026/27",
           "club": "Sporting CP",
-          "matches": 10,
+          "matches": 11,
           "goals": 0,
           "assists": 0,
           "competitions": [
@@ -1377,11 +1408,12 @@
         {
           "season": "2026/27",
           "club": "Sporting CP",
-          "matches": 19,
+          "matches": 20,
           "goals": 2,
           "assists": 3,
           "competitions": [
             "Liga Portugal",
+            "Taça de Portugal",
             "Champions League"
           ]
         },
@@ -3050,7 +3082,7 @@
         {
           "season": "2026/27",
           "club": "Sporting CP",
-          "matches": 19,
+          "matches": 20,
           "goals": 0,
           "assists": 2,
           "competitions": [
@@ -4486,7 +4518,7 @@
         {
           "season": "2026/27",
           "club": "Sporting CP",
-          "matches": 3,
+          "matches": 4,
           "goals": 2,
           "assists": 0,
           "competitions": [
@@ -5718,7 +5750,7 @@
         {
           "season": "2026/27",
           "club": "Sporting CP",
-          "matches": 18,
+          "matches": 19,
           "goals": 3,
           "assists": 0,
           "competitions": [
