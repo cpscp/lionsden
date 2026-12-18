@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-18T18:06:28.313421+00:00",
+  "_updated_at": "2026-12-18T21:53:34.977490+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -2962,7 +2962,7 @@
       ],
       "results": [],
       "standings": null,
-      "news_count": 18
+      "news_count": 19
     },
     {
       "key": "voleibol",
@@ -4120,7 +4120,7 @@
     {
       "title": "Taça de Portugal de futsal: FC Porto e Sporting jogam fora, Benfica visita AMSAC",
       "summary": "Nesta fase da prova participam os 20 clubes apurados na eliminatória anterior, aos quais se juntam os 12 representantes da Liga Placard. O sorteio definiu 16 encontros, agendados para o fim de semana de 16 e 17 de janeiro.",
-      "url": "https://www-ojogo-pt.translate.goog/modalidades/artigo/taca-de-portugal-de-futsal-fc-porto-e-sporting-jogam-fora-benfica-visita-amsac/18160497?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
+      "url": "https://www.ojogo.pt/modalidades/artigo/taca-de-portugal-de-futsal-fc-porto-e-sporting-jogam-fora-benfica-visita-amsac/18160497",
       "image": "https://staticx.noticiasilimitadas.pt/oj/9fc9432a-5f28-4f1c-9583-210745bf5f22_1200x675.jpg",
       "published": "2026-12-18T16:41:00Z",
       "sport": "futsal",
@@ -4155,6 +4155,16 @@
       "published": "2026-12-18T12:00:00Z",
       "sport": "voleibol",
       "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Genesis Riviera reforça equipa feminina de basquetebol",
+      "summary": "Extremo/poste venezuelana, de 30 anos",
+      "url": "https://sporting.pt/noticias/genesis-riviera-reforca-equipa-feminina-de-basquetebol",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797606862754-IISA7352.webp",
+      "published": "2026-12-18T12:00:00Z",
+      "sport": "basquetebol-feminino",
+      "sport_label": "Basquetebol Feminino",
       "source": "Sporting.pt"
     },
     {
@@ -5305,16 +5315,6 @@
       "published": "2026-11-26T12:00:00Z",
       "sport": "andebol",
       "sport_label": "Andebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Bilhetes para o Sarau de Natal de Ginástica",
-      "summary": "Evento realiza-se a 12 de Dezembro, com duas sessões às 9h00 e às 12h00",
-      "url": "https://sporting.pt/noticias/bilhetes-para-o-sarau-de-natal-de-ginastica",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795716150170-20251220_jpm-29.webp",
-      "published": "2026-11-26T12:00:00Z",
-      "sport": "ginastica",
-      "sport_label": "Ginástica",
       "source": "Sporting.pt"
     }
   ],
