@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-18T05:45:19.889987+00:00",
+  "_updated_at": "2026-12-18T22:18:20.327797+00:00",
   "source": "Imprensa (Record, O Jogo, A Bola, Sporting.pt) e canais oficiais no YouTube (Sporting CP, clubes adversários, Liga Portugal/VSPORTS)",
   "matches": {
     "5887666": {
@@ -788,7 +788,7 @@
           "id": "QsjcVf8NV8U",
           "title": "BACKSTAGE SPORTING | Sporting CP x CS Marítimo",
           "url": "https://www.youtube.com/watch?v=QsjcVf8NV8U",
-          "thumbnail": "https://i.ytimg.com/vi/QsjcVf8NV8U/hq720.jpg?sqp=-oaymwEbCNAFEJQDSFryq4qpAw0IARUAAIhCGAG4AvcY&rs=AOn4CLBEVpqACynFU8hWjlkLPsI1cJoUKA",
+          "thumbnail": "https://i.ytimg.com/vi/QsjcVf8NV8U/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLDKsCovCKJQXJmfuN3hA8HZyZ1mfA",
           "kind": "Bastidores",
           "published": 1796507958,
           "channel": "Sporting CP",
@@ -1509,6 +1509,19 @@
           "team": "sporting",
           "role": "Jogador",
           "fid": 1282449,
+          "text": "É um orgulho. Já estou há muitos anos a viver neste País maravilhoso, com pessoas maravilhosas, que sempre me acolheram bem. Poder finalmente sonhar jogar pela Seleção portuguesa, que é um passo muito importante na minha carreira. Para mim sempre foi uma ambição, um sonho. Lembro-me sempre que nas paragens de seleção muitos colegas meus iam e eu...",
+          "title": "Sporting: Seleção é outro sonho de Callai",
+          "url": "https://www.abola.pt/noticias/sporting-selecao-e-outro-sonho-de-callai-2026121721334665160",
+          "source": "A Bola",
+          "published": 1797581400,
+          "phase": "Reação",
+          "context": ""
+        },
+        {
+          "speaker": "Diego Callai",
+          "team": "sporting",
+          "role": "Jogador",
+          "fid": 1282449,
           "text": "Sem dúvida que foi um momento muito especial para mim. Ainda mais com o resultado e grande jogo que a equipa fez. O míster pediu-nos para seguirmos o plano e isso levou-nos à vitória. Temos de seguir este caminho, continuar a trabalhar em cima desta vitória e vamos conseguir todos muito mais.",
           "title": "Callai e a estreia no Sporting: «Uma pessoa entendida do futebol disse-me que nunca iria ser guarda-redes de equipa grande»",
           "url": "https://www.record.pt/futebol/futebol-nacional/liga-betclic/sporting/detalhe/callai-e-a-estreia-no-sporting-uma-pessoa-entendida-do-futebol-disse-me-que-nunca-iria-ser-guarda-redes-de-equipa-grande?ref=Sporting_DestaquesPrincipais",
@@ -1531,17 +1544,43 @@
           "context": ""
         },
         {
-          "speaker": "Diego Callai",
+          "speaker": "Pedro Lima",
           "team": "sporting",
           "role": "Jogador",
-          "fid": 1282449,
-          "text": "Tanto o Rui Silva como o Kaique são espetaculares. Nós temos um grupo de trabalho e ambiente espetaculares. Em todos os treinos puxamo-nos uns pelos outros para chegar ao nosso melhor nível e eles ajudaram-me com certeza a chegar a este dia que foi tão especial para mim.",
-          "title": "Callai e a estreia no Sporting: «Uma pessoa entendida do futebol disse-me que nunca iria ser guarda-redes de equipa grande»",
-          "url": "https://www.record.pt/futebol/futebol-nacional/liga-betclic/sporting/detalhe/callai-e-a-estreia-no-sporting-uma-pessoa-entendida-do-futebol-disse-me-que-nunca-iria-ser-guarda-redes-de-equipa-grande?ref=Sporting_DestaquesPrincipais",
+          "fid": 1459257,
+          "text": "Paulo Fonseca diz que um plantel não tem nacionalidades. Eu digo, tem nacionalidades, sim, e se não souberes lidar com as nacionalidades, o insucesso é certo",
+          "title": "Plantel não tem nacionalidades? André Lima deixa 'aviso' a Paulo Fonseca: «Se não souberes lidar...»",
+          "url": "https://www.record.pt/futebol/futebol-nacional/liga-betclic/sporting/detalhe/plantel-nao-tem-nacionalidades-andre-lima-deixa-aviso-a-paulo-fonseca-se-nao-souberes-lidar?ref=Sporting_DestaquesPrincipais",
           "source": "Record",
-          "published": 1797463080,
+          "published": 1797612240,
           "phase": "Reação",
-          "context": "Rui Silva e Kaique disseram-lhe alguma coisa?"
+          "context": ""
+        },
+        {
+          "speaker": "Issa Doumbia",
+          "team": "sporting",
+          "role": "Jogador",
+          "fid": 1339345,
+          "text": "Quero muito vencer um título. Já tive duas oportunidades",
+          "title": "Futsal: Benfica-Sporting muda de data e terá transmissão na Sport TV",
+          "url": "https://www.ojogo.pt/modalidades/artigo/futsal-benfica-sporting-muda-de-data-e-tera-transmissao-na-sport-tv/18160359",
+          "source": "O Jogo",
+          "published": 1797595260,
+          "phase": "Reação",
+          "context": ""
+        },
+        {
+          "speaker": "Pedro Lima",
+          "team": "sporting",
+          "role": "Jogador",
+          "fid": 1459257,
+          "text": "Foi uma questão de opção. Acho que não está abalado",
+          "title": "Sporting: Pedro Lima tem rendido golo a cada 72 minutos",
+          "url": "https://www.abola.pt/noticias/sporting-pedro-lima-tem-rendido-golo-a-cada-72-minutos-2026121817472542050",
+          "source": "A Bola",
+          "published": 1797619620,
+          "phase": "Reação",
+          "context": "A chegada de Paulo Fonseca ao comando técnico, no início de novembro, voltou a alterar o cenário do brasileiro. Após a estreia diante do Moreirense , onde deixou o médio no banco, o treinador fez questão de desdramatizar a perda de espaço:"
         }
       ],
       "videos": [
@@ -1571,7 +1610,7 @@
           "id": "osODn4orWtw",
           "title": "Pós-Jogo | Taça de Portugal: Sporting CP 7-1 Atlético CP",
           "url": "https://www.youtube.com/watch?v=osODn4orWtw",
-          "thumbnail": "https://i.ytimg.com/vi/osODn4orWtw/hq720.jpg?sqp=-oaymwEbCNAFEJQDSFryq4qpAw0IARUAAIhCGAG4AvcY&rs=AOn4CLD6FyLDpNH1Zy4g400Ih21AY4JNIw",
+          "thumbnail": "https://i.ytimg.com/vi/osODn4orWtw/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLA0jxsnv6xaDoiKMdz78jkpjvtyAg",
           "kind": "Pós-jogo",
           "published": 1797468154,
           "channel": "Sporting CP",
@@ -1588,7 +1627,7 @@
           "embed": true
         }
       ],
-      "yt_searched": 1797572709
+      "yt_searched": 1797632289
     }
   },
   "yt_seen": {
@@ -1748,6 +1787,7 @@
     "MSrIPC-d3jc": 1797463078,
     "rzg4u_zD2KY": 1797463978,
     "osODn4orWtw": 1797468154,
-    "8JDeZOGG7mk": 1797542538
+    "8JDeZOGG7mk": 1797542538,
+    "PmiGmvBPf_A": 1797621489
   }
 }
