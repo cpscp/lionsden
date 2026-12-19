@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-19T11:52:08.823823+00:00",
+  "_updated_at": "2026-12-19T12:35:37.061945+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -9,146 +9,170 @@
         {
           "sport": "futsal",
           "sport_label": "Futsal",
-          "date": "2026-12-20T20:00:00Z",
-          "competition": "Liga Placard · Jornada 11",
-          "opponent": "Rio Ave",
+          "date": "2026-12-20T20:00:00.000Z",
+          "competition": "Liga Portugal · Fase regular, Jornada 11",
+          "opponent": "Rio Ave FC",
           "home_away": "fora",
-          "venue": "",
+          "venue": "Pavilhão de Desportos de Vila do Conde",
           "labels": [],
           "tickets": null,
-          "source": "Flashscore"
+          "source": "Sporting.pt"
         },
         {
           "sport": "futsal",
           "sport_label": "Futsal",
-          "date": "2027-01-04T20:00:00Z",
-          "competition": "Liga Placard · Jornada 12",
-          "opponent": "Portimonense",
+          "date": "2027-01-04T20:00:00.000Z",
+          "competition": "Liga Portugal · Fase regular, Jornada 12",
+          "opponent": "Portimonense SC",
           "home_away": "fora",
-          "venue": "",
+          "venue": "Portimão Arena",
           "labels": [],
           "tickets": null,
-          "source": "Flashscore"
+          "source": "Sporting.pt"
         },
         {
           "sport": "futsal",
           "sport_label": "Futsal",
-          "date": "2027-01-13T20:30:00Z",
-          "competition": "Liga Placard · Jornada 14",
-          "opponent": "Benfica",
+          "date": "2027-01-13T20:30:00.000Z",
+          "competition": "Liga Portugal · Fase regular, Jornada 14",
+          "opponent": "SL Benfica",
           "home_away": "fora",
-          "venue": "",
+          "venue": "Pavilhão n.º 1 do SL Benfica",
           "labels": [],
           "tickets": null,
-          "source": "Flashscore"
+          "source": "Sporting.pt"
         },
         {
           "sport": "futsal",
           "sport_label": "Futsal",
-          "date": "2027-01-30T18:30:00Z",
-          "competition": "Liga Placard · Jornada 13",
-          "opponent": "Famalicão",
+          "date": "2027-01-30T18:30:00.000Z",
+          "competition": "Liga Portugal · Fase regular, Jornada 13",
+          "opponent": "FC Famalicão",
           "home_away": "casa",
-          "venue": "",
+          "venue": "Pavilhão João Rocha",
           "labels": [],
           "tickets": null,
-          "source": "Flashscore"
+          "source": "Sporting.pt"
         },
         {
           "sport": "futsal",
           "sport_label": "Futsal",
-          "date": "2027-02-20T17:00:00Z",
-          "competition": "Liga Placard · Jornada 15",
+          "date": "2027-02-08T12:00:00.000Z",
+          "competition": "Liga dos Campeões · Quartos-de-final, 1.ª mão",
+          "opponent": "SL Benfica",
+          "home_away": "casa",
+          "venue": "Pavilhão João Rocha",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "futsal",
+          "sport_label": "Futsal",
+          "date": "2027-02-19T12:00:00.000Z",
+          "competition": "Liga dos Campeões · Quartos-de-final, 2.ª mão",
+          "opponent": "SL Benfica",
+          "home_away": "fora",
+          "venue": "Pavilhão n.º 1 do SL Benfica",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "futsal",
+          "sport_label": "Futsal",
+          "date": "2027-02-20T17:00:00.000Z",
+          "competition": "Liga Portugal · Fase regular, Jornada 15",
           "opponent": "Eléctrico FC",
           "home_away": "casa",
-          "venue": "",
+          "venue": "Pavilhão João Rocha",
           "labels": [],
           "tickets": null,
-          "source": "Flashscore"
+          "source": "Sporting.pt"
         },
         {
           "sport": "futsal",
           "sport_label": "Futsal",
-          "date": "2027-03-07T17:00:00Z",
-          "competition": "Liga Placard · Jornada 16",
-          "opponent": "Leões Porto Salvo",
+          "date": "2027-03-07T17:00:00.000Z",
+          "competition": "Liga Portugal · Fase regular, Jornada 16",
+          "opponent": "CR Leões Porto Salvo",
           "home_away": "fora",
-          "venue": "",
+          "venue": "Pavilhão do Leões de Porto Salvo",
           "labels": [],
           "tickets": null,
-          "source": "Flashscore"
+          "source": "Sporting.pt"
         },
         {
           "sport": "futsal",
           "sport_label": "Futsal",
-          "date": "2027-03-13T17:00:00Z",
-          "competition": "Liga Placard · Jornada 17",
-          "opponent": "Braga",
+          "date": "2027-03-13T17:00:00.000Z",
+          "competition": "Liga Portugal · Fase regular, Jornada 17",
+          "opponent": "SC Braga",
           "home_away": "casa",
-          "venue": "",
+          "venue": "Pavilhão João Rocha",
           "labels": [],
           "tickets": null,
-          "source": "Flashscore"
+          "source": "Sporting.pt"
         },
         {
           "sport": "futsal",
           "sport_label": "Futsal",
-          "date": "2027-03-20T17:00:00Z",
-          "competition": "Liga Placard · Jornada 18",
-          "opponent": "Fundão",
+          "date": "2027-03-20T17:00:00.000Z",
+          "competition": "Liga Portugal · Fase regular, Jornada 18",
+          "opponent": "AD Fundão",
           "home_away": "fora",
-          "venue": "",
+          "venue": "Pavilhão Municipal do Fundão",
           "labels": [],
           "tickets": null,
-          "source": "Flashscore"
+          "source": "Sporting.pt"
         },
         {
           "sport": "futsal",
           "sport_label": "Futsal",
-          "date": "2027-03-27T17:00:00Z",
-          "competition": "Liga Placard · Jornada 19",
-          "opponent": "Ferreira do Zêzere",
+          "date": "2027-03-27T17:00:00.000Z",
+          "competition": "Liga Portugal · Fase regular, Jornada 19",
+          "opponent": "SC Ferreira Zêzere",
           "home_away": "casa",
-          "venue": "",
+          "venue": "Pavilhão João Rocha",
           "labels": [],
           "tickets": null,
-          "source": "Flashscore"
+          "source": "Sporting.pt"
         },
         {
           "sport": "futsal",
           "sport_label": "Futsal",
-          "date": "2027-04-10T16:00:00Z",
-          "competition": "Liga Placard · Jornada 20",
-          "opponent": "Torreense",
+          "date": "2027-04-10T16:00:00.000Z",
+          "competition": "Liga Portugal · Fase regular, Jornada 20",
+          "opponent": "SCU Torreense",
           "home_away": "fora",
-          "venue": "",
+          "venue": "Pavilhão Dr. José Maria Antunes Júnior",
           "labels": [],
           "tickets": null,
-          "source": "Flashscore"
+          "source": "Sporting.pt"
         },
         {
           "sport": "futsal",
           "sport_label": "Futsal",
-          "date": "2027-04-25T16:00:00Z",
-          "competition": "Liga Placard · Jornada 21",
-          "opponent": "Venda Nova",
+          "date": "2027-04-25T16:00:00.000Z",
+          "competition": "Liga Portugal · Fase regular, Jornada 21",
+          "opponent": "UP Venda Nova",
           "home_away": "fora",
-          "venue": "",
+          "venue": "Pavilhão António Ferreira",
           "labels": [],
           "tickets": null,
-          "source": "Flashscore"
+          "source": "Sporting.pt"
         },
         {
           "sport": "futsal",
           "sport_label": "Futsal",
-          "date": "2027-05-01T16:00:00Z",
-          "competition": "Liga Placard · Jornada 22",
-          "opponent": "Rio Ave",
+          "date": "2027-05-01T16:00:00.000Z",
+          "competition": "Liga Portugal · Fase regular, Jornada 22",
+          "opponent": "Rio Ave FC",
           "home_away": "casa",
-          "venue": "",
+          "venue": "Pavilhão João Rocha",
           "labels": [],
           "tickets": null,
-          "source": "Flashscore"
+          "source": "Sporting.pt"
         }
       ],
       "results": [
@@ -445,7 +469,36 @@
         ],
         "computed": true
       },
-      "news_count": 5
+      "europe": [
+        {
+          "competition": "Liga dos Campeões",
+          "stage": "Quartos-de-final · 1.ª mão",
+          "note": "",
+          "table": null,
+          "games": [
+            {
+              "date": "2027-02-08T12:00:00.000Z",
+              "stage": "Quartos-de-final · 1.ª mão",
+              "home": "Sporting CP",
+              "away": "SL Benfica",
+              "sporting_home": true,
+              "venue": "Pavilhão João Rocha",
+              "played": false
+            },
+            {
+              "date": "2027-02-19T12:00:00.000Z",
+              "stage": "Quartos-de-final · 2.ª mão",
+              "home": "SL Benfica",
+              "away": "Sporting CP",
+              "sporting_home": false,
+              "venue": "Pavilhão n.º 1 do SL Benfica",
+              "played": false
+            }
+          ],
+          "last": "2027-02-19T12:00:00.000Z"
+        }
+      ],
+      "news_count": 37
     },
     {
       "key": "andebol",
@@ -454,14 +507,14 @@
         {
           "sport": "andebol",
           "sport_label": "Andebol",
-          "date": "2026-12-19T18:00:00Z",
-          "competition": "Campeonato Betclic · Jornada 17",
-          "opponent": "Carvalhos",
+          "date": "2026-12-19T18:00:00.000Z",
+          "competition": "Campeonato Nacional - 1.ª Fase · Jornada 17",
+          "opponent": "AD Carvalhos",
           "home_away": "fora",
-          "venue": "",
+          "venue": "Pavilhão Municipal de Vila Nova de Gaia",
           "labels": [],
           "tickets": null,
-          "source": "Flashscore"
+          "source": "Sporting.pt"
         },
         {
           "sport": "andebol",
@@ -478,50 +531,110 @@
         {
           "sport": "andebol",
           "sport_label": "Andebol",
-          "date": "2027-02-13T16:00:00Z",
-          "competition": "Campeonato Betclic · Jornada 19",
-          "opponent": "Vitoria SC",
+          "date": "2027-02-06T12:00:00.000Z",
+          "competition": "Taça de Portugal · Oitavos-de-final",
+          "opponent": "Estarreja AC",
           "home_away": "fora",
-          "venue": "",
+          "venue": "Pavilhão Municipal de Estarreja",
           "labels": [],
           "tickets": null,
-          "source": "Flashscore"
+          "source": "Sporting.pt"
         },
         {
           "sport": "andebol",
           "sport_label": "Andebol",
-          "date": "2027-02-20T18:00:00Z",
-          "competition": "Campeonato Betclic · Jornada 20",
-          "opponent": "Águas Santas",
+          "date": "2027-02-11T19:45:00.000Z",
+          "competition": "Liga dos Campeões EHF - Grupo II - Fase Principal · Jornada 5",
+          "opponent": "FC Barcelona",
+          "home_away": "fora",
+          "venue": "Palau Blaugrana",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "andebol",
+          "sport_label": "Andebol",
+          "date": "2027-02-13T16:00:00.000Z",
+          "competition": "Campeonato Nacional - 1.ª Fase · Jornada 19",
+          "opponent": "Vitória SC",
+          "home_away": "fora",
+          "venue": "Pavilhão Desportivo Unidade Vimaranense",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "andebol",
+          "sport_label": "Andebol",
+          "date": "2027-02-18T19:45:00.000Z",
+          "competition": "Liga dos Campeões EHF - Grupo II - Fase Principal · Jornada 6",
+          "opponent": "Kielce",
           "home_away": "casa",
-          "venue": "",
+          "venue": "Pavilhão João Rocha",
           "labels": [],
           "tickets": null,
-          "source": "Flashscore"
+          "source": "Sporting.pt"
         },
         {
           "sport": "andebol",
           "sport_label": "Andebol",
-          "date": "2027-02-27T18:30:00Z",
-          "competition": "Campeonato Betclic · Jornada 21",
+          "date": "2027-02-20T18:00:00.000Z",
+          "competition": "Campeonato Nacional - 1.ª Fase · Jornada 20",
+          "opponent": "AA Águas Santas",
+          "home_away": "casa",
+          "venue": "Pavilhão João Rocha",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "andebol",
+          "sport_label": "Andebol",
+          "date": "2027-02-25T17:45:00.000Z",
+          "competition": "Liga dos Campeões EHF - Grupo II - Fase Principal · Jornada 7",
+          "opponent": "CS Dinamo București",
+          "home_away": "fora",
+          "venue": "Polyvalent Hall - Ioan Kunst Ghermanescu",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "andebol",
+          "sport_label": "Andebol",
+          "date": "2027-02-27T18:30:00.000Z",
+          "competition": "Campeonato Nacional - 1.ª Fase · Jornada 21",
           "opponent": "Póvoa AC",
           "home_away": "fora",
-          "venue": "",
+          "venue": "Pavilhão Municipal da Póvoa de Varzim",
           "labels": [],
           "tickets": null,
-          "source": "Flashscore"
+          "source": "Sporting.pt"
         },
         {
           "sport": "andebol",
           "sport_label": "Andebol",
-          "date": "2027-03-06T18:00:00Z",
-          "competition": "Campeonato Betclic · Jornada 22",
-          "opponent": "FC Porto",
+          "date": "2027-03-03T17:45:00.000Z",
+          "competition": "Liga dos Campeões EHF - Grupo II - Fase Principal · Jornada 8",
+          "opponent": "SC Magdeburg",
           "home_away": "casa",
-          "venue": "",
+          "venue": "Pavilhão João Rocha",
           "labels": [],
           "tickets": null,
-          "source": "Flashscore"
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "andebol",
+          "sport_label": "Andebol",
+          "date": "2027-03-06T18:00:00.000Z",
+          "competition": "Campeonato Nacional - 1.ª Fase · Jornada 22",
+          "opponent": "FC Porto",
+          "home_away": "casa",
+          "venue": "Pavilhão João Rocha",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
         }
       ],
       "results": [
@@ -1046,8 +1159,8 @@
       "europe": [
         {
           "competition": "Liga dos Campeões",
-          "stage": "",
-          "note": "",
+          "stage": "Grupo II · Fase Principal",
+          "note": "Pontos só desta fase, sem os transitados da fase de grupos.",
           "table": {
             "competition": "Liga dos Campeões",
             "rows": [
@@ -1223,12 +1336,48 @@
               "sporting_home": false,
               "outcome": "D",
               "played": true
+            },
+            {
+              "date": "2027-02-11T19:45:00.000Z",
+              "stage": "Grupo II · Fase Principal · Jornada 5",
+              "home": "FC Barcelona",
+              "away": "Sporting CP",
+              "sporting_home": false,
+              "venue": "Palau Blaugrana",
+              "played": false
+            },
+            {
+              "date": "2027-02-18T19:45:00.000Z",
+              "stage": "Grupo II · Fase Principal · Jornada 6",
+              "home": "Sporting CP",
+              "away": "Kielce",
+              "sporting_home": true,
+              "venue": "Pavilhão João Rocha",
+              "played": false
+            },
+            {
+              "date": "2027-02-25T17:45:00.000Z",
+              "stage": "Grupo II · Fase Principal · Jornada 7",
+              "home": "CS Dinamo București",
+              "away": "Sporting CP",
+              "sporting_home": false,
+              "venue": "Polyvalent Hall - Ioan Kunst Ghermanescu",
+              "played": false
+            },
+            {
+              "date": "2027-03-03T17:45:00.000Z",
+              "stage": "Grupo II · Fase Principal · Jornada 8",
+              "home": "Sporting CP",
+              "away": "SC Magdeburg",
+              "sporting_home": true,
+              "venue": "Pavilhão João Rocha",
+              "played": false
             }
           ],
-          "last": "2026-12-10T19:45:00+00:00"
+          "last": "2027-03-03T17:45:00.000Z"
         }
       ],
-      "news_count": 0
+      "news_count": 36
     },
     {
       "key": "hoquei-em-patins",
@@ -1237,262 +1386,302 @@
         {
           "sport": "hoquei-em-patins",
           "sport_label": "Hóquei em Patins",
-          "date": "2027-01-02T18:00:00Z",
-          "competition": "Campeonato Placard · Jornada 4",
-          "opponent": "SCT / UP TOMAR",
+          "date": "2026-12-19T21:30:00.000Z",
+          "competition": "Taça de Portugal · 32-avos-de-final",
+          "opponent": "GD Sesimbra",
           "home_away": "fora",
-          "venue": "",
+          "venue": "Pavilhão Gimnodesportivo do GD de Sesimbra",
           "labels": [],
           "tickets": null,
-          "source": "FPP",
-          "tv": null
+          "source": "Sporting.pt"
         },
         {
           "sport": "hoquei-em-patins",
           "sport_label": "Hóquei em Patins",
-          "date": "2027-01-10T17:00:00Z",
-          "competition": "Campeonato Placard · Jornada 8",
-          "opponent": "Riba d' Ave HC / CSJ Group",
+          "date": "2027-01-02T18:00:00.000Z",
+          "competition": "Campeonato Nacional · Jornada 4",
+          "opponent": "SC Tomar",
           "home_away": "fora",
-          "venue": "",
+          "venue": "Pavilhão Municipal Patrícia Sampaio",
           "labels": [],
           "tickets": null,
-          "source": "FPP",
-          "tv": null
+          "source": "Sporting.pt"
         },
         {
           "sport": "hoquei-em-patins",
           "sport_label": "Hóquei em Patins",
-          "date": "2027-01-24T18:00:00Z",
-          "competition": "Campeonato Placard · Jornada 9",
-          "opponent": "HC Braga SAD/SPORMEX",
-          "home_away": "fora",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "FPP",
-          "tv": null
-        },
-        {
-          "sport": "hoquei-em-patins",
-          "sport_label": "Hóquei em Patins",
-          "date": "2027-01-30T15:00:00Z",
-          "competition": "Campeonato Placard · Jornada 10",
-          "opponent": "UD Oliveirense / Simoldes",
-          "home_away": "casa",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "FPP",
-          "tv": null
-        },
-        {
-          "sport": "hoquei-em-patins",
-          "sport_label": "Hóquei em Patins",
-          "date": "2027-02-02T19:45:00Z",
-          "competition": "Campeonato Placard · Jornada 12",
-          "opponent": "AJ Viana",
-          "home_away": "casa",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "FPP",
-          "tv": null
-        },
-        {
-          "sport": "hoquei-em-patins",
-          "sport_label": "Hóquei em Patins",
-          "date": "2027-02-06T17:00:00Z",
-          "competition": "Campeonato Placard · Jornada 11",
-          "opponent": "J. Pacense / Des Compagnons",
-          "home_away": "fora",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "FPP",
-          "tv": null
-        },
-        {
-          "sport": "hoquei-em-patins",
-          "sport_label": "Hóquei em Patins",
-          "date": "2027-02-20T18:00:00Z",
-          "competition": "Campeonato Placard · Jornada 13",
-          "opponent": "AD Sanjoanense",
-          "home_away": "fora",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "FPP",
-          "tv": null
-        },
-        {
-          "sport": "hoquei-em-patins",
-          "sport_label": "Hóquei em Patins",
-          "date": "2027-02-28T18:00:00Z",
-          "competition": "Campeonato Placard · Jornada 14",
-          "opponent": "Candelária SC",
-          "home_away": "fora",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "FPP",
-          "tv": null
-        },
-        {
-          "sport": "hoquei-em-patins",
-          "sport_label": "Hóquei em Patins",
-          "date": "2027-03-03T20:30:00Z",
-          "competition": "Campeonato Placard · Jornada 15",
-          "opponent": "AD Valongo / Colquímica",
-          "home_away": "casa",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "FPP",
-          "tv": null
-        },
-        {
-          "sport": "hoquei-em-patins",
-          "sport_label": "Hóquei em Patins",
-          "date": "2027-03-07T19:00:00Z",
-          "competition": "Campeonato Placard · Jornada 16",
-          "opponent": "SL Benfica",
-          "home_away": "fora",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "FPP",
-          "tv": null
-        },
-        {
-          "sport": "hoquei-em-patins",
-          "sport_label": "Hóquei em Patins",
-          "date": "2027-03-20T15:00:00Z",
-          "competition": "Campeonato Placard · Jornada 17",
-          "opponent": "SCT / UP TOMAR",
-          "home_away": "casa",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "FPP",
-          "tv": null
-        },
-        {
-          "sport": "hoquei-em-patins",
-          "sport_label": "Hóquei em Patins",
-          "date": "2027-04-03T17:00:00Z",
-          "competition": "Campeonato Placard · Jornada 18",
-          "opponent": "AD Oeiras",
-          "home_away": "fora",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "FPP",
-          "tv": null
-        },
-        {
-          "sport": "hoquei-em-patins",
-          "sport_label": "Hóquei em Patins",
-          "date": "2027-04-10T14:00:00Z",
-          "competition": "Campeonato Placard · Jornada 19",
-          "opponent": "OC Barcelos SAD",
-          "home_away": "casa",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "FPP",
-          "tv": null
-        },
-        {
-          "sport": "hoquei-em-patins",
-          "sport_label": "Hóquei em Patins",
-          "date": "2027-04-17T18:00:00Z",
-          "competition": "Campeonato Placard · Jornada 20",
+          "date": "2027-01-07T20:00:00.000Z",
+          "competition": "Liga dos Campeões · Jornada 3",
           "opponent": "FC Porto",
           "home_away": "fora",
-          "venue": "",
+          "venue": "Dragão Arena",
           "labels": [],
           "tickets": null,
-          "source": "FPP",
-          "tv": null
+          "source": "Sporting.pt"
         },
         {
           "sport": "hoquei-em-patins",
           "sport_label": "Hóquei em Patins",
-          "date": "2027-04-24T14:00:00Z",
-          "competition": "Campeonato Placard · Jornada 21",
-          "opponent": "Riba d' Ave HC / CSJ Group",
-          "home_away": "casa",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "FPP",
-          "tv": null
-        },
-        {
-          "sport": "hoquei-em-patins",
-          "sport_label": "Hóquei em Patins",
-          "date": "2027-04-28T19:30:00Z",
-          "competition": "Campeonato Placard · Jornada 22",
-          "opponent": "HC Braga SAD/SPORMEX",
-          "home_away": "casa",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "FPP",
-          "tv": null
-        },
-        {
-          "sport": "hoquei-em-patins",
-          "sport_label": "Hóquei em Patins",
-          "date": "2027-05-08T14:30:00Z",
-          "competition": "Campeonato Placard · Jornada 23",
-          "opponent": "UD Oliveirense / Simoldes",
+          "date": "2027-01-10T17:00:00.000Z",
+          "competition": "Campeonato Nacional · Jornada 8",
+          "opponent": "Riba d' Ave HC",
           "home_away": "fora",
-          "venue": "",
+          "venue": "Pavilhão do Parque das Tílias",
           "labels": [],
           "tickets": null,
-          "source": "FPP",
-          "tv": null
+          "source": "Sporting.pt"
         },
         {
           "sport": "hoquei-em-patins",
           "sport_label": "Hóquei em Patins",
-          "date": "2027-05-12T19:30:00Z",
-          "competition": "Campeonato Placard · Jornada 24",
-          "opponent": "J. Pacense / Des Compagnons",
+          "date": "2027-01-21T20:00:00.000Z",
+          "competition": "Liga dos Campeões · Jornada 4",
+          "opponent": "Igualada HC",
           "home_away": "casa",
-          "venue": "",
+          "venue": "Pavilhão João Rocha",
           "labels": [],
           "tickets": null,
-          "source": "FPP",
-          "tv": null
+          "source": "Sporting.pt"
         },
         {
           "sport": "hoquei-em-patins",
           "sport_label": "Hóquei em Patins",
-          "date": "2027-05-15T20:30:00Z",
-          "competition": "Campeonato Placard · Jornada 25",
+          "date": "2027-01-24T18:00:00.000Z",
+          "competition": "Campeonato Nacional · Jornada 9",
+          "opponent": "HC Braga",
+          "home_away": "fora",
+          "venue": "Pavilhão das Goladas",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "hoquei-em-patins",
+          "sport_label": "Hóquei em Patins",
+          "date": "2027-01-30T15:00:00.000Z",
+          "competition": "Campeonato Nacional · Jornada 10",
+          "opponent": "UD Oliveirense",
+          "home_away": "casa",
+          "venue": "Pavilhão João Rocha",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "hoquei-em-patins",
+          "sport_label": "Hóquei em Patins",
+          "date": "2027-02-02T19:45:00.000Z",
+          "competition": "Campeonato Nacional · Jornada 12",
+          "opponent": "AJ Viana",
+          "home_away": "casa",
+          "venue": "Pavilhão João Rocha",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "hoquei-em-patins",
+          "sport_label": "Hóquei em Patins",
+          "date": "2027-02-06T17:00:00.000Z",
+          "competition": "Campeonato Nacional · Jornada 11",
+          "opponent": "Juv. Pacense",
+          "home_away": "fora",
+          "venue": "Pavilhão Municipal de Paços de Ferreira",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "hoquei-em-patins",
+          "sport_label": "Hóquei em Patins",
+          "date": "2027-02-11T20:00:00.000Z",
+          "competition": "Liga dos Campeões · Jornada 5",
+          "opponent": "HC Liceo",
+          "home_away": "casa",
+          "venue": "Pavilhão João Rocha",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "hoquei-em-patins",
+          "sport_label": "Hóquei em Patins",
+          "date": "2027-02-20T18:00:00.000Z",
+          "competition": "Campeonato Nacional · Jornada 13",
+          "opponent": "AD Sanjoanense",
+          "home_away": "fora",
+          "venue": "Pavilhão dos Desportos da AD Sanjoanense",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "hoquei-em-patins",
+          "sport_label": "Hóquei em Patins",
+          "date": "2027-02-25T12:00:00.000Z",
+          "competition": "Liga dos Campeões · Jornada 6",
+          "opponent": "SL Benfica",
+          "home_away": "fora",
+          "venue": "Pavilhão Fidelidade",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "hoquei-em-patins",
+          "sport_label": "Hóquei em Patins",
+          "date": "2027-02-28T19:00:00.000Z",
+          "competition": "Campeonato Nacional · Jornada 14",
+          "opponent": "Candelária SC",
+          "home_away": "fora",
+          "venue": "Pavilhão dos Desportos da Candelária",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "hoquei-em-patins",
+          "sport_label": "Hóquei em Patins",
+          "date": "2027-03-03T20:30:00.000Z",
+          "competition": "Campeonato Nacional · Jornada 15",
+          "opponent": "AD Valongo",
+          "home_away": "casa",
+          "venue": "Pavilhão João Rocha",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "hoquei-em-patins",
+          "sport_label": "Hóquei em Patins",
+          "date": "2027-03-07T19:00:00.000Z",
+          "competition": "Campeonato Nacional · Jornada 16",
+          "opponent": "SL Benfica",
+          "home_away": "fora",
+          "venue": "Pavilhão Fidelidade",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "hoquei-em-patins",
+          "sport_label": "Hóquei em Patins",
+          "date": "2027-03-20T15:00:00.000Z",
+          "competition": "Campeonato Nacional · Jornada 17",
+          "opponent": "SC Tomar",
+          "home_away": "casa",
+          "venue": "Pavilhão João Rocha",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "hoquei-em-patins",
+          "sport_label": "Hóquei em Patins",
+          "date": "2027-04-03T17:00:00.000Z",
+          "competition": "Campeonato Nacional · Jornada 18",
+          "opponent": "AD Oeiras",
+          "home_away": "fora",
+          "venue": "Pavilhão da AD Oeiras",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "hoquei-em-patins",
+          "sport_label": "Hóquei em Patins",
+          "date": "2027-04-10T14:00:00.000Z",
+          "competition": "Campeonato Nacional · Jornada 19",
+          "opponent": "OC Barcelos",
+          "home_away": "casa",
+          "venue": "Pavilhão João Rocha",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "hoquei-em-patins",
+          "sport_label": "Hóquei em Patins",
+          "date": "2027-04-17T18:00:00.000Z",
+          "competition": "Campeonato Nacional · Jornada 20",
+          "opponent": "FC Porto",
+          "home_away": "fora",
+          "venue": "Dragão Arena",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "hoquei-em-patins",
+          "sport_label": "Hóquei em Patins",
+          "date": "2027-04-24T14:00:00.000Z",
+          "competition": "Campeonato Nacional · Jornada 21",
+          "opponent": "Riba d'Ave HC",
+          "home_away": "casa",
+          "venue": "Pavilhão João Rocha",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "hoquei-em-patins",
+          "sport_label": "Hóquei em Patins",
+          "date": "2027-04-28T19:30:00.000Z",
+          "competition": "Campeonato Nacional · Jornada 22",
+          "opponent": "HC Braga",
+          "home_away": "casa",
+          "venue": "Pavilhão João Rocha",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "hoquei-em-patins",
+          "sport_label": "Hóquei em Patins",
+          "date": "2027-05-08T14:30:00.000Z",
+          "competition": "Campeonato Nacional · Jornada 23",
+          "opponent": "UD Oliveirense",
+          "home_away": "fora",
+          "venue": "Pavilhão Simoldes",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "hoquei-em-patins",
+          "sport_label": "Hóquei em Patins",
+          "date": "2027-05-12T19:30:00.000Z",
+          "competition": "Campeonato Nacional · Jornada 24",
+          "opponent": "Juv. Pacense",
+          "home_away": "casa",
+          "venue": "Pavilhão João Rocha",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "hoquei-em-patins",
+          "sport_label": "Hóquei em Patins",
+          "date": "2027-05-15T20:30:00.000Z",
+          "competition": "Campeonato Nacional · Jornada 25",
           "opponent": "AJ Viana",
           "home_away": "fora",
-          "venue": "",
+          "venue": "Pavilhão Municipal José Natário",
           "labels": [],
           "tickets": null,
-          "source": "FPP",
-          "tv": null
+          "source": "Sporting.pt"
         },
         {
           "sport": "hoquei-em-patins",
           "sport_label": "Hóquei em Patins",
-          "date": "2027-05-22T17:00:00Z",
-          "competition": "Campeonato Placard · Jornada 26",
+          "date": "2027-05-22T17:00:00.000Z",
+          "competition": "Campeonato Nacional · Jornada 26",
           "opponent": "AD Sanjoanense",
           "home_away": "casa",
-          "venue": "",
+          "venue": "Pavilhão João Rocha",
           "labels": [],
           "tickets": null,
-          "source": "FPP",
-          "tv": null
+          "source": "Sporting.pt"
         }
       ],
       "results": [
@@ -1768,7 +1957,54 @@
           }
         ]
       },
-      "news_count": 0
+      "europe": [
+        {
+          "competition": "Liga dos Campeões",
+          "stage": "",
+          "note": "",
+          "table": null,
+          "games": [
+            {
+              "date": "2027-01-07T20:00:00.000Z",
+              "stage": "Jornada 3",
+              "home": "FC Porto",
+              "away": "Sporting CP",
+              "sporting_home": false,
+              "venue": "Dragão Arena",
+              "played": false
+            },
+            {
+              "date": "2027-01-21T20:00:00.000Z",
+              "stage": "Jornada 4",
+              "home": "Sporting CP",
+              "away": "Igualada HC",
+              "sporting_home": true,
+              "venue": "Pavilhão João Rocha",
+              "played": false
+            },
+            {
+              "date": "2027-02-11T20:00:00.000Z",
+              "stage": "Jornada 5",
+              "home": "Sporting CP",
+              "away": "HC Liceo",
+              "sporting_home": true,
+              "venue": "Pavilhão João Rocha",
+              "played": false
+            },
+            {
+              "date": "2027-02-25T12:00:00.000Z",
+              "stage": "Jornada 6",
+              "home": "SL Benfica",
+              "away": "Sporting CP",
+              "sporting_home": false,
+              "venue": "Pavilhão Fidelidade",
+              "played": false
+            }
+          ],
+          "last": "2027-02-25T12:00:00.000Z"
+        }
+      ],
+      "news_count": 30
     },
     {
       "key": "basquetebol",
@@ -1801,122 +2037,146 @@
         {
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
-          "date": "2026-12-30T19:30:00+00:00",
-          "competition": "Liga Portuguesa · Fase regular",
-          "opponent": "Benfica",
+          "date": "2026-12-30T19:30:00.000Z",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 12",
+          "opponent": "SL Benfica",
           "home_away": "casa",
-          "venue": "",
+          "venue": "Pavilhão João Rocha",
           "labels": [],
           "tickets": null,
-          "source": "365scores"
+          "source": "Sporting.pt"
         },
         {
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
-          "date": "2027-01-09T21:00:00+00:00",
-          "competition": "Liga Portuguesa · Fase regular",
+          "date": "2027-01-09T21:00:00.000Z",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 13",
           "opponent": "CP Esgueira",
           "home_away": "fora",
-          "venue": "",
+          "venue": "Pavilhão OLI",
           "labels": [],
           "tickets": null,
-          "source": "365scores"
+          "source": "Sporting.pt"
         },
         {
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
-          "date": "2027-01-23T15:00:00+00:00",
-          "competition": "Liga Portuguesa · Fase regular",
+          "date": "2027-01-23T15:00:00.000Z",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 14",
           "opponent": "CAB Madeira",
           "home_away": "casa",
-          "venue": "",
+          "venue": "Pavilhão João Rocha",
           "labels": [],
           "tickets": null,
-          "source": "365scores"
+          "source": "Sporting.pt"
         },
         {
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
-          "date": "2027-01-30T16:00:00+00:00",
-          "competition": "Liga Portuguesa · Fase regular",
-          "opponent": "Ovarense",
+          "date": "2027-01-30T16:00:00.000Z",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 15",
+          "opponent": "AD Ovarense",
           "home_away": "fora",
-          "venue": "",
+          "venue": "Arena de Ovar",
           "labels": [],
           "tickets": null,
-          "source": "365scores"
+          "source": "Sporting.pt"
         },
         {
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
-          "date": "2027-02-14T15:00:00+00:00",
-          "competition": "Liga Portuguesa · Fase regular",
+          "date": "2027-02-06T12:00:00.000Z",
+          "competition": "Taça de Portugal · Dezasseis-avos-de-final",
+          "opponent": "AD Galomar",
+          "home_away": "fora",
+          "venue": "Pavilhão do Caniço",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "basquetebol",
+          "sport_label": "Basquetebol",
+          "date": "2027-02-14T15:00:00.000Z",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 16",
           "opponent": "SC Braga",
           "home_away": "casa",
-          "venue": "",
+          "venue": "Pavilhão João Rocha",
           "labels": [],
           "tickets": null,
-          "source": "365scores"
+          "source": "Sporting.pt"
         },
         {
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
-          "date": "2027-03-06T15:00:00+00:00",
-          "competition": "Liga Portuguesa · Fase regular",
-          "opponent": "Vitória Sport Clube",
+          "date": "2027-03-06T15:00:00.000Z",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 17",
+          "opponent": "Vitória SC",
           "home_away": "fora",
-          "venue": "",
+          "venue": "Pavilhão Desportivo Unidade Vimaranense",
           "labels": [],
           "tickets": null,
-          "source": "365scores"
+          "source": "Sporting.pt"
         },
         {
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
-          "date": "2027-03-27T16:00:00+00:00",
-          "competition": "Liga Portuguesa · Fase regular",
+          "date": "2027-03-20T18:00:00.000Z",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 18",
+          "opponent": "CD Póvoa",
+          "home_away": "fora",
+          "venue": "Pavilhão do CD Póvoa",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "basquetebol",
+          "sport_label": "Basquetebol",
+          "date": "2027-03-27T16:00:00.000Z",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 19",
           "opponent": "Portimonense",
           "home_away": "fora",
-          "venue": "",
+          "venue": "Pavilhão Desportivo da Boavista",
           "labels": [],
           "tickets": null,
-          "source": "365scores"
+          "source": "Sporting.pt"
         },
         {
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
-          "date": "2027-04-03T15:00:00+01:00",
-          "competition": "Liga Portuguesa · Fase regular",
+          "date": "2027-04-03T14:00:00.000Z",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 20",
           "opponent": "FC Porto",
           "home_away": "fora",
-          "venue": "",
+          "venue": "Dragão Arena",
           "labels": [],
           "tickets": null,
-          "source": "365scores"
+          "source": "Sporting.pt"
         },
         {
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
-          "date": "2027-04-17T18:30:00+01:00",
-          "competition": "Liga Portuguesa · Fase regular",
+          "date": "2027-04-17T17:30:00.000Z",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 21",
           "opponent": "UD Oliveirense",
           "home_away": "casa",
-          "venue": "",
+          "venue": "Pavilhão João Rocha",
           "labels": [],
           "tickets": null,
-          "source": "365scores"
+          "source": "Sporting.pt"
         },
         {
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
-          "date": "2027-04-24T15:00:00+01:00",
-          "competition": "Liga Portuguesa · Fase regular",
-          "opponent": "Basket De Queluz",
+          "date": "2027-04-24T14:00:00.000Z",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 22",
+          "opponent": "CA Queluz",
           "home_away": "fora",
-          "venue": "",
+          "venue": "Pavilhão Henrique Miranda",
           "labels": [],
           "tickets": null,
-          "source": "365scores"
+          "source": "Sporting.pt"
         }
       ],
       "results": [
@@ -2549,15 +2809,160 @@
           "last": "2026-12-23T19:30:00+00:00"
         }
       ],
-      "news_count": 0
+      "news_count": 36
     },
     {
       "key": "basquetebol-feminino",
       "label": "Basquetebol Feminino",
-      "fixtures": [],
+      "fixtures": [
+        {
+          "sport": "basquetebol-feminino",
+          "sport_label": "Basquetebol Feminino",
+          "date": "2026-12-20T17:00:00.000Z",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 12",
+          "opponent": "SL Benfica",
+          "home_away": "fora",
+          "venue": "Pavilhão n.º 1 do SL Benfica",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "basquetebol-feminino",
+          "sport_label": "Basquetebol Feminino",
+          "date": "2026-12-30T15:30:00.000Z",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 13",
+          "opponent": "GDR André Resende",
+          "home_away": "casa",
+          "venue": "Pavilhão João Rocha",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "basquetebol-feminino",
+          "sport_label": "Basquetebol Feminino",
+          "date": "2027-01-03T16:00:00.000Z",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 14",
+          "opponent": "SC Coimbrões",
+          "home_away": "fora",
+          "venue": "Pavilhão Municipal de Coimbrões",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "basquetebol-feminino",
+          "sport_label": "Basquetebol Feminino",
+          "date": "2027-01-17T11:30:00.000Z",
+          "competition": "Taça de Portugal · Oitavos-de-final",
+          "opponent": "CP Esgueira",
+          "home_away": "casa",
+          "venue": "Pavilhão João Rocha",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "basquetebol-feminino",
+          "sport_label": "Basquetebol Feminino",
+          "date": "2027-01-24T15:00:00.000Z",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 15",
+          "opponent": "CRC Quinta Lombos",
+          "home_away": "fora",
+          "venue": "Pavilhão Desportivo dos Lombos",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "basquetebol-feminino",
+          "sport_label": "Basquetebol Feminino",
+          "date": "2027-01-31T11:30:00.000Z",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 16",
+          "opponent": "CP Esgueira",
+          "home_away": "casa",
+          "venue": "Pavilhão João Rocha",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "basquetebol-feminino",
+          "sport_label": "Basquetebol Feminino",
+          "date": "2027-02-06T11:30:00.000Z",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 17",
+          "opponent": "CDE Francisco Franco",
+          "home_away": "casa",
+          "venue": "Pavilhão João Rocha",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "basquetebol-feminino",
+          "sport_label": "Basquetebol Feminino",
+          "date": "2027-02-21T16:00:00.000Z",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 18",
+          "opponent": "CAB Madeira",
+          "home_away": "casa",
+          "venue": "Pavilhão João Rocha",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "basquetebol-feminino",
+          "sport_label": "Basquetebol Feminino",
+          "date": "2027-02-27T11:30:00.000Z",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 19",
+          "opponent": "GDESSA",
+          "home_away": "fora",
+          "venue": "Pavilhão Municipal Prof. Luís de Carvalho",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "basquetebol-feminino",
+          "sport_label": "Basquetebol Feminino",
+          "date": "2027-03-07T15:30:00.000Z",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 20",
+          "opponent": "BC Barcelos",
+          "home_away": "fora",
+          "venue": "Pavilhão da Escola Secundária de Barcelos",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "basquetebol-feminino",
+          "sport_label": "Basquetebol Feminino",
+          "date": "2027-03-21T16:00:00.000Z",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 21",
+          "opponent": "C. União Sportiva",
+          "home_away": "fora",
+          "venue": "Pavilhão Desportivo Sidónio Serpa",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "basquetebol-feminino",
+          "sport_label": "Basquetebol Feminino",
+          "date": "2027-03-26T15:00:00.000Z",
+          "competition": "Campeonato Portugal · Fase regular, Jornada 22",
+          "opponent": "AD Sanjoanense",
+          "home_away": "casa",
+          "venue": "Pavilhão João Rocha",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        }
+      ],
       "results": [],
       "standings": null,
-      "news_count": 1
+      "news_count": 20
     },
     {
       "key": "voleibol",
@@ -2590,122 +2995,146 @@
         {
           "sport": "voleibol",
           "sport_label": "Voleibol",
-          "date": "2027-01-02T17:00:00+00:00",
-          "competition": "Liga Una Seguros",
+          "date": "2027-01-02T15:00:00.000Z",
+          "competition": "Liga · Fase regular, Jornada 13",
           "opponent": "CA Madalena",
+          "home_away": "fora",
+          "venue": "Pavilhão Municipal do Atlântico da Madalena",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "voleibol",
+          "sport_label": "Voleibol",
+          "date": "2027-01-06T18:00:00.000Z",
+          "competition": "Taça CEV · Dezasseis-avos-de-final, 2.ª mão",
+          "opponent": "VfB Friedrichshafen",
+          "home_away": "fora",
+          "venue": "SpaceTech Arena",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "voleibol",
+          "sport_label": "Voleibol",
+          "date": "2027-01-09T15:00:00.000Z",
+          "competition": "Liga · Fase regular, Jornada 14",
+          "opponent": "Leixões SC",
           "home_away": "casa",
-          "venue": "",
+          "venue": "Pavilhão João Rocha",
           "labels": [],
           "tickets": null,
-          "source": "365scores"
+          "source": "Sporting.pt"
         },
         {
           "sport": "voleibol",
           "sport_label": "Voleibol",
-          "date": "2027-01-06T18:00:00+00:00",
-          "competition": "CEV Cup · 1/32 de final",
-          "opponent": "VFB Friedrichshafen",
-          "home_away": "fora",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "365scores"
-        },
-        {
-          "sport": "voleibol",
-          "sport_label": "Voleibol",
-          "date": "2027-01-16T18:00:00+00:00",
-          "competition": "Liga Una Seguros",
-          "opponent": "Castelo da Maia GC",
-          "home_away": "fora",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "365scores"
-        },
-        {
-          "sport": "voleibol",
-          "sport_label": "Voleibol",
-          "date": "2027-01-23T18:30:00+00:00",
-          "competition": "Liga Una Seguros",
-          "opponent": "AA São Mamede",
-          "home_away": "casa",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "365scores"
-        },
-        {
-          "sport": "voleibol",
-          "sport_label": "Voleibol",
-          "date": "2027-01-30T17:00:00+00:00",
-          "competition": "Liga Una Seguros",
-          "opponent": "Clube Kairós",
-          "home_away": "fora",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "365scores"
-        },
-        {
-          "sport": "voleibol",
-          "sport_label": "Voleibol",
-          "date": "2027-02-06T17:00:00+00:00",
-          "competition": "Liga Una Seguros",
+          "date": "2027-01-10T16:00:00.000Z",
+          "competition": "Taça de Portugal · Oitavos-de-final",
           "opponent": "AA Espinho",
           "home_away": "casa",
-          "venue": "",
+          "venue": "Pavilhão João Rocha",
           "labels": [],
           "tickets": null,
-          "source": "365scores"
+          "source": "Sporting.pt"
         },
         {
           "sport": "voleibol",
           "sport_label": "Voleibol",
-          "date": "2027-02-13T17:00:00+00:00",
-          "competition": "Liga Una Seguros",
-          "opponent": "Gondomar",
+          "date": "2027-01-16T18:00:00.000Z",
+          "competition": "Liga · Fase regular, Jornada 15",
+          "opponent": "Castêlo Maia GC",
           "home_away": "fora",
-          "venue": "",
+          "venue": "Pavilhão do Castêlo da Maia GC",
           "labels": [],
           "tickets": null,
-          "source": "365scores"
+          "source": "Sporting.pt"
         },
         {
           "sport": "voleibol",
           "sport_label": "Voleibol",
-          "date": "2027-02-20T17:00:00+00:00",
-          "competition": "Liga Una Seguros",
-          "opponent": "VC Viana/Casa Peixoto",
+          "date": "2027-01-23T18:30:00.000Z",
+          "competition": "Liga · Fase regular, Jornada 16",
+          "opponent": "AA São Mamede",
           "home_away": "casa",
-          "venue": "",
+          "venue": "Pavilhão João Rocha",
           "labels": [],
           "tickets": null,
-          "source": "365scores"
+          "source": "Sporting.pt"
         },
         {
           "sport": "voleibol",
           "sport_label": "Voleibol",
-          "date": "2027-02-27T17:00:00+00:00",
-          "competition": "Liga Una Seguros",
-          "opponent": "Vitoria SC",
+          "date": "2027-01-30T17:00:00.000Z",
+          "competition": "Liga · Fase regular, Jornada 17",
+          "opponent": "Clube Kairós",
+          "home_away": "fora",
+          "venue": "Pavilhão do Complexo Desportivo das Laranjeiras",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "voleibol",
+          "sport_label": "Voleibol",
+          "date": "2027-02-06T15:00:00.000Z",
+          "competition": "Liga · Fase regular, Jornada 18",
+          "opponent": "AA Espinho",
           "home_away": "casa",
-          "venue": "",
+          "venue": "Pavilhão João Rocha",
           "labels": [],
           "tickets": null,
-          "source": "365scores"
+          "source": "Sporting.pt"
         },
         {
           "sport": "voleibol",
           "sport_label": "Voleibol",
-          "date": "2027-03-06T17:00:00+00:00",
-          "competition": "Liga Una Seguros",
+          "date": "2027-02-13T15:00:00.000Z",
+          "competition": "Liga · Fase regular, Jornada 19",
+          "opponent": "Ala Nun'Álvares",
+          "home_away": "fora",
+          "venue": "Pavilhão da Ala Nun'Álvares",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "voleibol",
+          "sport_label": "Voleibol",
+          "date": "2027-02-20T15:00:00.000Z",
+          "competition": "Liga · Fase regular, Jornada 20",
+          "opponent": "VC Viana",
+          "home_away": "casa",
+          "venue": "Pavilhão João Rocha",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "voleibol",
+          "sport_label": "Voleibol",
+          "date": "2027-02-27T18:00:00.000Z",
+          "competition": "Liga · Fase regular, Jornada 21",
+          "opponent": "Vitória SC",
+          "home_away": "casa",
+          "venue": "Pavilhão João Rocha",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "voleibol",
+          "sport_label": "Voleibol",
+          "date": "2027-03-06T17:00:00.000Z",
+          "competition": "Liga · Fase regular, Jornada 22",
           "opponent": "SL Benfica",
           "home_away": "fora",
-          "venue": "",
+          "venue": "Pavilhão n.º 2 do SL Benfica",
           "labels": [],
           "tickets": null,
-          "source": "365scores"
+          "source": "Sporting.pt"
         }
       ],
       "results": [
@@ -3078,16 +3507,16 @@
               "played": true
             },
             {
-              "date": "2027-01-06T18:00:00+00:00",
-              "stage": "1/32 de final",
-              "home": "VFB Friedrichshafen",
+              "date": "2027-01-06T18:00:00.000Z",
+              "stage": "Dezasseis-avos-de-final · 2.ª mão",
+              "home": "VfB Friedrichshafen",
               "away": "Sporting CP",
               "sporting_home": false,
-              "venue": "",
+              "venue": "SpaceTech Arena",
               "played": false
             }
           ],
-          "last": "2027-01-06T18:00:00+00:00"
+          "last": "2027-01-06T18:00:00.000Z"
         },
         {
           "competition": "Liga dos Campeões",
@@ -3121,7 +3550,7 @@
           "last": "2026-11-11T19:30:00+00:00"
         }
       ],
-      "news_count": 0
+      "news_count": 30
     },
     {
       "key": "voleibol-feminino",
@@ -3130,122 +3559,134 @@
         {
           "sport": "voleibol-feminino",
           "sport_label": "Voleibol Feminino",
-          "date": "2026-12-20T19:00:00+00:00",
-          "competition": "Liga Solverde.Pt",
-          "opponent": "Clube Kairos",
+          "date": "2026-12-20T19:00:00.000Z",
+          "competition": "Liga · Fase regular, Jornada 13",
+          "opponent": "Clube Kairós",
           "home_away": "fora",
-          "venue": "",
+          "venue": "Pavilhão do Complexo Desportivo das Laranjeiras",
           "labels": [],
           "tickets": null,
-          "source": "365scores"
+          "source": "Sporting.pt"
         },
         {
           "sport": "voleibol-feminino",
           "sport_label": "Voleibol Feminino",
-          "date": "2027-01-03T16:00:00+00:00",
-          "competition": "Liga Solverde.Pt",
-          "opponent": "PV 2014",
+          "date": "2027-01-03T16:00:00.000Z",
+          "competition": "Liga · Fase regular, Jornada 14",
+          "opponent": "PV / Col. Efanor",
           "home_away": "fora",
-          "venue": "",
+          "venue": "Pavilhão do Colégio Efanor",
           "labels": [],
           "tickets": null,
-          "source": "365scores"
+          "source": "Sporting.pt"
         },
         {
           "sport": "voleibol-feminino",
           "sport_label": "Voleibol Feminino",
-          "date": "2027-01-10T16:00:00+00:00",
-          "competition": "Liga Solverde.Pt",
-          "opponent": "S.C. Braga",
+          "date": "2027-01-10T15:00:00.000Z",
+          "competition": "Liga · Fase regular, Jornada 15",
+          "opponent": "SC Braga",
           "home_away": "casa",
-          "venue": "",
+          "venue": "Pavilhão João Rocha",
           "labels": [],
           "tickets": null,
-          "source": "365scores"
+          "source": "Sporting.pt"
         },
         {
           "sport": "voleibol-feminino",
           "sport_label": "Voleibol Feminino",
-          "date": "2027-01-17T16:00:00+00:00",
-          "competition": "Liga Solverde.Pt",
-          "opponent": "Leixões S.C.",
+          "date": "2027-01-16T17:00:00.000Z",
+          "competition": "Taça de Portugal · Oitavos-de-Final",
+          "opponent": "Castêlo da Maia GC",
           "home_away": "fora",
-          "venue": "",
+          "venue": "Pavilhão do Castêlo da Maia GC",
           "labels": [],
           "tickets": null,
-          "source": "365scores"
+          "source": "Sporting.pt"
         },
         {
           "sport": "voleibol-feminino",
           "sport_label": "Voleibol Feminino",
-          "date": "2027-01-24T16:00:00+00:00",
-          "competition": "Liga Solverde.Pt",
-          "opponent": "Vilacondense",
+          "date": "2027-01-17T16:00:00.000Z",
+          "competition": "Liga · Fase regular, Jornada 16",
+          "opponent": "Leixões SC",
+          "home_away": "fora",
+          "venue": "Centro de Desportos e Congressos de Matosinhos",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "voleibol-feminino",
+          "sport_label": "Voleibol Feminino",
+          "date": "2027-01-24T15:00:00.000Z",
+          "competition": "Liga · Fase regular, Jornada 17",
+          "opponent": "GC Vilacondense",
           "home_away": "casa",
-          "venue": "",
+          "venue": "Pavilhão João Rocha",
           "labels": [],
           "tickets": null,
-          "source": "365scores"
+          "source": "Sporting.pt"
         },
         {
           "sport": "voleibol-feminino",
           "sport_label": "Voleibol Feminino",
-          "date": "2027-01-31T17:00:00+00:00",
-          "competition": "Liga Solverde.Pt",
+          "date": "2027-01-31T17:00:00.000Z",
+          "competition": "Liga · Fase regular, Jornada 18",
           "opponent": "SL Benfica",
           "home_away": "fora",
-          "venue": "",
+          "venue": "Pavilhão n.º 2 do SL Benfica",
           "labels": [],
           "tickets": null,
-          "source": "365scores"
+          "source": "Sporting.pt"
         },
         {
           "sport": "voleibol-feminino",
           "sport_label": "Voleibol Feminino",
-          "date": "2027-02-07T16:00:00+00:00",
-          "competition": "Liga Solverde.Pt",
+          "date": "2027-02-07T15:00:00.000Z",
+          "competition": "Liga · Fase regular, Jornada 19",
           "opponent": "AA São Mamede",
-          "home_away": "fora",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "365scores"
-        },
-        {
-          "sport": "voleibol-feminino",
-          "sport_label": "Voleibol Feminino",
-          "date": "2027-02-14T18:30:00+00:00",
-          "competition": "Liga Solverde.Pt",
-          "opponent": "Vitoria SC",
           "home_away": "casa",
-          "venue": "",
+          "venue": "Pavilhão João Rocha",
           "labels": [],
           "tickets": null,
-          "source": "365scores"
+          "source": "Sporting.pt"
         },
         {
           "sport": "voleibol-feminino",
           "sport_label": "Voleibol Feminino",
-          "date": "2027-02-21T16:00:00+00:00",
-          "competition": "Liga Solverde.Pt",
-          "opponent": "Fc Porto",
-          "home_away": "fora",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "365scores"
-        },
-        {
-          "sport": "voleibol-feminino",
-          "sport_label": "Voleibol Feminino",
-          "date": "2027-02-28T16:00:00+00:00",
-          "competition": "Liga Solverde.Pt",
-          "opponent": "Castelo da Maia GC",
+          "date": "2027-02-14T18:30:00.000Z",
+          "competition": "Liga · Fase regular, Jornada 20",
+          "opponent": "Vitória SC",
           "home_away": "casa",
-          "venue": "",
+          "venue": "Pavilhão João Rocha",
           "labels": [],
           "tickets": null,
-          "source": "365scores"
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "voleibol-feminino",
+          "sport_label": "Voleibol Feminino",
+          "date": "2027-02-21T16:00:00.000Z",
+          "competition": "Liga · Fase regular, Jornada 21",
+          "opponent": "FC Porto",
+          "home_away": "fora",
+          "venue": "Dragão Arena",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "voleibol-feminino",
+          "sport_label": "Voleibol Feminino",
+          "date": "2027-02-28T16:00:00.000Z",
+          "competition": "Liga · Fase regular, Jornada 22",
+          "opponent": "Castêlo Maia GC",
+          "home_away": "casa",
+          "venue": "Pavilhão João Rocha",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
         }
       ],
       "results": [
@@ -3632,13 +4073,53 @@
           "last": "2026-11-04T19:30:00+00:00"
         }
       ],
-      "news_count": 0
+      "news_count": 28
+    },
+    {
+      "key": "atletismo",
+      "label": "Atletismo",
+      "fixtures": [],
+      "results": [],
+      "standings": null,
+      "news_count": 6
+    },
+    {
+      "key": "natacao",
+      "label": "Natação",
+      "fixtures": [],
+      "results": [],
+      "standings": null,
+      "news_count": 1
+    },
+    {
+      "key": "judo",
+      "label": "Judo",
+      "fixtures": [],
+      "results": [],
+      "standings": null,
+      "news_count": 1
+    },
+    {
+      "key": "ginastica",
+      "label": "Ginástica",
+      "fixtures": [],
+      "results": [],
+      "standings": null,
+      "news_count": 2
+    },
+    {
+      "key": "triatlo",
+      "label": "Triatlo",
+      "fixtures": [],
+      "results": [],
+      "standings": null,
+      "news_count": 1
     }
   ],
   "news": [
     {
       "title": "Taça de Portugal de futsal: FC Porto e Sporting jogam fora, Benfica visita AMSAC",
-      "summary": "Nesta fase da prova participam os 20 clubes apurados na eliminatória anterior, aos quais se juntam os 12 representantes da Liga Placard. O sorteio definiu 16 encontros, agendados para o fim de semana de 16 e 17 de janeiro.",
+      "summary": "",
       "url": "https://www.ojogo.pt/modalidades/artigo/taca-de-portugal-de-futsal-fc-porto-e-sporting-jogam-fora-benfica-visita-amsac/18160497",
       "image": "https://staticx.noticiasilimitadas.pt/oj/9fc9432a-5f28-4f1c-9583-210745bf5f22_1200x675.jpg",
       "published": "2026-12-18T16:41:00Z",
@@ -3648,19 +4129,59 @@
     },
     {
       "title": "Futsal: Benfica-Sporting muda de data e terá transmissão na Sport TV",
-      "summary": "O encontro, inicialmente previsto para 6 de fevereiro de 2027, vai disputar-se a 13 de janeiro, com emissão na Sport TV e no Canal 11.",
+      "summary": "",
       "url": "https://www.ojogo.pt/modalidades/artigo/futsal-benfica-sporting-muda-de-data-e-tera-transmissao-na-sport-tv/18160359",
-      "image": "https://staticx.noticiasilimitadas.pt/oj/8a4304f3-0173-473c-b0ec-15056d3916ec_1200x675.jpg",
+      "image": null,
       "published": "2026-12-18T12:01:00Z",
       "sport": "futsal",
       "sport_label": "Futsal",
       "source": "O Jogo"
     },
     {
+      "title": "Francisco Amarante: \"Marcar o nosso ritmo e a nossa intensidade\"",
+      "summary": "Leões do basquetebol recebem CA Queluz este sábado, às 15h00",
+      "url": "https://sporting.pt/noticias/francisco-amarante-marcar-o-nosso-ritmo-e-a-nossa-intensidade",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797603460115-1794309557383-g2HfZI0A.webp",
+      "published": "2026-12-18T12:00:00Z",
+      "sport": "basquetebol",
+      "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Edson Valencia: \"Chegar o mais preparados possível e fazer o nosso melhor jogo\"",
+      "summary": "Leões do voleibol recebem o SL Benfica este sábado, às 18h00",
+      "url": "https://sporting.pt/noticias/edson-valencia-chegar-o-mais-preparados-possivel-e-fazer-o-nosso-melhor-jogo",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797605099128-l0abgjsw.webp",
+      "published": "2026-12-18T12:00:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
       "title": "Genesis Riviera reforça equipa feminina de basquetebol",
       "summary": "Extremo/poste venezuelana, de 30 anos",
       "url": "https://sporting.pt/noticias/genesis-riviera-reforca-equipa-feminina-de-basquetebol",
       "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797606862754-IISA7352.webp",
+      "published": "2026-12-18T12:00:00Z",
+      "sport": "basquetebol-feminino",
+      "sport_label": "Basquetebol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Sporting CP desloca-se a casa da ACR de Lordelo",
+      "summary": "Sorteio da 4.ª eliminatória da Taça de Portugal de futsal",
+      "url": "https://sporting.pt/noticias/sporting-cp-desloca-se-a-casa-da-acr-de-lordelo",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797613084979-ommAWT5w.webp",
+      "published": "2026-12-18T12:00:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Gilda Correia: \"Podemos esperar uma equipa mais consistente e confiante\"",
+      "summary": "Leoas com dérbi marcado na Luz para domingo (17h00)",
+      "url": "https://sporting.pt/noticias/gilda-correia-podemos-esperar-uma-equipa-mais-consistente-e-confiante",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797622018897-SM1_9898.webp",
       "published": "2026-12-18T12:00:00Z",
       "sport": "basquetebol-feminino",
       "sport_label": "Basquetebol Feminino",
@@ -3687,6 +4208,36 @@
       "source": "Sporting.pt"
     },
     {
+      "title": "Diogo Barata: \"É uma prova que queremos voltar a conquistar\"",
+      "summary": "Entrada na Taça de Portugal dá-se em casa do GD Sesimbra",
+      "url": "https://sporting.pt/noticias/diogo-barata-e-uma-prova-que-queremos-voltar-a-conquistar",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797524469082-JL2_0652_1_.webp",
+      "published": "2026-12-17T12:00:00Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "André Kristensen: \"Todos os jogos contam\"",
+      "summary": "Andebol enfrenta AD Carvalhos fora de portas (sábado, 18h00)",
+      "url": "https://sporting.pt/noticias/andre-kristensen-todos-os-jogos-contam",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797525974808-20261112_jpm-110.webp",
+      "published": "2026-12-17T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Margarida Vaz: \"Sabemos onde estamos, mas também onde queremos chegar\"",
+      "summary": "Leoas viajam aos Açores para enfrentar o Clube Kairós",
+      "url": "https://sporting.pt/noticias/margarida-vaz-sabemos-onde-estamos-mas-tambem-onde-queremos-chegar",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797526332973-SM2_4531.webp",
+      "published": "2026-12-17T12:00:00Z",
+      "sport": "voleibol-feminino",
+      "sport_label": "Voleibol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
       "title": "Sporting em destaque na Gala Mundo do Futsal: leões levam cinco troféus para casa",
       "summary": "Nuno Dias, Felipe Rufino, Sukhov e Rodrigo Pais de Almeida e o próprio clube foram distinguidos",
       "url": "https://www.record.pt/futebol/futsal/detalhe/sporting-em-destaque-na-gala-mundo-do-futsal-leoes-levam-cinco-trofeus-para-casa?ref=Sporting_BucketDestaquesPrincipais",
@@ -3695,6 +4246,1076 @@
       "sport": "futsal",
       "sport_label": "Futsal",
       "source": "Record"
+    },
+    {
+      "title": "Gabby Elliott de saída do Sporting CP",
+      "summary": "Clube e atleta tomaram a decisão de forma mútua",
+      "url": "https://sporting.pt/noticias/gabby-elliott-de-saida-do-sporting-cp",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797424314876-Imagem_SCP_verde.webp",
+      "published": "2026-12-16T12:00:00Z",
+      "sport": "basquetebol-feminino",
+      "sport_label": "Basquetebol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "De volta aos triunfos na Europa",
+      "summary": "Leões do basquetebol bateram Gence BC por 81-66 na FIBA Europe Cup",
+      "url": "https://sporting.pt/noticias/de-volta-aos-triunfos-na-europa",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797453417125-20261212_JPM_SPORTINGCP_GENCE_BK-12.webp",
+      "published": "2026-12-16T12:00:00Z",
+      "sport": "basquetebol",
+      "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Bernardo Pires: \"O Sporting CP esteve mais coeso\"",
+      "summary": "Reacção à vitória do basqueteobol sobre o Gence BC",
+      "url": "https://sporting.pt/noticias/bernardo-pires-o-sporting-cp-esteve-mais-coeso",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797454015584-20261212_JPM_SPORTINGCP_GENCE_BK-13.webp",
+      "published": "2026-12-16T12:00:00Z",
+      "sport": "basquetebol",
+      "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Categoria Leonina resolveu na 1.ª parte",
+      "summary": "Campeões da Europa e do Mundo venceram por 1-4 em casa do SC Ferreira do Zêzere, na 8.ª jornada, em atraso da Liga",
+      "url": "https://sporting.pt/noticias/categoria-leonina-resolveu-na-1-parte",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797458416716-KMWsZKpw.webp",
+      "published": "2026-12-16T12:00:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Filipe Rodrigues: \"Fomos muito competentes\"",
+      "summary": "Reacção do treinador-adjunto de futsal do Sporting CP, a mais um triunfo, desta vez em casa do SC Ferreira do Zêzere (1-4)",
+      "url": "https://sporting.pt/noticias/filipe-rodrigues-fomos-muito-competentes",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797503127992-f3782c12-d827-472e-b5fc-639073aa39ed.webp",
+      "published": "2026-12-16T12:00:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Yasser Saif chega do Egipto para reforçar a equipa de andebol",
+      "summary": "Pivot, de 26 anos, pode entrar já nas opções de Ricardo Costa",
+      "url": "https://sporting.pt/noticias/yasser-saif-chega-do-egipto-para-reforcar-a-equipa-de-andebol",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797328525859-JL1_1383.webp",
+      "published": "2026-12-15T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Gabe Kalscheur: \"Deixar para trás o que aconteceu e concentrarmo-nos no presente\"",
+      "summary": "Leões do basquetebol recebem, nesta quarta-feira, o Gence BK em mais um jogo europeu",
+      "url": "https://sporting.pt/noticias/gabe-kalscheur-deixar-para-tras-o-que-aconteceu-e-concentrarmo-nos-no-presente",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797330414673-S60w6fog.webp",
+      "published": "2026-12-15T12:00:00Z",
+      "sport": "basquetebol",
+      "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Felipe Valério: \"Vamos lá para conseguir os três pontos\"",
+      "summary": "Leão fez a antevisão à deslocação a Ferreira do Zêzere",
+      "url": "https://sporting.pt/noticias/felipe-valerio-vamos-la-para-conseguir-os-tres-pontos",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797343076482-ISAA0437.webp",
+      "published": "2026-12-15T12:00:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Curso Intensivo de Natação regressa nas férias de Natal",
+      "summary": "Iniciativa destinada a crianças dos cinco aos 13 anos",
+      "url": "https://sporting.pt/noticias/curso-intensivo-de-natacao-regressa-nas-ferias-de-natal",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797350244815-Imagem_CIN.webp",
+      "published": "2026-12-15T12:00:00Z",
+      "sport": "natacao",
+      "sport_label": "Natação",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Mais um triunfo convincente",
+      "summary": "Andebol vence CF \"Os Belenenses\" por 44-29",
+      "url": "https://sporting.pt/noticias/mais-um-triunfo-convincente",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797370012813-JL1_2032_1_.webp",
+      "published": "2026-12-15T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Ricardo Costa: \"Vitória é inquestionável\"",
+      "summary": "Técnico verde e branco satisfeito com a intensidade da sua equipa",
+      "url": "https://sporting.pt/noticias/ricardo-costa-vitoria-e-inquestionavel",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797376189047-JL1_1993_1_.webp",
+      "published": "2026-12-15T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Diogo Branquinho: \"Jogos antes do Natal são muito importantes\"",
+      "summary": "Andebol recebe CF \"Os Belenenses\" às 20h00 desta terça-feira",
+      "url": "https://sporting.pt/noticias/diogo-branquinho-jogos-antes-do-natal-sao-muito-importantes",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797252373165-SM1_6845.webp",
+      "published": "2026-12-14T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Margem máxima na vitória e mais três pontos na classificação",
+      "summary": "Equipa feminina de voleibol do Sporting CP venceu CD Fiães por 3-0, no último jogo das Leoas no Pavilhão João Rocha no ano civil de 2026",
+      "url": "https://sporting.pt/noticias/margem-maxima-na-vitoria-e-mais-tres-pontos-na-classificacao",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797182980359-vmwwhajw.webp",
+      "published": "2026-12-13T12:00:00Z",
+      "sport": "voleibol-feminino",
+      "sport_label": "Voleibol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Tiago Sineiro: \"Continuar a crescer enquanto grupo\"",
+      "summary": "Rescaldo ao triunfo da equipa feminina de voleibol do Sporting CP por 3-0 frente ao CD Fiães",
+      "url": "https://sporting.pt/noticias/tiago-sineiro-continuar-a-crescer-enquanto-grupo",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797184545292-mBluzYZQ.webp",
+      "published": "2026-12-13T12:00:00Z",
+      "sport": "voleibol-feminino",
+      "sport_label": "Voleibol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Leões pecaram na eficácia e pagaram no resultado",
+      "summary": "Desaire do Sporting CP frente ao FC Porto (2-4), em jogo com resultado muito penalizador para a exibição realizada",
+      "url": "https://sporting.pt/noticias/leoes-pecaram-na-eficacia-e-pagaram-no-resultado",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797196280051-OQ19MVOg.webp",
+      "published": "2026-12-13T12:00:00Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Edo Bosch: \"Tivemos muito mais oportunidades de passar para a frente\"",
+      "summary": "Rescaldo do treinador de hóquei em patins do Sporting CP ao jogo frente ao FC Porto (2-4)",
+      "url": "https://sporting.pt/noticias/edo-bosch-tivemos-muito-mais-oportunidades-de-passar-para-a-frente",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797198750756-oqWWHz5Q.webp",
+      "published": "2026-12-13T12:00:00Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Rafael Bessa: “Estamos preparados”",
+      "summary": "Sporting CP recebe FC Porto, domingo, às 19h30, para a 7.ª jornada do Campeonato Nacional de hóquei em patins",
+      "url": "https://sporting.pt/noticias/rafael-bessa-estamos-preparados",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797071394378-vKzCM-Jg.webp",
+      "published": "2026-12-12T12:00:00Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Exibição impecável e mais três pontos na bagagem",
+      "summary": "Sporting CP venceu em casa do Vitória SC por 0-3, na 10.ª jornada da fase regular da Liga",
+      "url": "https://sporting.pt/noticias/exibicao-impecavel-e-mais-tres-pontos-na-bagagem",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797094150609-5YFkCFGA.webp",
+      "published": "2026-12-12T12:00:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "João Coelho: \"Jogo de grande personalidade do início ao fim\"",
+      "summary": "Reacção do treinador de voleibol do Sporting CP ao triunfo Leonino em casa do Vitória SC, por 0-3",
+      "url": "https://sporting.pt/noticias/joao-coelho-jogo-de-grande-personalidade-do-inicio-ao-fim",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797096414732-STdF_8XQ.webp",
+      "published": "2026-12-12T12:00:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Quarto triunfo consecutivo",
+      "summary": "Leoas do basquetebol deram continuidade ao bom momento ao vencer em casa da AD Sanjoanense (65-78)",
+      "url": "https://sporting.pt/noticias/quarto-triunfo-consecutivo",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797098279644-IISA6760.webp",
+      "published": "2026-12-12T12:00:00Z",
+      "sport": "basquetebol-feminino",
+      "sport_label": "Basquetebol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Primeira parte foi fatal",
+      "summary": "Basquetebolistas Leoninos derrotados no reduto da UD Oliveirense",
+      "url": "https://sporting.pt/noticias/primeira-parte-foi-fatal",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797098460722-JL1_1638_1_.webp",
+      "published": "2026-12-12T12:00:00Z",
+      "sport": "basquetebol",
+      "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Gilda Correia: \"Terminamos a primeira volta com nove vitórias\"",
+      "summary": "Treinadora deu o seu ponto de vista sobre o triunfo sobre a AD Sanjoanense",
+      "url": "https://sporting.pt/noticias/gilda-correia-terminamos-a-primeira-volta-com-nove-vitorias",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797099729367-ISAA6591.webp",
+      "published": "2026-12-12T12:00:00Z",
+      "sport": "basquetebol-feminino",
+      "sport_label": "Basquetebol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Bernardo Pires: \"Segunda parte mais parecida ao que pretendemos\"",
+      "summary": "Leões do basquetebol superados em Oliveira de Azeméis",
+      "url": "https://sporting.pt/noticias/bernardo-pires-segunda-parte-mais-parecida-ao-que-pretendemos",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797099950102-JL2_0406_1_.webp",
+      "published": "2026-12-12T12:00:00Z",
+      "sport": "basquetebol",
+      "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Clareza da vitória em mais uma demonstração de força Leonina",
+      "summary": "Equipa de futsal do Sporting CP venceu a UP Venda Nova por 9-1 na 10.ª jornada da Liga",
+      "url": "https://sporting.pt/noticias/clareza-da-vitoria-em-mais-uma-demonstracao-de-forca-leonina",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797103711112-o05aw7cw.webp",
+      "published": "2026-12-12T12:00:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Nuno Dias: \"Excelente 2.ª parte, dentro daquilo que nós gostamos\"",
+      "summary": "Análise do treinador de futsal do Sporting CP ao triunfo frente ao UP Venda Nova, por 9-1",
+      "url": "https://sporting.pt/noticias/nuno-dias-excelente-2-parte-dentro-daquilo-que-nos-gostamos",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797106308492-JNRwoYx9.webp",
+      "published": "2026-12-12T12:00:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Sarau de Natal da ginástica do Sporting CP em mais um dia para recordar",
+      "summary": "Manhã deste sábado com duas sessões de alto nível, que reuniram mais de dois mil ginastas do Clube no Pavilhão João Rocha",
+      "url": "https://sporting.pt/noticias/sarau-de-natal-da-ginastica-do-sporting-cp-em-mais-um-dia-para-recordar",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797112542107-2xKKSvf9.webp",
+      "published": "2026-12-12T12:00:00Z",
+      "sport": "ginastica",
+      "sport_label": "Ginástica",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "João Rafael: \"Queremos acelerar o processo\"",
+      "summary": "Leões do voleibol partem para Guimarães em busca do pleno de dez vitórias na Liga",
+      "url": "https://sporting.pt/noticias/joao-rafael-queremos-acelerar-o-processo",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796993692965-SM1_1053.webp",
+      "published": "2026-12-11T12:00:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Sporting CP leva entusiasmo pelo basquetebol ao Colégio Oriente",
+      "summary": "Torneio 3x3 e presença de Jayden Gomes animou manhã desportiva dos alunos",
+      "url": "https://sporting.pt/noticias/sporting-cp-leva-entusiasmo-pelo-basquetebol-ao-colegio-oriente",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796995138060-IISA9385.webp",
+      "published": "2026-12-11T12:00:00Z",
+      "sport": "basquetebol",
+      "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Rui Palhares: “Vamos com tudo para ganhar”",
+      "summary": "Sporting CP joga este sábado em casa da UD Oliveirense, a partir das 16h00, para a 10.ª jornada da Liga de basquetebol",
+      "url": "https://sporting.pt/noticias/rui-palhares-vamos-com-tudo-para-ganhar",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796996846496-0BCmsWJQ.webp",
+      "published": "2026-12-11T12:00:00Z",
+      "sport": "basquetebol",
+      "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Avril García: \"Equipa cada vez mais sólida e mais forte\"",
+      "summary": "Leoas do voleibol recebem o CD Fiães este sábado, às 15h00",
+      "url": "https://sporting.pt/noticias/avril-garcia-equipa-cada-vez-mais-solida-e-mais-forte",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797007254988-20mMgpdQ.webp",
+      "published": "2026-12-11T12:00:00Z",
+      "sport": "voleibol-feminino",
+      "sport_label": "Voleibol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Simone Costa: \"Acabar a primeira volta com uma vitória\"",
+      "summary": "Jogadora lançou deslocação ao reduto da AD Sanjoanense",
+      "url": "https://sporting.pt/noticias/simone-costa-acabar-a-primeira-volta-com-uma-vitoria",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797007228600-SM1_8345.webp",
+      "published": "2026-12-11T12:00:00Z",
+      "sport": "basquetebol-feminino",
+      "sport_label": "Basquetebol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Mikyle McIntosh reforça basquetebol do Sporting CP",
+      "summary": "Extremo jogava no México. Em Portugal já representou a UD Oliveirense",
+      "url": "https://sporting.pt/noticias/mikyle-mcintosh-reforca-basquetebol-do-sporting-cp",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796893425132-8QLPdDVA.webp",
+      "published": "2026-12-10T12:00:00Z",
+      "sport": "basquetebol",
+      "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Bruno Pinto: \"Ser fiéis ao nosso trabalho e continuar nesta senda\"",
+      "summary": "Sporting CP recebe o UPVN este sábado, às 18h00",
+      "url": "https://sporting.pt/noticias/bruno-pinto-ser-fieis-ao-nosso-trabalho-e-continuar-nesta-senda",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796910793362-T5xzuKzg.webp",
+      "published": "2026-12-10T12:00:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Bilhetes para a recepção ao SL Benfica a contar para a fase regular da Liga Una Seguros",
+      "summary": "Jogo de voleibol realiza-se a 19 de Dezembro, às 18h00",
+      "url": "https://sporting.pt/noticias/bilhetes-para-a-recepcao-ao-sl-benfica-a-contar-para-a-fase-regular",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796914629109-SM2_5389.webp",
+      "published": "2026-12-10T12:00:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Esforço final esbarrou no 'muro' erigido na baliza polaca",
+      "summary": "Derrota com o KS Kielce pela margem mínima (34-33)",
+      "url": "https://sporting.pt/noticias/esforco-final-esbarrou-no-muro-erigido-na-baliza-polaca",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796938762361-FOT-67.webp",
+      "published": "2026-12-10T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Ricardo Costa: \"Podíamos ter conseguido o empate, mas não foi possível\"",
+      "summary": "Reacção ao jogo europeu na Polónia",
+      "url": "https://sporting.pt/noticias/ricardo-costa-podiamos-ter-conseguido-o-empate-mas-nao-foi-possivel",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796938920755-20261022_SPORTINGCP_IFKKRISTIANSTAD-6191_1_.webp",
+      "published": "2026-12-10T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Natán Suárez continua de Leão ao peito",
+      "summary": "Central espanhol renovou contrato com o Clube",
+      "url": "https://sporting.pt/noticias/natan-suarez-continua-de-leao-ao-peito",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796812115654-20261122_jpm-310.webp",
+      "published": "2026-12-09T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Alessandro Verona: \"Estamos confiantes\"",
+      "summary": "Hóquei visita o HC Braga em nova jornada europeia (quarta-feira, 20h00)",
+      "url": "https://sporting.pt/noticias/alessandro-verona-estamos-confiantes",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796813402136-ISAA0189-2_1_.webp",
+      "published": "2026-12-09T12:00:00Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Orri Þorkelsson: \"Fazer tudo o que estiver ao nosso alcance para ganhar\"",
+      "summary": "Leões do andebol visitam o KS Kielce esta quinta-feira, às 19h45",
+      "url": "https://sporting.pt/noticias/orri-orkelsson-fazer-tudo-o-que-estiver-ao-nosso-alcance-para-ganhar",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796815013382-20261206_JPM-176.webp",
+      "published": "2026-12-09T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Eficácia grega dita pesada derrota",
+      "summary": "Basquetebol perde na Grécia (99-71)",
+      "url": "https://sporting.pt/noticias/eficacia-grega-dita-pesada-derrota",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796838946265-20261021_SPORTINGCP_KOLOSSOS-60.webp",
+      "published": "2026-12-09T12:00:00Z",
+      "sport": "basquetebol",
+      "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Bernardo Pires: \"Não estivemos ao nosso nível\"",
+      "summary": "Técnico assumiu responsabilidades pelo desaire na Grécia",
+      "url": "https://sporting.pt/noticias/bernardo-pires-nao-estivemos-ao-nosso-nivel",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796840575628-20261021_SPORTINGCP_KOLOSSOS-64_1_.webp",
+      "published": "2026-12-09T12:00:00Z",
+      "sport": "basquetebol",
+      "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Continua o arranque perfeito na WSE Champions League",
+      "summary": "Leões passam com esforço em Braga e somam segunda vitória (3-4)",
+      "url": "https://sporting.pt/noticias/continua-o-arranque-perfeito-na-wse-champions-league",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796852218917-PFE02031_1_.webp",
+      "published": "2026-12-09T12:00:00Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Edo Bosch: \"É uma vitória importante\"",
+      "summary": "Técnico realçou capacidade da equipa para segurar a vitória",
+      "url": "https://sporting.pt/noticias/edo-bosch-e-uma-vitoria-importante",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796852400522-ISAA4734.webp",
+      "published": "2026-12-09T12:00:00Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Decisões europeias do voleibol ficam reservadas para a Alemanha",
+      "summary": "Sporting CP perdeu frente ao VFB Friederichshafen por 1-3 na 1.ª mão dos 16-avos-de-final da CEV Volleyball Cup",
+      "url": "https://sporting.pt/noticias/decisoes-europeias-do-voleibol-ficam-reservadas-para-a-alemanha",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796855266687-KngFcZXQ.webp",
+      "published": "2026-12-09T12:00:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "João Coelho: \"Temos capacidade para disputar esta eliminatória até ao fim\"",
+      "summary": "Análise ao jogo dos 16-avos-de-final da CEV Volleyball Cup (1.ª mão, realizada em casa do Sporting CP)",
+      "url": "https://sporting.pt/noticias/joao-coelho-temos-capacidade-para-disputar-esta-eliminatoria-ate-ao-fim",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796858335010-ay91NmVQ.webp",
+      "published": "2026-12-09T12:00:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "João Fernandes: \"Estamos prontos para lutar\"",
+      "summary": "Leões do basquetebol visitam o Kolossos Rhodes BC para mais uma jornada europeia (quarta-feira, 16h00)",
+      "url": "https://sporting.pt/noticias/joao-fernandes-estamos-prontos-para-lutar",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796741296137-20261121_jpm-04.webp",
+      "published": "2026-12-08T12:00:00Z",
+      "sport": "basquetebol",
+      "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Jonas Aguenier: \"Temos de jogar juntos\"",
+      "summary": "Voleibol recebe o VfB Friedrichshafen no primeiro duelo dos dezasseis avos de final da CEV Cup (quarta-feira, 19h30)",
+      "url": "https://sporting.pt/noticias/jonas-aguenier-temos-de-jogar-juntos",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796742927992-IISA0009-2.webp",
+      "published": "2026-12-08T12:00:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Resposta na máxima força",
+      "summary": "Leoas do voleibol vencem na visita ao Castêlo da Maia GC (0-3)",
+      "url": "https://sporting.pt/noticias/resposta-na-maxima-forca",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796755222538-IISA9222.webp",
+      "published": "2026-12-08T12:00:00Z",
+      "sport": "voleibol-feminino",
+      "sport_label": "Voleibol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Tiago Sineiro: \"Foi importante conquistar os três pontos\"",
+      "summary": "Técnico garante que a equipa vai \"continuar a crescer\"",
+      "url": "https://sporting.pt/noticias/tiago-sineiro-foi-importante-conquistar-os-tres-pontos",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796756328789-ISAA7778.webp",
+      "published": "2026-12-08T12:00:00Z",
+      "sport": "voleibol-feminino",
+      "sport_label": "Voleibol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Montanha-russa com final feliz",
+      "summary": "Leoas do basquetebol vencem jogo de muita emoção (74-70)",
+      "url": "https://sporting.pt/noticias/montanha-russa-com-final-feliz",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796760422841-IISA0041.webp",
+      "published": "2026-12-08T12:00:00Z",
+      "sport": "basquetebol-feminino",
+      "sport_label": "Basquetebol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Gilda Correia: \"A vitória é muito positiva\"",
+      "summary": "Treinadora satisfeita com terceiro triunfo consecutivo",
+      "url": "https://sporting.pt/noticias/gilda-correia-a-vitoria-e-muito-positiva",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796761484252-IISA8517.webp",
+      "published": "2026-12-08T12:00:00Z",
+      "sport": "basquetebol-feminino",
+      "sport_label": "Basquetebol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Suraya Rijal: \"Estamos a fazer aquilo que acreditávamos que era possível\"",
+      "summary": "Leoas do basquetebol recebem o BC Barcelos, nesta terça-feira, às 18h00",
+      "url": "https://sporting.pt/noticias/suraya-rijal-estamos-a-fazer-aquilo-que-acreditavamos-que-era-possivel",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796653629540-IISA8598.webp",
+      "published": "2026-12-07T12:00:00Z",
+      "sport": "basquetebol-feminino",
+      "sport_label": "Basquetebol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Ana Figueiras: \"O grupo está cada vez mais coeso e unido\"",
+      "summary": "Leoas do voleibol jogam em casa do Castêlo da Maia GC, esta terça-feira, às 17h00",
+      "url": "https://sporting.pt/noticias/ana-figueiras-o-grupo-esta-cada-vez-mais-coeso-e-unido",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796653630629-qV0YIGsj.webp",
+      "published": "2026-12-07T12:00:00Z",
+      "sport": "voleibol-feminino",
+      "sport_label": "Voleibol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Triatlo deu o pontapé de saída para 2027",
+      "summary": "Leões reuniram-se para fazer o balanço de 2026 e lançar a nova temporada",
+      "url": "https://sporting.pt/noticias/triatlo-deu-o-pontape-de-saida-para-2027",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796743432977-20261208_JPM-41_1_.webp",
+      "published": "2026-12-07T12:00:00Z",
+      "sport": "triatlo",
+      "sport_label": "Triatlo",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Leoas vencem e convencem",
+      "summary": "Vitória por 74-61 sobre o CU Sportiva",
+      "url": "https://sporting.pt/noticias/leoas-vencem-e-convencem",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796567529766-IISA0378.webp",
+      "published": "2026-12-06T12:00:00Z",
+      "sport": "basquetebol-feminino",
+      "sport_label": "Basquetebol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Gilda Correia: \"Estou contente e acreditava que aqui chegássemos\"",
+      "summary": "Declarações após o triunfo sobre o CU Sportiva",
+      "url": "https://sporting.pt/noticias/gilda-correia-estou-contente-e-acreditava-que-aqui-chegassemos",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796568190116-IISA0193-2.webp",
+      "published": "2026-12-06T12:00:00Z",
+      "sport": "basquetebol-feminino",
+      "sport_label": "Basquetebol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Leões do hóquei em patins derrotados em Barcelos",
+      "summary": "Desaire do Sporting CP por 3-2 em casa da equipa minhota, na 6.ª jornada do Campeonato",
+      "url": "https://sporting.pt/noticias/leoes-do-hoquei-em-patins-derrotados-em-barcelos",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796585545879-acR1Op7A.webp",
+      "published": "2026-12-06T12:00:00Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Leoas perdem Clássico na 'negra'",
+      "summary": "Desaire da equipa feminina de voleibol do Sporting CP por 2-3 frente ao FC Porto",
+      "url": "https://sporting.pt/noticias/leoas-perdem-classico-na-negra",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796586721233-uHJlX6og.webp",
+      "published": "2026-12-06T12:00:00Z",
+      "sport": "voleibol-feminino",
+      "sport_label": "Voleibol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Tiago Sineiro: \"Sabemos que temos de fazer coisas melhor\"",
+      "summary": "Rescaldo do treinador da equipa feminina de voleibol do Sporting CP ao Clássico deste domingo",
+      "url": "https://sporting.pt/noticias/tiago-sineiro-sabemos-que-temos-de-fazer-coisas-melhor",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796589235412--PXcfSIw.webp",
+      "published": "2026-12-06T12:00:00Z",
+      "sport": "voleibol-feminino",
+      "sport_label": "Voleibol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Edo Bosch: \"Fico com a nossa segunda parte\"",
+      "summary": "Técnico de hóquei do Sporting CP analisou jogo diante do OC Barcelos",
+      "url": "https://sporting.pt/noticias/edo-bosch-fico-com-a-nossa-segunda-parte",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796595608818-JL2_1370_1_.webp",
+      "published": "2026-12-06T12:00:00Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Leão ruge na Luz",
+      "summary": "Andebol vence dérbi por 26-33 e soma quinto triunfo consecutivo no campeonato",
+      "url": "https://sporting.pt/noticias/leao-ruge-na-luz",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796598286046-20261206_JPM-28.webp",
+      "published": "2026-12-06T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Ricardo Costa: \"Estou supercontente\"",
+      "summary": "Técnico elogiou \"compromisso dos atletas\" no dérbi (26-33)",
+      "url": "https://sporting.pt/noticias/ricardo-costa-estou-supercontente",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796600770738-20261206_JPM-26.webp",
+      "published": "2026-12-06T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Ricardo Costa: \"É um jogo extremamente importante para nós\"",
+      "summary": "Equipa de andebol do Sporting CP defronta SL Benfica, domingo, a partir das 21h00, no Pavilhão da Luz",
+      "url": "https://sporting.pt/noticias/ricardo-costa-e-um-jogo-extremamente-importante-para-nos",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796466119301-SkEaqRGg.webp",
+      "published": "2026-12-05T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Facundo Navarro: \"Vamos lá para conquistar os três pontos\"",
+      "summary": "Equipa de hóquei em patins do Sporting CP joga domingo em casa do OC Barcelos, para a 6.ª jornada do Campeonato",
+      "url": "https://sporting.pt/noticias/facundo-navarro-vamos-la-para-conquistar-os-tres-pontos",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796467517035-X0n8Jymw.webp",
+      "published": "2026-12-05T12:00:00Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Jady Gerotto: \"Temo-nos preparado bem durante a semana\"",
+      "summary": "Clássico de voleibol feminino este domingo, com o Sporting CP a receber o FC Porto, a partir das 15h00",
+      "url": "https://sporting.pt/noticias/jady-gerotto-temo-nos-preparado-bem-durante-a-semana",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796469377728-MHhE4cSA.webp",
+      "published": "2026-12-05T12:00:00Z",
+      "sport": "voleibol-feminino",
+      "sport_label": "Voleibol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Dayna Rouse: \"Estamos muito confiantes neste momento\"",
+      "summary": "Leoas voltam a casa com duelo frente ao Clube União Sportiva",
+      "url": "https://sporting.pt/noticias/dayna-rouse-estamos-muito-confiantes-neste-momento",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796480837495-SM1_0017.webp",
+      "published": "2026-12-05T12:00:00Z",
+      "sport": "basquetebol-feminino",
+      "sport_label": "Basquetebol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Dores de crescimento",
+      "summary": "Leões do basquetebol não evitam derrota no clássico (83-90)",
+      "url": "https://sporting.pt/noticias/dores-de-crescimento",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796490497801-JL1_2143_1_.webp",
+      "published": "2026-12-05T12:00:00Z",
+      "sport": "basquetebol",
+      "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Bernardo Pires: \"É uma derrota que não nos belisca\"",
+      "summary": "Técnico lamentou falta de \"continuidade\" nos momentos positivos",
+      "url": "https://sporting.pt/noticias/bernardo-pires-e-uma-derrota-que-nao-nos-belisca",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796492277842-JL2_0319_1_.webp",
+      "published": "2026-12-05T12:00:00Z",
+      "sport": "basquetebol",
+      "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Mais três pontos para os Bicampeões Nacionais em Viana do Castelo",
+      "summary": "Triunfo da equipa de voleibol do Sporting CP por 1-3 em casa da VC Viana",
+      "url": "https://sporting.pt/noticias/mais-tres-pontos-para-os-bicampeoes-nacionais-em-viana-do-castelo",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796499869651-_Qq3AEjA.webp",
+      "published": "2026-12-05T12:00:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "João Coelho: \"Capacidade de dar a volta e ser afirmativos é muito positiva\"",
+      "summary": "Técnico de voleibol do Sporting CP no rescaldo ao triunfo Leonino por 1-3 em casa do VC Viana",
+      "url": "https://sporting.pt/noticias/joao-coelho-capacidade-de-dar-a-volta-e-ser-afirmativos-e-muito-positiva",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796503907933-SM1_1148.webp",
+      "published": "2026-12-05T12:00:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Leões fazem história na Europa",
+      "summary": "Sporting CP garante presença nos quartos-de-final da UEFA Futsal Champions League com um expressivo agregado de 34-3",
+      "url": "https://sporting.pt/noticias/leoes-fazem-historia-na-europa",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796508341215-JL1_6137_1_.webp",
+      "published": "2026-12-05T12:00:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Nuno Dias: \"Goleada com lances bonitos\"",
+      "summary": "Técnico satisfeito com a atitude séria da equipa verde e branca",
+      "url": "https://sporting.pt/noticias/nuno-dias-goleada-com-lances-bonitos",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796512492355-JL1_4191_1_.webp",
+      "published": "2026-12-05T12:00:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Tiago Rodrigues: \"Temos de respeitar o adversário\"",
+      "summary": "Sporting CP recebe TFK Beitar Riga, sábado, às 20h00, na 2.ª mão dos oitavos-de-final da UEFA Futsal Champions League",
+      "url": "https://sporting.pt/noticias/tiago-rodrigues-temos-de-respeitar-o-adversario-e-respeitarmo-nos-a-nos",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796376346198-TFK_Beitar_x_Sporting_CP-290.webp",
+      "published": "2026-12-04T12:00:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Yoisbel Galeno: \"Jogar a 100 por cento, com a confiança que trazemos da prova\"",
+      "summary": "VC Viana é o adversário do Sporting CP, sábado, às 17h00, para a Liga, em Viana do Castelo",
+      "url": "https://sporting.pt/noticias/yoisbel-galeno-jogar-a-100-com-a-confianca-que-trazemos-da-prova",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796377920477-9Mwd4WAw.webp",
+      "published": "2026-12-04T12:00:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Diogo Ventura: \"Toda a vontade de vencer\"",
+      "summary": "Clássico de basquetebol este sábado, às 15h00, no João Rocha",
+      "url": "https://sporting.pt/noticias/diogo-ventura-toda-a-vontade-de-vencer",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796384418511--Hv4Yxhw.webp",
+      "published": "2026-12-04T12:00:00Z",
+      "sport": "basquetebol",
+      "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "INFORMAÇÃO REFERENTE À DESLOCAÇÃO PARA O DÉRBI DE ANDEBOL",
+      "summary": "Domingo, às 21h00, no Pavilhão n.º 2 da Luz",
+      "url": "https://sporting.pt/noticias/informacao-referente-a-deslocacao-para-o-derbi-de-andebol",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796403842867-Zn9U8u4A.webp",
+      "published": "2026-12-04T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Bilhetes para o clássico de Hóquei em Patins frente ao FC Porto",
+      "summary": "Ingressos disponíveis a partir de 4 de Dezembro, às 16h00",
+      "url": "https://sporting.pt/noticias/bilhetes-para-o-classico-de-hoquei-em-patins-frente-ao-fc-porto",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795624098496-20261024_jpm-41.webp",
+      "published": "2026-12-03T12:00:00Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Leões ‘caíram de pé’ frente ao Campeão Europeu",
+      "summary": "Equipa de andebol do Sporting CP perdeu frente ao FC Barcelona por 32-33, num jogo em que tudo fez por merecer muito melhor sorte",
+      "url": "https://sporting.pt/noticias/leoes-cairam-de-pe-frente-ao-campeao-europeu",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796337252027-Fg-3SRew.webp",
+      "published": "2026-12-03T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Ricardo Candeias: \"Fizemos um excelente jogo\"",
+      "summary": "Técnico adjunto do Sporting CP na reacção ao encontro dos Leões frente ao FC Barcelona [32-33]",
+      "url": "https://sporting.pt/noticias/ricardo-candeias-fizemos-um-excelente-jogo",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796344334911-Vz193kWQ.webp",
+      "published": "2026-12-03T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "José Carlos Pinto renova o contrato e a ambição de Leão ao peito",
+      "summary": "Fundista feliz por continuar no \"clube com mais História no atletismo em Portugal\"",
+      "url": "https://sporting.pt/noticias/jose-carlos-pinto-renova-o-contrato-e-a-ambicao-de-leao-ao-peito",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796213543845-20261130_jpm-306.webp",
+      "published": "2026-12-02T12:00:00Z",
+      "sport": "atletismo",
+      "sport_label": "Atletismo",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Salvador Salvador: \"Estamos muito motivados para fazer um bom jogo\"",
+      "summary": "Andebol recebe o FC Barcelona esta quinta-feira (19h45)",
+      "url": "https://sporting.pt/noticias/salvador-salvador-estamos-muito-motivados-para-fazer-um-bom-jogo",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796212743363-20261119_SPORTINGCP_Dinamo_Bucuresti_JPM-45.webp",
+      "published": "2026-12-02T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Sporting CP renova com Liv Dinis",
+      "summary": "Atleta de meio-fundo quer continuar a evoluir a proporcionar sucessos de Leão ao peito",
+      "url": "https://sporting.pt/noticias/sporting-cp-renova-com-liv-dinis",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796212461453-wtkT2nNg.webp",
+      "published": "2026-12-02T12:00:00Z",
+      "sport": "atletismo",
+      "sport_label": "Atletismo",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "A lei do mais forte",
+      "summary": "Hóquei venceu a AD Oeiras por 7-2",
+      "url": "https://sporting.pt/noticias/a-lei-do-mais-forte",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796144173043-ISAA1181-2.webp",
+      "published": "2026-12-01T12:00:00Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "De vitória em vitória",
+      "summary": "Leões do voleibol superiores à Ala de Nun'Álvares (3-1)",
+      "url": "https://sporting.pt/noticias/de-vitoria-em-vitoria",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796157447073-IISA0769-2.webp",
+      "published": "2026-12-01T12:00:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "João Coelho: \"Só graças aos adeptos é que nos conseguimos reerguer\"",
+      "summary": "Técnico mostrou-se frustrado com a exibição verde e branca",
+      "url": "https://sporting.pt/noticias/joao-coelho-so-gracas-aos-adeptos-e-que-nos-conseguimos-reerguer",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796161083519-IISA0123.webp",
+      "published": "2026-12-01T12:00:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "3.ª edição do torneio de Natal de hóquei do Sporting CP juntou centenas em Sacavém",
+      "summary": "105 crianças e jovens da formação do hóquei Leoninos apadrinhados pelos craques do plantel principal, em jogos muito animados",
+      "url": "https://sporting.pt/noticias/3-edicao-do-torneio-de-natal-de-hoquei-do-sporting-cp-juntou-centenas-em-sacavem",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796045796434-e7St2iRA.webp",
+      "published": "2026-11-30T12:00:00Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Nil Cervera: \"Temos de fazer um bom jogo para os vencer\"",
+      "summary": "Sporting CP recebe a AD Oeiras esta terça-feira, às 15h00",
+      "url": "https://sporting.pt/noticias/nil-cervera-temos-de-fazer-um-bom-jogo-para-os-vencer",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796054512325-ejbBqqNQ.webp",
+      "published": "2026-11-30T12:00:00Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Contrato renovado para Leandro Monteiro",
+      "summary": "Especialista nos 3 mil metros obstáculos continua a ser aposta",
+      "url": "https://sporting.pt/noticias/contrato-renovado-para-leandro-monteiro",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796061256056-JN__2163.webp",
+      "published": "2026-11-30T12:00:00Z",
+      "sport": "atletismo",
+      "sport_label": "Atletismo",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Kelton Tavares: \"Não deixar que o jogo se arraste\"",
+      "summary": "Leões recebem a Ala de Nun'Álvares esta terça-feira, às 18h30",
+      "url": "https://sporting.pt/noticias/kelton-tavares",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796055121652-CnLzkxDA.webp",
+      "published": "2026-11-30T12:00:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Leoas despedem-se do fim-de-semana a vencer",
+      "summary": "Triunfo por 71-82 sobre o CDE Francisco Franco",
+      "url": "https://sporting.pt/noticias/leoas-despedem-se-do-fim-de-semana-a-vencer",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795966438625-IISA0377.webp",
+      "published": "2026-11-29T12:00:00Z",
+      "sport": "basquetebol-feminino",
+      "sport_label": "Basquetebol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Gilda Correia: \"Gostei da atitude\"",
+      "summary": "Declarações da técnica Leonina após o triunfo em casa do CDE Francisco Franco",
+      "url": "https://sporting.pt/noticias/gilda-correia-gostei-da-atitude",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795966693442-ISAA0793.webp",
+      "published": "2026-11-29T12:00:00Z",
+      "sport": "basquetebol-feminino",
+      "sport_label": "Basquetebol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Sporting CP com seis títulos nacionais de judo",
+      "summary": "Campeonato Nacional de seniores realizou-se este fim-de-semana em Odivelas, onde os judocas Leoninos brilharam",
+      "url": "https://sporting.pt/noticias/sporting-cp-com-seis-titulos-nacionais-de-judo",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795976031070-WhatsApp_Image_2026-11-29_at_17.04.21.webp",
+      "published": "2026-11-29T12:00:00Z",
+      "sport": "judo",
+      "sport_label": "Judo",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Mais três pontos em jogo de elevada dificuldade",
+      "summary": "Sporting CP venceu em casa da AA Espinho por 1-3 e segue com pontuação máxima na Liga",
+      "url": "https://sporting.pt/noticias/mais-tres-pontos-em-jogo-de-elevada-dificuldade",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795986585019-PHbN5GSQ.webp",
+      "published": "2026-11-29T12:00:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "João Coelho: \"Fizemos um jogo em crescendo\"",
+      "summary": "Reacção do treinador de voleibol do Sporting CP ao triunfo Leonino em casa da AA Espinho, por 1-3",
+      "url": "https://sporting.pt/noticias/joao-coelho-fizemos-um-jogo-em-crescendo",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795989035562-SM1_1152.webp",
+      "published": "2026-11-29T12:00:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Leoas vencem em casa do Vitória SC",
+      "summary": "1-3 em jogo da nona jornada da fase regular do campeonato",
+      "url": "https://sporting.pt/noticias/leoas-vencem-em-casa-do-vitoria-sc",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795973198657-1ANhwwqf.webp",
+      "published": "2026-11-29T12:00:00Z",
+      "sport": "voleibol-feminino",
+      "sport_label": "Voleibol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Tiago Sineiro: \"Foi bom pelos três pontos\"",
+      "summary": "Declarações do técnico verde e branco após o triunfo em Guimarães",
+      "url": "https://sporting.pt/noticias/tiago-sineiro-foi-bom-pelos-tres-pontos",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795973199300-7X6Ez0lF.webp",
+      "published": "2026-11-29T12:00:00Z",
+      "sport": "voleibol-feminino",
+      "sport_label": "Voleibol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Gonçalo Sousa: \"Vamos voltar ainda melhor\"",
+      "summary": "Leões regressam à acção com visita à AA Espinho",
+      "url": "https://sporting.pt/noticias/goncalo-sousa-vamos-voltar-ainda-melhor",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795863889752-SM2_5442.webp",
+      "published": "2026-11-28T12:00:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Leoas derrotadas na Madeira",
+      "summary": "83-59 frente ao CAB",
+      "url": "https://sporting.pt/noticias/leoas-derrotadas-na-madeira",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795813902863-Basket_F.webp",
+      "published": "2026-11-28T12:00:00Z",
+      "sport": "basquetebol-feminino",
+      "sport_label": "Basquetebol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Gilda Correia: \"Não fomos tão competitivas e eficazes\"",
+      "summary": "Declarações da técnica Leonina após a derrota em casa do CAB Madeira",
+      "url": "https://sporting.pt/noticias/gilda-correia-nao-fomos-tao-competitivas-e-eficazes",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795813904026-GC.webp",
+      "published": "2026-11-28T12:00:00Z",
+      "sport": "basquetebol-feminino",
+      "sport_label": "Basquetebol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Vitória Leonina em casa do ABC",
+      "summary": "Triunfo da equipa de andebol do Sporting CP por 26-39, em jogo realizado em Caminha",
+      "url": "https://sporting.pt/noticias/vitoria-leonina-em-casa-do-abc",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795893231475-myh7jLqA.webp",
+      "published": "2026-11-28T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Ricardo Costa: \"Contentes com o resultado final e com os três pontos\"",
+      "summary": "Rescaldo ao triunfo da equipa de andebol do Sporting CP no reduto do ABC",
+      "url": "https://sporting.pt/noticias/ricardo-costa-contentes-com-o-resultado-final-e-com-os-tres-pontos",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795899640078-20260913_jpm-226_3_.webp",
+      "published": "2026-11-28T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Campeões do Mundo retomam Liga sob o signo da vitória",
+      "summary": "Triunfo do Sporting CP frente ao SCU Torreense por 6-2, na 9.ª jornada",
+      "url": "https://sporting.pt/noticias/campeoes-do-mundo-retomam-liga-sob-o-signo-da-vitoria",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795906208305-_pXO-iJA.webp",
+      "published": "2026-11-28T12:00:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Nuno Dias: \"Acabámos por fazer um bom jogo, uma boa exibição e por sair vitoriosos\"",
+      "summary": "Análise final ao triunfo por parte do técnico Leonino",
+      "url": "https://sporting.pt/noticias/nuno-dias-acabamos-por-fazer-um-bom-jogo-uma-boa-exibicao-e-por-sair-vitoriosos",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795908918940-20261128_jpm-123.webp",
+      "published": "2026-11-28T12:00:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Taça Intercontinental já está no Museu Sporting",
+      "summary": "Campeões do Mundo entregaram o troféu conquistado no Brasil na presença de Frederico Varandas",
+      "url": "https://sporting.pt/noticias/taca-intercontinental-ja-esta-no-museu-sporting",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795779744415-20261125_jpm-74.webp",
+      "published": "2026-11-27T12:00:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Ricardo Costa: \"Lutar pelo primeiro lugar, que é o nosso grande objectivo\"",
+      "summary": "Sporting CP defronta o ABC, este sábado, às 17h00, em Caminha",
+      "url": "https://sporting.pt/noticias/ricardo-costa-lutar-pelo-primeiro-lugar-que-e-o-nosso-grande-objectivo",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795788652753-20261112_jpm-135.webp",
+      "published": "2026-11-27T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Emília Ferreira: \"Vamos tentar ditar desde o início o nosso ritmo de jogo\"",
+      "summary": "Sábado a equipa de basquetebol do Sporting CP joga na Madeira frente ao CAB e domingo as Leoas defrontam o CDE Francisco Franco",
+      "url": "https://sporting.pt/noticias/emilia-ferreira-vamos-tentar-ditar-desde-o-inicio-o-nosso-ritmo-de-jogo",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795799528013-JL2_0975_1_.webp",
+      "published": "2026-11-27T12:00:00Z",
+      "sport": "basquetebol-feminino",
+      "sport_label": "Basquetebol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Diogo Santos: \"É jogar como sempre jogamos e ganhar\"",
+      "summary": "Equipa de futsal do Sporting CP recebe este sábado o SCU Torreense, às 21h15, para a Liga",
+      "url": "https://sporting.pt/noticias/diogo-santos-e-jogar-como-sempre-jogamos-e-ganhar",
+      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795805394145-1A1oQ_UA.webp",
+      "published": "2026-11-27T12:00:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "Sporting.pt"
     }
   ],
   "sources": {
