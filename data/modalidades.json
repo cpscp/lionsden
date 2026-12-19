@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-19T21:32:34.270890+00:00",
+  "_updated_at": "2026-12-19T22:36:47.949955+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -1365,7 +1365,7 @@
           "last": "2027-03-03T17:45:00.000Z"
         }
       ],
-      "news_count": 38
+      "news_count": 39
     },
     {
       "key": "hoquei-em-patins",
@@ -3105,6 +3105,22 @@
         {
           "sport": "voleibol",
           "sport_label": "Voleibol",
+          "date": "2026-12-19T18:00:00+00:00",
+          "competition": "Liga Una Seguros",
+          "home": "Sporting CP",
+          "away": "SL Benfica",
+          "home_score": 3,
+          "away_score": 2,
+          "sporting_home": true,
+          "outcome": "V",
+          "date_iso": "2026-12-19T18:00:00Z",
+          "source": "365scores",
+          "id": 4856329,
+          "competition_id": 5747
+        },
+        {
+          "sport": "voleibol",
+          "sport_label": "Voleibol",
           "date": "2026-12-12T15:00:00+00:00",
           "competition": "Liga Una Seguros",
           "home": "Vitoria SC",
@@ -4106,7 +4122,7 @@
       "summary": "Leões triunfam por 41-24 na 17.ª jornada do campeonato",
       "url": "https://www.record.pt/modalidades/andebol/detalhe/sporting-vence-carvalhos-e-pressiona-fc-porto-na-lideranca-do-campeonato-de-andebol?ref=Modalidades_DestaquesPrincipais",
       "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-19-19-25-15-2482926-im-639333051416928569.jpg",
-      "published": "2026-12-19T19:38:00Z",
+      "published": "2026-12-19T19:40:37Z",
       "sport": "andebol",
       "sport_label": "Andebol",
       "source": "Record"
@@ -4169,6 +4185,16 @@
       "published": "2026-12-19T12:00:00Z",
       "sport": "voleibol",
       "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Ricardo Costa: \"A resposta dos atletas foi boa\"",
+      "summary": "Técnico da equipa de andebol do Sporting CP no rescaldo ao triunfo em casa da AD Carvalhos",
+      "url": "https://sporting.pt/noticias/ricardo-costa-a-resposta-dos-atletas-foi-boa",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797716127571-OyhLjqkQ.webp",
+      "published": "2026-12-19T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
       "source": "Sporting.pt"
     },
     {
@@ -5266,16 +5292,6 @@
       "summary": "83-59 frente ao CAB",
       "url": "https://sporting.pt/noticias/leoas-derrotadas-na-madeira",
       "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795813902863-Basket_F.webp",
-      "published": "2026-11-28T12:00:00Z",
-      "sport": "basquetebol-feminino",
-      "sport_label": "Basquetebol Feminino",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Gilda Correia: \"Não fomos tão competitivas e eficazes\"",
-      "summary": "Declarações da técnica Leonina após a derrota em casa do CAB Madeira",
-      "url": "https://sporting.pt/noticias/gilda-correia-nao-fomos-tao-competitivas-e-eficazes",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795813904026-GC.webp",
       "published": "2026-11-28T12:00:00Z",
       "sport": "basquetebol-feminino",
       "sport_label": "Basquetebol Feminino",
