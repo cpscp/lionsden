@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-19T19:46:44.618864+00:00",
+  "_updated_at": "2026-12-19T21:32:34.270890+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -498,24 +498,12 @@
           "last": "2027-02-19T12:00:00.000Z"
         }
       ],
-      "news_count": 38
+      "news_count": 37
     },
     {
       "key": "andebol",
       "label": "Andebol",
       "fixtures": [
-        {
-          "sport": "andebol",
-          "sport_label": "Andebol",
-          "date": "2026-12-19T18:00:00.000Z",
-          "competition": "Campeonato Nacional - 1.ª Fase · Jornada 17",
-          "opponent": "AD Carvalhos",
-          "home_away": "fora",
-          "venue": "Pavilhão Municipal de Vila Nova de Gaia",
-          "labels": [],
-          "tickets": null,
-          "source": "Sporting.pt"
-        },
         {
           "sport": "andebol",
           "sport_label": "Andebol",
@@ -1064,16 +1052,16 @@
           },
           {
             "team": "Águas Santas",
-            "played": 15,
-            "won": 7,
+            "played": 16,
+            "won": 8,
             "drawn": 1,
             "lost": 7,
-            "gf": 418,
-            "ga": 442,
-            "points": 30,
+            "gf": 445,
+            "ga": 467,
+            "points": 33,
             "pos": 6,
             "sporting": false,
-            "gd": -24
+            "gd": -22
           },
           {
             "team": "ABC Braga",
@@ -1116,16 +1104,16 @@
           },
           {
             "team": "GC Santo Tirso",
-            "played": 16,
+            "played": 17,
             "won": 3,
             "drawn": 0,
-            "lost": 13,
-            "gf": 412,
-            "ga": 516,
-            "points": 22,
+            "lost": 14,
+            "gf": 437,
+            "ga": 543,
+            "points": 23,
             "pos": 10,
             "sporting": false,
-            "gd": -104
+            "gd": -106
           },
           {
             "team": "AA Avanca",
@@ -1377,7 +1365,7 @@
           "last": "2027-03-03T17:45:00.000Z"
         }
       ],
-      "news_count": 37
+      "news_count": 38
     },
     {
       "key": "hoquei-em-patins",
@@ -2959,18 +2947,6 @@
         {
           "sport": "voleibol",
           "sport_label": "Voleibol",
-          "date": "2026-12-19T18:00:00+00:00",
-          "competition": "Liga Una Seguros",
-          "opponent": "SL Benfica",
-          "home_away": "casa",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "365scores"
-        },
-        {
-          "sport": "voleibol",
-          "sport_label": "Voleibol",
           "date": "2026-12-20T18:00:00.000Z",
           "competition": "Liga · Fase regular, Jornada 12",
           "opponent": "SC Espinho",
@@ -3362,7 +3338,7 @@
             "won": 11,
             "drawn": 0,
             "lost": 0,
-            "points": 33.0
+            "points": 32.0
           },
           {
             "pos": 2,
@@ -3372,7 +3348,7 @@
             "won": 9,
             "drawn": 0,
             "lost": 2,
-            "points": 27.0
+            "points": 28.0
           },
           {
             "pos": 3,
@@ -3538,7 +3514,7 @@
           "last": "2026-11-11T19:30:00+00:00"
         }
       ],
-      "news_count": 30
+      "news_count": 34
     },
     {
       "key": "voleibol-feminino",
@@ -4106,11 +4082,31 @@
   ],
   "news": [
     {
+      "title": "Sporting vence Benfica na negra e continua invencível no campeonato de voleibol",
+      "summary": "Leões conquistam a 12.ª vitória seguida frente às águias",
+      "url": "https://www.record.pt/modalidades/voleibol/detalhe/20261219-163410-sporting-benfica-em-direto?ref=Modalidades_DestaquesPrincipais",
+      "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-19-20-45-31-2482948-im-639333099508245085.jpg",
+      "published": "2026-12-19T20:47:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Record"
+    },
+    {
+      "title": "Sporting vence Benfica na negra e continua imparável no campeonato nacional de voleibol",
+      "summary": "Benfica deu muita luta, mas o Sporting triunfou por 3-2 no Pavilhão João Rocha",
+      "url": "https://www-ojogo-pt.translate.goog/modalidades/artigo/sporting-vence-benfica-na-negra-e-continua-imparavel-no-campeonato-nacional-de-voleibol/18160876?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
+      "image": "https://staticx.noticiasilimitadas.pt/oj/bd914862-1d76-4975-96c0-1e7696443ccb_1200x675.jpg",
+      "published": "2026-12-19T20:43:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "O Jogo"
+    },
+    {
       "title": "Sporting vence Carvalhos e pressiona FC Porto na liderança do campeonato de andebol",
       "summary": "Leões triunfam por 41-24 na 17.ª jornada do campeonato",
       "url": "https://www.record.pt/modalidades/andebol/detalhe/sporting-vence-carvalhos-e-pressiona-fc-porto-na-lideranca-do-campeonato-de-andebol?ref=Modalidades_DestaquesPrincipais",
       "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-19-19-25-15-2482926-im-639333051416928569.jpg",
-      "published": "2026-12-19T19:40:37Z",
+      "published": "2026-12-19T19:38:00Z",
       "sport": "andebol",
       "sport_label": "Andebol",
       "source": "Record"
@@ -4143,6 +4139,36 @@
       "published": "2026-12-19T12:00:00Z",
       "sport": "basquetebol",
       "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Leão vence dérbi de cinco sets",
+      "summary": "Voleibol Sportinguista triunfa por 3-2 sobre o SL Benfica",
+      "url": "https://sporting.pt/noticias/leao-vence-derbi-de-cinco-sets",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797711122789-JL1_3944_1_.webp",
+      "published": "2026-12-19T12:00:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Tricampeões Nacionais alcançam mais uma vitória",
+      "summary": "Triunfo do Sporting CP em casa da AD Carvalhos por 24-41 na estreia do reforço Yasser Saif",
+      "url": "https://sporting.pt/noticias/tricampeoes-nacionais-alcancam-mais-uma-vitoria",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797711325584-8-W3g5Mw.webp",
+      "published": "2026-12-19T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "João Coelho: \"Foi uma boa vitória, mas ainda só fizemos 50%\"",
+      "summary": "Treinador e Lourenço Martins reagiram ao triunfo no dérbi com o SL Benfica",
+      "url": "https://sporting.pt/noticias/joao-coelho-foi-uma-boa-vitoria-mas-ainda-so-fizemos-50",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797713271399-JL1_6165_1_.webp",
+      "published": "2026-12-19T12:00:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
       "source": "Sporting.pt"
     },
     {
@@ -4264,16 +4290,6 @@
       "sport": "voleibol-feminino",
       "sport_label": "Voleibol Feminino",
       "source": "Sporting.pt"
-    },
-    {
-      "title": "Sporting em destaque na Gala Mundo do Futsal: leões levam cinco troféus para casa",
-      "summary": "Nuno Dias, Felipe Rufino, Sukhov e Rodrigo Pais de Almeida e o próprio clube foram distinguidos",
-      "url": "https://www.record.pt/futebol/futsal/detalhe/sporting-em-destaque-na-gala-mundo-do-futsal-leoes-levam-cinco-trofeus-para-casa?ref=Sporting_BucketDestaquesPrincipais",
-      "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-17-10-14-47-2482355.png",
-      "published": "2026-12-17T10:19:58Z",
-      "sport": "futsal",
-      "sport_label": "Futsal",
-      "source": "Record"
     },
     {
       "title": "Gabby Elliott de saída do Sporting CP",
@@ -5263,46 +5279,6 @@
       "published": "2026-11-28T12:00:00Z",
       "sport": "basquetebol-feminino",
       "sport_label": "Basquetebol Feminino",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Vitória Leonina em casa do ABC",
-      "summary": "Triunfo da equipa de andebol do Sporting CP por 26-39, em jogo realizado em Caminha",
-      "url": "https://sporting.pt/noticias/vitoria-leonina-em-casa-do-abc",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795893231475-myh7jLqA.webp",
-      "published": "2026-11-28T12:00:00Z",
-      "sport": "andebol",
-      "sport_label": "Andebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Ricardo Costa: \"Contentes com o resultado final e com os três pontos\"",
-      "summary": "Rescaldo ao triunfo da equipa de andebol do Sporting CP no reduto do ABC",
-      "url": "https://sporting.pt/noticias/ricardo-costa-contentes-com-o-resultado-final-e-com-os-tres-pontos",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795899640078-20260913_jpm-226_3_.webp",
-      "published": "2026-11-28T12:00:00Z",
-      "sport": "andebol",
-      "sport_label": "Andebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Campeões do Mundo retomam Liga sob o signo da vitória",
-      "summary": "Triunfo do Sporting CP frente ao SCU Torreense por 6-2, na 9.ª jornada",
-      "url": "https://sporting.pt/noticias/campeoes-do-mundo-retomam-liga-sob-o-signo-da-vitoria",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795906208305-_pXO-iJA.webp",
-      "published": "2026-11-28T12:00:00Z",
-      "sport": "futsal",
-      "sport_label": "Futsal",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Nuno Dias: \"Acabámos por fazer um bom jogo, uma boa exibição e por sair vitoriosos\"",
-      "summary": "Análise final ao triunfo por parte do técnico Leonino",
-      "url": "https://sporting.pt/noticias/nuno-dias-acabamos-por-fazer-um-bom-jogo-uma-boa-exibicao-e-por-sair-vitoriosos",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795908918940-20261128_jpm-123.webp",
-      "published": "2026-11-28T12:00:00Z",
-      "sport": "futsal",
-      "sport_label": "Futsal",
       "source": "Sporting.pt"
     }
   ],
