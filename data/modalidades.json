@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-20T01:31:04.128288+00:00",
+  "_updated_at": "2026-12-20T05:22:30.670509+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -3883,7 +3883,131 @@
           "competition_id": 8383
         }
       ],
-      "standings": null,
+      "standings": {
+        "competition": "Liga Solverde.Pt",
+        "rows": [
+          {
+            "pos": 1,
+            "team": "Fc Porto",
+            "sporting": false,
+            "played": 12,
+            "won": 11,
+            "drawn": 0,
+            "lost": 1,
+            "points": 32.0
+          },
+          {
+            "pos": 2,
+            "team": "SL Benfica",
+            "sporting": false,
+            "played": 12,
+            "won": 10,
+            "drawn": 0,
+            "lost": 2,
+            "points": 31.0
+          },
+          {
+            "pos": 3,
+            "team": "Leixões S.C.",
+            "sporting": false,
+            "played": 12,
+            "won": 10,
+            "drawn": 0,
+            "lost": 2,
+            "points": 28.0
+          },
+          {
+            "pos": 4,
+            "team": "Sporting CP",
+            "sporting": true,
+            "played": 12,
+            "won": 9,
+            "drawn": 0,
+            "lost": 3,
+            "points": 28.0
+          },
+          {
+            "pos": 5,
+            "team": "Clube Kairos",
+            "sporting": false,
+            "played": 12,
+            "won": 6,
+            "drawn": 0,
+            "lost": 6,
+            "points": 19.0
+          },
+          {
+            "pos": 6,
+            "team": "S.C. Braga",
+            "sporting": false,
+            "played": 12,
+            "won": 6,
+            "drawn": 0,
+            "lost": 6,
+            "points": 18.0
+          },
+          {
+            "pos": 7,
+            "team": "AA São Mamede",
+            "sporting": false,
+            "played": 12,
+            "won": 5,
+            "drawn": 0,
+            "lost": 7,
+            "points": 14.0
+          },
+          {
+            "pos": 8,
+            "team": "Castelo da Maia GC",
+            "sporting": false,
+            "played": 12,
+            "won": 5,
+            "drawn": 0,
+            "lost": 7,
+            "points": 14.0
+          },
+          {
+            "pos": 9,
+            "team": "Vilacondense",
+            "sporting": false,
+            "played": 12,
+            "won": 4,
+            "drawn": 0,
+            "lost": 8,
+            "points": 11.0
+          },
+          {
+            "pos": 10,
+            "team": "Vitoria SC",
+            "sporting": false,
+            "played": 12,
+            "won": 3,
+            "drawn": 0,
+            "lost": 9,
+            "points": 12.0
+          },
+          {
+            "pos": 11,
+            "team": "PV 2014",
+            "sporting": false,
+            "played": 12,
+            "won": 3,
+            "drawn": 0,
+            "lost": 9,
+            "points": 9.0
+          },
+          {
+            "pos": 12,
+            "team": "CD Fiães",
+            "sporting": false,
+            "played": 12,
+            "won": 0,
+            "drawn": 0,
+            "lost": 12,
+            "points": 0.0
+          }
+        ]
+      },
       "europe": [
         {
           "competition": "Taça Challenge",
@@ -3962,9 +4086,19 @@
   ],
   "news": [
     {
+      "title": "Sporting vence Benfica na negra e continua invencível no campeonato de voleibol",
+      "summary": "Leões conquistam a 12.ª vitória seguida frente às águias",
+      "url": "https://www.record.pt/modalidades/voleibol/detalhe/20261219-163410-sporting-benfica-em-direto?ref=Modalidades_DestaquesPrincipais",
+      "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-19-20-45-31-2482948-im-639333099508245085.jpg",
+      "published": "2026-12-19T20:47:00Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Record"
+    },
+    {
       "title": "Sporting vence Benfica na negra e continua imparável no campeonato nacional de voleibol",
       "summary": "Benfica deu muita luta, mas o Sporting triunfou por 3-2 no Pavilhão João Rocha",
-      "url": "https://www-ojogo-pt.translate.goog/modalidades/artigo/sporting-vence-benfica-na-negra-e-continua-imparavel-no-campeonato-nacional-de-voleibol/18160876?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
+      "url": "https://www.ojogo.pt/modalidades/artigo/sporting-vence-benfica-na-negra-e-continua-imparavel-no-campeonato-nacional-de-voleibol/18160876",
       "image": "https://staticx.noticiasilimitadas.pt/oj/bd914862-1d76-4975-96c0-1e7696443ccb_1200x675.jpg",
       "published": "2026-12-19T20:43:00Z",
       "sport": "voleibol",
@@ -3974,21 +4108,11 @@
     {
       "title": "Sporting vence Carvalhos e pressiona FC Porto na liderança do campeonato de andebol",
       "summary": "Leões triunfam por 41-24 na 17.ª jornada do campeonato",
-      "url": "https://www-record-pt.translate.goog/modalidades/andebol/detalhe/sporting-vence-carvalhos-e-pressiona-fc-porto-na-lideranca-do-campeonato-de-andebol?ref=Modalidades_DestaquesPrincipais&_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
+      "url": "https://www.record.pt/modalidades/andebol/detalhe/sporting-vence-carvalhos-e-pressiona-fc-porto-na-lideranca-do-campeonato-de-andebol?ref=Modalidades_DestaquesPrincipais",
       "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-19-19-25-15-2482926-im-639333051416928569.jpg",
       "published": "2026-12-19T19:40:37Z",
       "sport": "andebol",
       "sport_label": "Andebol",
-      "source": "Record"
-    },
-    {
-      "title": "Sporting vence Benfica na negra e continua invencível no campeonato de voleibol",
-      "summary": "Leões conquistam a 12.ª vitória seguida frente às águias",
-      "url": "https://www-record-pt.translate.goog/modalidades/voleibol/detalhe/20261219-163410-sporting-benfica-em-direto?ref=Modalidades_DestaquesPrincipais&_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
-      "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-19-20-45-31-2482948-im-639333099508245085.jpg",
-      "published": "2026-12-19T17:16:06Z",
-      "sport": "voleibol",
-      "sport_label": "Voleibol",
       "source": "Record"
     },
     {
