@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-20T12:42:24.009566+00:00",
+  "_updated_at": "2026-12-20T21:51:53.131790+00:00",
   "fixtures": {
     "5887716": {
       "home": {
@@ -150,7 +150,7 @@
         "away_wins": 5,
         "total": 24
       },
-      "updated_at": "2026-12-20T12:42:15.576610+00:00"
+      "updated_at": "2026-12-20T21:51:46.194841+00:00"
     },
     "5887724": {
       "home": {
@@ -301,7 +301,7 @@
         "away_wins": 13,
         "total": 46
       },
-      "updated_at": "2026-12-20T12:42:15.587631+00:00"
+      "updated_at": "2026-12-20T21:51:46.202053+00:00"
     },
     "5887734": {
       "home": {
@@ -452,7 +452,7 @@
         "away_wins": 2,
         "total": 17
       },
-      "updated_at": "2026-12-20T12:42:15.596772+00:00"
+      "updated_at": "2026-12-20T21:51:46.208037+00:00"
     },
     "5985969": {
       "home": {
@@ -603,7 +603,7 @@
         "away_wins": 2,
         "total": 18
       },
-      "updated_at": "2026-12-20T12:42:15.606239+00:00"
+      "updated_at": "2026-12-20T21:51:46.214426+00:00"
     },
     "5887735": {
       "home": {
@@ -663,14 +663,6 @@
         "name": "Estrela da Amadora",
         "form": [
           {
-            "result": "L",
-            "score": "2 - 3",
-            "date": "2026-11-08T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Benfica",
-            "match_id": null
-          },
-          {
             "result": "W",
             "score": "1 - 0",
             "date": "2026-11-22T18:00:00.000Z",
@@ -700,6 +692,14 @@
             "date": "2026-12-13T20:30:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "FC Porto",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "1 - 1",
+            "date": "2026-12-20T18:00:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Marítimo",
             "match_id": null
           }
         ],
@@ -754,7 +754,7 @@
         "away_wins": 0,
         "total": 7
       },
-      "updated_at": "2026-12-20T12:42:15.615343+00:00"
+      "updated_at": "2026-12-20T21:51:46.219501+00:00"
     },
     "6106278": {
       "home": {
@@ -887,7 +887,7 @@
         "away_wins": 2,
         "total": 2
       },
-      "updated_at": "2026-12-20T12:42:15.625318+00:00"
+      "updated_at": "2026-12-20T21:51:46.224668+00:00"
     },
     "5887752": {
       "home": {
@@ -1038,7 +1038,7 @@
         "away_wins": 22,
         "total": 36
       },
-      "updated_at": "2026-12-20T12:42:15.636123+00:00"
+      "updated_at": "2026-12-20T21:51:46.231617+00:00"
     },
     "6106255": {
       "home": {
@@ -1189,7 +1189,7 @@
         "away_wins": 3,
         "total": 6
       },
-      "updated_at": "2026-12-20T12:42:15.646111+00:00"
+      "updated_at": "2026-12-20T21:51:46.237038+00:00"
     },
     "5887760": {
       "home": {
@@ -1340,7 +1340,7 @@
         "away_wins": 4,
         "total": 5
       },
-      "updated_at": "2026-12-20T12:42:16.043988+00:00"
+      "updated_at": "2026-12-20T21:51:46.676633+00:00"
     },
     "5887769": {
       "home": {
@@ -1491,21 +1491,13 @@
         "away_wins": 6,
         "total": 38
       },
-      "updated_at": "2026-12-20T12:42:16.564457+00:00"
+      "updated_at": "2026-12-20T21:51:47.702638+00:00"
     },
     "5887778": {
       "home": {
         "id": 10214,
         "name": "Nacional",
         "form": [
-          {
-            "result": "L",
-            "score": "1 - 0",
-            "date": "2026-11-01T15:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Arouca",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "1 - 0",
@@ -1536,6 +1528,14 @@
             "date": "2026-12-13T15:30:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Casa Pia AC",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "1 - 1",
+            "date": "2026-12-20T15:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Moreirense",
             "match_id": null
           }
         ],
@@ -1642,7 +1642,7 @@
         "away_wins": 20,
         "total": 28
       },
-      "updated_at": "2026-12-20T12:42:18.253348+00:00"
+      "updated_at": "2026-12-20T21:51:48.971904+00:00"
     },
     "5887784": {
       "home": {
@@ -1756,7 +1756,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-20T12:42:18.825014+00:00"
+      "updated_at": "2026-12-20T21:51:49.495335+00:00"
     },
     "5887796": {
       "home": {
@@ -1870,7 +1870,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-20T12:42:19.679891+00:00"
+      "updated_at": "2026-12-20T21:51:50.532288+00:00"
     },
     "5887800": {
       "home": {
@@ -1984,7 +1984,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-20T12:42:20.892033+00:00"
+      "updated_at": "2026-12-20T21:51:51.139477+00:00"
     },
     "5887814": {
       "home": {
@@ -2098,7 +2098,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-20T12:42:21.467691+00:00"
+      "updated_at": "2026-12-20T21:51:51.526217+00:00"
     },
     "5887819": {
       "home": {
@@ -2212,21 +2212,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-20T12:42:21.951120+00:00"
+      "updated_at": "2026-12-20T21:51:51.899785+00:00"
     },
     "5887832": {
       "home": {
         "id": 8348,
         "name": "Moreirense",
         "form": [
-          {
-            "result": "W",
-            "score": "2 - 1",
-            "date": "2026-10-31T15:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Estrela da Amadora",
-            "match_id": null
-          },
           {
             "result": "L",
             "score": "1 - 0",
@@ -2257,6 +2249,14 @@
             "date": "2026-12-13T15:30:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Famalicão",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "1 - 1",
+            "date": "2026-12-20T15:30:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Nacional",
             "match_id": null
           }
         ],
@@ -2326,7 +2326,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-20T12:42:22.425036+00:00"
+      "updated_at": "2026-12-20T21:51:52.300596+00:00"
     },
     "5887840": {
       "home": {
@@ -2440,21 +2440,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-20T12:42:23.510006+00:00"
+      "updated_at": "2026-12-20T21:51:52.704153+00:00"
     },
     "5887851": {
       "home": {
         "id": 10212,
         "name": "Marítimo",
         "form": [
-          {
-            "result": "D",
-            "score": "0 - 0",
-            "date": "2026-11-21T17:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "Chaves",
-            "match_id": null
-          },
           {
             "result": "L",
             "score": "1 - 2",
@@ -2485,6 +2477,14 @@
             "date": "2026-12-16T18:00:00.000Z",
             "competition": "Taca de Portugal",
             "opponent": "Lusitânia Lourosa",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "1 - 1",
+            "date": "2026-12-20T18:00:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Estrela da Amadora",
             "match_id": null
           }
         ],
@@ -2554,7 +2554,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-20T12:42:23.970415+00:00"
+      "updated_at": "2026-12-20T21:51:53.112654+00:00"
     },
     "5887855": {
       "home": {
@@ -2668,7 +2668,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-20T12:42:23.981223+00:00"
+      "updated_at": "2026-12-20T21:51:53.117697+00:00"
     },
     "5887869": {
       "home": {
@@ -2782,7 +2782,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-20T12:42:23.990431+00:00"
+      "updated_at": "2026-12-20T21:51:53.122556+00:00"
     },
     "5887877": {
       "home": {
@@ -2896,7 +2896,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-20T12:42:24.000606+00:00"
+      "updated_at": "2026-12-20T21:51:53.127109+00:00"
     },
     "5887887": {
       "home": {
@@ -3010,7 +3010,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-20T12:42:24.009557+00:00"
+      "updated_at": "2026-12-20T21:51:53.131781+00:00"
     }
   },
   "source": "FotMob · current standings · team form · match H2H",
