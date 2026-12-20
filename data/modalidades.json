@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-20T17:34:49.140945+00:00",
+  "_updated_at": "2026-12-20T20:42:39.923375+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -1365,7 +1365,7 @@
           "last": "2027-03-03T17:45:00.000Z"
         }
       ],
-      "news_count": 39
+      "news_count": 40
     },
     {
       "key": "hoquei-em-patins",
@@ -2782,18 +2782,6 @@
         {
           "sport": "basquetebol-feminino",
           "sport_label": "Basquetebol Feminino",
-          "date": "2026-12-20T17:00:00.000Z",
-          "competition": "Campeonato Portugal · Fase regular, Jornada 12",
-          "opponent": "SL Benfica",
-          "home_away": "fora",
-          "venue": "Pavilhão n.º 1 do SL Benfica",
-          "labels": [],
-          "tickets": null,
-          "source": "Sporting.pt"
-        },
-        {
-          "sport": "basquetebol-feminino",
-          "sport_label": "Basquetebol Feminino",
           "date": "2026-12-30T15:30:00.000Z",
           "competition": "Campeonato Portugal · Fase regular, Jornada 13",
           "opponent": "GDR André Resende",
@@ -3338,21 +3326,21 @@
             "pos": 1,
             "team": "Sporting CP",
             "sporting": true,
-            "played": 11,
+            "played": 12,
             "won": 11,
             "drawn": 0,
-            "lost": 0,
-            "points": 32.0
+            "lost": 1,
+            "points": 33.0
           },
           {
             "pos": 2,
             "team": "SL Benfica",
             "sporting": false,
-            "played": 11,
-            "won": 9,
+            "played": 12,
+            "won": 10,
             "drawn": 0,
             "lost": 2,
-            "points": 28.0
+            "points": 31.0
           },
           {
             "pos": 3,
@@ -3378,11 +3366,11 @@
             "pos": 5,
             "team": "SC Espinho",
             "sporting": false,
-            "played": 11,
-            "won": 8,
+            "played": 12,
+            "won": 9,
             "drawn": 0,
             "lost": 3,
-            "points": 22.0
+            "points": 24.0
           },
           {
             "pos": 6,
@@ -3438,10 +3426,10 @@
             "pos": 11,
             "team": "Castelo da Maia GC",
             "sporting": false,
-            "played": 11,
+            "played": 12,
             "won": 2,
             "drawn": 0,
-            "lost": 9,
+            "lost": 10,
             "points": 8.0
           },
           {
@@ -3920,11 +3908,11 @@
             "pos": 4,
             "team": "Sporting CP",
             "sporting": true,
-            "played": 12,
-            "won": 9,
+            "played": 13,
+            "won": 10,
             "drawn": 0,
             "lost": 3,
-            "points": 28.0
+            "points": 31.0
           },
           {
             "pos": 5,
@@ -3940,10 +3928,10 @@
             "pos": 6,
             "team": "Clube Kairos",
             "sporting": false,
-            "played": 12,
+            "played": 13,
             "won": 6,
             "drawn": 0,
-            "lost": 6,
+            "lost": 7,
             "points": 19.0
           },
           {
@@ -4065,7 +4053,7 @@
       "fixtures": [],
       "results": [],
       "standings": null,
-      "news_count": 1
+      "news_count": 2
     },
     {
       "key": "ginastica",
@@ -4085,6 +4073,26 @@
     }
   ],
   "news": [
+    {
+      "title": "Ajudou o Estoril a chegar à Europa, viveu o sonho no Sporting e admite «coração dividido»",
+      "summary": "Em conversa com a A BOLA, Jefferson recordou o golaço que marcou aos leões, a histórica época de 2012/13 na Linha e os momentos mais especiais que viveu nos dois clubes",
+      "url": "https://www.abola.pt/noticias/ajudou-o-estoril-a-chegar-a-europa-viveu-o-sonho-no-sporting-e-admite-coracao-dividido-2026122019275270675",
+      "image": "https://sportal365images.com/process/smp-images-production/abola.pt/20122026/1212cc52-4565-4ddb-8224-be4057496413.jpg?operations=autocrop(1200:630)",
+      "published": "2026-12-20T19:27:52Z",
+      "sport": "judo",
+      "sport_label": "Judo",
+      "source": "A Bola"
+    },
+    {
+      "title": "Santiago Póvoas: \"Teremos de ter bastante paciência\"",
+      "summary": "Jovem guardião perspectivou duelo com o CS Marítimo, o último em 2026",
+      "url": "https://sporting.pt/noticias/santiago-povoas-teremos-de-ter-bastante-paciencia",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797788900908-20261025_jpm-238.webp",
+      "published": "2026-12-20T12:00:00Z",
+      "sport": "andebol",
+      "sport_label": "Andebol",
+      "source": "Sporting.pt"
+    },
     {
       "title": "Sporting vence Benfica na negra e continua invencível no campeonato de voleibol",
       "summary": "Leões conquistam a 12.ª vitória seguida frente às águias",
@@ -4110,7 +4118,7 @@
       "summary": "Leões triunfam por 41-24 na 17.ª jornada do campeonato",
       "url": "https://www.record.pt/modalidades/andebol/detalhe/sporting-vence-carvalhos-e-pressiona-fc-porto-na-lideranca-do-campeonato-de-andebol?ref=Modalidades_DestaquesPrincipais",
       "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-19-19-25-15-2482926-im-639333051416928569.jpg",
-      "published": "2026-12-19T19:38:00Z",
+      "published": "2026-12-19T19:42:31Z",
       "sport": "andebol",
       "sport_label": "Andebol",
       "source": "Record"
@@ -5263,26 +5271,6 @@
       "published": "2026-11-29T12:00:00Z",
       "sport": "voleibol-feminino",
       "sport_label": "Voleibol Feminino",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Tiago Sineiro: \"Foi bom pelos três pontos\"",
-      "summary": "Declarações do técnico verde e branco após o triunfo em Guimarães",
-      "url": "https://sporting.pt/noticias/tiago-sineiro-foi-bom-pelos-tres-pontos",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795973199300-7X6Ez0lF.webp",
-      "published": "2026-11-29T12:00:00Z",
-      "sport": "voleibol-feminino",
-      "sport_label": "Voleibol Feminino",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Gonçalo Sousa: \"Vamos voltar ainda melhor\"",
-      "summary": "Leões regressam à acção com visita à AA Espinho",
-      "url": "https://sporting.pt/noticias/goncalo-sousa-vamos-voltar-ainda-melhor",
-      "image": "https://zeszpbvxjgtgjouzamrk.supabase.co/storage/v1/object/public/media/1795863889752-SM2_5442.webp",
-      "published": "2026-11-28T12:00:00Z",
-      "sport": "voleibol",
-      "sport_label": "Voleibol",
       "source": "Sporting.pt"
     }
   ],
