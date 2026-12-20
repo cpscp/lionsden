@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-20T12:55:28.088142+00:00",
+  "_updated_at": "2026-12-20T17:34:49.140945+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -986,6 +986,19 @@
         "competition": "Campeonato Betclic",
         "rows": [
           {
+            "team": "FC Porto",
+            "played": 17,
+            "won": 17,
+            "drawn": 0,
+            "lost": 0,
+            "gf": 710,
+            "ga": 456,
+            "points": 51,
+            "pos": 1,
+            "sporting": false,
+            "gd": 254
+          },
+          {
             "team": "Sporting CP",
             "played": 17,
             "won": 16,
@@ -994,35 +1007,22 @@
             "gf": 686,
             "ga": 457,
             "points": 49,
-            "pos": 1,
+            "pos": 2,
             "sporting": true,
             "gd": 229
           },
           {
-            "team": "FC Porto",
-            "played": 16,
-            "won": 16,
-            "drawn": 0,
-            "lost": 0,
-            "gf": 667,
-            "ga": 426,
-            "points": 48,
-            "pos": 2,
-            "sporting": false,
-            "gd": 241
-          },
-          {
             "team": "Maritimo",
-            "played": 16,
+            "played": 17,
             "won": 13,
             "drawn": 0,
-            "lost": 3,
-            "gf": 508,
-            "ga": 453,
-            "points": 42,
+            "lost": 4,
+            "gf": 538,
+            "ga": 496,
+            "points": 43,
             "pos": 3,
             "sporting": false,
-            "gd": 55
+            "gd": 42
           },
           {
             "team": "Benfica",
@@ -3356,6 +3356,26 @@
           },
           {
             "pos": 3,
+            "team": "Vitoria SC",
+            "sporting": false,
+            "played": 12,
+            "won": 9,
+            "drawn": 0,
+            "lost": 3,
+            "points": 25.0
+          },
+          {
+            "pos": 4,
+            "team": "Leixões SC",
+            "sporting": false,
+            "played": 12,
+            "won": 9,
+            "drawn": 0,
+            "lost": 3,
+            "points": 24.0
+          },
+          {
+            "pos": 5,
             "team": "SC Espinho",
             "sporting": false,
             "played": 11,
@@ -3365,73 +3385,53 @@
             "points": 22.0
           },
           {
-            "pos": 4,
-            "team": "Leixões SC",
-            "sporting": false,
-            "played": 11,
-            "won": 8,
-            "drawn": 0,
-            "lost": 3,
-            "points": 22.0
-          },
-          {
-            "pos": 5,
-            "team": "Vitoria SC",
-            "sporting": false,
-            "played": 11,
-            "won": 8,
-            "drawn": 0,
-            "lost": 3,
-            "points": 22.0
-          },
-          {
             "pos": 6,
-            "team": "AA São Mamede",
+            "team": "Gondomar",
             "sporting": false,
-            "played": 11,
-            "won": 5,
+            "played": 12,
+            "won": 6,
             "drawn": 0,
             "lost": 6,
-            "points": 17.0
+            "points": 16.0
           },
           {
             "pos": 7,
-            "team": "Gondomar",
+            "team": "AA São Mamede",
             "sporting": false,
-            "played": 11,
+            "played": 12,
             "won": 5,
             "drawn": 0,
-            "lost": 6,
-            "points": 13.0
+            "lost": 7,
+            "points": 17.0
           },
           {
             "pos": 8,
-            "team": "Clube Kairós",
+            "team": "VC Viana/Casa Peixoto",
             "sporting": false,
-            "played": 11,
+            "played": 12,
             "won": 4,
             "drawn": 0,
-            "lost": 7,
-            "points": 13.0
+            "lost": 8,
+            "points": 15.0
           },
           {
             "pos": 9,
-            "team": "VC Viana/Casa Peixoto",
+            "team": "Clube Kairós",
             "sporting": false,
-            "played": 11,
-            "won": 3,
+            "played": 12,
+            "won": 4,
             "drawn": 0,
             "lost": 8,
-            "points": 12.0
+            "points": 13.0
           },
           {
             "pos": 10,
             "team": "AA Espinho",
             "sporting": false,
-            "played": 11,
+            "played": 12,
             "won": 3,
             "drawn": 0,
-            "lost": 8,
+            "lost": 9,
             "points": 9.0
           },
           {
@@ -3448,11 +3448,11 @@
             "pos": 12,
             "team": "CA Madalena",
             "sporting": false,
-            "played": 11,
+            "played": 12,
             "won": 0,
             "drawn": 0,
-            "lost": 11,
-            "points": 0.0
+            "lost": 12,
+            "points": 1.0
           }
         ]
       },
@@ -3890,31 +3890,31 @@
             "pos": 1,
             "team": "Fc Porto",
             "sporting": false,
-            "played": 12,
-            "won": 11,
+            "played": 13,
+            "won": 12,
             "drawn": 0,
             "lost": 1,
-            "points": 32.0
+            "points": 35.0
           },
           {
             "pos": 2,
             "team": "SL Benfica",
             "sporting": false,
-            "played": 12,
-            "won": 10,
+            "played": 13,
+            "won": 11,
             "drawn": 0,
             "lost": 2,
-            "points": 31.0
+            "points": 34.0
           },
           {
             "pos": 3,
             "team": "Leixões S.C.",
             "sporting": false,
-            "played": 12,
-            "won": 10,
+            "played": 13,
+            "won": 11,
             "drawn": 0,
             "lost": 2,
-            "points": 28.0
+            "points": 31.0
           },
           {
             "pos": 4,
@@ -3928,6 +3928,16 @@
           },
           {
             "pos": 5,
+            "team": "S.C. Braga",
+            "sporting": false,
+            "played": 13,
+            "won": 7,
+            "drawn": 0,
+            "lost": 6,
+            "points": 21.0
+          },
+          {
+            "pos": 6,
             "team": "Clube Kairos",
             "sporting": false,
             "played": 12,
@@ -3937,73 +3947,63 @@
             "points": 19.0
           },
           {
-            "pos": 6,
-            "team": "S.C. Braga",
-            "sporting": false,
-            "played": 12,
-            "won": 6,
-            "drawn": 0,
-            "lost": 6,
-            "points": 18.0
-          },
-          {
             "pos": 7,
             "team": "AA São Mamede",
             "sporting": false,
-            "played": 12,
+            "played": 13,
             "won": 5,
             "drawn": 0,
-            "lost": 7,
+            "lost": 8,
             "points": 14.0
           },
           {
             "pos": 8,
             "team": "Castelo da Maia GC",
             "sporting": false,
-            "played": 12,
+            "played": 13,
             "won": 5,
             "drawn": 0,
-            "lost": 7,
+            "lost": 8,
             "points": 14.0
           },
           {
             "pos": 9,
-            "team": "Vilacondense",
+            "team": "Vitoria SC",
             "sporting": false,
-            "played": 12,
+            "played": 13,
             "won": 4,
             "drawn": 0,
-            "lost": 8,
-            "points": 11.0
+            "lost": 9,
+            "points": 15.0
           },
           {
             "pos": 10,
-            "team": "Vitoria SC",
+            "team": "Vilacondense",
             "sporting": false,
-            "played": 12,
-            "won": 3,
+            "played": 13,
+            "won": 4,
             "drawn": 0,
             "lost": 9,
-            "points": 12.0
+            "points": 11.0
           },
           {
             "pos": 11,
             "team": "PV 2014",
             "sporting": false,
-            "played": 12,
+            "played": 13,
             "won": 3,
             "drawn": 0,
-            "lost": 9,
+            "lost": 10,
             "points": 9.0
           },
           {
             "pos": 12,
             "team": "CD Fiães",
             "sporting": false,
-            "played": 12,
+            "played": 13,
             "won": 0,
             "drawn": 0,
-            "lost": 12,
+            "lost": 13,
             "points": 0.0
           }
         ]
