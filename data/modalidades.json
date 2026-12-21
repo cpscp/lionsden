@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-21T09:45:04.125565+00:00",
+  "_updated_at": "2026-12-21T15:52:10.400179+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -21,11 +21,35 @@
         {
           "sport": "futsal",
           "sport_label": "Futsal",
+          "date": "2027-01-09T12:00:00.000Z",
+          "competition": "Taça da Liga · 1.ª fase, Oitavos-de-final",
+          "opponent": "Lusitânia Lourosa FC",
+          "home_away": "fora",
+          "venue": "Pavilhão da Escola Básica 2/3 de Lourosa",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "futsal",
+          "sport_label": "Futsal",
           "date": "2027-01-13T20:30:00.000Z",
           "competition": "Liga Portugal · Fase regular, Jornada 14",
           "opponent": "SL Benfica",
           "home_away": "fora",
           "venue": "Pavilhão n.º 1 do SL Benfica",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "futsal",
+          "sport_label": "Futsal",
+          "date": "2027-01-16T12:00:00.000Z",
+          "competition": "Taça de Portugal · Dezasseis-avos-de-final",
+          "opponent": "ACR Lordelo",
+          "home_away": "fora",
+          "venue": "Recinto a indicar",
           "labels": [],
           "tickets": null,
           "source": "Sporting.pt"
@@ -499,7 +523,7 @@
           "last": "2027-02-19T12:00:00.000Z"
         }
       ],
-      "news_count": 37
+      "news_count": 36
     },
     {
       "key": "andebol",
@@ -520,7 +544,7 @@
         {
           "sport": "andebol",
           "sport_label": "Andebol",
-          "date": "2027-02-06T12:00:00.000Z",
+          "date": "2027-02-06T18:00:00.000Z",
           "competition": "Taça de Portugal · Oitavos-de-final",
           "opponent": "Estarreja AC",
           "home_away": "fora",
@@ -2774,7 +2798,7 @@
           "last": "2026-12-23T19:30:00+00:00"
         }
       ],
-      "news_count": 38
+      "news_count": 39
     },
     {
       "key": "basquetebol-feminino",
@@ -3511,7 +3535,7 @@
           "last": "2026-11-11T19:30:00+00:00"
         }
       ],
-      "news_count": 37
+      "news_count": 36
     },
     {
       "key": "voleibol-feminino",
@@ -4083,10 +4107,20 @@
   ],
   "news": [
     {
+      "title": "Bilhetes para a recepção ao SL Benfica",
+      "summary": "Jogo de basquetebol realiza-se às 19h30 de 30 de Dezembro",
+      "url": "https://sporting.pt/noticias/bilhetes-para-a-recepcao-ao-sl-benfica",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1797862424523-JL1_1720.webp",
+      "published": "2026-12-21T12:00:00Z",
+      "sport": "basquetebol",
+      "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
       "title": "Voleibol: invencibilidade do Sporting acaba em Espinho",
-      "summary": "Voleibol: Sporting sofreu um balde de água fria na visita ao Sporting de Espinho",
+      "summary": "Equipa de voleibol do Sporting Voleibol: invencibilidade do Sporting acaba em Espinho Voleibol",
       "url": "https://www-ojogo-pt.translate.goog/modalidades/artigo/voleibol-invencibilidade-do-sporting-acaba-em-espinho/18161169?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
-      "image": "https://staticx.noticiasilimitadas.pt/oj/1dcb9359-0f8f-40fe-9f5e-1398eb3a9b22_1200x675.jpg",
+      "image": "https://staticx.noticiasilimitadas.pt/image.webp?brand=oj&type=generate&guid=1aa8e900-cfcf-4a6a-9375-c07193524434&w=3840",
       "published": "2026-12-20T23:07:00Z",
       "sport": "voleibol",
       "sport_label": "Voleibol",
@@ -4193,16 +4227,6 @@
       "source": "Sporting.pt"
     },
     {
-      "title": "Sporting vence Benfica na negra e continua invencível no campeonato de voleibol",
-      "summary": "Leões conquistam a 12.ª vitória seguida frente às águias",
-      "url": "https://www.record.pt/modalidades/voleibol/detalhe/20261219-163410-sporting-benfica-em-direto?ref=Modalidades_DestaquesPrincipais",
-      "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-19-20-45-31-2482948-im-639333099508245085.jpg",
-      "published": "2026-12-19T20:47:00Z",
-      "sport": "voleibol",
-      "sport_label": "Voleibol",
-      "source": "Record"
-    },
-    {
       "title": "Sporting vence Benfica na negra e continua imparável no campeonato nacional de voleibol",
       "summary": "Benfica deu muita luta, mas o Sporting triunfou por 3-2 no Pavilhão João Rocha",
       "url": "https://www.ojogo.pt/modalidades/artigo/sporting-vence-benfica-na-negra-e-continua-imparavel-no-campeonato-nacional-de-voleibol/18160876",
@@ -4217,7 +4241,7 @@
       "summary": "Leões triunfam por 41-24 na 17.ª jornada do campeonato",
       "url": "https://www.record.pt/modalidades/andebol/detalhe/sporting-vence-carvalhos-e-pressiona-fc-porto-na-lideranca-do-campeonato-de-andebol?ref=Modalidades_DestaquesPrincipais",
       "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-19-19-25-15-2482926-im-639333051416928569.jpg",
-      "published": "2026-12-19T19:38:00Z",
+      "published": "2026-12-19T19:40:37Z",
       "sport": "andebol",
       "sport_label": "Andebol",
       "source": "Record"
@@ -4311,16 +4335,6 @@
       "sport": "hoquei-em-patins",
       "sport_label": "Hóquei em Patins",
       "source": "Sporting.pt"
-    },
-    {
-      "title": "Taça de Portugal de futsal: FC Porto e Sporting jogam fora, Benfica visita AMSAC",
-      "summary": "Nesta fase da prova participam os 20 clubes apurados na eliminatória anterior, aos quais se juntam os 12 representantes da Liga Placard. O sorteio definiu 16 encontros, agendados para o fim de semana de 16 e 17 de janeiro.",
-      "url": "https://www.ojogo.pt/modalidades/artigo/taca-de-portugal-de-futsal-fc-porto-e-sporting-jogam-fora-benfica-visita-amsac/18160497",
-      "image": "https://staticx.noticiasilimitadas.pt/oj/9fc9432a-5f28-4f1c-9583-210745bf5f22_1200x675.jpg",
-      "published": "2026-12-18T16:41:00Z",
-      "sport": "futsal",
-      "sport_label": "Futsal",
-      "source": "O Jogo"
     },
     {
       "title": "Francisco Amarante: \"Marcar o nosso ritmo e a nossa intensidade\"",
@@ -5280,6 +5294,16 @@
       "published": "2026-11-30T12:00:00Z",
       "sport": "hoquei-em-patins",
       "sport_label": "Hóquei em Patins",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Contrato renovado para Leandro Monteiro",
+      "summary": "Especialista nos 3 mil metros obstáculos continua a ser aposta",
+      "url": "https://sporting.pt/noticias/contrato-renovado-para-leandro-monteiro",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796061256056-JN__2163.webp",
+      "published": "2026-11-30T12:00:00Z",
+      "sport": "atletismo",
+      "sport_label": "Atletismo",
       "source": "Sporting.pt"
     }
   ],
