@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-22T22:12:04.102224+00:00",
+  "_updated_at": "2026-12-22T22:12:58.584046+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -17560,15 +17560,15 @@
         },
         {
           "m": 2,
-          "v": 27
+          "v": 22
         },
         {
           "m": 3,
-          "v": 38
+          "v": 33
         },
         {
           "m": 4,
-          "v": 16
+          "v": 11
         },
         {
           "m": 5,
@@ -17737,6 +17737,42 @@
         {
           "m": 45.5,
           "v": 11
+        },
+        {
+          "m": 46,
+          "v": -5
+        },
+        {
+          "m": 47,
+          "v": -22
+        },
+        {
+          "m": 48,
+          "v": 100
+        },
+        {
+          "m": 49,
+          "v": 100
+        },
+        {
+          "m": 50,
+          "v": 100
+        },
+        {
+          "m": 51,
+          "v": 60
+        },
+        {
+          "m": 52,
+          "v": 33
+        },
+        {
+          "m": 53,
+          "v": 38
+        },
+        {
+          "m": 54,
+          "v": 38
         }
       ],
       "shots": [
@@ -17909,6 +17945,91 @@
           "situation": "RegularPlay",
           "isOwnGoal": false,
           "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 7842,
+          "playerId": 814869,
+          "playerName": "Rafik Guitane",
+          "x": 95.9298245603,
+          "y": 24.699872616500002,
+          "min": 47,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.083103246986866,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 792303,
+          "playerName": "Luis Suárez",
+          "x": 98.3421052628,
+          "y": 31.4075,
+          "min": 48,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.16959024965763092,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1691190,
+          "playerName": "Flávio Gonçalves",
+          "x": 97.7631578942,
+          "y": 35.60125,
+          "min": 48,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.2881028354167938,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "Goal",
+          "teamId": 9768,
+          "playerId": 1070776,
+          "playerName": "Rodrigo Zalazar",
+          "x": 90.5,
+          "y": 31.559999999999995,
+          "min": 49,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.1333165317773819,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 792303,
+          "playerName": "Luis Suárez",
+          "x": 87.1044117644,
+          "y": 37.696,
+          "min": 51,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.11055213212966919,
+          "shotType": "RightFoot",
+          "situation": "FastBreak",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
         }
       ],
       "homeTeamId": 9768,
@@ -17916,16 +18037,17 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "HT",
-        "liveLong": "Half-Time",
+        "liveTime": "55‎’‎",
+        "liveLong": "54:09",
         "halfs": {
-          "s1": 1797976220
+          "s1": 1797976220,
+          "s2": 1797980520
         },
-        "score": "0 - 1",
+        "score": "1 - 1",
         "teams": [
           {
             "id": 9768,
-            "score": 0
+            "score": 1
           },
           {
             "id": 7842,
@@ -17934,7 +18056,7 @@
         ]
       },
       "final": false,
-      "updated": 1797977524
+      "updated": 1797977578
     }
   }
 }
