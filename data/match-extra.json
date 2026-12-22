@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-22T21:06:56.676096+00:00",
+  "_updated_at": "2026-12-22T21:07:43.829648+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -17609,6 +17609,18 @@
         {
           "m": 14,
           "v": 5
+        },
+        {
+          "m": 15,
+          "v": 0
+        },
+        {
+          "m": 16,
+          "v": 0
+        },
+        {
+          "m": 17,
+          "v": 0
         }
       ],
       "shots": [
@@ -17630,18 +17642,18 @@
           "period": "FirstHalf"
         },
         {
-          "eventType": "Goal",
-          "teamId": 9768,
-          "playerId": 1425101,
-          "playerName": "Silas Andersen",
-          "x": 103.6724137932,
-          "y": 34.533750000000005,
-          "min": 14,
+          "eventType": "Miss",
+          "teamId": 7842,
+          "playerId": 933639,
+          "playerName": "Yanis Begraoui",
+          "x": 92.6,
+          "y": 37.94809524,
+          "min": 18,
           "minAdded": null,
-          "isOnTarget": true,
+          "isOnTarget": false,
           "isBlocked": false,
-          "expectedGoals": 0.9333,
-          "shotType": "OtherBodyParts",
+          "expectedGoals": 0.0768,
+          "shotType": "LeftFoot",
           "situation": "RegularPlay",
           "isOwnGoal": false,
           "period": "FirstHalf"
@@ -17652,16 +17664,16 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "16‎’‎",
-        "liveLong": "15:42",
+        "liveTime": "18‎’‎",
+        "liveLong": "17:22",
         "halfs": {
           "s1": 1797976220
         },
-        "score": "1 - 0",
+        "score": "0 - 0",
         "teams": [
           {
             "id": 9768,
-            "score": 1
+            "score": 0
           },
           {
             "id": 7842,
@@ -17670,7 +17682,7 @@
         ]
       },
       "final": false,
-      "updated": 1797973616
+      "updated": 1797973662
     }
   }
 }
