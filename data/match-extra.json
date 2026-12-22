@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-22T21:51:07.335775+00:00",
+  "_updated_at": "2026-12-22T21:52:01.983503+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -17736,7 +17736,7 @@
         },
         {
           "m": 45.5,
-          "v": 38
+          "v": 11
         }
       ],
       "shots": [
@@ -17894,19 +17894,19 @@
           "period": "FirstHalf"
         },
         {
-          "eventType": "Goal",
+          "eventType": "Miss",
           "teamId": 9768,
-          "playerId": 1165710,
-          "playerName": "Gonçalo Inácio",
-          "x": 97.6666666661,
-          "y": 35.3725,
+          "playerId": 792303,
+          "playerName": "Luis Suárez",
+          "x": 89,
+          "y": 35.6775,
           "min": 45,
-          "minAdded": 3,
-          "isOnTarget": true,
+          "minAdded": 9,
+          "isOnTarget": false,
           "isBlocked": false,
-          "expectedGoals": 0.10376838594675064,
-          "shotType": "Header",
-          "situation": "SetPiece",
+          "expectedGoals": 0.04756782203912735,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
           "isOwnGoal": false,
           "period": "FirstHalf"
         }
@@ -17916,16 +17916,16 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "51‎’‎",
-        "liveLong": "50:45",
+        "liveTime": "HT",
+        "liveLong": "Half-Time",
         "halfs": {
           "s1": 1797976220
         },
-        "score": "1 - 1",
+        "score": "0 - 1",
         "teams": [
           {
             "id": 9768,
-            "score": 1
+            "score": 0
           },
           {
             "id": 7842,
@@ -17934,7 +17934,7 @@
         ]
       },
       "final": false,
-      "updated": 1797976267
+      "updated": 1797976321
     }
   }
 }
