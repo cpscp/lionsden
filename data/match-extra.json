@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-22T21:07:51.635773+00:00",
+  "_updated_at": "2026-12-22T21:09:21.641475+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -17609,6 +17609,26 @@
         {
           "m": 14,
           "v": 5
+        },
+        {
+          "m": 15,
+          "v": 0
+        },
+        {
+          "m": 16,
+          "v": 0
+        },
+        {
+          "m": 17,
+          "v": -11
+        },
+        {
+          "m": 18,
+          "v": -27
+        },
+        {
+          "m": 19,
+          "v": -22
         }
       ],
       "shots": [
@@ -17630,18 +17650,35 @@
           "period": "FirstHalf"
         },
         {
-          "eventType": "Goal",
+          "eventType": "Miss",
+          "teamId": 7842,
+          "playerId": 933639,
+          "playerName": "Yanis Begraoui",
+          "x": 90.2,
+          "y": 34.07625,
+          "min": 18,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.14536941051483154,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
           "teamId": 9768,
-          "playerId": 1425101,
-          "playerName": "Silas Andersen",
-          "x": 103.6724137932,
-          "y": 34.533750000000005,
-          "min": 14,
+          "playerId": 792303,
+          "playerName": "Luis Suárez",
+          "x": 79.21893204,
+          "y": 37.72,
+          "min": 19,
           "minAdded": null,
           "isOnTarget": true,
-          "isBlocked": false,
-          "expectedGoals": 0.9333,
-          "shotType": "OtherBodyParts",
+          "isBlocked": true,
+          "expectedGoals": 0.0311,
+          "shotType": "RightFoot",
           "situation": "RegularPlay",
           "isOwnGoal": false,
           "period": "FirstHalf"
@@ -17652,16 +17689,16 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "16‎’‎",
-        "liveLong": "15:42",
+        "liveTime": "20‎’‎",
+        "liveLong": "19:01",
         "halfs": {
           "s1": 1797976220
         },
-        "score": "1 - 0",
+        "score": "0 - 0",
         "teams": [
           {
             "id": 9768,
-            "score": 1
+            "score": 0
           },
           {
             "id": 7842,
@@ -17670,7 +17707,7 @@
         ]
       },
       "final": false,
-      "updated": 1797973671
+      "updated": 1797973760
     }
   }
 }
