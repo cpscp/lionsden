@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-22T22:21:10.089562+00:00",
+  "_updated_at": "2026-12-22T22:22:04.743622+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -17773,6 +17773,46 @@
         {
           "m": 54,
           "v": 38
+        },
+        {
+          "m": 55,
+          "v": 57
+        },
+        {
+          "m": 56,
+          "v": 57
+        },
+        {
+          "m": 57,
+          "v": 52
+        },
+        {
+          "m": 58,
+          "v": 11
+        },
+        {
+          "m": 59,
+          "v": 11
+        },
+        {
+          "m": 60,
+          "v": 0
+        },
+        {
+          "m": 61,
+          "v": 0
+        },
+        {
+          "m": 62,
+          "v": 54
+        },
+        {
+          "m": 63,
+          "v": 49
+        },
+        {
+          "m": 64,
+          "v": 49
         }
       ],
       "shots": [
@@ -18030,6 +18070,40 @@
           "situation": "FastBreak",
           "isOwnGoal": false,
           "period": "SecondHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 9768,
+          "playerId": 792303,
+          "playerName": "Luis Suárez",
+          "x": 93.4,
+          "y": 38.956666668,
+          "min": 55,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.18858911097049713,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "Goal",
+          "teamId": 9768,
+          "playerId": 1458757,
+          "playerName": "Luís Guilherme",
+          "x": 92.3,
+          "y": 42.46625,
+          "min": 62,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.22799472510814667,
+          "shotType": "LeftFoot",
+          "situation": "FastBreak",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
         }
       ],
       "homeTeamId": 9768,
@@ -18037,17 +18111,17 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "55‎’‎",
-        "liveLong": "54:09",
+        "liveTime": "65‎’‎",
+        "liveLong": "64:10",
         "halfs": {
           "s1": 1797976220,
           "s2": 1797980520
         },
-        "score": "1 - 1",
+        "score": "2 - 1",
         "teams": [
           {
             "id": 9768,
-            "score": 1
+            "score": 2
           },
           {
             "id": 7842,
@@ -18056,7 +18130,7 @@
         ]
       },
       "final": false,
-      "updated": 1797978070
+      "updated": 1797978124
     }
   }
 }
