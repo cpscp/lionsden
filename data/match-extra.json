@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-22T23:03:58.123097+00:00",
+  "_updated_at": "2026-12-22T23:04:52.551175+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -17800,15 +17800,15 @@
         },
         {
           "m": 61,
-          "v": 0
+          "v": -5
         },
         {
           "m": 62,
-          "v": 54
+          "v": 49
         },
         {
           "m": 63,
-          "v": 49
+          "v": 43
         },
         {
           "m": 64,
@@ -17920,7 +17920,7 @@
         },
         {
           "m": 90.5,
-          "v": 56
+          "v": 36
         }
       ],
       "shots": [
@@ -18405,9 +18405,9 @@
       "awayTeamId": 7842,
       "live": {
         "started": true,
-        "finished": false,
-        "liveTime": "96‎’‎",
-        "liveLong": "95:09",
+        "finished": true,
+        "liveTime": null,
+        "liveLong": null,
         "halfs": {
           "s1": 1797976220,
           "s2": 1797980520
@@ -18424,8 +18424,8 @@
           }
         ]
       },
-      "final": false,
-      "updated": 1797980638
+      "final": true,
+      "updated": 1797980692
     }
   }
 }
