@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-22T22:52:09.143988+00:00",
+  "_updated_at": "2026-12-22T22:53:03.485529+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -17896,7 +17896,31 @@
         },
         {
           "m": 85,
-          "v": -24
+          "v": -100
+        },
+        {
+          "m": 86,
+          "v": -100
+        },
+        {
+          "m": 87,
+          "v": -49
+        },
+        {
+          "m": 88,
+          "v": 65
+        },
+        {
+          "m": 89,
+          "v": 98
+        },
+        {
+          "m": 90,
+          "v": 100
+        },
+        {
+          "m": 90.5,
+          "v": 56
         }
       ],
       "shots": [
@@ -18319,7 +18343,7 @@
           "minAdded": null,
           "isOnTarget": true,
           "isBlocked": true,
-          "expectedGoals": 0.0756,
+          "expectedGoals": 0.06970898807048798,
           "shotType": "RightFoot",
           "situation": "RegularPlay",
           "isOwnGoal": false,
@@ -18336,9 +18360,43 @@
           "minAdded": null,
           "isOnTarget": true,
           "isBlocked": false,
-          "expectedGoals": 0.1153,
+          "expectedGoals": 0.12904423475265503,
           "shotType": "RightFoot",
           "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1459257,
+          "playerName": "Pedro Lima",
+          "x": 96.50877192889999,
+          "y": 25.649375000000003,
+          "min": 90,
+          "minAdded": 0,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.0836341604590416,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 9768,
+          "playerId": 1458757,
+          "playerName": "Luís Guilherme",
+          "x": 100.25862069,
+          "y": 22.808152870399997,
+          "min": 90,
+          "minAdded": 1,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.08889049291610718,
+          "shotType": "RightFoot",
+          "situation": "FastBreak",
           "isOwnGoal": false,
           "period": "SecondHalf"
         }
@@ -18348,8 +18406,8 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "86‎’‎",
-        "liveLong": "85:07",
+        "liveTime": "96‎’‎",
+        "liveLong": "95:09",
         "halfs": {
           "s1": 1797976220,
           "s2": 1797980520
@@ -18367,7 +18425,7 @@
         ]
       },
       "final": false,
-      "updated": 1797979929
+      "updated": 1797979983
     }
   }
 }

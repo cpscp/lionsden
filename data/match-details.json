@@ -33558,7 +33558,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 6.8
+                "rating": 7.1
               }
             },
             {
@@ -33577,7 +33577,7 @@
                 "width": 0.385
               },
               "statistics": {
-                "rating": 7.8
+                "rating": 8.1
               }
             },
             {
@@ -33596,7 +33596,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 7.5
+                "rating": 8.1
               }
             },
             {
@@ -33653,7 +33653,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 7.1
+                "rating": 7.3
               }
             },
             {
@@ -33729,7 +33729,7 @@
                 "width": 0.193
               },
               "statistics": {
-                "rating": 7.4
+                "rating": 7.3
               }
             },
             {
@@ -33762,7 +33762,7 @@
               "substitute": true,
               "horizontalLayout": null,
               "statistics": {
-                "rating": 6.6
+                "rating": 6.5
               }
             },
             {
@@ -33776,7 +33776,7 @@
               "substitute": true,
               "horizontalLayout": null,
               "statistics": {
-                "rating": 7.2
+                "rating": 7.6
               }
             },
             {
@@ -33790,7 +33790,7 @@
               "substitute": true,
               "horizontalLayout": null,
               "statistics": {
-                "rating": 6.1
+                "rating": 6.4
               }
             },
             {
@@ -33800,6 +33800,20 @@
                 "id": 1459257
               },
               "shirtNumber": "21",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": 6.3
+              }
+            },
+            {
+              "player": {
+                "name": "Geny Catamo",
+                "shortName": "Geny Catamo",
+                "id": 1088753
+              },
+              "shirtNumber": "10",
               "position": "",
               "substitute": true,
               "horizontalLayout": null,
@@ -33893,20 +33907,6 @@
             },
             {
               "player": {
-                "name": "Geny Catamo",
-                "shortName": "Geny Catamo",
-                "id": 1088753
-              },
-              "shirtNumber": "10",
-              "position": "",
-              "substitute": true,
-              "horizontalLayout": null,
-              "statistics": {
-                "rating": null
-              }
-            },
-            {
-              "player": {
                 "name": "Jesse Derry",
                 "shortName": "Jesse Derry",
                 "id": 1526704
@@ -33943,7 +33943,7 @@
                 "width": 0.2
               },
               "statistics": {
-                "rating": 7
+                "rating": 7.1
               }
             },
             {
@@ -33962,7 +33962,7 @@
                 "width": 0.257
               },
               "statistics": {
-                "rating": 5.8
+                "rating": 5.9
               }
             },
             {
@@ -34000,7 +34000,7 @@
                 "width": 0.257
               },
               "statistics": {
-                "rating": 5.9
+                "rating": 6.1
               }
             },
             {
@@ -34057,7 +34057,7 @@
                 "width": 0.243
               },
               "statistics": {
-                "rating": 6.1
+                "rating": 6.2
               }
             },
             {
@@ -34114,7 +34114,7 @@
                 "width": 0.243
               },
               "statistics": {
-                "rating": 7
+                "rating": 6.9
               }
             },
             {
@@ -34133,7 +34133,7 @@
                 "width": 0.257
               },
               "statistics": {
-                "rating": 7.1
+                "rating": 7.2
               }
             },
             {
@@ -34147,7 +34147,7 @@
               "substitute": true,
               "horizontalLayout": null,
               "statistics": {
-                "rating": 6
+                "rating": 6.2
               }
             },
             {
@@ -34175,7 +34175,7 @@
               "substitute": true,
               "horizontalLayout": null,
               "statistics": {
-                "rating": null
+                "rating": 6.4
               }
             },
             {
@@ -34189,7 +34189,7 @@
               "substitute": true,
               "horizontalLayout": null,
               "statistics": {
-                "rating": 6
+                "rating": 5.9
               }
             },
             {
@@ -34203,7 +34203,7 @@
               "substitute": true,
               "horizontalLayout": null,
               "statistics": {
-                "rating": null
+                "rating": 6.7
               }
             },
             {
@@ -34309,6 +34309,31 @@
       },
       "incidents": {
         "incidents": [
+          {
+            "incidentType": "substitution",
+            "time": 90,
+            "player": {
+              "id": null,
+              "profileUrl": ""
+            },
+            "isHome": true,
+            "description": "Substitution",
+            "swap": [
+              {
+                "name": "Geny Catamo",
+                "id": "1088753",
+                "profileUrl": "/players/1088753/geny-catamo"
+              },
+              {
+                "name": "Luís Guilherme",
+                "id": "1458757",
+                "profileUrl": "/players/1458757/luis-guilherme"
+              }
+            ],
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
+          },
           {
             "incidentType": "substitution",
             "time": 84,
@@ -34731,23 +34756,23 @@
                   },
                   {
                     "name": "Expected goals (xG)",
-                    "home": "2.02",
-                    "away": "1.27"
+                    "home": "2.19",
+                    "away": "1.47"
                   },
                   {
                     "name": "Total shots",
-                    "home": 17,
-                    "away": 7
+                    "home": 19,
+                    "away": 9
                   },
                   {
                     "name": "Shots on target",
                     "home": 7,
-                    "away": 3
+                    "away": 4
                   },
                   {
                     "name": "Touches in opposition box",
-                    "home": 31,
-                    "away": 19
+                    "home": 35,
+                    "away": 25
                   },
                   {
                     "name": "Big chances",
@@ -34761,8 +34786,8 @@
                   },
                   {
                     "name": "Accurate passes",
-                    "home": "467 (89%)",
-                    "away": "166 (74%)"
+                    "home": "567 (89%)",
+                    "away": "194 (73%)"
                   },
                   {
                     "name": "Yellow cards",
@@ -34781,23 +34806,23 @@
                   },
                   {
                     "name": "Total shots",
-                    "home": 17,
-                    "away": 7
+                    "home": 19,
+                    "away": 9
                   },
                   {
                     "name": "Shots off target",
-                    "home": 5,
+                    "home": 6,
                     "away": 1
                   },
                   {
                     "name": "Shots on target",
                     "home": 7,
-                    "away": 3
+                    "away": 4
                   },
                   {
                     "name": "Blocked shots",
-                    "home": 5,
-                    "away": 3
+                    "home": 6,
+                    "away": 4
                   },
                   {
                     "name": "Hit woodwork",
@@ -34806,8 +34831,8 @@
                   },
                   {
                     "name": "Shots inside box",
-                    "home": 9,
-                    "away": 5
+                    "home": 11,
+                    "away": 7
                   },
                   {
                     "name": "Shots outside box",
@@ -34821,13 +34846,13 @@
                   },
                   {
                     "name": "Expected goals (xG)",
-                    "home": "2.02",
-                    "away": "1.27"
+                    "home": "2.19",
+                    "away": "1.47"
                   },
                   {
                     "name": "xG open play",
-                    "home": "1.80",
-                    "away": "1.27"
+                    "home": "1.97",
+                    "away": "1.47"
                   },
                   {
                     "name": "xG set play",
@@ -34836,13 +34861,13 @@
                   },
                   {
                     "name": "xG non-penalty",
-                    "home": "2.02",
-                    "away": "1.27"
+                    "home": "2.19",
+                    "away": "1.47"
                   },
                   {
                     "name": "xG on target (xGOT)",
                     "home": "2.97",
-                    "away": "1.06"
+                    "away": "1.26"
                   },
                   {
                     "name": "Passes",
@@ -34851,47 +34876,47 @@
                   },
                   {
                     "name": "Passes",
-                    "home": 526,
-                    "away": 224
+                    "home": 637,
+                    "away": 266
                   },
                   {
                     "name": "Accurate passes",
-                    "home": "467 (89%)",
-                    "away": "166 (74%)"
+                    "home": "567 (89%)",
+                    "away": "194 (73%)"
                   },
                   {
                     "name": "Own half",
-                    "home": 191,
-                    "away": 95
+                    "home": 233,
+                    "away": 109
                   },
                   {
                     "name": "Opposition half",
-                    "home": 276,
-                    "away": 71
+                    "home": 334,
+                    "away": 85
                   },
                   {
                     "name": "Accurate long balls",
-                    "home": "18 (49%)",
-                    "away": "12 (30%)"
+                    "home": "23 (53%)",
+                    "away": "15 (34%)"
                   },
                   {
                     "name": "Accurate crosses",
-                    "home": "5 (23%)",
+                    "home": "6 (26%)",
                     "away": "0 (0%)"
                   },
                   {
                     "name": "Throws",
                     "home": 20,
-                    "away": 11
+                    "away": 13
                   },
                   {
                     "name": "Touches in opposition box",
-                    "home": 31,
-                    "away": 19
+                    "home": 35,
+                    "away": 25
                   },
                   {
                     "name": "Offsides",
-                    "home": 1,
+                    "home": 2,
                     "away": 1
                   },
                   {
@@ -34901,27 +34926,27 @@
                   },
                   {
                     "name": "Tackles",
-                    "home": 15,
-                    "away": 14
+                    "home": 16,
+                    "away": 16
                   },
                   {
                     "name": "Interceptions",
                     "home": 4,
-                    "away": 2
+                    "away": 4
                   },
                   {
                     "name": "Blocks",
-                    "home": 3,
-                    "away": 5
+                    "home": 4,
+                    "away": 6
                   },
                   {
                     "name": "Clearances",
-                    "home": 15,
-                    "away": 32
+                    "home": 21,
+                    "away": 35
                   },
                   {
                     "name": "Keeper saves",
-                    "home": 2,
+                    "home": 3,
                     "away": 4
                   },
                   {
@@ -34931,23 +34956,23 @@
                   },
                   {
                     "name": "Duels won",
-                    "home": 35,
-                    "away": 41
+                    "home": 40,
+                    "away": 46
                   },
                   {
                     "name": "Ground duels won",
-                    "home": "24 (46%)",
-                    "away": "28 (54%)"
+                    "home": "27 (47%)",
+                    "away": "31 (53%)"
                   },
                   {
                     "name": "Aerial duels won",
-                    "home": "11 (46%)",
-                    "away": "13 (54%)"
+                    "home": "13 (46%)",
+                    "away": "15 (54%)"
                   },
                   {
                     "name": "Successful dribbles",
-                    "home": "5 (31%)",
-                    "away": "3 (33%)"
+                    "home": "7 (37%)",
+                    "away": "3 (30%)"
                   },
                   {
                     "name": "Discipline",
@@ -34966,7 +34991,7 @@
                   },
                   {
                     "name": "Fouls committed",
-                    "home": 13,
+                    "home": 14,
                     "away": 4
                   }
                 ]
