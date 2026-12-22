@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-22T21:20:14.423745+00:00",
+  "_updated_at": "2026-12-22T21:21:08.711987+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -17628,7 +17628,51 @@
         },
         {
           "m": 19,
-          "v": -22
+          "v": -5
+        },
+        {
+          "m": 20,
+          "v": 22
+        },
+        {
+          "m": 21,
+          "v": 54
+        },
+        {
+          "m": 22,
+          "v": 43
+        },
+        {
+          "m": 23,
+          "v": 60
+        },
+        {
+          "m": 24,
+          "v": 41
+        },
+        {
+          "m": 25,
+          "v": 14
+        },
+        {
+          "m": 26,
+          "v": -41
+        },
+        {
+          "m": 27,
+          "v": -60
+        },
+        {
+          "m": 28,
+          "v": -49
+        },
+        {
+          "m": 29,
+          "v": -27
+        },
+        {
+          "m": 30,
+          "v": -5
         }
       ],
       "shots": [
@@ -17677,7 +17721,75 @@
           "minAdded": null,
           "isOnTarget": true,
           "isBlocked": true,
-          "expectedGoals": 0.0311,
+          "expectedGoals": 0.02974562533199787,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1691190,
+          "playerName": "Flávio Gonçalves",
+          "x": 84.1742718448,
+          "y": 45.752356684000006,
+          "min": 23,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.012605521827936172,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 7842,
+          "playerId": 603808,
+          "playerName": "João Carvalho",
+          "x": 87.6411764704,
+          "y": 44.4211464923,
+          "min": 25,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.056812483817338943,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 7842,
+          "playerId": 603808,
+          "playerName": "João Carvalho",
+          "x": 93.6,
+          "y": 38.452380954,
+          "min": 27,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.13433845341205597,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 7842,
+          "playerId": 933639,
+          "playerName": "Yanis Begraoui",
+          "x": 89.5,
+          "y": 20.5661146528,
+          "min": 30,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.039,
           "shotType": "RightFoot",
           "situation": "RegularPlay",
           "isOwnGoal": false,
@@ -17689,8 +17801,8 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "20‎’‎",
-        "liveLong": "19:01",
+        "liveTime": "30‎’‎",
+        "liveLong": "29:54",
         "halfs": {
           "s1": 1797976220
         },
@@ -17707,7 +17819,7 @@
         ]
       },
       "final": false,
-      "updated": 1797974414
+      "updated": 1797974468
     }
   }
 }
