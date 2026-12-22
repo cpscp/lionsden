@@ -1099,8 +1099,9 @@
       "kickoff_date": "2026-12-22",
       "kickoff_local_time": "20:45",
       "status": {
-        "short": "scheduled",
-        "long": "Agendado"
+        "short": "live",
+        "long": "Em direto",
+        "elapsed": "6‎’‎"
       },
       "referee": "David Silva",
       "venue": {
@@ -1125,8 +1126,8 @@
         "name": "Estoril"
       },
       "goals": {
-        "home": null,
-        "away": null
+        "home": 0,
+        "away": 0
       },
       "half_time": {
         "home": null,
