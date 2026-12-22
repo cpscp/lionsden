@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-22T22:32:04.673302+00:00",
+  "_updated_at": "2026-12-22T22:32:59.342078+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -17813,6 +17813,50 @@
         {
           "m": 64,
           "v": 49
+        },
+        {
+          "m": 65,
+          "v": 8
+        },
+        {
+          "m": 66,
+          "v": 8
+        },
+        {
+          "m": 67,
+          "v": 30
+        },
+        {
+          "m": 68,
+          "v": 54
+        },
+        {
+          "m": 69,
+          "v": 60
+        },
+        {
+          "m": 70,
+          "v": 43
+        },
+        {
+          "m": 71,
+          "v": 5
+        },
+        {
+          "m": 72,
+          "v": 0
+        },
+        {
+          "m": 73,
+          "v": 5
+        },
+        {
+          "m": 74,
+          "v": 27
+        },
+        {
+          "m": 75,
+          "v": 43
         }
       ],
       "shots": [
@@ -18104,6 +18148,57 @@
           "situation": "FastBreak",
           "isOwnGoal": false,
           "period": "SecondHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1712326,
+          "playerName": "Salvador Blopa",
+          "x": 86.5676470584,
+          "y": 44.35108279800001,
+          "min": 68,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.022764872759580612,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 9768,
+          "playerId": 1691190,
+          "playerName": "Flávio Gonçalves",
+          "x": 87.53382352919999,
+          "y": 38.78857143,
+          "min": 70,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.04620245844125748,
+          "shotType": "RightFoot",
+          "situation": "FromCorner",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1325998,
+          "playerName": "Iván Fresneda",
+          "x": 96.9912280694,
+          "y": 25.013437500000002,
+          "min": 75,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.0718,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
         }
       ],
       "homeTeamId": 9768,
@@ -18111,17 +18206,17 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "65‎’‎",
-        "liveLong": "64:10",
+        "liveTime": "76‎’‎",
+        "liveLong": "75:04",
         "halfs": {
           "s1": 1797976220,
           "s2": 1797980520
         },
-        "score": "2 - 1",
+        "score": "3 - 1",
         "teams": [
           {
             "id": 9768,
-            "score": 2
+            "score": 3
           },
           {
             "id": 7842,
@@ -18130,7 +18225,7 @@
         ]
       },
       "final": false,
-      "updated": 1797978724
+      "updated": 1797978779
     }
   }
 }
