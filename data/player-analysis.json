@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-22T14:30:11.619896+00:00",
+  "_updated_at": "2026-12-22T23:25:34.177777+00:00",
   "season": "2026/27",
   "scope": "Jogos oficiais da equipa principal (Liga, Champions, Taça de Portugal, Taça da Liga)",
   "source": "FotMob (estatísticas por jogo)",
@@ -136,37 +136,37 @@
       }
     },
     "792303": {
-      "matches": 20,
-      "minutes": 1512,
+      "matches": 21,
+      "minutes": 1583,
       "gk": false,
-      "rating": 7.43,
-      "ratedMatches": 20,
+      "rating": 7.46,
+      "ratedMatches": 21,
       "totals": {
         "goals": [
           15.0
         ],
         "assists": [
-          1.0
+          2.0
         ],
         "accurate_passes": [
-          266.0,
-          341.0
+          283.0,
+          361.0
         ],
         "chances_created": [
-          12.0
+          13.0
         ],
         "defensive_actions": [
-          22.0
+          23.0
         ],
         "touches": [
-          591.0
+          624.0
         ],
         "touches_opp_box": [
-          95.0
+          100.0
         ],
         "dribbles_succeeded": [
-          18.0,
-          33.0
+          19.0,
+          35.0
         ],
         "dispossessed": [
           15.0
@@ -178,20 +178,20 @@
           4.0
         ],
         "clearances": [
-          8.0
+          9.0
         ],
         "interceptions": [
           1.0
         ],
         "recoveries": [
-          22.0
+          23.0
         ],
         "dribbled_past": [
           10.0
         ],
         "ground_duels_won": [
-          51.0,
-          121.0
+          53.0,
+          124.0
         ],
         "aerials_won": [
           23.0,
@@ -201,64 +201,64 @@
           32.0
         ],
         "duel_lost": [
-          95.0
+          96.0
         ],
         "long_balls_accurate": [
-          16.0,
-          24.0
-        ],
-        "was_fouled": [
+          18.0,
           26.0
         ],
+        "was_fouled": [
+          27.0
+        ],
         "duel_won": [
-          74.0
+          76.0
         ],
         "expected_goals": [
-          12.48
+          13.12
         ],
         "expected_goals_on_target_variant": [
-          12.2
+          13.0
         ],
         "xg_and_xa": [
-          13.25
+          13.93
         ],
         "total_shots": [
-          59.0
+          65.0
         ],
         "ShotsOnTarget": [
-          23.0
+          25.0
         ],
         "ShotsOffTarget": [
-          24.0
+          26.0
         ],
         "blocked_shots": [
-          12.0
+          14.0
         ],
         "shot_accuracy": [
-          23.0,
-          47.0
+          25.0,
+          51.0
         ],
         "passes_into_final_third": [
           30.0
         ],
         "Offsides": [
-          5.0
+          6.0
         ],
         "expected_goals_non_penalty": [
-          7.75
+          8.39
         ],
         "expected_assists": [
-          0.77
+          0.81
         ],
         "accurate_crosses": [
           1.0,
           6.0
         ],
         "big_chance_created_team_title": [
-          4.0
+          5.0
         ],
         "big_chance_missed_title": [
-          6.0
+          7.0
         ],
         "physical_metrics_topspeed": [
           165.9
@@ -292,7 +292,7 @@
           8.0
         ],
         "headed_clearance": [
-          6.0
+          7.0
         ],
         "shots_woodwork": [
           1.0
@@ -303,49 +303,49 @@
       }
     },
     "899701": {
-      "matches": 17,
-      "minutes": 520,
+      "matches": 18,
+      "minutes": 539,
       "gk": false,
-      "rating": 6.8,
-      "ratedMatches": 12,
+      "rating": 6.85,
+      "ratedMatches": 13,
       "totals": {
         "goals": [
-          2.0
+          3.0
         ],
         "assists": [
           2.0
         ],
         "expected_goals": [
-          4.73
+          5.08
         ],
         "expected_goals_on_target_variant": [
-          2.81
+          3.56
         ],
         "expected_assists": [
-          0.79
+          0.81
         ],
         "xg_and_xa": [
-          5.52
+          5.89
         ],
         "total_shots": [
-          21.0
+          22.0
         ],
         "accurate_passes": [
-          85.0,
-          108.0
+          90.0,
+          114.0
         ],
         "chances_created": [
-          8.0
+          9.0
         ],
         "ShotsOnTarget": [
-          9.0
+          10.0
         ],
         "ShotsOffTarget": [
           7.0
         ],
         "shot_accuracy": [
-          9.0,
-          16.0
+          10.0,
+          17.0
         ],
         "defensive_actions": [
           13.0
@@ -354,16 +354,16 @@
           7.0
         ],
         "touches": [
-          233.0
+          241.0
         ],
         "touches_opp_box": [
-          46.0
+          47.0
         ],
         "dispossessed": [
           8.0
         ],
         "expected_goals_non_penalty": [
-          4.73
+          5.08
         ],
         "matchstats.headers.tackles": [
           7.0
@@ -378,7 +378,7 @@
           2.0
         ],
         "recoveries": [
-          8.0
+          10.0
         ],
         "dribbled_past": [
           3.0
@@ -388,17 +388,17 @@
           59.0
         ],
         "aerials_won": [
-          10.0,
-          19.0
+          11.0,
+          21.0
         ],
         "fouls": [
           9.0
         ],
         "duel_won": [
-          36.0
+          37.0
         ],
         "duel_lost": [
-          42.0
+          43.0
         ],
         "big_chance_created_team_title": [
           2.0
@@ -424,7 +424,7 @@
           15879.0
         ],
         "passes_into_final_third": [
-          7.0
+          8.0
         ],
         "line_breaking_passes": [
           9.0
@@ -461,45 +461,45 @@
       }
     },
     "1070776": {
-      "matches": 15,
-      "minutes": 787,
+      "matches": 16,
+      "minutes": 866,
       "gk": false,
-      "rating": 7.21,
-      "ratedMatches": 14,
+      "rating": 7.32,
+      "ratedMatches": 15,
       "totals": {
         "goals": [
-          6.0
+          7.0
         ],
         "assists": [
-          1.0
+          2.0
         ],
         "expected_goals": [
-          2.05
+          2.35
         ],
         "expected_goals_on_target_variant": [
-          3.11
+          3.99
         ],
         "expected_assists": [
-          1.58
+          1.81
         ],
         "xg_and_xa": [
-          3.63
+          4.16
         ],
         "total_shots": [
-          18.0
+          20.0
         ],
         "accurate_passes": [
-          292.0,
-          361.0
+          328.0,
+          402.0
         ],
         "chances_created": [
-          16.0
+          19.0
         ],
         "big_chance_created_team_title": [
-          4.0
+          5.0
         ],
         "ShotsOnTarget": [
-          10.0
+          12.0
         ],
         "ShotsOffTarget": [
           5.0
@@ -508,44 +508,44 @@
           3.0
         ],
         "shot_accuracy": [
-          10.0,
-          15.0
+          12.0,
+          17.0
         ],
         "defensive_actions": [
-          19.0
+          20.0
         ],
         "touches": [
-          538.0
+          603.0
         ],
         "touches_opp_box": [
-          21.0
+          26.0
         ],
         "dribbles_succeeded": [
-          9.0,
-          20.0
+          12.0,
+          24.0
         ],
         "passes_into_final_third": [
-          40.0
+          45.0
         ],
         "accurate_crosses": [
-          9.0,
-          39.0
+          10.0,
+          46.0
         ],
         "long_balls_accurate": [
-          18.0,
-          31.0
+          20.0,
+          33.0
         ],
         "corners": [
-          20.0
+          23.0
         ],
         "dispossessed": [
-          7.0
+          8.0
         ],
         "expected_goals_non_penalty": [
-          2.05
+          2.35
         ],
         "matchstats.headers.tackles": [
-          14.0
+          15.0
         ],
         "shot_blocks": [
           0.0
@@ -557,14 +557,14 @@
           3.0
         ],
         "recoveries": [
-          31.0
+          36.0
         ],
         "dribbled_past": [
-          8.0
+          9.0
         ],
         "ground_duels_won": [
-          32.0,
-          63.0
+          36.0,
+          71.0
         ],
         "aerials_won": [
           7.0,
@@ -574,13 +574,13 @@
           9.0
         ],
         "fouls": [
-          5.0
+          6.0
         ],
         "duel_won": [
-          39.0
+          43.0
         ],
         "duel_lost": [
-          41.0
+          45.0
         ],
         "errors_led_to_goal": [
           1.0
@@ -625,8 +625,8 @@
       }
     },
     "1088753": {
-      "matches": 21,
-      "minutes": 1319,
+      "matches": 22,
+      "minutes": 1320,
       "gk": false,
       "rating": 7.17,
       "ratedMatches": 20,
@@ -653,8 +653,8 @@
           33.0
         ],
         "accurate_passes": [
-          435.0,
-          525.0
+          437.0,
+          528.0
         ],
         "chances_created": [
           17.0
@@ -679,7 +679,7 @@
           18.0
         ],
         "touches": [
-          871.0
+          876.0
         ],
         "touches_opp_box": [
           64.0
@@ -714,7 +714,7 @@
           3.0
         ],
         "recoveries": [
-          79.0
+          80.0
         ],
         "dribbled_past": [
           7.0
@@ -747,7 +747,7 @@
           6.0
         ],
         "Offsides": [
-          4.0
+          5.0
         ],
         "physical_metrics_topspeed": [
           155.3
@@ -1089,11 +1089,11 @@
       }
     },
     "1165710": {
-      "matches": 19,
-      "minutes": 1710,
+      "matches": 20,
+      "minutes": 1800,
       "gk": false,
-      "rating": 7.1,
-      "ratedMatches": 19,
+      "rating": 7.11,
+      "ratedMatches": 20,
       "totals": {
         "goals": [
           2.0
@@ -1102,77 +1102,77 @@
           0.0
         ],
         "expected_assists": [
-          0.74
+          0.77
         ],
         "xg_and_xa": [
-          2.19
+          2.22
         ],
         "accurate_passes": [
-          1329.0,
-          1484.0
+          1403.0,
+          1564.0
         ],
         "chances_created": [
           7.0
         ],
         "defensive_actions": [
-          134.0
+          143.0
         ],
         "touches": [
-          1704.0
+          1796.0
         ],
         "touches_opp_box": [
           13.0
         ],
         "passes_into_final_third": [
-          171.0
+          180.0
         ],
         "long_balls_accurate": [
-          90.0,
-          178.0
+          94.0,
+          185.0
         ],
         "dispossessed": [
           2.0
         ],
         "matchstats.headers.tackles": [
-          24.0
+          27.0
         ],
         "shot_blocks": [
-          15.0
+          16.0
         ],
         "clearances": [
-          77.0
+          82.0
         ],
         "headed_clearance": [
-          37.0
+          41.0
         ],
         "interceptions": [
           18.0
         ],
         "recoveries": [
-          65.0
+          69.0
         ],
         "dribbled_past": [
           8.0
         ],
         "ground_duels_won": [
-          38.0,
-          65.0
+          41.0,
+          69.0
         ],
         "aerials_won": [
-          27.0,
-          51.0
+          29.0,
+          55.0
         ],
         "was_fouled": [
           11.0
         ],
         "fouls": [
-          15.0
+          16.0
         ],
         "duel_won": [
-          65.0
+          70.0
         ],
         "duel_lost": [
-          51.0
+          54.0
         ],
         "dribbles_succeeded": [
           3.0,
@@ -1250,11 +1250,11 @@
       }
     },
     "1310480": {
-      "matches": 20,
-      "minutes": 1792,
+      "matches": 21,
+      "minutes": 1882,
       "gk": false,
-      "rating": 7.73,
-      "ratedMatches": 20,
+      "rating": 7.72,
+      "ratedMatches": 21,
       "totals": {
         "goals": [
           1.0
@@ -1263,103 +1263,103 @@
           1.0
         ],
         "expected_assists": [
-          0.75
+          0.81
         ],
         "xg_and_xa": [
-          2.04
+          2.13
         ],
         "accurate_passes": [
-          1289.0,
-          1385.0
+          1368.0,
+          1470.0
         ],
         "chances_created": [
           9.0
         ],
         "defensive_actions": [
-          155.0
+          158.0
         ],
         "touches": [
-          1701.0
+          1800.0
         ],
         "touches_opp_box": [
-          16.0
+          17.0
         ],
         "dribbles_succeeded": [
-          12.0,
-          14.0
+          13.0,
+          15.0
         ],
         "passes_into_final_third": [
-          129.0
+          135.0
         ],
         "long_balls_accurate": [
-          66.0,
-          78.0
+          70.0,
+          82.0
         ],
         "dispossessed": [
           10.0
         ],
         "matchstats.headers.tackles": [
-          62.0
+          63.0
         ],
         "shot_blocks": [
-          9.0
+          10.0
         ],
         "clearances": [
           44.0
         ],
         "interceptions": [
-          40.0
+          41.0
         ],
         "recoveries": [
-          125.0
+          128.0
         ],
         "dribbled_past": [
           21.0
         ],
         "ground_duels_won": [
-          102.0,
-          161.0
+          105.0,
+          168.0
         ],
         "aerials_won": [
-          25.0,
-          40.0
+          27.0,
+          44.0
         ],
         "fouls": [
-          27.0
+          31.0
         ],
         "duel_won": [
-          127.0
+          132.0
         ],
         "duel_lost": [
-          74.0
+          80.0
         ],
         "expected_goals": [
-          1.29
+          1.32
         ],
         "expected_goals_on_target_variant": [
           0.34
         ],
         "total_shots": [
-          13.0
+          14.0
         ],
         "ShotsOnTarget": [
           4.0
         ],
         "ShotsOffTarget": [
-          6.0
+          7.0
         ],
         "shot_accuracy": [
           4.0,
-          10.0
+          11.0
         ],
         "expected_goals_non_penalty": [
-          1.29
+          1.32
         ],
         "headed_clearance": [
           22.0
         ],
         "was_fouled": [
-          28.0
+          29.0
         ],
         "physical_metrics_topspeed": [
           148.1
@@ -1408,11 +1408,11 @@
       }
     },
     "1325998": {
-      "matches": 20,
-      "minutes": 1467,
+      "matches": 21,
+      "minutes": 1557,
       "gk": false,
-      "rating": 7.33,
-      "ratedMatches": 17,
+      "rating": 7.37,
+      "ratedMatches": 18,
       "totals": {
         "goals": [
           0.0
@@ -1421,90 +1421,90 @@
           4.0
         ],
         "accurate_passes": [
-          926.0,
-          1011.0
+          1007.0,
+          1097.0
         ],
         "chances_created": [
-          15.0
+          16.0
         ],
         "defensive_actions": [
-          102.0
+          108.0
         ],
         "touches": [
-          1382.0
+          1493.0
         ],
         "touches_opp_box": [
-          30.0
+          32.0
         ],
         "dribbles_succeeded": [
           8.0,
-          21.0
+          22.0
         ],
         "dispossessed": [
           6.0
         ],
         "matchstats.headers.tackles": [
-          35.0
+          39.0
         ],
         "shot_blocks": [
           6.0
         ],
         "clearances": [
-          47.0
+          48.0
         ],
         "interceptions": [
-          14.0
+          15.0
         ],
         "recoveries": [
-          59.0
+          65.0
         ],
         "dribbled_past": [
           9.0
         ],
         "ground_duels_won": [
-          57.0,
-          107.0
+          61.0,
+          112.0
         ],
         "aerials_won": [
           11.0,
-          20.0
+          22.0
         ],
         "fouls": [
           23.0
         ],
         "duel_won": [
-          68.0
+          72.0
         ],
         "duel_lost": [
-          59.0
+          62.0
         ],
         "passes_into_final_third": [
-          95.0
+          103.0
         ],
         "long_balls_accurate": [
-          16.0,
-          39.0
+          18.0,
+          42.0
         ],
         "expected_assists": [
-          1.11
+          1.18
         ],
         "xg_and_xa": [
-          1.9
+          2.04
         ],
         "headed_clearance": [
-          23.0
+          24.0
         ],
         "was_fouled": [
           14.0
         ],
         "expected_goals": [
-          0.79
+          0.86
         ],
         "expected_goals_on_target_variant": [
           1.27
         ],
         "total_shots": [
-          11.0
+          12.0
         ],
         "ShotsOnTarget": [
           5.0
@@ -1517,7 +1517,7 @@
           9.0
         ],
         "expected_goals_non_penalty": [
-          0.79
+          0.86
         ],
         "physical_metrics_topspeed": [
           148.7
@@ -1548,20 +1548,20 @@
           5.0
         ],
         "accurate_crosses": [
-          7.0,
-          22.0
+          8.0,
+          25.0
         ],
         "line_breaking_passes": [
           53.0
         ],
         "last_man_tackle": [
-          1.0
+          2.0
         ],
         "clearance_off_the_line": [
           1.0
         ],
         "blocked_shots": [
-          2.0
+          3.0
         ],
         "owngoal": [
           1.0
@@ -1572,11 +1572,11 @@
       }
     },
     "1339345": {
-      "matches": 19,
-      "minutes": 1422,
+      "matches": 20,
+      "minutes": 1441,
       "gk": false,
-      "rating": 6.91,
-      "ratedMatches": 19,
+      "rating": 6.89,
+      "ratedMatches": 20,
       "totals": {
         "goals": [
           2.0
@@ -1585,37 +1585,37 @@
           2.0
         ],
         "expected_assists": [
-          1.38
+          1.41
         ],
         "xg_and_xa": [
-          3.75
+          3.78
         ],
         "accurate_passes": [
-          496.0,
-          562.0
+          503.0,
+          571.0
         ],
         "chances_created": [
-          12.0
+          13.0
         ],
         "defensive_actions": [
-          47.0
+          48.0
         ],
         "touches": [
-          781.0
+          793.0
         ],
         "touches_opp_box": [
           41.0
         ],
         "dribbles_succeeded": [
           16.0,
-          37.0
+          38.0
         ],
         "passes_into_final_third": [
-          62.0
+          63.0
         ],
         "long_balls_accurate": [
           19.0,
-          26.0
+          27.0
         ],
         "dispossessed": [
           20.0
@@ -1624,7 +1624,7 @@
           6.0
         ],
         "matchstats.headers.tackles": [
-          23.0
+          24.0
         ],
         "shot_blocks": [
           4.0
@@ -1636,14 +1636,14 @@
           10.0
         ],
         "recoveries": [
-          58.0
+          60.0
         ],
         "dribbled_past": [
           9.0
         ],
         "ground_duels_won": [
-          46.0,
-          113.0
+          47.0,
+          115.0
         ],
         "aerials_won": [
           12.0,
@@ -1656,10 +1656,10 @@
           18.0
         ],
         "duel_won": [
-          58.0
+          59.0
         ],
         "duel_lost": [
-          81.0
+          82.0
         ],
         "headed_clearance": [
           7.0
@@ -1730,11 +1730,11 @@
       }
     },
     "1425101": {
-      "matches": 18,
-      "minutes": 974,
+      "matches": 19,
+      "minutes": 1045,
       "gk": false,
-      "rating": 7.05,
-      "ratedMatches": 16,
+      "rating": 7.03,
+      "ratedMatches": 17,
       "totals": {
         "goals": [
           0.0
@@ -1743,74 +1743,74 @@
           2.0
         ],
         "accurate_passes": [
-          503.0,
-          573.0
+          533.0,
+          607.0
         ],
         "chances_created": [
-          14.0
+          15.0
         ],
         "defensive_actions": [
-          47.0
+          50.0
         ],
         "touches": [
-          732.0
+          774.0
         ],
         "touches_opp_box": [
-          19.0
+          22.0
         ],
         "dispossessed": [
-          12.0
+          14.0
         ],
         "matchstats.headers.tackles": [
-          22.0
+          24.0
         ],
         "shot_blocks": [
           2.0
         ],
         "clearances": [
-          18.0
+          19.0
         ],
         "headed_clearance": [
-          8.0
+          9.0
         ],
         "interceptions": [
           5.0
         ],
         "recoveries": [
-          73.0
+          75.0
         ],
         "dribbled_past": [
           9.0
         ],
         "ground_duels_won": [
-          48.0,
-          93.0
+          50.0,
+          99.0
         ],
         "aerials_won": [
           10.0,
           16.0
         ],
         "fouls": [
-          20.0
+          23.0
         ],
         "duel_lost": [
-          51.0
+          55.0
         ],
         "expected_assists": [
-          1.7
+          1.85
         ],
         "xg_and_xa": [
-          2.63
+          2.78
         ],
         "dribbles_succeeded": [
           10.0,
           15.0
         ],
         "passes_into_final_third": [
-          45.0
+          49.0
         ],
         "duel_won": [
-          58.0
+          60.0
         ],
         "physical_metrics_topspeed": [
           117.3
@@ -1842,7 +1842,7 @@
         ],
         "long_balls_accurate": [
           19.0,
-          25.0
+          28.0
         ],
         "expected_goals": [
           0.93
@@ -1894,37 +1894,37 @@
       }
     },
     "1458757": {
-      "matches": 17,
-      "minutes": 771,
+      "matches": 18,
+      "minutes": 860,
       "gk": false,
-      "rating": 6.9,
-      "ratedMatches": 17,
+      "rating": 7.0,
+      "ratedMatches": 18,
       "totals": {
         "goals": [
-          2.0
+          3.0
         ],
         "assists": [
-          0.0
+          1.0
         ],
         "accurate_passes": [
-          310.0,
-          352.0
+          360.0,
+          407.0
         ],
         "chances_created": [
-          18.0
+          21.0
         ],
         "defensive_actions": [
-          12.0
+          13.0
         ],
         "touches": [
-          536.0
+          617.0
         ],
         "touches_opp_box": [
-          18.0
+          26.0
         ],
         "dribbles_succeeded": [
           25.0,
-          39.0
+          44.0
         ],
         "dispossessed": [
           6.0
@@ -1939,78 +1939,78 @@
           3.0
         ],
         "interceptions": [
-          3.0
+          4.0
         ],
         "recoveries": [
-          19.0
+          22.0
         ],
         "dribbled_past": [
-          5.0
+          6.0
         ],
         "ground_duels_won": [
-          43.0,
-          71.0
+          44.0,
+          78.0
         ],
         "aerials_won": [
           2.0,
-          7.0
+          8.0
         ],
         "was_fouled": [
-          12.0
+          13.0
         ],
         "fouls": [
           4.0
         ],
         "duel_won": [
-          45.0
+          46.0
         ],
         "accurate_crosses": [
-          13.0,
-          51.0
+          15.0,
+          60.0
         ],
         "corners": [
-          16.0
+          19.0
         ],
         "headed_clearance": [
           1.0
         ],
         "duel_lost": [
-          33.0
+          40.0
         ],
         "expected_goals": [
-          1.99
+          2.31
         ],
         "expected_goals_on_target_variant": [
-          1.21
+          1.63
         ],
         "xg_and_xa": [
-          4.07
+          5.11
         ],
         "total_shots": [
-          14.0
+          16.0
         ],
         "ShotsOnTarget": [
-          6.0
+          7.0
         ],
         "ShotsOffTarget": [
-          4.0
+          5.0
         ],
         "shot_accuracy": [
-          6.0,
-          10.0
+          7.0,
+          12.0
         ],
         "long_balls_accurate": [
           11.0,
           18.0
         ],
         "expected_goals_non_penalty": [
-          1.99
+          2.31
         ],
         "expected_assists": [
-          2.08
+          2.8
         ],
         "passes_into_final_third": [
-          33.0
+          38.0
         ],
         "big_chance_missed_title": [
           3.0
@@ -2051,6 +2051,9 @@
         ],
         "Offsides": [
           1.0
+        ],
+        "big_chance_created_team_title": [
+          2.0
         ]
       }
     },
@@ -2216,11 +2219,11 @@
       }
     },
     "1691190": {
-      "matches": 14,
-      "minutes": 737,
+      "matches": 15,
+      "minutes": 816,
       "gk": false,
-      "rating": 6.99,
-      "ratedMatches": 14,
+      "rating": 7.01,
+      "ratedMatches": 15,
       "totals": {
         "goals": [
           3.0
@@ -2229,48 +2232,48 @@
           1.0
         ],
         "expected_goals": [
-          2.8
+          3.15
         ],
         "expected_goals_on_target_variant": [
-          2.51
+          2.62
         ],
         "expected_assists": [
-          0.99
+          1.12
         ],
         "xg_and_xa": [
-          3.79
+          4.27
         ],
         "total_shots": [
-          14.0
+          17.0
         ],
         "accurate_passes": [
-          233.0,
-          293.0
+          259.0,
+          324.0
         ],
         "chances_created": [
-          13.0
+          14.0
         ],
         "ShotsOnTarget": [
-          7.0
+          8.0
         ],
         "ShotsOffTarget": [
-          4.0
+          5.0
         ],
         "shot_accuracy": [
-          7.0,
-          11.0
+          8.0,
+          13.0
         ],
         "defensive_actions": [
-          25.0
+          28.0
         ],
         "big_chance_missed_title": [
-          3.0
+          4.0
         ],
         "touches": [
-          456.0
+          498.0
         ],
         "touches_opp_box": [
-          30.0
+          33.0
         ],
         "dribbles_succeeded": [
           8.0,
@@ -2280,59 +2283,59 @@
           31.0
         ],
         "accurate_crosses": [
-          6.0,
-          31.0
+          7.0,
+          33.0
         ],
         "long_balls_accurate": [
-          17.0,
-          25.0
+          18.0,
+          27.0
         ],
         "dispossessed": [
           13.0
         ],
         "expected_goals_non_penalty": [
-          2.8
+          3.15
         ],
         "matchstats.headers.tackles": [
-          16.0
+          17.0
         ],
         "shot_blocks": [
           0.0
         ],
         "clearances": [
-          7.0
+          8.0
         ],
         "interceptions": [
-          2.0
+          3.0
         ],
         "recoveries": [
-          23.0
+          26.0
         ],
         "dribbled_past": [
           3.0
         ],
         "ground_duels_won": [
-          38.0,
-          69.0
+          39.0,
+          70.0
         ],
         "aerials_won": [
           6.0,
-          11.0
+          13.0
         ],
         "was_fouled": [
           14.0
         ],
         "fouls": [
-          7.0
+          8.0
         ],
         "duel_won": [
-          44.0
+          45.0
         ],
         "duel_lost": [
-          36.0
+          38.0
         ],
         "blocked_shots": [
-          3.0
+          4.0
         ],
         "physical_metrics_topspeed": [
           56.9
@@ -2344,7 +2347,7 @@
           1.0
         ],
         "headed_clearance": [
-          6.0
+          7.0
         ],
         "physical_metrics_walking": [
           1665.0,
@@ -2953,11 +2956,11 @@
       }
     },
     "1459257": {
-      "matches": 6,
-      "minutes": 199,
+      "matches": 7,
+      "minutes": 210,
       "gk": false,
-      "rating": 8.2,
-      "ratedMatches": 3,
+      "rating": 7.74,
+      "ratedMatches": 4,
       "totals": {
         "goals": [
           3.0
@@ -2966,20 +2969,20 @@
           0.0
         ],
         "expected_goals": [
-          1.74
+          1.85
         ],
         "expected_goals_on_target_variant": [
           2.46
         ],
         "xg_and_xa": [
-          1.87
+          2.0
         ],
         "total_shots": [
-          13.0
+          15.0
         ],
         "accurate_passes": [
-          35.0,
-          45.0
+          45.0,
+          58.0
         ],
         "chances_created": [
           5.0
@@ -2988,20 +2991,20 @@
           8.0
         ],
         "ShotsOffTarget": [
-          1.0
+          2.0
         ],
         "shot_accuracy": [
           8.0,
-          9.0
+          10.0
         ],
         "defensive_actions": [
-          9.0
+          12.0
         ],
         "touches": [
-          94.0
+          113.0
         ],
         "touches_opp_box": [
-          12.0
+          15.0
         ],
         "dribbles_succeeded": [
           4.0,
@@ -3014,48 +3017,48 @@
           1.0
         ],
         "expected_goals_non_penalty": [
-          1.74
+          1.85
         ],
         "matchstats.headers.tackles": [
-          5.0
+          6.0
         ],
         "shot_blocks": [
-          0.0
+          1.0
         ],
         "clearances": [
-          2.0
+          3.0
         ],
         "interceptions": [
           2.0
         ],
         "recoveries": [
-          13.0
+          14.0
         ],
         "dribbled_past": [
           2.0
         ],
         "ground_duels_won": [
-          14.0,
-          26.0
+          15.0,
+          29.0
         ],
         "aerials_won": [
-          2.0,
-          7.0
+          3.0,
+          8.0
         ],
         "was_fouled": [
           5.0
         ],
         "fouls": [
-          5.0
+          7.0
         ],
         "duel_won": [
-          16.0
+          18.0
         ],
         "duel_lost": [
-          17.0
+          19.0
         ],
         "blocked_shots": [
-          4.0
+          5.0
         ],
         "line_breaking_passes": [
           2.0
@@ -3086,7 +3089,7 @@
           1.0
         ],
         "expected_assists": [
-          0.13
+          0.15
         ],
         "big_chance_missed_title": [
           3.0
@@ -3100,6 +3103,9 @@
         ],
         "accurate_crosses": [
           1.0,
+          1.0
+        ],
+        "headed_clearance": [
           1.0
         ]
       }
@@ -3360,11 +3366,11 @@
       }
     },
     "1663855": {
-      "matches": 10,
-      "minutes": 375,
+      "matches": 11,
+      "minutes": 386,
       "gk": false,
-      "rating": 6.71,
-      "ratedMatches": 7,
+      "rating": 6.68,
+      "ratedMatches": 8,
       "totals": {
         "goals": [
           0.0
@@ -3373,34 +3379,34 @@
           1.0
         ],
         "accurate_passes": [
-          144.0,
-          157.0
+          161.0,
+          176.0
         ],
         "chances_created": [
           5.0
         ],
         "defensive_actions": [
-          15.0
+          16.0
         ],
         "touches": [
-          225.0
+          248.0
         ],
         "touches_opp_box": [
           13.0
         ],
         "dribbles_succeeded": [
-          3.0,
-          6.0
+          4.0,
+          7.0
         ],
         "passes_into_final_third": [
-          15.0
+          16.0
         ],
         "long_balls_accurate": [
-          6.0,
-          6.0
+          7.0,
+          8.0
         ],
         "dispossessed": [
-          8.0
+          9.0
         ],
         "Offsides": [
           1.0
@@ -3412,30 +3418,30 @@
           0.0
         ],
         "clearances": [
-          5.0
+          6.0
         ],
         "interceptions": [
           2.0
         ],
         "recoveries": [
-          13.0
+          16.0
         ],
         "dribbled_past": [
-          3.0
+          4.0
         ],
         "ground_duels_won": [
-          13.0,
-          32.0
+          14.0,
+          35.0
         ],
         "aerials_won": [
-          0.0,
-          6.0
+          1.0,
+          7.0
         ],
         "fouls": [
           5.0
         ],
         "duel_lost": [
-          25.0
+          27.0
         ],
         "expected_goals": [
           0.69
@@ -3444,10 +3450,10 @@
           0.98
         ],
         "expected_assists": [
-          0.07
+          0.08
         ],
         "xg_and_xa": [
-          0.76
+          0.77
         ],
         "total_shots": [
           6.0
@@ -3482,7 +3488,7 @@
           0.69
         ],
         "duel_won": [
-          13.0
+          15.0
         ],
         "physical_metrics_walking": [
           4078.0,
@@ -3508,41 +3514,44 @@
         ],
         "big_chance_missed_title": [
           2.0
+        ],
+        "headed_clearance": [
+          1.0
         ]
       }
     },
     "1320169": {
-      "matches": 9,
-      "minutes": 810,
+      "matches": 10,
+      "minutes": 900,
       "gk": true,
-      "rating": 7.18,
-      "ratedMatches": 9,
+      "rating": 7.17,
+      "ratedMatches": 10,
       "totals": {
         "saves": [
-          22.0
+          25.0
         ],
         "goals_conceded": [
-          11.0
+          12.0
         ],
         "expected_goals_on_target_faced": [
-          10.98
+          12.24
         ],
         "goals_prevented": [
-          0.98
+          1.24
         ],
         "accurate_passes": [
-          194.0,
-          267.0
+          215.0,
+          293.0
         ],
         "long_balls_accurate": [
-          40.0,
-          111.0
+          43.0,
+          119.0
         ],
         "keeper_diving_save": [
-          10.0
+          11.0
         ],
         "saves_inside_box": [
-          16.0
+          19.0
         ],
         "keeper_sweeper": [
           9.0
@@ -3551,19 +3560,19 @@
           1.0
         ],
         "player_throws": [
-          45.0
+          46.0
         ],
         "keeper_high_claim": [
           7.0
         ],
         "recoveries": [
-          85.0
+          90.0
         ],
         "clearances": [
           8.0
         ],
         "touches": [
-          359.0
+          389.0
         ],
         "defensive_actions": [
           9.0
@@ -3765,11 +3774,11 @@
       }
     },
     "1648470": {
-      "matches": 4,
-      "minutes": 345,
+      "matches": 5,
+      "minutes": 435,
       "gk": false,
-      "rating": 7.52,
-      "ratedMatches": 4,
+      "rating": 7.63,
+      "ratedMatches": 5,
       "totals": {
         "goals": [
           0.0
@@ -3778,59 +3787,59 @@
           1.0
         ],
         "accurate_passes": [
-          207.0,
-          236.0
+          279.0,
+          315.0
         ],
         "chances_created": [
-          1.0
+          3.0
         ],
         "defensive_actions": [
-          31.0
+          40.0
         ],
         "touches": [
-          287.0
+          377.0
         ],
         "touches_opp_box": [
-          1.0
+          2.0
         ],
         "passes_into_final_third": [
-          14.0
+          22.0
         ],
         "long_balls_accurate": [
-          8.0,
-          23.0
+          10.0,
+          28.0
         ],
         "dispossessed": [
           1.0
         ],
         "matchstats.headers.tackles": [
-          5.0
+          7.0
         ],
         "shot_blocks": [
-          4.0
+          5.0
         ],
         "clearances": [
-          14.0
+          19.0
         ],
         "headed_clearance": [
-          9.0
+          11.0
         ],
         "interceptions": [
-          8.0
+          9.0
         ],
         "recoveries": [
-          10.0
+          14.0
         ],
         "dribbled_past": [
           1.0
         ],
         "ground_duels_won": [
-          9.0,
-          18.0
+          11.0,
+          20.0
         ],
         "aerials_won": [
-          6.0,
-          9.0
+          7.0,
+          12.0
         ],
         "was_fouled": [
           4.0
@@ -3839,10 +3848,10 @@
           6.0
         ],
         "duel_won": [
-          15.0
+          18.0
         ],
         "duel_lost": [
-          12.0
+          14.0
         ],
         "physical_metrics_topspeed": [
           31.4
@@ -3858,7 +3867,7 @@
           7.0
         ],
         "last_man_tackle": [
-          1.0
+          2.0
         ],
         "clearance_off_the_line": [
           1.0
@@ -3886,7 +3895,7 @@
           0.08
         ],
         "xg_and_xa": [
-          0.83
+          0.85
         ],
         "total_shots": [
           2.0
@@ -3912,7 +3921,7 @@
           0.02
         ],
         "expected_assists": [
-          0.75
+          0.77
         ],
         "big_chance_created_team_title": [
           1.0
@@ -4103,11 +4112,11 @@
       }
     },
     "1712326": {
-      "matches": 1,
-      "minutes": 2,
+      "matches": 2,
+      "minutes": 92,
       "gk": false,
-      "rating": null,
-      "ratedMatches": 0,
+      "rating": 5.92,
+      "ratedMatches": 1,
       "totals": {
         "goals": [
           0.0
@@ -4122,47 +4131,48 @@
           729.0
         ],
         "accurate_passes": [
-          1.0,
-          1.0
+          41.0,
+          51.0
         ],
         "chances_created": [
           0.0
         ],
         "defensive_actions": [
-          0.0
+          5.0
         ],
         "touches": [
-          1.0
+          82.0
         ],
         "touches_opp_box": [
-          0.0
+          3.0
         ],
         "dispossessed": [
           0.0
         ],
         "matchstats.headers.tackles": [
-          0.0
+          1.0
         ],
         "shot_blocks": [
           0.0
         ],
         "clearances": [
-          0.0
+          4.0
         ],
         "interceptions": [
           0.0
         ],
         "recoveries": [
-          0.0
+          6.0
         ],
         "dribbled_past": [
           0.0
         ],
         "aerials_won": [
-          0.0
+          4.0,
+          8.0
         ],
         "fouls": [
-          0.0
+          2.0
         ],
         "physical_metrics_walking": [
           184.0,
@@ -4179,6 +4189,64 @@
         "physical_metrics_sprinting": [
           9.0,
           729.0
+        ],
+        "expected_goals": [
+          0.02
+        ],
+        "expected_assists": [
+          0.12
+        ],
+        "xg_and_xa": [
+          0.14
+        ],
+        "total_shots": [
+          1.0
+        ],
+        "errors_led_to_goal": [
+          1.0
+        ],
+        "ShotsOnTarget": [
+          0.0
+        ],
+        "ShotsOffTarget": [
+          0.0
+        ],
+        "blocked_shots": [
+          1.0
+        ],
+        "dribbles_succeeded": [
+          1.0,
+          5.0
+        ],
+        "passes_into_final_third": [
+          4.0
+        ],
+        "accurate_crosses": [
+          1.0,
+          2.0
+        ],
+        "long_balls_accurate": [
+          0.0,
+          4.0
+        ],
+        "expected_goals_non_penalty": [
+          0.02
+        ],
+        "headed_clearance": [
+          3.0
+        ],
+        "ground_duels_won": [
+          3.0,
+          9.0
+        ],
+        "was_fouled": [
+          1.0
+        ],
+        "duel_won": [
+          7.0
+        ],
+        "duel_lost": [
+          10.0
         ]
       }
     }
@@ -38458,6 +38526,1614 @@
       "comp": "taca-portugal",
       "date": 1797453900,
       "players": {}
+    },
+    "5887716": {
+      "comp": "primeira-liga",
+      "date": 1797972300,
+      "players": {
+        "792303": {
+          "gk": false,
+          "s": {
+            "rating_title": [
+              7.95
+            ],
+            "minutes_played": [
+              71
+            ],
+            "goals": [
+              0
+            ],
+            "assists": [
+              1
+            ],
+            "expected_goals": [
+              0.64
+            ],
+            "expected_goals_on_target_variant": [
+              0.8
+            ],
+            "expected_assists": [
+              0.04
+            ],
+            "xg_and_xa": [
+              0.68
+            ],
+            "total_shots": [
+              6
+            ],
+            "accurate_passes": [
+              17,
+              20
+            ],
+            "chances_created": [
+              1
+            ],
+            "big_chance_created_team_title": [
+              1
+            ],
+            "ShotsOnTarget": [
+              2
+            ],
+            "ShotsOffTarget": [
+              2
+            ],
+            "blocked_shots": [
+              2
+            ],
+            "shot_accuracy": [
+              2,
+              4
+            ],
+            "defensive_actions": [
+              1
+            ],
+            "big_chance_missed_title": [
+              1
+            ],
+            "touches": [
+              33
+            ],
+            "touches_opp_box": [
+              5
+            ],
+            "dribbles_succeeded": [
+              1,
+              2
+            ],
+            "long_balls_accurate": [
+              2,
+              2
+            ],
+            "dispossessed": [
+              0
+            ],
+            "Offsides": [
+              1
+            ],
+            "expected_goals_non_penalty": [
+              0.64
+            ],
+            "matchstats.headers.tackles": [
+              0
+            ],
+            "shot_blocks": [
+              0
+            ],
+            "clearances": [
+              1
+            ],
+            "headed_clearance": [
+              1
+            ],
+            "interceptions": [
+              0
+            ],
+            "recoveries": [
+              1
+            ],
+            "dribbled_past": [
+              0
+            ],
+            "ground_duels_won": [
+              2,
+              3
+            ],
+            "aerials_won": [
+              0,
+              0
+            ],
+            "was_fouled": [
+              1
+            ],
+            "fouls": [
+              0
+            ],
+            "duel_won": [
+              2
+            ],
+            "duel_lost": [
+              1
+            ]
+          }
+        },
+        "899701": {
+          "gk": false,
+          "s": {
+            "rating_title": [
+              7.46
+            ],
+            "minutes_played": [
+              19
+            ],
+            "goals": [
+              1
+            ],
+            "assists": [
+              0
+            ],
+            "expected_goals": [
+              0.35
+            ],
+            "expected_goals_on_target_variant": [
+              0.75
+            ],
+            "expected_assists": [
+              0.02
+            ],
+            "xg_and_xa": [
+              0.37
+            ],
+            "total_shots": [
+              1
+            ],
+            "accurate_passes": [
+              5,
+              6
+            ],
+            "chances_created": [
+              1
+            ],
+            "ShotsOnTarget": [
+              1
+            ],
+            "ShotsOffTarget": [
+              0
+            ],
+            "shot_accuracy": [
+              1,
+              1
+            ],
+            "defensive_actions": [
+              0
+            ],
+            "touches": [
+              8
+            ],
+            "touches_opp_box": [
+              1
+            ],
+            "passes_into_final_third": [
+              1
+            ],
+            "dispossessed": [
+              0
+            ],
+            "expected_goals_non_penalty": [
+              0.35
+            ],
+            "matchstats.headers.tackles": [
+              0
+            ],
+            "shot_blocks": [
+              0
+            ],
+            "clearances": [
+              0
+            ],
+            "interceptions": [
+              0
+            ],
+            "recoveries": [
+              2
+            ],
+            "dribbled_past": [
+              0
+            ],
+            "aerials_won": [
+              1,
+              2
+            ],
+            "fouls": [
+              0
+            ],
+            "duel_won": [
+              1
+            ],
+            "duel_lost": [
+              1
+            ]
+          }
+        },
+        "1070776": {
+          "gk": false,
+          "s": {
+            "rating_title": [
+              8.9
+            ],
+            "minutes_played": [
+              79
+            ],
+            "goals": [
+              1
+            ],
+            "assists": [
+              1
+            ],
+            "expected_goals": [
+              0.3
+            ],
+            "expected_goals_on_target_variant": [
+              0.88
+            ],
+            "expected_assists": [
+              0.23
+            ],
+            "xg_and_xa": [
+              0.53
+            ],
+            "total_shots": [
+              2
+            ],
+            "accurate_passes": [
+              36,
+              41
+            ],
+            "chances_created": [
+              3
+            ],
+            "big_chance_created_team_title": [
+              1
+            ],
+            "ShotsOnTarget": [
+              2
+            ],
+            "ShotsOffTarget": [
+              0
+            ],
+            "shot_accuracy": [
+              2,
+              2
+            ],
+            "defensive_actions": [
+              1
+            ],
+            "touches": [
+              65
+            ],
+            "touches_opp_box": [
+              5
+            ],
+            "dribbles_succeeded": [
+              3,
+              4
+            ],
+            "passes_into_final_third": [
+              5
+            ],
+            "accurate_crosses": [
+              1,
+              7
+            ],
+            "long_balls_accurate": [
+              2,
+              2
+            ],
+            "corners": [
+              3
+            ],
+            "dispossessed": [
+              1
+            ],
+            "expected_goals_non_penalty": [
+              0.3
+            ],
+            "matchstats.headers.tackles": [
+              1
+            ],
+            "shot_blocks": [
+              0
+            ],
+            "clearances": [
+              0
+            ],
+            "interceptions": [
+              0
+            ],
+            "recoveries": [
+              5
+            ],
+            "dribbled_past": [
+              1
+            ],
+            "ground_duels_won": [
+              4,
+              8
+            ],
+            "aerials_won": [
+              0,
+              0
+            ],
+            "fouls": [
+              1
+            ],
+            "duel_won": [
+              4
+            ],
+            "duel_lost": [
+              4
+            ]
+          }
+        },
+        "1088753": {
+          "gk": false,
+          "s": {
+            "minutes_played": [
+              1
+            ],
+            "goals": [
+              0
+            ],
+            "assists": [
+              0
+            ],
+            "accurate_passes": [
+              2,
+              3
+            ],
+            "chances_created": [
+              0
+            ],
+            "defensive_actions": [
+              0
+            ],
+            "touches": [
+              5
+            ],
+            "touches_opp_box": [
+              0
+            ],
+            "dispossessed": [
+              0
+            ],
+            "Offsides": [
+              1
+            ],
+            "matchstats.headers.tackles": [
+              0
+            ],
+            "shot_blocks": [
+              0
+            ],
+            "clearances": [
+              0
+            ],
+            "interceptions": [
+              0
+            ],
+            "recoveries": [
+              1
+            ],
+            "dribbled_past": [
+              0
+            ],
+            "aerials_won": [
+              0,
+              0
+            ],
+            "fouls": [
+              0
+            ]
+          }
+        },
+        "1165710": {
+          "gk": false,
+          "s": {
+            "rating_title": [
+              7.35
+            ],
+            "minutes_played": [
+              90
+            ],
+            "goals": [
+              0
+            ],
+            "assists": [
+              0
+            ],
+            "expected_assists": [
+              0.03
+            ],
+            "xg_and_xa": [
+              0.03
+            ],
+            "accurate_passes": [
+              74,
+              80
+            ],
+            "chances_created": [
+              0
+            ],
+            "defensive_actions": [
+              9
+            ],
+            "touches": [
+              92
+            ],
+            "touches_opp_box": [
+              0
+            ],
+            "passes_into_final_third": [
+              9
+            ],
+            "long_balls_accurate": [
+              4,
+              7
+            ],
+            "dispossessed": [
+              0
+            ],
+            "matchstats.headers.tackles": [
+              3
+            ],
+            "shot_blocks": [
+              1
+            ],
+            "clearances": [
+              5
+            ],
+            "headed_clearance": [
+              4
+            ],
+            "interceptions": [
+              0
+            ],
+            "recoveries": [
+              4
+            ],
+            "dribbled_past": [
+              0
+            ],
+            "ground_duels_won": [
+              3,
+              4
+            ],
+            "aerials_won": [
+              2,
+              4
+            ],
+            "fouls": [
+              1
+            ],
+            "duel_won": [
+              5
+            ],
+            "duel_lost": [
+              3
+            ]
+          }
+        },
+        "1310480": {
+          "gk": false,
+          "s": {
+            "rating_title": [
+              7.44
+            ],
+            "minutes_played": [
+              90
+            ],
+            "goals": [
+              0
+            ],
+            "assists": [
+              0
+            ],
+            "expected_goals": [
+              0.03
+            ],
+            "expected_assists": [
+              0.06
+            ],
+            "xg_and_xa": [
+              0.09
+            ],
+            "total_shots": [
+              1
+            ],
+            "accurate_passes": [
+              79,
+              85
+            ],
+            "chances_created": [
+              0
+            ],
+            "ShotsOnTarget": [
+              0
+            ],
+            "ShotsOffTarget": [
+              1
+            ],
+            "shot_accuracy": [
+              0,
+              1
+            ],
+            "defensive_actions": [
+              3
+            ],
+            "touches": [
+              99
+            ],
+            "touches_opp_box": [
+              1
+            ],
+            "dribbles_succeeded": [
+              1,
+              1
+            ],
+            "passes_into_final_third": [
+              6
+            ],
+            "long_balls_accurate": [
+              4,
+              4
+            ],
+            "dispossessed": [
+              0
+            ],
+            "expected_goals_non_penalty": [
+              0.03
+            ],
+            "matchstats.headers.tackles": [
+              1
+            ],
+            "shot_blocks": [
+              1
+            ],
+            "clearances": [
+              0
+            ],
+            "interceptions": [
+              1
+            ],
+            "recoveries": [
+              3
+            ],
+            "dribbled_past": [
+              0
+            ],
+            "ground_duels_won": [
+              3,
+              7
+            ],
+            "aerials_won": [
+              2,
+              4
+            ],
+            "was_fouled": [
+              1
+            ],
+            "fouls": [
+              4
+            ],
+            "duel_won": [
+              5
+            ],
+            "duel_lost": [
+              6
+            ]
+          }
+        },
+        "1320169": {
+          "gk": true,
+          "s": {
+            "rating_title": [
+              7.08
+            ],
+            "minutes_played": [
+              90
+            ],
+            "saves": [
+              3
+            ],
+            "errors_led_to_shot": [
+              0
+            ],
+            "goals_conceded": [
+              1
+            ],
+            "expected_goals_on_target_faced": [
+              1.26
+            ],
+            "goals_prevented": [
+              0.26
+            ],
+            "accurate_passes": [
+              21,
+              26
+            ],
+            "long_balls_accurate": [
+              3,
+              8
+            ],
+            "keeper_diving_save": [
+              1
+            ],
+            "saves_inside_box": [
+              3
+            ],
+            "keeper_sweeper": [
+              0
+            ],
+            "punches": [
+              0
+            ],
+            "player_throws": [
+              1
+            ],
+            "keeper_high_claim": [
+              0
+            ],
+            "recoveries": [
+              5
+            ],
+            "clearances": [
+              0
+            ],
+            "touches": [
+              30
+            ],
+            "defensive_actions": [
+              0
+            ],
+            "fouls": [
+              0
+            ],
+            "matchstats.headers.tackles": [
+              0
+            ],
+            "interceptions": [
+              0
+            ]
+          }
+        },
+        "1325998": {
+          "gk": false,
+          "s": {
+            "rating_title": [
+              8.08
+            ],
+            "minutes_played": [
+              90
+            ],
+            "goals": [
+              0
+            ],
+            "assists": [
+              0
+            ],
+            "expected_goals": [
+              0.07
+            ],
+            "expected_assists": [
+              0.07
+            ],
+            "xg_and_xa": [
+              0.14
+            ],
+            "total_shots": [
+              1
+            ],
+            "accurate_passes": [
+              81,
+              86
+            ],
+            "chances_created": [
+              1
+            ],
+            "ShotsOnTarget": [
+              0
+            ],
+            "ShotsOffTarget": [
+              0
+            ],
+            "blocked_shots": [
+              1
+            ],
+            "defensive_actions": [
+              6
+            ],
+            "touches": [
+              111
+            ],
+            "touches_opp_box": [
+              2
+            ],
+            "dribbles_succeeded": [
+              0,
+              1
+            ],
+            "passes_into_final_third": [
+              8
+            ],
+            "accurate_crosses": [
+              1,
+              3
+            ],
+            "long_balls_accurate": [
+              2,
+              3
+            ],
+            "dispossessed": [
+              0
+            ],
+            "expected_goals_non_penalty": [
+              0.07
+            ],
+            "matchstats.headers.tackles": [
+              4
+            ],
+            "last_man_tackle": [
+              1
+            ],
+            "shot_blocks": [
+              0
+            ],
+            "clearances": [
+              1
+            ],
+            "headed_clearance": [
+              1
+            ],
+            "interceptions": [
+              1
+            ],
+            "recoveries": [
+              6
+            ],
+            "dribbled_past": [
+              0
+            ],
+            "ground_duels_won": [
+              4,
+              5
+            ],
+            "aerials_won": [
+              0,
+              2
+            ],
+            "fouls": [
+              0
+            ],
+            "duel_won": [
+              4
+            ],
+            "duel_lost": [
+              3
+            ]
+          }
+        },
+        "1339345": {
+          "gk": false,
+          "s": {
+            "rating_title": [
+              6.5
+            ],
+            "minutes_played": [
+              19
+            ],
+            "goals": [
+              0
+            ],
+            "assists": [
+              0
+            ],
+            "expected_assists": [
+              0.03
+            ],
+            "xg_and_xa": [
+              0.03
+            ],
+            "accurate_passes": [
+              7,
+              9
+            ],
+            "chances_created": [
+              1
+            ],
+            "defensive_actions": [
+              1
+            ],
+            "touches": [
+              12
+            ],
+            "touches_opp_box": [
+              0
+            ],
+            "dribbles_succeeded": [
+              0,
+              1
+            ],
+            "passes_into_final_third": [
+              1
+            ],
+            "long_balls_accurate": [
+              0,
+              1
+            ],
+            "dispossessed": [
+              0
+            ],
+            "matchstats.headers.tackles": [
+              1
+            ],
+            "shot_blocks": [
+              0
+            ],
+            "clearances": [
+              0
+            ],
+            "interceptions": [
+              0
+            ],
+            "recoveries": [
+              2
+            ],
+            "dribbled_past": [
+              0
+            ],
+            "ground_duels_won": [
+              1,
+              2
+            ],
+            "aerials_won": [
+              0,
+              0
+            ],
+            "fouls": [
+              0
+            ],
+            "duel_won": [
+              1
+            ],
+            "duel_lost": [
+              1
+            ]
+          }
+        },
+        "1425101": {
+          "gk": false,
+          "s": {
+            "rating_title": [
+              6.7
+            ],
+            "minutes_played": [
+              71
+            ],
+            "goals": [
+              0
+            ],
+            "assists": [
+              0
+            ],
+            "expected_assists": [
+              0.15
+            ],
+            "xg_and_xa": [
+              0.15
+            ],
+            "accurate_passes": [
+              30,
+              34
+            ],
+            "chances_created": [
+              1
+            ],
+            "defensive_actions": [
+              3
+            ],
+            "touches": [
+              42
+            ],
+            "touches_opp_box": [
+              3
+            ],
+            "passes_into_final_third": [
+              4
+            ],
+            "long_balls_accurate": [
+              0,
+              3
+            ],
+            "dispossessed": [
+              2
+            ],
+            "matchstats.headers.tackles": [
+              2
+            ],
+            "shot_blocks": [
+              0
+            ],
+            "clearances": [
+              1
+            ],
+            "headed_clearance": [
+              1
+            ],
+            "interceptions": [
+              0
+            ],
+            "recoveries": [
+              2
+            ],
+            "dribbled_past": [
+              0
+            ],
+            "ground_duels_won": [
+              2,
+              6
+            ],
+            "aerials_won": [
+              0,
+              0
+            ],
+            "fouls": [
+              3
+            ],
+            "duel_won": [
+              2
+            ],
+            "duel_lost": [
+              4
+            ]
+          }
+        },
+        "1458757": {
+          "gk": false,
+          "s": {
+            "rating_title": [
+              8.81
+            ],
+            "minutes_played": [
+              89
+            ],
+            "goals": [
+              1
+            ],
+            "assists": [
+              1
+            ],
+            "expected_goals": [
+              0.32
+            ],
+            "expected_goals_on_target_variant": [
+              0.42
+            ],
+            "expected_assists": [
+              0.72
+            ],
+            "xg_and_xa": [
+              1.04
+            ],
+            "total_shots": [
+              2
+            ],
+            "accurate_passes": [
+              50,
+              55
+            ],
+            "chances_created": [
+              3
+            ],
+            "big_chance_created_team_title": [
+              2
+            ],
+            "ShotsOnTarget": [
+              1
+            ],
+            "ShotsOffTarget": [
+              1
+            ],
+            "shot_accuracy": [
+              1,
+              2
+            ],
+            "defensive_actions": [
+              1
+            ],
+            "touches": [
+              81
+            ],
+            "touches_opp_box": [
+              8
+            ],
+            "dribbles_succeeded": [
+              0,
+              5
+            ],
+            "passes_into_final_third": [
+              5
+            ],
+            "accurate_crosses": [
+              2,
+              9
+            ],
+            "corners": [
+              3
+            ],
+            "dispossessed": [
+              0
+            ],
+            "expected_goals_non_penalty": [
+              0.32
+            ],
+            "matchstats.headers.tackles": [
+              0
+            ],
+            "shot_blocks": [
+              0
+            ],
+            "clearances": [
+              0
+            ],
+            "interceptions": [
+              1
+            ],
+            "recoveries": [
+              3
+            ],
+            "dribbled_past": [
+              1
+            ],
+            "ground_duels_won": [
+              1,
+              7
+            ],
+            "aerials_won": [
+              0,
+              1
+            ],
+            "was_fouled": [
+              1
+            ],
+            "fouls": [
+              0
+            ],
+            "duel_won": [
+              1
+            ],
+            "duel_lost": [
+              7
+            ]
+          }
+        },
+        "1459257": {
+          "gk": false,
+          "s": {
+            "rating_title": [
+              6.36
+            ],
+            "minutes_played": [
+              11
+            ],
+            "goals": [
+              0
+            ],
+            "assists": [
+              0
+            ],
+            "expected_goals": [
+              0.11
+            ],
+            "expected_assists": [
+              0.02
+            ],
+            "xg_and_xa": [
+              0.13
+            ],
+            "total_shots": [
+              2
+            ],
+            "accurate_passes": [
+              10,
+              13
+            ],
+            "chances_created": [
+              0
+            ],
+            "ShotsOnTarget": [
+              0
+            ],
+            "ShotsOffTarget": [
+              1
+            ],
+            "blocked_shots": [
+              1
+            ],
+            "shot_accuracy": [
+              0,
+              1
+            ],
+            "defensive_actions": [
+              3
+            ],
+            "touches": [
+              19
+            ],
+            "touches_opp_box": [
+              3
+            ],
+            "dispossessed": [
+              0
+            ],
+            "expected_goals_non_penalty": [
+              0.11
+            ],
+            "matchstats.headers.tackles": [
+              1
+            ],
+            "shot_blocks": [
+              1
+            ],
+            "clearances": [
+              1
+            ],
+            "headed_clearance": [
+              1
+            ],
+            "interceptions": [
+              0
+            ],
+            "recoveries": [
+              1
+            ],
+            "dribbled_past": [
+              0
+            ],
+            "ground_duels_won": [
+              1,
+              3
+            ],
+            "aerials_won": [
+              1,
+              1
+            ],
+            "fouls": [
+              2
+            ],
+            "duel_won": [
+              2
+            ],
+            "duel_lost": [
+              2
+            ]
+          }
+        },
+        "1648470": {
+          "gk": false,
+          "s": {
+            "rating_title": [
+              8.07
+            ],
+            "minutes_played": [
+              90
+            ],
+            "goals": [
+              0
+            ],
+            "assists": [
+              0
+            ],
+            "expected_assists": [
+              0.02
+            ],
+            "xg_and_xa": [
+              0.02
+            ],
+            "accurate_passes": [
+              72,
+              79
+            ],
+            "chances_created": [
+              2
+            ],
+            "defensive_actions": [
+              9
+            ],
+            "touches": [
+              90
+            ],
+            "touches_opp_box": [
+              1
+            ],
+            "passes_into_final_third": [
+              8
+            ],
+            "long_balls_accurate": [
+              2,
+              5
+            ],
+            "dispossessed": [
+              0
+            ],
+            "matchstats.headers.tackles": [
+              2
+            ],
+            "last_man_tackle": [
+              1
+            ],
+            "shot_blocks": [
+              1
+            ],
+            "clearances": [
+              5
+            ],
+            "headed_clearance": [
+              2
+            ],
+            "interceptions": [
+              1
+            ],
+            "recoveries": [
+              4
+            ],
+            "dribbled_past": [
+              0
+            ],
+            "ground_duels_won": [
+              2,
+              2
+            ],
+            "aerials_won": [
+              1,
+              3
+            ],
+            "fouls": [
+              0
+            ],
+            "duel_won": [
+              3
+            ],
+            "duel_lost": [
+              2
+            ]
+          }
+        },
+        "1663855": {
+          "gk": false,
+          "s": {
+            "rating_title": [
+              6.48
+            ],
+            "minutes_played": [
+              11
+            ],
+            "goals": [
+              0
+            ],
+            "assists": [
+              0
+            ],
+            "expected_assists": [
+              0.01
+            ],
+            "xg_and_xa": [
+              0.01
+            ],
+            "accurate_passes": [
+              17,
+              19
+            ],
+            "chances_created": [
+              0
+            ],
+            "defensive_actions": [
+              1
+            ],
+            "touches": [
+              23
+            ],
+            "touches_opp_box": [
+              0
+            ],
+            "dribbles_succeeded": [
+              1,
+              1
+            ],
+            "passes_into_final_third": [
+              1
+            ],
+            "long_balls_accurate": [
+              1,
+              2
+            ],
+            "dispossessed": [
+              1
+            ],
+            "matchstats.headers.tackles": [
+              0
+            ],
+            "shot_blocks": [
+              0
+            ],
+            "clearances": [
+              1
+            ],
+            "headed_clearance": [
+              1
+            ],
+            "interceptions": [
+              0
+            ],
+            "recoveries": [
+              3
+            ],
+            "dribbled_past": [
+              1
+            ],
+            "ground_duels_won": [
+              1,
+              3
+            ],
+            "aerials_won": [
+              1,
+              1
+            ],
+            "fouls": [
+              0
+            ],
+            "duel_won": [
+              2
+            ],
+            "duel_lost": [
+              2
+            ]
+          }
+        },
+        "1691190": {
+          "gk": false,
+          "s": {
+            "rating_title": [
+              7.34
+            ],
+            "minutes_played": [
+              79
+            ],
+            "goals": [
+              0
+            ],
+            "assists": [
+              0
+            ],
+            "expected_goals": [
+              0.35
+            ],
+            "expected_goals_on_target_variant": [
+              0.11
+            ],
+            "expected_assists": [
+              0.13
+            ],
+            "xg_and_xa": [
+              0.48
+            ],
+            "total_shots": [
+              3
+            ],
+            "accurate_passes": [
+              26,
+              31
+            ],
+            "chances_created": [
+              1
+            ],
+            "ShotsOnTarget": [
+              1
+            ],
+            "ShotsOffTarget": [
+              1
+            ],
+            "blocked_shots": [
+              1
+            ],
+            "shot_accuracy": [
+              1,
+              2
+            ],
+            "defensive_actions": [
+              3
+            ],
+            "big_chance_missed_title": [
+              1
+            ],
+            "touches": [
+              42
+            ],
+            "touches_opp_box": [
+              3
+            ],
+            "accurate_crosses": [
+              1,
+              2
+            ],
+            "long_balls_accurate": [
+              1,
+              2
+            ],
+            "dispossessed": [
+              0
+            ],
+            "expected_goals_non_penalty": [
+              0.35
+            ],
+            "matchstats.headers.tackles": [
+              1
+            ],
+            "shot_blocks": [
+              0
+            ],
+            "clearances": [
+              1
+            ],
+            "headed_clearance": [
+              1
+            ],
+            "interceptions": [
+              1
+            ],
+            "recoveries": [
+              3
+            ],
+            "dribbled_past": [
+              0
+            ],
+            "ground_duels_won": [
+              1,
+              1
+            ],
+            "aerials_won": [
+              0,
+              2
+            ],
+            "fouls": [
+              1
+            ],
+            "duel_won": [
+              1
+            ],
+            "duel_lost": [
+              2
+            ]
+          }
+        },
+        "1712326": {
+          "gk": false,
+          "s": {
+            "rating_title": [
+              5.92
+            ],
+            "minutes_played": [
+              90
+            ],
+            "goals": [
+              0
+            ],
+            "assists": [
+              0
+            ],
+            "expected_goals": [
+              0.02
+            ],
+            "expected_assists": [
+              0.12
+            ],
+            "xg_and_xa": [
+              0.13999999999999999
+            ],
+            "total_shots": [
+              1
+            ],
+            "accurate_passes": [
+              40,
+              50
+            ],
+            "chances_created": [
+              0
+            ],
+            "errors_led_to_goal": [
+              1
+            ],
+            "ShotsOnTarget": [
+              0
+            ],
+            "ShotsOffTarget": [
+              0
+            ],
+            "blocked_shots": [
+              1
+            ],
+            "defensive_actions": [
+              5
+            ],
+            "touches": [
+              81
+            ],
+            "touches_opp_box": [
+              3
+            ],
+            "dribbles_succeeded": [
+              1,
+              5
+            ],
+            "passes_into_final_third": [
+              4
+            ],
+            "accurate_crosses": [
+              1,
+              2
+            ],
+            "long_balls_accurate": [
+              0,
+              4
+            ],
+            "dispossessed": [
+              0
+            ],
+            "expected_goals_non_penalty": [
+              0.02
+            ],
+            "matchstats.headers.tackles": [
+              1
+            ],
+            "shot_blocks": [
+              0
+            ],
+            "clearances": [
+              4
+            ],
+            "headed_clearance": [
+              3
+            ],
+            "interceptions": [
+              0
+            ],
+            "recoveries": [
+              6
+            ],
+            "dribbled_past": [
+              0
+            ],
+            "ground_duels_won": [
+              3,
+              9
+            ],
+            "aerials_won": [
+              4,
+              8
+            ],
+            "was_fouled": [
+              1
+            ],
+            "fouls": [
+              2
+            ],
+            "duel_won": [
+              7
+            ],
+            "duel_lost": [
+              10
+            ]
+          }
+        }
+      }
     }
   }
 }

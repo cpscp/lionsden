@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-22T21:07:41.071095+00:00",
+  "_updated_at": "2026-12-22T23:22:59.157104+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -1750,6 +1750,19 @@
         "rows": [
           {
             "pos": 1,
+            "team": "FC Porto",
+            "sporting": false,
+            "points": 19,
+            "played": 7,
+            "won": 6,
+            "drawn": 1,
+            "lost": 0,
+            "gf": 33,
+            "ga": 11,
+            "gd": 22
+          },
+          {
+            "pos": 2,
             "team": "UD Oliveirense / Simoldes",
             "sporting": false,
             "points": 19,
@@ -1760,19 +1773,6 @@
             "gf": 34,
             "ga": 16,
             "gd": 18
-          },
-          {
-            "pos": 2,
-            "team": "FC Porto",
-            "sporting": false,
-            "points": 16,
-            "played": 6,
-            "won": 5,
-            "drawn": 1,
-            "lost": 0,
-            "gf": 29,
-            "ga": 9,
-            "gd": 20
           },
           {
             "pos": 3,
@@ -1805,13 +1805,13 @@
             "team": "HC Braga SAD/SPORMEX",
             "sporting": false,
             "points": 12,
-            "played": 6,
+            "played": 7,
             "won": 4,
             "drawn": 0,
-            "lost": 2,
-            "gf": 25,
-            "ga": 23,
-            "gd": 2
+            "lost": 3,
+            "gf": 27,
+            "ga": 27,
+            "gd": 0
           },
           {
             "pos": 6,
@@ -4072,7 +4072,7 @@
       "fixtures": [],
       "results": [],
       "standings": null,
-      "news_count": 2
+      "news_count": 1
     },
     {
       "key": "ginastica",
@@ -4154,23 +4154,13 @@
     },
     {
       "title": "Voleibol: invencibilidade do Sporting acaba em Espinho",
-      "summary": "Volei",
+      "summary": "Voleibol: Sporting sofreu um balde de água fria na visita ao Sporting de Espinho",
       "url": "https://www.ojogo.pt/modalidades/artigo/voleibol-invencibilidade-do-sporting-acaba-em-espinho/18161169",
       "image": "https://staticx.noticiasilimitadas.pt/oj/1dcb9359-0f8f-40fe-9f5e-1398eb3a9b22_1200x675.jpg",
       "published": "2026-12-20T23:07:00Z",
       "sport": "voleibol",
       "sport_label": "Voleibol",
       "source": "O Jogo"
-    },
-    {
-      "title": "Ajudou o Estoril a chegar à Europa, viveu o sonho no Sporting e admite «coração dividido»",
-      "summary": "Em conversa com a A BOLA, Jefferson recordou o golaço que marcou aos leões, a histórica época de 2012/13 na Linha e os momentos mais especiais que viveu nos dois clubes",
-      "url": "https://www.abola.pt/noticias/ajudou-o-estoril-a-chegar-a-europa-viveu-o-sonho-no-sporting-e-admite-coracao-dividido-2026122019275270675",
-      "image": "https://sportal365images.com/process/smp-images-production/abola.pt/20122026/1212cc52-4565-4ddb-8224-be4057496413.jpg?operations=autocrop(1200:630)",
-      "published": "2026-12-20T19:27:52Z",
-      "sport": "judo",
-      "sport_label": "Judo",
-      "source": "A Bola"
     },
     {
       "title": "Santiago Póvoas: \"Teremos de ter bastante paciência\"",
@@ -5290,6 +5280,16 @@
       "published": "2026-12-01T12:00:00Z",
       "sport": "voleibol",
       "sport_label": "Voleibol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "3.ª edição do torneio de Natal de hóquei do Sporting CP juntou centenas em Sacavém",
+      "summary": "105 crianças e jovens da formação do hóquei Leoninos apadrinhados pelos craques do plantel principal, em jogos muito animados",
+      "url": "https://sporting.pt/noticias/3-edicao-do-torneio-de-natal-de-hoquei-do-sporting-cp-juntou-centenas-em-sacavem",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796045796434-e7St2iRA.webp",
+      "published": "2026-11-30T12:00:00Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
       "source": "Sporting.pt"
     }
   ],

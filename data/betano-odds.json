@@ -1,27 +1,8 @@
 {
-  "_updated_at": "2026-12-22T14:28:40.513561+00:00",
+  "_updated_at": "2026-12-22T23:24:23.239571+00:00",
   "fixtures": {
-    "5887716": {
-      "updated_at": "2026-12-22T14:28:40.481301+00:00",
-      "source": "SportyTrader public odds comparator",
-      "bookmaker_name": "Mercado",
-      "bookmakers": {
-        "Mercado": [
-          {
-            "name": "ML",
-            "odds": [
-              {
-                "home": "1.21",
-                "draw": "7.75",
-                "away": "14.00"
-              }
-            ]
-          }
-        ]
-      }
-    },
     "5887724": {
-      "updated_at": "2026-12-22T14:28:40.481378+00:00",
+      "updated_at": "2026-12-22T23:24:23.186683+00:00",
       "source": "SportyTrader public odds comparator",
       "bookmaker_name": "Mercado",
       "bookmakers": {
@@ -30,9 +11,9 @@
             "name": "ML",
             "odds": [
               {
-                "home": "1.72",
-                "draw": "4.10",
-                "away": "4.50"
+                "home": "1.70",
+                "draw": "4.35",
+                "away": "4.35"
               }
             ]
           }
@@ -40,7 +21,7 @@
       }
     },
     "6106278": {
-      "updated_at": "2026-12-22T14:28:40.487122+00:00",
+      "updated_at": "2026-12-22T23:24:23.196307+00:00",
       "source": "SportyTrader public odds comparator",
       "bookmaker_name": "Mercado",
       "bookmakers": {
@@ -61,6 +42,6 @@
   },
   "source": "SportyTrader public odds comparator",
   "status": "public_fallback",
-  "coverage": 3,
+  "coverage": 2,
   "error": "400 Client Error: Bad Request for url: https://api.oddspapi.io/v4/odds-by-tournaments?bookmaker=betano&tournamentIds=7%2C238%2C239%2C463%2C668%2C696%2C1054%2C1222%2C2468%2C32303%2C32361%2C34900%2C41488%2C42985%2C49214%2C53328%2C53330%2C53340%2C53386%2C53388%2C53390%2C53652%2C53692&apiKey=c8b1f61d-f0ef-4fa4-9d1f-8adda151b932&oddsFormat=decimal"
 }

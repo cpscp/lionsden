@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-22T14:27:39.423988+00:00",
+  "_updated_at": "2026-12-22T23:23:37.741186+00:00",
   "team": "Sporting Clube de Portugal",
   "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9768.png",
   "coach": "Paulo Fonseca",
@@ -332,11 +332,11 @@
       "nationality": "Brazil",
       "photo": "https://images.fotmob.com/image_resources/playerimages/1320169.png",
       "stats": {
-        "matches": 9,
+        "matches": 10,
         "byCompetition": {
           "Liga Portugal": {
-            "matches": 6,
-            "minutes": 540,
+            "matches": 7,
+            "minutes": 630,
             "goals": 0,
             "assists": 0,
             "yellow": 0,
@@ -351,7 +351,7 @@
             "red": 0
           }
         },
-        "minutes": 810,
+        "minutes": 900,
         "goals": 0,
         "assists": 0,
         "yellow": 0,
@@ -1583,11 +1583,11 @@
       "nationality": "Spain",
       "photo": "https://images.fotmob.com/image_resources/playerimages/1325998.png",
       "stats": {
-        "matches": 20,
+        "matches": 21,
         "byCompetition": {
           "Liga Portugal": {
-            "matches": 14,
-            "minutes": 1094,
+            "matches": 15,
+            "minutes": 1184,
             "goals": 0,
             "assists": 4,
             "yellow": 1,
@@ -1602,7 +1602,7 @@
             "red": 0
           }
         },
-        "minutes": 1467,
+        "minutes": 1557,
         "goals": 0,
         "assists": 4,
         "yellow": 1,
@@ -1671,7 +1671,7 @@
         {
           "season": "2026/27",
           "club": "Sporting",
-          "matches": 21,
+          "matches": 22,
           "goals": 0,
           "assists": 4
         },
@@ -1753,11 +1753,11 @@
       "nationality": "Portugal",
       "photo": "https://images.fotmob.com/image_resources/playerimages/1165710.png",
       "stats": {
-        "matches": 20,
+        "matches": 21,
         "byCompetition": {
           "Liga Portugal": {
-            "matches": 13,
-            "minutes": 1170,
+            "matches": 14,
+            "minutes": 1260,
             "goals": 2,
             "assists": 0,
             "yellow": 3,
@@ -1780,7 +1780,7 @@
             "red": 0
           }
         },
-        "minutes": 1755,
+        "minutes": 1845,
         "goals": 2,
         "assists": 0,
         "yellow": 3,
@@ -1857,7 +1857,7 @@
         {
           "season": "2026/27",
           "club": "Sporting",
-          "matches": 21,
+          "matches": 22,
           "goals": 3,
           "assists": 0
         },
@@ -2294,8 +2294,16 @@
       "nationality": "Portugal",
       "photo": "https://images.fotmob.com/image_resources/playerimages/1712326.png",
       "stats": {
-        "matches": 2,
+        "matches": 3,
         "byCompetition": {
+          "Liga Portugal": {
+            "matches": 1,
+            "minutes": 90,
+            "goals": 0,
+            "assists": 0,
+            "yellow": 0,
+            "red": 0
+          },
           "Taça de Portugal": {
             "matches": 1,
             "minutes": 90,
@@ -2313,7 +2321,7 @@
             "red": 0
           }
         },
-        "minutes": 92,
+        "minutes": 182,
         "goals": 0,
         "assists": 0,
         "yellow": 0,
@@ -2759,11 +2767,11 @@
       "nationality": "Portugal",
       "photo": "https://images.fotmob.com/image_resources/playerimages/1648470.png",
       "stats": {
-        "matches": 5,
+        "matches": 6,
         "byCompetition": {
           "Liga Portugal": {
-            "matches": 1,
-            "minutes": 90,
+            "matches": 2,
+            "minutes": 180,
             "goals": 0,
             "assists": 1,
             "yellow": 0,
@@ -2794,7 +2802,7 @@
             "red": 0
           }
         },
-        "minutes": 435,
+        "minutes": 525,
         "goals": 0,
         "assists": 1,
         "yellow": 1,
@@ -2966,22 +2974,22 @@
       "nationality": "Denmark",
       "photo": "https://images.fotmob.com/image_resources/playerimages/1425101.png",
       "stats": {
-        "matches": 20,
+        "matches": 21,
         "byCompetition": {
+          "Liga Portugal": {
+            "matches": 13,
+            "minutes": 652,
+            "goals": 0,
+            "assists": 1,
+            "yellow": 2,
+            "red": 0
+          },
           "Taça de Portugal": {
             "matches": 2,
             "minutes": 74,
             "goals": 0,
             "assists": 0,
             "yellow": 0,
-            "red": 0
-          },
-          "Liga Portugal": {
-            "matches": 12,
-            "minutes": 581,
-            "goals": 0,
-            "assists": 1,
-            "yellow": 1,
             "red": 0
           },
           "Champions League": {
@@ -3001,10 +3009,10 @@
             "red": 0
           }
         },
-        "minutes": 1048,
+        "minutes": 1119,
         "goals": 0,
         "assists": 2,
-        "yellow": 1,
+        "yellow": 2,
         "red": 0
       },
       "shirtNumber": 4,
@@ -3210,22 +3218,22 @@
       "nationality": "Spain",
       "photo": "https://images.fotmob.com/image_resources/playerimages/1310480.png",
       "stats": {
-        "matches": 22,
+        "matches": 23,
         "byCompetition": {
+          "Liga Portugal": {
+            "matches": 15,
+            "minutes": 1342,
+            "goals": 1,
+            "assists": 1,
+            "yellow": 2,
+            "red": 0
+          },
           "Taça de Portugal": {
             "matches": 2,
             "minutes": 107,
             "goals": 0,
             "assists": 0,
             "yellow": 1,
-            "red": 0
-          },
-          "Liga Portugal": {
-            "matches": 14,
-            "minutes": 1252,
-            "goals": 1,
-            "assists": 1,
-            "yellow": 2,
             "red": 0
           },
           "Champions League": {
@@ -3237,7 +3245,7 @@
             "red": 0
           }
         },
-        "minutes": 1899,
+        "minutes": 1989,
         "goals": 1,
         "assists": 1,
         "yellow": 5,
@@ -3298,7 +3306,7 @@
         {
           "season": "2026/27",
           "club": "Sporting",
-          "matches": 23,
+          "matches": 24,
           "goals": 1,
           "assists": 1
         },
@@ -3387,11 +3395,11 @@
       "nationality": "Portugal",
       "photo": "https://images.fotmob.com/image_resources/playerimages/1663855.png",
       "stats": {
-        "matches": 11,
+        "matches": 12,
         "byCompetition": {
           "Liga Portugal": {
-            "matches": 5,
-            "minutes": 145,
+            "matches": 6,
+            "minutes": 156,
             "goals": 0,
             "assists": 1,
             "yellow": 1,
@@ -3422,7 +3430,7 @@
             "red": 0
           }
         },
-        "minutes": 467,
+        "minutes": 478,
         "goals": 0,
         "assists": 1,
         "yellow": 3,
@@ -3475,14 +3483,14 @@
         {
           "season": "2026/27",
           "club": "Sporting",
-          "matches": 11,
+          "matches": 12,
           "goals": 0,
           "assists": 1
         },
         {
           "season": "2026/27",
           "club": "Sporting [B]",
-          "matches": 11,
+          "matches": 12,
           "goals": 0,
           "assists": 1
         },
@@ -3833,19 +3841,19 @@
       "nationality": "Brazil",
       "photo": "https://images.fotmob.com/image_resources/playerimages/1459257.png",
       "stats": {
-        "matches": 8,
+        "matches": 9,
         "byCompetition": {
-          "Taça de Portugal": {
-            "matches": 2,
-            "minutes": 88,
+          "Liga Portugal": {
+            "matches": 5,
+            "minutes": 127,
             "goals": 1,
             "assists": 0,
             "yellow": 0,
             "red": 0
           },
-          "Liga Portugal": {
-            "matches": 4,
-            "minutes": 116,
+          "Taça de Portugal": {
+            "matches": 2,
+            "minutes": 88,
             "goals": 1,
             "assists": 0,
             "yellow": 0,
@@ -3868,7 +3876,7 @@
             "red": 0
           }
         },
-        "minutes": 287,
+        "minutes": 298,
         "goals": 4,
         "assists": 0,
         "yellow": 0,
@@ -3945,7 +3953,7 @@
         {
           "season": "2026/27",
           "club": "Sporting",
-          "matches": 9,
+          "matches": 10,
           "goals": 3,
           "assists": 0
         },
@@ -4034,22 +4042,22 @@
       "nationality": "Italy",
       "photo": "https://images.fotmob.com/image_resources/playerimages/1339345.png",
       "stats": {
-        "matches": 20,
+        "matches": 21,
         "byCompetition": {
+          "Liga Portugal": {
+            "matches": 14,
+            "minutes": 953,
+            "goals": 0,
+            "assists": 2,
+            "yellow": 1,
+            "red": 0
+          },
           "Taça de Portugal": {
             "matches": 1,
             "minutes": 90,
             "goals": 1,
             "assists": 0,
             "yellow": 0,
-            "red": 0
-          },
-          "Liga Portugal": {
-            "matches": 13,
-            "minutes": 934,
-            "goals": 0,
-            "assists": 2,
-            "yellow": 1,
             "red": 0
           },
           "Champions League": {
@@ -4061,7 +4069,7 @@
             "red": 0
           }
         },
-        "minutes": 1512,
+        "minutes": 1531,
         "goals": 3,
         "assists": 2,
         "yellow": 2,
@@ -4118,7 +4126,7 @@
         {
           "season": "2026/27",
           "club": "Sporting",
-          "matches": 21,
+          "matches": 22,
           "goals": 3,
           "assists": 2
         },
@@ -4193,21 +4201,21 @@
       "nationality": "Greece",
       "photo": "https://images.fotmob.com/image_resources/playerimages/899701.png",
       "stats": {
-        "matches": 18,
+        "matches": 19,
         "byCompetition": {
+          "Liga Portugal": {
+            "matches": 12,
+            "minutes": 349,
+            "goals": 3,
+            "assists": 2,
+            "yellow": 0,
+            "red": 0
+          },
           "Taça de Portugal": {
             "matches": 1,
             "minutes": 61,
             "goals": 1,
             "assists": 0,
-            "yellow": 0,
-            "red": 0
-          },
-          "Liga Portugal": {
-            "matches": 11,
-            "minutes": 330,
-            "goals": 2,
-            "assists": 2,
             "yellow": 0,
             "red": 0
           },
@@ -4228,8 +4236,8 @@
             "red": 0
           }
         },
-        "minutes": 581,
-        "goals": 3,
+        "minutes": 600,
+        "goals": 4,
         "assists": 2,
         "yellow": 0,
         "red": 0
@@ -4333,8 +4341,8 @@
         {
           "season": "2026/27",
           "club": "Sporting",
-          "matches": 19,
-          "goals": 2,
+          "matches": 20,
+          "goals": 3,
           "assists": 2
         },
         {
@@ -4648,11 +4656,11 @@
       "nationality": "Mozambique",
       "photo": "https://images.fotmob.com/image_resources/playerimages/1088753.png",
       "stats": {
-        "matches": 22,
+        "matches": 23,
         "byCompetition": {
           "Liga Portugal": {
-            "matches": 14,
-            "minutes": 829,
+            "matches": 15,
+            "minutes": 830,
             "goals": 2,
             "assists": 4,
             "yellow": 3,
@@ -4683,7 +4691,7 @@
             "red": 0
           }
         },
-        "minutes": 1365,
+        "minutes": 1366,
         "goals": 4,
         "assists": 4,
         "yellow": 3,
@@ -5285,21 +5293,21 @@
       "nationality": "Uruguay",
       "photo": "https://images.fotmob.com/image_resources/playerimages/1070776.png",
       "stats": {
-        "matches": 17,
+        "matches": 18,
         "byCompetition": {
+          "Liga Portugal": {
+            "matches": 12,
+            "minutes": 758,
+            "goals": 6,
+            "assists": 2,
+            "yellow": 0,
+            "red": 0
+          },
           "Taça de Portugal": {
             "matches": 2,
             "minutes": 92,
             "goals": 1,
             "assists": 0,
-            "yellow": 0,
-            "red": 0
-          },
-          "Liga Portugal": {
-            "matches": 11,
-            "minutes": 679,
-            "goals": 5,
-            "assists": 1,
             "yellow": 0,
             "red": 0
           },
@@ -5312,9 +5320,9 @@
             "red": 0
           }
         },
-        "minutes": 884,
-        "goals": 7,
-        "assists": 1,
+        "minutes": 963,
+        "goals": 8,
+        "assists": 2,
         "yellow": 0,
         "red": 0
       },
@@ -5413,9 +5421,9 @@
         {
           "season": "2026/27",
           "club": "Sporting",
-          "matches": 18,
-          "goals": 6,
-          "assists": 1
+          "matches": 19,
+          "goals": 7,
+          "assists": 2
         },
         {
           "season": "2025/26",
@@ -5666,20 +5674,20 @@
       "nationality": "Brazil",
       "photo": "https://images.fotmob.com/image_resources/playerimages/1458757.png",
       "stats": {
-        "matches": 19,
+        "matches": 20,
         "byCompetition": {
+          "Liga Portugal": {
+            "matches": 13,
+            "minutes": 570,
+            "goals": 3,
+            "assists": 1,
+            "yellow": 0,
+            "red": 0
+          },
           "Taça de Portugal": {
             "matches": 2,
             "minutes": 136,
             "goals": 1,
-            "assists": 0,
-            "yellow": 0,
-            "red": 0
-          },
-          "Liga Portugal": {
-            "matches": 12,
-            "minutes": 481,
-            "goals": 2,
             "assists": 0,
             "yellow": 0,
             "red": 0
@@ -5693,9 +5701,9 @@
             "red": 0
           }
         },
-        "minutes": 907,
-        "goals": 3,
-        "assists": 0,
+        "minutes": 996,
+        "goals": 4,
+        "assists": 1,
         "yellow": 0,
         "red": 0
       },
@@ -5844,14 +5852,14 @@
       "nationality": "Portugal",
       "photo": "https://images.fotmob.com/image_resources/playerimages/1691190.png",
       "stats": {
-        "matches": 14,
+        "matches": 15,
         "byCompetition": {
           "Liga Portugal": {
-            "matches": 12,
-            "minutes": 690,
+            "matches": 13,
+            "minutes": 769,
             "goals": 3,
             "assists": 1,
-            "yellow": 1,
+            "yellow": 2,
             "red": 0
           },
           "Champions League": {
@@ -5863,10 +5871,10 @@
             "red": 0
           }
         },
-        "minutes": 737,
+        "minutes": 816,
         "goals": 3,
         "assists": 1,
-        "yellow": 1,
+        "yellow": 2,
         "red": 0
       },
       "shirtNumber": 58,
@@ -6103,13 +6111,13 @@
       "nationality": "Colombia",
       "photo": "https://images.fotmob.com/image_resources/playerimages/792303.png",
       "stats": {
-        "matches": 20,
+        "matches": 21,
         "byCompetition": {
           "Liga Portugal": {
-            "matches": 14,
-            "minutes": 1002,
+            "matches": 15,
+            "minutes": 1073,
             "goals": 9,
-            "assists": 1,
+            "assists": 2,
             "yellow": 4,
             "red": 0
           },
@@ -6122,9 +6130,9 @@
             "red": 0
           }
         },
-        "minutes": 1512,
+        "minutes": 1583,
         "goals": 15,
-        "assists": 1,
+        "assists": 2,
         "yellow": 5,
         "red": 0
       },
@@ -6271,9 +6279,9 @@
         {
           "season": "2026/27",
           "club": "Sporting",
-          "matches": 20,
+          "matches": 21,
           "goals": 15,
-          "assists": 1
+          "assists": 2
         },
         {
           "season": "2025/26",

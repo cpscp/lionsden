@@ -1,6 +1,6 @@
 {
   "_updated_at": "2026-12-03T18:53:57.835195+00:00",
-  "updated": "2026-12-17T00:51:44.049784+00:00",
+  "updated": "2026-12-22T23:26:03.500265+00:00",
   "scored": {
     "5887679": {
       "picks": 0,
@@ -33,6 +33,10 @@
     "6739522": {
       "picks": 0,
       "at": 1797468703
+    },
+    "5887716": {
+      "picks": 1,
+      "at": 1797981962
     }
   },
   "users": {
@@ -59,22 +63,24 @@
     },
     "U3NkhxWsUfenbQfdCgY35MEo0cB3": {
       "nick": "Estudio1906",
-      "pts": 3,
-      "exact": 0,
-      "played": 1,
+      "pts": 12,
+      "exact": 1,
+      "played": 2,
       "months": {
-        "2026-12": 3
+        "2026-12": 12
       },
       "monthsPlayed": {
-        "2026-12": 1
+        "2026-12": 2
       },
       "hist": {
-        "6106275": 3
+        "6106275": 3,
+        "5887716": 9
       },
       "medals": {
-        "bronze": 1
+        "bronze": 1,
+        "gold": 1
       },
-      "streak": 1
+      "streak": 2
     },
     "Agsc1mFpqpVJA1vsfbaGPneQHNn2": {
       "nick": "MikeT85",

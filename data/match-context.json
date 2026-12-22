@@ -1,157 +1,6 @@
 {
-  "_updated_at": "2026-12-22T14:28:33.335832+00:00",
+  "_updated_at": "2026-12-22T23:24:21.071614+00:00",
   "fixtures": {
-    "5887716": {
-      "home": {
-        "id": 9768,
-        "name": "Sporting CP",
-        "form": [
-          {
-            "result": "L",
-            "score": "2 - 0",
-            "date": "2026-11-29T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "FC Porto",
-            "match_id": null
-          },
-          {
-            "result": "W",
-            "score": "3 - 2",
-            "date": "2026-12-04T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Marítimo",
-            "match_id": null
-          },
-          {
-            "result": "D",
-            "score": "0 - 0",
-            "date": "2026-12-08T20:00:00.000Z",
-            "competition": "Champions League",
-            "opponent": "Roma",
-            "match_id": null
-          },
-          {
-            "result": "W",
-            "score": "0 - 4",
-            "date": "2026-12-12T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Gil Vicente",
-            "match_id": null
-          },
-          {
-            "result": "W",
-            "score": "7 - 1",
-            "date": "2026-12-16T20:45:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "Atlético",
-            "match_id": null
-          }
-        ],
-        "table": {
-          "position": 3,
-          "played": 14,
-          "points": 30,
-          "name": "Sporting CP"
-        }
-      },
-      "away": {
-        "id": 7842,
-        "name": "Estoril",
-        "form": [
-          {
-            "result": "L",
-            "score": "4 - 0",
-            "date": "2026-10-31T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "FC Porto",
-            "match_id": null
-          },
-          {
-            "result": "L",
-            "score": "2 - 3",
-            "date": "2026-11-21T16:00:00.000Z",
-            "competition": "Taca de Portugal",
-            "opponent": "Felgueiras 1932",
-            "match_id": null
-          },
-          {
-            "result": "L",
-            "score": "4 - 1",
-            "date": "2026-11-29T18:00:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Gil Vicente",
-            "match_id": null
-          },
-          {
-            "result": "D",
-            "score": "0 - 0",
-            "date": "2026-12-06T18:00:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Vitória de Guimarães",
-            "match_id": null
-          },
-          {
-            "result": "W",
-            "score": "2 - 0",
-            "date": "2026-12-12T15:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Santa Clara",
-            "match_id": null
-          }
-        ],
-        "table": {
-          "position": 18,
-          "played": 13,
-          "points": 6,
-          "name": "Estoril"
-        }
-      },
-      "h2h": {
-        "matches": [
-          {
-            "id": null,
-            "date": "2026-02-27T20:45:00.000Z",
-            "home": "Sporting CP",
-            "away": "Estoril",
-            "home_score": 3,
-            "away_score": 0,
-            "competition": "Liga Portugal"
-          },
-          {
-            "id": null,
-            "date": "2025-09-27T19:30:00.000Z",
-            "home": "Estoril",
-            "away": "Sporting CP",
-            "home_score": 0,
-            "away_score": 1,
-            "competition": "Liga Portugal"
-          },
-          {
-            "id": null,
-            "date": "2025-03-03T20:15:00.000Z",
-            "home": "Sporting CP",
-            "away": "Estoril",
-            "home_score": 3,
-            "away_score": 1,
-            "competition": "Liga Portugal"
-          },
-          {
-            "id": null,
-            "date": "2024-09-27T19:15:00.000Z",
-            "home": "Estoril",
-            "away": "Sporting CP",
-            "home_score": 0,
-            "away_score": 3,
-            "competition": "Liga Portugal"
-          }
-        ],
-        "home_wins": 16,
-        "draws": 3,
-        "away_wins": 5,
-        "total": 24
-      },
-      "updated_at": "2026-12-22T14:28:26.660791+00:00"
-    },
     "5887724": {
       "home": {
         "id": 9772,
@@ -210,14 +59,6 @@
         "name": "Sporting CP",
         "form": [
           {
-            "result": "L",
-            "score": "2 - 0",
-            "date": "2026-11-29T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "FC Porto",
-            "match_id": null
-          },
-          {
             "result": "W",
             "score": "3 - 2",
             "date": "2026-12-04T20:15:00.000Z",
@@ -247,6 +88,14 @@
             "date": "2026-12-16T20:45:00.000Z",
             "competition": "Taca de Portugal",
             "opponent": "Atlético",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 1",
+            "date": "2026-12-22T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Estoril",
             "match_id": null
           }
         ],
@@ -301,21 +150,13 @@
         "away_wins": 13,
         "total": 46
       },
-      "updated_at": "2026-12-22T14:28:26.670770+00:00"
+      "updated_at": "2026-12-22T23:24:17.811571+00:00"
     },
     "5887734": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "L",
-            "score": "2 - 0",
-            "date": "2026-11-29T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "FC Porto",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "3 - 2",
@@ -346,6 +187,14 @@
             "date": "2026-12-16T20:45:00.000Z",
             "competition": "Taca de Portugal",
             "opponent": "Atlético",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 1",
+            "date": "2026-12-22T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Estoril",
             "match_id": null
           }
         ],
@@ -452,21 +301,13 @@
         "away_wins": 2,
         "total": 17
       },
-      "updated_at": "2026-12-22T14:28:26.680410+00:00"
+      "updated_at": "2026-12-22T23:24:17.822593+00:00"
     },
     "5985969": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "L",
-            "score": "2 - 0",
-            "date": "2026-11-29T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "FC Porto",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "3 - 2",
@@ -498,12 +339,20 @@
             "competition": "Taca de Portugal",
             "opponent": "Atlético",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 1",
+            "date": "2026-12-22T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Estoril",
+            "match_id": null
           }
         ],
         "table": {
           "position": 3,
-          "played": 14,
-          "points": 30,
+          "played": 15,
+          "points": 33,
           "name": "Sporting CP"
         }
       },
@@ -603,21 +452,13 @@
         "away_wins": 2,
         "total": 18
       },
-      "updated_at": "2026-12-22T14:28:26.689809+00:00"
+      "updated_at": "2026-12-22T23:24:17.830880+00:00"
     },
     "5887735": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "L",
-            "score": "2 - 0",
-            "date": "2026-11-29T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "FC Porto",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "3 - 2",
@@ -648,6 +489,14 @@
             "date": "2026-12-16T20:45:00.000Z",
             "competition": "Taca de Portugal",
             "opponent": "Atlético",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 1",
+            "date": "2026-12-22T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Estoril",
             "match_id": null
           }
         ],
@@ -754,21 +603,13 @@
         "away_wins": 0,
         "total": 7
       },
-      "updated_at": "2026-12-22T14:28:26.698587+00:00"
+      "updated_at": "2026-12-22T23:24:17.841228+00:00"
     },
     "6106278": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "L",
-            "score": "2 - 0",
-            "date": "2026-11-29T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "FC Porto",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "3 - 2",
@@ -799,6 +640,14 @@
             "date": "2026-12-16T20:45:00.000Z",
             "competition": "Taca de Portugal",
             "opponent": "Atlético",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 1",
+            "date": "2026-12-22T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Estoril",
             "match_id": null
           }
         ],
@@ -887,7 +736,7 @@
         "away_wins": 2,
         "total": 2
       },
-      "updated_at": "2026-12-22T14:28:26.707116+00:00"
+      "updated_at": "2026-12-22T23:24:17.848184+00:00"
     },
     "5887752": {
       "home": {
@@ -947,14 +796,6 @@
         "name": "Sporting CP",
         "form": [
           {
-            "result": "L",
-            "score": "2 - 0",
-            "date": "2026-11-29T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "FC Porto",
-            "match_id": null
-          },
-          {
             "result": "W",
             "score": "3 - 2",
             "date": "2026-12-04T20:15:00.000Z",
@@ -984,6 +825,14 @@
             "date": "2026-12-16T20:45:00.000Z",
             "competition": "Taca de Portugal",
             "opponent": "Atlético",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 1",
+            "date": "2026-12-22T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Estoril",
             "match_id": null
           }
         ],
@@ -1038,7 +887,7 @@
         "away_wins": 22,
         "total": 36
       },
-      "updated_at": "2026-12-22T14:28:26.717052+00:00"
+      "updated_at": "2026-12-22T23:24:17.859404+00:00"
     },
     "6106255": {
       "home": {
@@ -1098,14 +947,6 @@
         "name": "Sporting CP",
         "form": [
           {
-            "result": "L",
-            "score": "2 - 0",
-            "date": "2026-11-29T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "FC Porto",
-            "match_id": null
-          },
-          {
             "result": "W",
             "score": "3 - 2",
             "date": "2026-12-04T20:15:00.000Z",
@@ -1135,6 +976,14 @@
             "date": "2026-12-16T20:45:00.000Z",
             "competition": "Taca de Portugal",
             "opponent": "Atlético",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 1",
+            "date": "2026-12-22T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Estoril",
             "match_id": null
           }
         ],
@@ -1189,7 +1038,7 @@
         "away_wins": 3,
         "total": 6
       },
-      "updated_at": "2026-12-22T14:28:26.726198+00:00"
+      "updated_at": "2026-12-22T23:24:17.873575+00:00"
     },
     "5887760": {
       "home": {
@@ -1249,14 +1098,6 @@
         "name": "Sporting CP",
         "form": [
           {
-            "result": "L",
-            "score": "2 - 0",
-            "date": "2026-11-29T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "FC Porto",
-            "match_id": null
-          },
-          {
             "result": "W",
             "score": "3 - 2",
             "date": "2026-12-04T20:15:00.000Z",
@@ -1286,6 +1127,14 @@
             "date": "2026-12-16T20:45:00.000Z",
             "competition": "Taca de Portugal",
             "opponent": "Atlético",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 1",
+            "date": "2026-12-22T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Estoril",
             "match_id": null
           }
         ],
@@ -1340,21 +1189,13 @@
         "away_wins": 4,
         "total": 5
       },
-      "updated_at": "2026-12-22T14:28:27.665376+00:00"
+      "updated_at": "2026-12-22T23:24:17.880636+00:00"
     },
     "5887769": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "L",
-            "score": "2 - 0",
-            "date": "2026-11-29T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "FC Porto",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "3 - 2",
@@ -1385,6 +1226,14 @@
             "date": "2026-12-16T20:45:00.000Z",
             "competition": "Taca de Portugal",
             "opponent": "Atlético",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 1",
+            "date": "2026-12-22T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Estoril",
             "match_id": null
           }
         ],
@@ -1491,7 +1340,7 @@
         "away_wins": 6,
         "total": 38
       },
-      "updated_at": "2026-12-22T14:28:28.535432+00:00"
+      "updated_at": "2026-12-22T23:24:18.194969+00:00"
     },
     "5887778": {
       "home": {
@@ -1551,14 +1400,6 @@
         "name": "Sporting CP",
         "form": [
           {
-            "result": "L",
-            "score": "2 - 0",
-            "date": "2026-11-29T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "FC Porto",
-            "match_id": null
-          },
-          {
             "result": "W",
             "score": "3 - 2",
             "date": "2026-12-04T20:15:00.000Z",
@@ -1588,6 +1429,14 @@
             "date": "2026-12-16T20:45:00.000Z",
             "competition": "Taca de Portugal",
             "opponent": "Atlético",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 1",
+            "date": "2026-12-22T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Estoril",
             "match_id": null
           }
         ],
@@ -1642,21 +1491,13 @@
         "away_wins": 20,
         "total": 28
       },
-      "updated_at": "2026-12-22T14:28:29.620959+00:00"
+      "updated_at": "2026-12-22T23:24:18.566407+00:00"
     },
     "5887784": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "L",
-            "score": "2 - 0",
-            "date": "2026-11-29T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "FC Porto",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "3 - 2",
@@ -1687,6 +1528,14 @@
             "date": "2026-12-16T20:45:00.000Z",
             "competition": "Taca de Portugal",
             "opponent": "Atlético",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 1",
+            "date": "2026-12-22T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Estoril",
             "match_id": null
           }
         ],
@@ -1756,7 +1605,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-22T14:28:30.039894+00:00"
+      "updated_at": "2026-12-22T23:24:18.867002+00:00"
     },
     "5887796": {
       "home": {
@@ -1816,14 +1665,6 @@
         "name": "Sporting CP",
         "form": [
           {
-            "result": "L",
-            "score": "2 - 0",
-            "date": "2026-11-29T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "FC Porto",
-            "match_id": null
-          },
-          {
             "result": "W",
             "score": "3 - 2",
             "date": "2026-12-04T20:15:00.000Z",
@@ -1853,6 +1694,14 @@
             "date": "2026-12-16T20:45:00.000Z",
             "competition": "Taca de Portugal",
             "opponent": "Atlético",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 1",
+            "date": "2026-12-22T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Estoril",
             "match_id": null
           }
         ],
@@ -1870,21 +1719,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-22T14:28:30.623880+00:00"
+      "updated_at": "2026-12-22T23:24:19.174973+00:00"
     },
     "5887800": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "L",
-            "score": "2 - 0",
-            "date": "2026-11-29T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "FC Porto",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "3 - 2",
@@ -1916,6 +1757,14 @@
             "competition": "Taca de Portugal",
             "opponent": "Atlético",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 1",
+            "date": "2026-12-22T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Estoril",
+            "match_id": null
           }
         ],
         "table": {
@@ -1929,14 +1778,6 @@
         "id": 10264,
         "name": "Braga",
         "form": [
-          {
-            "result": "D",
-            "score": "1 - 1",
-            "date": "2026-11-30T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Casa Pia AC",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "3 - 2",
@@ -1968,6 +1809,14 @@
             "competition": "Conference League",
             "opponent": "Egnatia",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 2",
+            "date": "2026-12-22T18:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Académico Viseu",
+            "match_id": null
           }
         ],
         "table": {
@@ -1984,21 +1833,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-22T14:28:31.012004+00:00"
+      "updated_at": "2026-12-22T23:24:19.472561+00:00"
     },
     "5887814": {
       "home": {
         "id": 1786,
         "name": "Académico Viseu",
         "form": [
-          {
-            "result": "W",
-            "score": "2 - 1",
-            "date": "2026-11-01T18:00:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Rio Ave",
-            "match_id": null
-          },
           {
             "result": "L",
             "score": "1 - 0",
@@ -2030,6 +1871,14 @@
             "competition": "Liga Portugal",
             "opponent": "Arouca",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "3 - 2",
+            "date": "2026-12-22T18:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Braga",
+            "match_id": null
           }
         ],
         "table": {
@@ -2043,14 +1892,6 @@
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "L",
-            "score": "2 - 0",
-            "date": "2026-11-29T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "FC Porto",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "3 - 2",
@@ -2081,6 +1922,14 @@
             "date": "2026-12-16T20:45:00.000Z",
             "competition": "Taca de Portugal",
             "opponent": "Atlético",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 1",
+            "date": "2026-12-22T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Estoril",
             "match_id": null
           }
         ],
@@ -2098,21 +1947,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-22T14:28:31.386021+00:00"
+      "updated_at": "2026-12-22T23:24:19.800091+00:00"
     },
     "5887819": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "L",
-            "score": "2 - 0",
-            "date": "2026-11-29T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "FC Porto",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "3 - 2",
@@ -2143,6 +1984,14 @@
             "date": "2026-12-16T20:45:00.000Z",
             "competition": "Taca de Portugal",
             "opponent": "Atlético",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 1",
+            "date": "2026-12-22T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Estoril",
             "match_id": null
           }
         ],
@@ -2212,7 +2061,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-22T14:28:31.911005+00:00"
+      "updated_at": "2026-12-22T23:24:20.068919+00:00"
     },
     "5887832": {
       "home": {
@@ -2272,14 +2121,6 @@
         "name": "Sporting CP",
         "form": [
           {
-            "result": "L",
-            "score": "2 - 0",
-            "date": "2026-11-29T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "FC Porto",
-            "match_id": null
-          },
-          {
             "result": "W",
             "score": "3 - 2",
             "date": "2026-12-04T20:15:00.000Z",
@@ -2309,6 +2150,14 @@
             "date": "2026-12-16T20:45:00.000Z",
             "competition": "Taca de Portugal",
             "opponent": "Atlético",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 1",
+            "date": "2026-12-22T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Estoril",
             "match_id": null
           }
         ],
@@ -2326,21 +2175,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-22T14:28:32.267126+00:00"
+      "updated_at": "2026-12-22T23:24:20.393494+00:00"
     },
     "5887840": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "L",
-            "score": "2 - 0",
-            "date": "2026-11-29T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "FC Porto",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "3 - 2",
@@ -2371,6 +2212,14 @@
             "date": "2026-12-16T20:45:00.000Z",
             "competition": "Taca de Portugal",
             "opponent": "Atlético",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 1",
+            "date": "2026-12-22T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Estoril",
             "match_id": null
           }
         ],
@@ -2440,7 +2289,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-22T14:28:32.629132+00:00"
+      "updated_at": "2026-12-22T23:24:20.661422+00:00"
     },
     "5887851": {
       "home": {
@@ -2500,14 +2349,6 @@
         "name": "Sporting CP",
         "form": [
           {
-            "result": "L",
-            "score": "2 - 0",
-            "date": "2026-11-29T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "FC Porto",
-            "match_id": null
-          },
-          {
             "result": "W",
             "score": "3 - 2",
             "date": "2026-12-04T20:15:00.000Z",
@@ -2537,6 +2378,14 @@
             "date": "2026-12-16T20:45:00.000Z",
             "competition": "Taca de Portugal",
             "opponent": "Atlético",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 1",
+            "date": "2026-12-22T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Estoril",
             "match_id": null
           }
         ],
@@ -2554,21 +2403,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-22T14:28:33.299958+00:00"
+      "updated_at": "2026-12-22T23:24:21.038102+00:00"
     },
     "5887855": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "L",
-            "score": "2 - 0",
-            "date": "2026-11-29T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "FC Porto",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "3 - 2",
@@ -2599,6 +2440,14 @@
             "date": "2026-12-16T20:45:00.000Z",
             "competition": "Taca de Portugal",
             "opponent": "Atlético",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 1",
+            "date": "2026-12-22T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Estoril",
             "match_id": null
           }
         ],
@@ -2668,21 +2517,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-22T14:28:33.309202+00:00"
+      "updated_at": "2026-12-22T23:24:21.050740+00:00"
     },
     "5887869": {
       "home": {
         "id": 7842,
         "name": "Estoril",
         "form": [
-          {
-            "result": "L",
-            "score": "4 - 0",
-            "date": "2026-10-31T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "FC Porto",
-            "match_id": null
-          },
           {
             "result": "L",
             "score": "2 - 3",
@@ -2714,6 +2555,14 @@
             "competition": "Liga Portugal",
             "opponent": "Santa Clara",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "3 - 1",
+            "date": "2026-12-22T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Sporting CP",
+            "match_id": null
           }
         ],
         "table": {
@@ -2727,14 +2576,6 @@
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "L",
-            "score": "2 - 0",
-            "date": "2026-11-29T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "FC Porto",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "3 - 2",
@@ -2765,6 +2606,14 @@
             "date": "2026-12-16T20:45:00.000Z",
             "competition": "Taca de Portugal",
             "opponent": "Atlético",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 1",
+            "date": "2026-12-22T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Estoril",
             "match_id": null
           }
         ],
@@ -2782,21 +2631,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-22T14:28:33.318250+00:00"
+      "updated_at": "2026-12-22T23:24:21.057508+00:00"
     },
     "5887877": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "L",
-            "score": "2 - 0",
-            "date": "2026-11-29T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "FC Porto",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "3 - 2",
@@ -2827,6 +2668,14 @@
             "date": "2026-12-16T20:45:00.000Z",
             "competition": "Taca de Portugal",
             "opponent": "Atlético",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 1",
+            "date": "2026-12-22T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Estoril",
             "match_id": null
           }
         ],
@@ -2896,7 +2745,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-22T14:28:33.327077+00:00"
+      "updated_at": "2026-12-22T23:24:21.063717+00:00"
     },
     "5887887": {
       "home": {
@@ -2956,14 +2805,6 @@
         "name": "Sporting CP",
         "form": [
           {
-            "result": "L",
-            "score": "2 - 0",
-            "date": "2026-11-29T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "FC Porto",
-            "match_id": null
-          },
-          {
             "result": "W",
             "score": "3 - 2",
             "date": "2026-12-04T20:15:00.000Z",
@@ -2994,6 +2835,14 @@
             "competition": "Taca de Portugal",
             "opponent": "Atlético",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 1",
+            "date": "2026-12-22T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Estoril",
+            "match_id": null
           }
         ],
         "table": {
@@ -3010,7 +2859,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-22T14:28:33.335823+00:00"
+      "updated_at": "2026-12-22T23:24:21.071603+00:00"
     }
   },
   "source": "FotMob · current standings · team form · match H2H",

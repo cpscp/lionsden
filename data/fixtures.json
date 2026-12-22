@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-22T14:30:46.792232+00:00",
+  "_updated_at": "2026-12-22T23:26:03.748880+00:00",
   "team_id": 9768,
   "fixtures": [
     {
@@ -1102,14 +1102,13 @@
         "short": "finished",
         "long": "Terminado"
       },
-      "referee": "David Silva",
+      "referee": null,
       "venue": {
         "name": "Estádio José Alvalade",
         "city": "Lisboa",
-        "lat": 38.761207228,
-        "lon": -9.160875678,
-        "capacity": 52095.0,
-        "country": "Portugal"
+        "lat": 38.761207,
+        "lon": -9.160876,
+        "capacity": null
       },
       "competition": {
         "name": "Liga Portugal",
@@ -1434,11 +1433,12 @@
       },
       "referee": null,
       "venue": {
-        "name": "",
+        "name": "Complexo Desportivo Futebol Clube de Alverca",
         "city": "",
         "lat": null,
         "lon": null,
-        "capacity": null
+        "capacity": null,
+        "country": ""
       },
       "competition": {
         "name": "Liga Portugal",
