@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-23T06:22:49.296199+00:00",
+  "_updated_at": "2026-12-23T14:10:33.070412+00:00",
   "fixtures": [
     {
       "match_id": 5789079,
@@ -33523,7 +33523,7 @@
         "referee": {
           "name": "David Silva"
         },
-        "attendance": null,
+        "attendance": 43564,
         "venue": {
           "name": "Estádio José Alvalade",
           "city": "Lisboa"
@@ -34787,7 +34787,7 @@
                   {
                     "name": "Accurate passes",
                     "home": "567 (89%)",
-                    "away": "195 (73%)"
+                    "away": "194 (73%)"
                   },
                   {
                     "name": "Yellow cards",
@@ -34882,16 +34882,16 @@
                   {
                     "name": "Accurate passes",
                     "home": "567 (89%)",
-                    "away": "195 (73%)"
+                    "away": "194 (73%)"
                   },
                   {
                     "name": "Own half",
-                    "home": 233,
-                    "away": 109
+                    "home": 232,
+                    "away": 108
                   },
                   {
                     "name": "Opposition half",
-                    "home": 334,
+                    "home": 335,
                     "away": 86
                   },
                   {
@@ -34942,7 +34942,7 @@
                   {
                     "name": "Clearances",
                     "home": 20,
-                    "away": 35
+                    "away": 36
                   },
                   {
                     "name": "Keeper saves",
