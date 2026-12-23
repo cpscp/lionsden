@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-23T15:02:24.111273+00:00",
+  "_updated_at": "2026-12-23T20:32:09.226745+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -2000,14 +2000,14 @@
         {
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
-          "date": "2026-12-30T19:30:00.000Z",
-          "competition": "Campeonato Portugal · Fase regular, Jornada 12",
-          "opponent": "SL Benfica",
+          "date": "2026-12-30T19:30:00+00:00",
+          "competition": "Liga Portuguesa · Fase regular",
+          "opponent": "Benfica",
           "home_away": "casa",
-          "venue": "Pavilhão João Rocha",
+          "venue": "",
           "labels": [],
           "tickets": null,
-          "source": "Sporting.pt"
+          "source": "365scores"
         },
         {
           "sport": "basquetebol",
@@ -2601,11 +2601,11 @@
                 "pos": 1,
                 "team": "Esenler Erokspor",
                 "sporting": false,
-                "played": 9,
-                "won": 9,
+                "played": 10,
+                "won": 10,
                 "drawn": 0,
                 "lost": 0,
-                "points": 18.0
+                "points": 20.0
               },
               {
                 "pos": 2,
@@ -2631,11 +2631,11 @@
                 "pos": 4,
                 "team": "Sporting CP",
                 "sporting": true,
-                "played": 9,
+                "played": 10,
                 "won": 4,
                 "drawn": 0,
-                "lost": 5,
-                "points": 13.0
+                "lost": 6,
+                "points": 14.0
               },
               {
                 "pos": 5,
@@ -3359,6 +3359,16 @@
           },
           {
             "pos": 3,
+            "team": "Leixões SC",
+            "sporting": false,
+            "played": 13,
+            "won": 10,
+            "drawn": 0,
+            "lost": 3,
+            "points": 27.0
+          },
+          {
+            "pos": 4,
             "team": "Vitoria SC",
             "sporting": false,
             "played": 12,
@@ -3366,16 +3376,6 @@
             "drawn": 0,
             "lost": 3,
             "points": 25.0
-          },
-          {
-            "pos": 4,
-            "team": "Leixões SC",
-            "sporting": false,
-            "played": 12,
-            "won": 9,
-            "drawn": 0,
-            "lost": 3,
-            "points": 24.0
           },
           {
             "pos": 5,
@@ -3391,10 +3391,10 @@
             "pos": 6,
             "team": "Gondomar",
             "sporting": false,
-            "played": 12,
+            "played": 13,
             "won": 6,
             "drawn": 0,
-            "lost": 6,
+            "lost": 7,
             "points": 16.0
           },
           {
