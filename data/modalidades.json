@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-23T23:19:02.847402+00:00",
+  "_updated_at": "2026-12-24T00:43:14.013155+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -2134,6 +2134,22 @@
         {
           "sport": "basquetebol",
           "sport_label": "Basquetebol",
+          "date": "2026-12-23T19:30:00+00:00",
+          "competition": "FIBA Europe Cup · Grupo C",
+          "home": "Sporting CP",
+          "away": "Esenler Erokspor",
+          "home_score": 64,
+          "away_score": 104,
+          "sporting_home": true,
+          "outcome": "D",
+          "date_iso": "2026-12-23T19:30:00Z",
+          "source": "365scores",
+          "id": 4865144,
+          "competition_id": 6282
+        },
+        {
+          "sport": "basquetebol",
+          "sport_label": "Basquetebol",
           "date": "2026-12-19T15:00:00+00:00",
           "competition": "Liga Portuguesa · Fase regular",
           "home": "Sporting CP",
@@ -2434,22 +2450,6 @@
           "source": "365scores",
           "id": 4859352,
           "competition_id": 6282
-        },
-        {
-          "sport": "basquetebol",
-          "sport_label": "Basquetebol",
-          "date": "2026-10-03T17:00:00+01:00",
-          "competition": "Liga Portuguesa · Fase regular",
-          "home": "Benfica",
-          "away": "Sporting CP",
-          "home_score": 84,
-          "away_score": 71,
-          "sporting_home": false,
-          "outcome": "D",
-          "date_iso": "2026-10-03T16:00:00Z",
-          "source": "365scores",
-          "id": 4786794,
-          "competition_id": 410
         }
       ],
       "standings": {
@@ -2746,12 +2746,23 @@
               "sporting_home": true,
               "outcome": "V",
               "played": true
+            },
+            {
+              "date": "2026-12-23T19:30:00+00:00",
+              "stage": "Grupo C",
+              "home": "Sporting CP",
+              "away": "Esenler Erokspor",
+              "home_score": 64,
+              "away_score": 104,
+              "sporting_home": true,
+              "outcome": "D",
+              "played": true
             }
           ],
-          "last": "2026-12-16T18:30:00+00:00"
+          "last": "2026-12-23T19:30:00+00:00"
         }
       ],
-      "news_count": 41
+      "news_count": 42
     },
     {
       "key": "basquetebol-feminino",
@@ -4082,6 +4093,16 @@
       "source": "Sporting.pt"
     },
     {
+      "title": "Bernardo Pires: \"Bom momento para focar nas prioridades futuras\"",
+      "summary": "Encerrado o capítulo europeu, basquetebol vira-se para as competições nacionais",
+      "url": "https://sporting.pt/noticias/bernardo-pires-bom-momento-para-focar-nas-prioridades-futuras",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1798068009879-20261223_JPM-36.webp",
+      "published": "2026-12-23T12:00:00Z",
+      "sport": "basquetebol",
+      "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
       "title": "Edo Bosch de saída",
       "summary": "Decisão por mútuo acordo com efeitos imediatos",
       "url": "https://sporting.pt/noticias/edo-bosch-de-saida",
@@ -5259,16 +5280,6 @@
       "published": "2026-12-01T12:00:00Z",
       "sport": "voleibol",
       "sport_label": "Voleibol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "3.ª edição do torneio de Natal de hóquei do Sporting CP juntou centenas em Sacavém",
-      "summary": "105 crianças e jovens da formação do hóquei Leoninos apadrinhados pelos craques do plantel principal, em jogos muito animados",
-      "url": "https://sporting.pt/noticias/3-edicao-do-torneio-de-natal-de-hoquei-do-sporting-cp-juntou-centenas-em-sacavem",
-      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796045796434-e7St2iRA.webp",
-      "published": "2026-11-30T12:00:00Z",
-      "sport": "hoquei-em-patins",
-      "sport_label": "Hóquei em Patins",
       "source": "Sporting.pt"
     }
   ],
