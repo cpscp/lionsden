@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-24T19:03:17.640307+00:00",
+  "_updated_at": "2026-12-25T06:34:06.542788+00:00",
   "fixtures": [
     {
       "match_id": 5789079,
@@ -16183,6 +16183,20 @@
             },
             {
               "player": {
+                "name": "Eduardo Felicíssimo",
+                "shortName": "Eduardo Felicíssimo",
+                "id": 1648470
+              },
+              "shirtNumber": "73",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": null
+              }
+            },
+            {
+              "player": {
                 "name": "Georgios Vagiannidis",
                 "shortName": "Georgios Vagiannidis",
                 "id": 1119687
@@ -16216,20 +16230,6 @@
                 "id": 1703622
               },
               "shirtNumber": "50",
-              "position": "",
-              "substitute": true,
-              "horizontalLayout": null,
-              "statistics": {
-                "rating": null
-              }
-            },
-            {
-              "player": {
-                "name": "Eduardo Felicíssimo",
-                "shortName": "Eduardo Felicíssimo",
-                "id": 1648470
-              },
-              "shirtNumber": "73",
               "position": "",
               "substitute": true,
               "horizontalLayout": null,
