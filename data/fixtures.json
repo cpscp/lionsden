@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-27T06:08:52.000833+00:00",
+  "_updated_at": "2026-12-27T13:46:33.072663+00:00",
   "team_id": 9768,
   "fixtures": [
     {
@@ -1452,6 +1452,46 @@
       "away": {
         "id": 9768,
         "name": "Sporting CP"
+      },
+      "goals": {
+        "home": null,
+        "away": null
+      },
+      "half_time": {
+        "home": null,
+        "away": null
+      },
+      "source": "FotMob"
+    },
+    {
+      "id": 6922003,
+      "date": 1801670400,
+      "kickoff_date": "2027-02-03",
+      "kickoff_local_time": "16:00",
+      "status": {
+        "short": "scheduled",
+        "long": "Agendado"
+      },
+      "referee": null,
+      "venue": {
+        "name": "Estádio José Alvalade",
+        "city": "Lisboa",
+        "lat": 38.761207,
+        "lon": -9.160876,
+        "capacity": null
+      },
+      "competition": {
+        "name": "Taca de Portugal",
+        "round": "",
+        "season": "2026/27"
+      },
+      "home": {
+        "id": 9768,
+        "name": "Sporting CP"
+      },
+      "away": {
+        "id": 2521602,
+        "name": "Felgueiras 1932/Estrela da Amadora"
       },
       "goals": {
         "home": null,

@@ -1378,67 +1378,177 @@
     "season": "2026/27",
     "table": [],
     "type": "knockout",
-    "note": "Percurso do Sporting na prova (o quadro completo aparece quando for publicado).",
-    "source": "FotMob + jogos do Sporting",
+    "source": "FotMob",
     "tournament_id": 186,
     "rounds": [
       {
-        "stage": "4.ª eliminatória",
-        "label": "4.ª eliminatória",
-        "participantCount": null,
+        "stage": "1/4",
+        "label": "1/4",
+        "participantCount": 8,
         "matchups": [
           {
+            "drawOrder": 1,
+            "stage": "1/4",
+            "bestOf": 0,
+            "home": {
+              "id": 2521604,
+              "name": "Gil Vicente/Braga",
+              "shortName": "TBD",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/2521604.png"
+            },
+            "away": {
+              "id": 10212,
+              "name": "Marítimo",
+              "shortName": "MAR",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/10212.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "winner": null,
+            "aggregatedWinner": null,
+            "aggregatedLoser": null,
+            "matches": [
+              {
+                "match_id": 6922001,
+                "date": null,
+                "home": {
+                  "id": 2521604,
+                  "name": "Gil Vicente/Braga",
+                  "shortName": "TBD",
+                  "score": 0
+                },
+                "away": {
+                  "id": 10212,
+                  "name": "Marítimo",
+                  "shortName": "MAR",
+                  "score": 0
+                },
+                "page_url": "/matches/maritimo-vs-gil-vicentebraga/14wdnyuxk#6922001"
+              }
+            ]
+          },
+          {
+            "drawOrder": 2,
+            "stage": "1/4",
+            "bestOf": 0,
+            "home": {
+              "id": 9772,
+              "name": "Benfica",
+              "shortName": "BEN",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9772.png"
+            },
+            "away": {
+              "id": 2521603,
+              "name": "Farense/Academica",
+              "shortName": "TBD",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/2521603.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "winner": null,
+            "aggregatedWinner": null,
+            "aggregatedLoser": null,
+            "matches": [
+              {
+                "match_id": 6922002,
+                "date": null,
+                "home": {
+                  "id": 9772,
+                  "name": "Benfica",
+                  "shortName": "BEN",
+                  "score": 0
+                },
+                "away": {
+                  "id": 2521603,
+                  "name": "Farense/Academica",
+                  "shortName": "TBD",
+                  "score": 0
+                },
+                "page_url": "/matches/benfica-vs-farenseacademica/14vv5ryxg#6922002"
+              }
+            ]
+          },
+          {
+            "drawOrder": 3,
+            "stage": "1/4",
+            "bestOf": 0,
             "home": {
               "id": 9768,
               "name": "Sporting CP",
-              "shortName": "SPO",
+              "shortName": "SCP",
               "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9768.png"
             },
             "away": {
-              "id": 188158,
-              "name": "União Serra",
-              "shortName": "UNI",
-              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/188158.png"
+              "id": 2521602,
+              "name": "Felgueiras 1932/Estrela da Amadora",
+              "shortName": "TBD",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/2521602.png"
             },
-            "homeScore": 4,
-            "awayScore": 0,
+            "homeScore": null,
+            "awayScore": null,
+            "winner": null,
+            "aggregatedWinner": null,
+            "aggregatedLoser": null,
             "matches": [
               {
-                "match_id": 6506259,
-                "date": 1795284000
+                "match_id": 6922003,
+                "date": null,
+                "home": {
+                  "id": 9768,
+                  "name": "Sporting CP",
+                  "shortName": "SCP",
+                  "score": 0
+                },
+                "away": {
+                  "id": 2521602,
+                  "name": "Felgueiras 1932/Estrela da Amadora",
+                  "shortName": "TBD",
+                  "score": 0
+                },
+                "page_url": "/matches/sporting-cp-vs-felgueiras-1932estrela-da-amadora/14vuy8otr#6922003"
               }
-            ],
-            "sporting_only": true
-          }
-        ]
-      },
-      {
-        "stage": "5.ª eliminatória",
-        "label": "5.ª eliminatória",
-        "participantCount": null,
-        "matchups": [
+            ]
+          },
           {
+            "drawOrder": 4,
+            "stage": "1/4",
+            "bestOf": 0,
             "home": {
-              "id": 9768,
-              "name": "Sporting CP",
-              "shortName": "SPO",
-              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9768.png"
+              "id": 9773,
+              "name": "FC Porto",
+              "shortName": "POR",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9773.png"
             },
             "away": {
-              "id": 4665,
-              "name": "Atlético",
-              "shortName": "ATL",
-              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/4665.png"
+              "id": 47535,
+              "name": "Mafra",
+              "shortName": "MAF",
+              "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/47535.png"
             },
-            "homeScore": 7,
-            "awayScore": 1,
+            "homeScore": null,
+            "awayScore": null,
+            "winner": null,
+            "aggregatedWinner": null,
+            "aggregatedLoser": null,
             "matches": [
               {
-                "match_id": 6739522,
-                "date": 1797453900
+                "match_id": 6922004,
+                "date": null,
+                "home": {
+                  "id": 9773,
+                  "name": "FC Porto",
+                  "shortName": "POR",
+                  "score": 0
+                },
+                "away": {
+                  "id": 47535,
+                  "name": "Mafra",
+                  "shortName": "MAF",
+                  "score": 0
+                },
+                "page_url": "/matches/fc-porto-vs-mafra/r5osrn#6922004"
               }
-            ],
-            "sporting_only": true
+            ]
           }
         ]
       }
