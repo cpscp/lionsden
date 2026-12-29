@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-29T22:15:46.038754+00:00",
+  "_updated_at": "2026-12-29T22:16:40.397728+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -18647,7 +18647,51 @@
         },
         {
           "m": 54,
-          "v": -3
+          "v": -8
+        },
+        {
+          "m": 55,
+          "v": -27
+        },
+        {
+          "m": 56,
+          "v": -5
+        },
+        {
+          "m": 57,
+          "v": 5
+        },
+        {
+          "m": 58,
+          "v": 27
+        },
+        {
+          "m": 59,
+          "v": 11
+        },
+        {
+          "m": 60,
+          "v": 5
+        },
+        {
+          "m": 61,
+          "v": -5
+        },
+        {
+          "m": 62,
+          "v": 5
+        },
+        {
+          "m": 63,
+          "v": -5
+        },
+        {
+          "m": 64,
+          "v": -11
+        },
+        {
+          "m": 65,
+          "v": -22
         }
       ],
       "shots": [
@@ -18973,6 +19017,23 @@
           "situation": "FreeKick",
           "isOwnGoal": false,
           "period": "SecondHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 9772,
+          "playerId": 1486264,
+          "playerName": "Claudio Echeverri",
+          "x": 84.1742718448,
+          "y": 26.942142857,
+          "min": 61,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.08621139079332352,
+          "shotType": "RightFoot",
+          "situation": "FreeKick",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
         }
       ],
       "homeTeamId": 9772,
@@ -18980,8 +19041,8 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "54‎’‎",
-        "liveLong": "53:53",
+        "liveTime": "65‎’‎",
+        "liveLong": "64:45",
         "halfs": {
           "s1": 1798581005,
           "s2": 1798584961
@@ -18999,7 +19060,7 @@
         ]
       },
       "final": false,
-      "updated": 1798582545
+      "updated": 1798582600
     }
   }
 }
