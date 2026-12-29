@@ -35090,7 +35090,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 6.9
+                "rating": 7.1
               }
             },
             {
@@ -35109,7 +35109,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 6.5
+                "rating": 6.8
               }
             },
             {
@@ -35128,7 +35128,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 6.3
+                "rating": 6.4
               }
             },
             {
@@ -35147,7 +35147,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 7.4
+                "rating": 7.6
               }
             },
             {
@@ -35166,7 +35166,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 7.5
+                "rating": 7.6
               }
             },
             {
@@ -35204,7 +35204,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 7.6
+                "rating": 7.5
               }
             },
             {
@@ -35223,7 +35223,7 @@
                 "width": 0.193
               },
               "statistics": {
-                "rating": 7.6
+                "rating": 7.8
               }
             },
             {
@@ -35242,7 +35242,49 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 7.6
+                "rating": 7.8
+              }
+            },
+            {
+              "player": {
+                "name": "Rafa Silva",
+                "shortName": "Rafa Silva",
+                "id": 477023
+              },
+              "shirtNumber": "27",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": 6
+              }
+            },
+            {
+              "player": {
+                "name": "Daniel Banjaqui",
+                "shortName": "Daniel Banjaqui",
+                "id": 1763613
+              },
+              "shirtNumber": "58",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": 6
+              }
+            },
+            {
+              "player": {
+                "name": "Dodi Lukébakio",
+                "shortName": "Dodi Lukébakio",
+                "id": 688876
+              },
+              "shirtNumber": "11",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": 6
               }
             },
             {
@@ -35266,20 +35308,6 @@
                 "id": 1318686
               },
               "shirtNumber": "3",
-              "position": "",
-              "substitute": true,
-              "horizontalLayout": null,
-              "statistics": {
-                "rating": null
-              }
-            },
-            {
-              "player": {
-                "name": "Daniel Banjaqui",
-                "shortName": "Daniel Banjaqui",
-                "id": 1763613
-              },
-              "shirtNumber": "58",
               "position": "",
               "substitute": true,
               "horizontalLayout": null,
@@ -35373,39 +35401,11 @@
             },
             {
               "player": {
-                "name": "Dodi Lukébakio",
-                "shortName": "Dodi Lukébakio",
-                "id": 688876
-              },
-              "shirtNumber": "11",
-              "position": "",
-              "substitute": true,
-              "horizontalLayout": null,
-              "statistics": {
-                "rating": null
-              }
-            },
-            {
-              "player": {
                 "name": "Jhon Durán",
                 "shortName": "Jhon Durán",
                 "id": 1088066
               },
               "shirtNumber": "22",
-              "position": "",
-              "substitute": true,
-              "horizontalLayout": null,
-              "statistics": {
-                "rating": null
-              }
-            },
-            {
-              "player": {
-                "name": "Rafa Silva",
-                "shortName": "Rafa Silva",
-                "id": 477023
-              },
-              "shirtNumber": "27",
               "position": "",
               "substitute": true,
               "horizontalLayout": null,
@@ -35437,7 +35437,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 7.2
+                "rating": 7.3
               }
             },
             {
@@ -35456,7 +35456,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 5.7
+                "rating": 5.9
               }
             },
             {
@@ -35475,7 +35475,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 6.1
+                "rating": 6.4
               }
             },
             {
@@ -35494,7 +35494,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 5.7
+                "rating": 5.9
               }
             },
             {
@@ -35513,7 +35513,7 @@
                 "width": 0.385
               },
               "statistics": {
-                "rating": 6
+                "rating": 6.1
               }
             },
             {
@@ -35532,7 +35532,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 7
+                "rating": 7.1
               }
             },
             {
@@ -35551,7 +35551,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 6.2
+                "rating": 6.4
               }
             },
             {
@@ -35570,7 +35570,7 @@
                 "width": 0.193
               },
               "statistics": {
-                "rating": 6.1
+                "rating": 6.3
               }
             },
             {
@@ -35628,6 +35628,34 @@
               },
               "statistics": {
                 "rating": 6.4
+              }
+            },
+            {
+              "player": {
+                "name": "Nestory Irankunda",
+                "shortName": "Nestory Irankunda",
+                "id": 1327214
+              },
+              "shirtNumber": "19",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": 5.9
+              }
+            },
+            {
+              "player": {
+                "name": "Pedro Lima",
+                "shortName": "Pedro Lima",
+                "id": 1459257
+              },
+              "shirtNumber": "21",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": 5.9
               }
             },
             {
@@ -35730,34 +35758,6 @@
             },
             {
               "player": {
-                "name": "Nestory Irankunda",
-                "shortName": "Nestory Irankunda",
-                "id": 1327214
-              },
-              "shirtNumber": "19",
-              "position": "",
-              "substitute": true,
-              "horizontalLayout": null,
-              "statistics": {
-                "rating": null
-              }
-            },
-            {
-              "player": {
-                "name": "Pedro Lima",
-                "shortName": "Pedro Lima",
-                "id": 1459257
-              },
-              "shirtNumber": "21",
-              "position": "",
-              "substitute": true,
-              "horizontalLayout": null,
-              "statistics": {
-                "rating": null
-              }
-            },
-            {
-              "player": {
                 "name": "Flávio Gonçalves",
                 "shortName": "Flávio Gonçalves",
                 "id": 1691190
@@ -35803,6 +35803,146 @@
       },
       "incidents": {
         "incidents": [
+          {
+            "incidentType": "substitution",
+            "time": 73,
+            "player": {
+              "id": null,
+              "profileUrl": ""
+            },
+            "isHome": true,
+            "description": "Substitution",
+            "swap": [
+              {
+                "name": "Daniel Banjaqui",
+                "id": "1763613",
+                "profileUrl": "/players/1763613/daniel-banjaqui"
+              },
+              {
+                "name": "Alexander Bah",
+                "id": "734287",
+                "profileUrl": "/players/734287/alexander-bah"
+              }
+            ],
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
+          },
+          {
+            "incidentType": "substitution",
+            "time": 73,
+            "player": {
+              "id": null,
+              "profileUrl": ""
+            },
+            "isHome": true,
+            "description": "Substitution",
+            "swap": [
+              {
+                "name": "Dodi Lukébakio",
+                "id": "688876",
+                "profileUrl": "/players/688876/dodi-lukebakio"
+              },
+              {
+                "name": "Andreas Schjelderup",
+                "id": "1228558",
+                "profileUrl": "/players/1228558/andreas-schjelderup"
+              }
+            ],
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
+          },
+          {
+            "incidentType": "card",
+            "time": 72,
+            "player": {
+              "id": 1459257,
+              "name": "Pedro Lima",
+              "profileUrl": "/players/1459257/pedro-lima"
+            },
+            "isHome": false,
+            "description": "Pedro Lima",
+            "swap": [],
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
+          },
+          {
+            "incidentType": "substitution",
+            "time": 68,
+            "player": {
+              "id": null,
+              "profileUrl": ""
+            },
+            "isHome": false,
+            "description": "Substitution",
+            "swap": [
+              {
+                "name": "Nestory Irankunda",
+                "id": "1327214",
+                "profileUrl": "/players/1327214/nestory-irankunda"
+              },
+              {
+                "name": "Issa Doumbia",
+                "id": "1339345",
+                "profileUrl": "/players/1339345/issa-doumbia"
+              }
+            ],
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
+          },
+          {
+            "incidentType": "substitution",
+            "time": 68,
+            "player": {
+              "id": null,
+              "profileUrl": ""
+            },
+            "isHome": false,
+            "description": "Substitution",
+            "swap": [
+              {
+                "name": "Pedro Lima",
+                "id": "1459257",
+                "profileUrl": "/players/1459257/pedro-lima"
+              },
+              {
+                "name": "Rodrigo Zalazar",
+                "id": "1070776",
+                "profileUrl": "/players/1070776/rodrigo-zalazar"
+              }
+            ],
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
+          },
+          {
+            "incidentType": "substitution",
+            "time": 66,
+            "player": {
+              "id": null,
+              "profileUrl": ""
+            },
+            "isHome": true,
+            "description": "Substitution",
+            "swap": [
+              {
+                "name": "Rafa Silva",
+                "id": "477023",
+                "profileUrl": "/players/477023/rafa-silva"
+              },
+              {
+                "name": "Claudio Echeverri",
+                "id": "1486264",
+                "profileUrl": "/players/1486264/claudio-echeverri"
+              }
+            ],
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
+          },
           {
             "incidentType": "card",
             "time": 60,
@@ -35935,17 +36075,17 @@
                 "statisticsItems": [
                   {
                     "name": "Ball possession",
-                    "home": 46,
-                    "away": 54
+                    "home": 42,
+                    "away": 58
                   },
                   {
                     "name": "Expected goals (xG)",
-                    "home": "1.90",
+                    "home": "2.59",
                     "away": "0.36"
                   },
                   {
                     "name": "Total shots",
-                    "home": 13,
+                    "home": 15,
                     "away": 7
                   },
                   {
@@ -35955,28 +36095,28 @@
                   },
                   {
                     "name": "Touches in opposition box",
-                    "home": 24,
-                    "away": 6
+                    "home": 27,
+                    "away": 8
                   },
                   {
                     "name": "Big chances",
-                    "home": 5,
+                    "home": 7,
                     "away": 1
                   },
                   {
                     "name": "Big chances missed",
-                    "home": 3,
+                    "home": 5,
                     "away": 0
                   },
                   {
                     "name": "Accurate passes",
-                    "home": "217 (80%)",
-                    "away": "279 (84%)"
+                    "home": "238 (80%)",
+                    "away": "359 (85%)"
                   },
                   {
                     "name": "Yellow cards",
                     "home": 2,
-                    "away": 3
+                    "away": 4
                   },
                   {
                     "name": "Corners",
@@ -35990,12 +36130,12 @@
                   },
                   {
                     "name": "Total shots",
-                    "home": 13,
+                    "home": 15,
                     "away": 7
                   },
                   {
                     "name": "Shots off target",
-                    "home": 5,
+                    "home": 7,
                     "away": 2
                   },
                   {
@@ -36015,7 +36155,7 @@
                   },
                   {
                     "name": "Shots inside box",
-                    "home": 7,
+                    "home": 9,
                     "away": 2
                   },
                   {
@@ -36030,12 +36170,12 @@
                   },
                   {
                     "name": "Expected goals (xG)",
-                    "home": "1.90",
+                    "home": "2.59",
                     "away": "0.36"
                   },
                   {
                     "name": "xG open play",
-                    "home": "0.46",
+                    "home": "1.14",
                     "away": "0.32"
                   },
                   {
@@ -36045,7 +36185,7 @@
                   },
                   {
                     "name": "xG non-penalty",
-                    "home": "1.90",
+                    "home": "2.59",
                     "away": "0.36"
                   },
                   {
@@ -36060,28 +36200,28 @@
                   },
                   {
                     "name": "Passes",
-                    "home": 271,
-                    "away": 331
+                    "home": 298,
+                    "away": 421
                   },
                   {
                     "name": "Accurate passes",
-                    "home": "217 (80%)",
-                    "away": "279 (84%)"
+                    "home": "238 (80%)",
+                    "away": "359 (85%)"
                   },
                   {
                     "name": "Own half",
-                    "home": 137,
-                    "away": 202
+                    "home": 147,
+                    "away": 225
                   },
                   {
                     "name": "Opposition half",
-                    "home": 80,
-                    "away": 77
+                    "home": 91,
+                    "away": 134
                   },
                   {
                     "name": "Accurate long balls",
-                    "home": "14 (41%)",
-                    "away": "19 (49%)"
+                    "home": "18 (44%)",
+                    "away": "22 (49%)"
                   },
                   {
                     "name": "Accurate crosses",
@@ -36091,12 +36231,12 @@
                   {
                     "name": "Throws",
                     "home": 19,
-                    "away": 12
+                    "away": 17
                   },
                   {
                     "name": "Touches in opposition box",
-                    "home": 24,
-                    "away": 6
+                    "home": 27,
+                    "away": 8
                   },
                   {
                     "name": "Offsides",
@@ -36110,8 +36250,8 @@
                   },
                   {
                     "name": "Tackles",
-                    "home": 15,
-                    "away": 13
+                    "home": 18,
+                    "away": 14
                   },
                   {
                     "name": "Interceptions",
@@ -36125,8 +36265,8 @@
                   },
                   {
                     "name": "Clearances",
-                    "home": 8,
-                    "away": 25
+                    "home": 10,
+                    "away": 26
                   },
                   {
                     "name": "Keeper saves",
@@ -36140,23 +36280,23 @@
                   },
                   {
                     "name": "Duels won",
-                    "home": 40,
-                    "away": 37
+                    "home": 46,
+                    "away": 43
                   },
                   {
                     "name": "Ground duels won",
-                    "home": "36 (53%)",
-                    "away": "32 (47%)"
+                    "home": "41 (54%)",
+                    "away": "35 (46%)"
                   },
                   {
                     "name": "Aerial duels won",
-                    "home": "4 (44%)",
-                    "away": "5 (56%)"
+                    "home": "5 (38%)",
+                    "away": "8 (62%)"
                   },
                   {
                     "name": "Successful dribbles",
-                    "home": "3 (27%)",
-                    "away": "8 (50%)"
+                    "home": "4 (33%)",
+                    "away": "9 (45%)"
                   },
                   {
                     "name": "Discipline",
@@ -36166,7 +36306,7 @@
                   {
                     "name": "Yellow cards",
                     "home": 2,
-                    "away": 3
+                    "away": 4
                   },
                   {
                     "name": "Red cards",
@@ -36175,8 +36315,8 @@
                   },
                   {
                     "name": "Fouls committed",
-                    "home": 13,
-                    "away": 18
+                    "home": 14,
+                    "away": 19
                   }
                 ]
               }

@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-29T22:26:37.993476+00:00",
+  "_updated_at": "2026-12-29T22:27:32.804876+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -18692,6 +18692,50 @@
         {
           "m": 65,
           "v": -22
+        },
+        {
+          "m": 66,
+          "v": 35
+        },
+        {
+          "m": 67,
+          "v": 46
+        },
+        {
+          "m": 68,
+          "v": 41
+        },
+        {
+          "m": 69,
+          "v": -24
+        },
+        {
+          "m": 70,
+          "v": -35
+        },
+        {
+          "m": 71,
+          "v": -30
+        },
+        {
+          "m": 72,
+          "v": -5
+        },
+        {
+          "m": 73,
+          "v": 16
+        },
+        {
+          "m": 74,
+          "v": 16
+        },
+        {
+          "m": 75,
+          "v": -11
+        },
+        {
+          "m": 76,
+          "v": -30
         }
       ],
       "shots": [
@@ -19034,6 +19078,57 @@
           "situation": "FreeKick",
           "isOwnGoal": false,
           "period": "SecondHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 9772,
+          "playerId": 477023,
+          "playerName": "Rafa Silva",
+          "x": 92,
+          "y": 32.3225,
+          "min": 66,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.5942784547805786,
+          "shotType": "RightFoot",
+          "situation": "FastBreak",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 9772,
+          "playerId": 1363660,
+          "playerName": "Gianluca Prestianni",
+          "x": 98.0526315785,
+          "y": 47.153630570000004,
+          "min": 72,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.08811113983392715,
+          "shotType": "LeftFoot",
+          "situation": "FastBreak",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1459257,
+          "playerName": "Pedro Lima",
+          "x": 96.1228070165,
+          "y": 28.202857142,
+          "min": 76,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.0582,
+          "shotType": "Header",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
         }
       ],
       "homeTeamId": 9772,
@@ -19041,8 +19136,8 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "65‎’‎",
-        "liveLong": "64:45",
+        "liveTime": "76‎’‎",
+        "liveLong": "75:37",
         "halfs": {
           "s1": 1798581005,
           "s2": 1798584961
@@ -19060,7 +19155,7 @@
         ]
       },
       "final": false,
-      "updated": 1798583197
+      "updated": 1798583252
     }
   }
 }
