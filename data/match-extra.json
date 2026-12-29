@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-29T22:04:54.626522+00:00",
+  "_updated_at": "2026-12-29T22:05:48.588579+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -18612,6 +18612,42 @@
         {
           "m": 45.5,
           "v": 10
+        },
+        {
+          "m": 46,
+          "v": 0
+        },
+        {
+          "m": 47,
+          "v": 22
+        },
+        {
+          "m": 48,
+          "v": 16
+        },
+        {
+          "m": 49,
+          "v": 16
+        },
+        {
+          "m": 50,
+          "v": -38
+        },
+        {
+          "m": 51,
+          "v": -54
+        },
+        {
+          "m": 52,
+          "v": -52
+        },
+        {
+          "m": 53,
+          "v": -24
+        },
+        {
+          "m": 54,
+          "v": -3
         }
       ],
       "shots": [
@@ -18745,7 +18781,7 @@
           "minAdded": null,
           "isOnTarget": true,
           "isBlocked": false,
-          "expectedGoals": 0.2289009988307953,
+          "expectedGoals": 0.34314894676208496,
           "shotType": "Header",
           "situation": "FromCorner",
           "isOwnGoal": false,
@@ -18847,7 +18883,7 @@
           "minAdded": null,
           "isOnTarget": false,
           "isBlocked": false,
-          "expectedGoals": 0.05792661011219025,
+          "expectedGoals": 0.03420908749103546,
           "shotType": "RightFoot",
           "situation": "RegularPlay",
           "isOwnGoal": false,
@@ -18920,6 +18956,23 @@
           "situation": "RegularPlay",
           "isOwnGoal": false,
           "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1070776,
+          "playerName": "Rodrigo Zalazar",
+          "x": 83.49854368960001,
+          "y": 18.954649683899998,
+          "min": 49,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.04589572548866272,
+          "shotType": "RightFoot",
+          "situation": "FreeKick",
+          "isOwnGoal": false,
+          "period": "SecondHalf"
         }
       ],
       "homeTeamId": 9772,
@@ -18927,10 +18980,11 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "HT",
-        "liveLong": "Half-Time",
+        "liveTime": "54‎’‎",
+        "liveLong": "53:53",
         "halfs": {
-          "s1": 1798581005
+          "s1": 1798581005,
+          "s2": 1798584961
         },
         "score": "2 - 1",
         "teams": [
@@ -18945,7 +18999,7 @@
         ]
       },
       "final": false,
-      "updated": 1798581894
+      "updated": 1798581948
     }
   }
 }
