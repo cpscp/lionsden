@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-29T22:35:34.183003+00:00",
+  "_updated_at": "2026-12-29T23:04:44.682087+00:00",
   "team_id": 9768,
   "fixtures": [
     {
@@ -1139,8 +1139,8 @@
       "kickoff_date": "2026-12-29",
       "kickoff_local_time": "20:45",
       "status": {
-        "short": "finished",
-        "long": "Terminado"
+        "short": "live",
+        "long": "Em direto"
       },
       "referee": null,
       "venue": {
@@ -1164,8 +1164,8 @@
         "name": "Sporting CP"
       },
       "goals": {
-        "home": 3,
-        "away": 1
+        "home": null,
+        "away": null
       },
       "half_time": {
         "home": null,
