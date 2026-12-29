@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-29T20:23:05.733740+00:00",
+  "_updated_at": "2026-12-29T22:35:34.183003+00:00",
   "team_id": 9768,
   "fixtures": [
     {
@@ -1140,17 +1140,15 @@
       "kickoff_local_time": "20:45",
       "status": {
         "short": "live",
-        "long": "Em direto",
-        "elapsed": "76‎’‎"
+        "long": "Em direto"
       },
-      "referee": "Fábio Veríssimo",
+      "referee": null,
       "venue": {
-        "name": "Estádio do Sport Lisboa e Benfica (da Luz)",
+        "name": "Estádio da Luz",
         "city": "Lisboa",
-        "lat": 38.75264836,
-        "lon": -9.184699059,
-        "capacity": 68100.0,
-        "country": "Portugal"
+        "lat": 38.752778,
+        "lon": -9.184722,
+        "capacity": null
       },
       "competition": {
         "name": "Liga Portugal",
@@ -1166,8 +1164,8 @@
         "name": "Sporting CP"
       },
       "goals": {
-        "home": 2,
-        "away": 1
+        "home": null,
+        "away": null
       },
       "half_time": {
         "home": null,
@@ -1475,11 +1473,12 @@
       },
       "referee": null,
       "venue": {
-        "name": "Estádio José Alvalade",
+        "name": "Estadio Jose Alvalade",
         "city": "Lisboa",
         "lat": 38.761207,
         "lon": -9.160876,
-        "capacity": null
+        "capacity": null,
+        "country": ""
       },
       "competition": {
         "name": "Taca de Portugal",

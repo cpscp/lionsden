@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-29T20:19:52.046145+00:00",
+  "_updated_at": "2026-12-29T22:32:06.675131+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -2491,6 +2491,16 @@
           },
           {
             "pos": 2,
+            "team": "Ovarense",
+            "sporting": false,
+            "played": 12,
+            "won": 10,
+            "drawn": 0,
+            "lost": 2,
+            "points": 22.0
+          },
+          {
+            "pos": 3,
             "team": "Benfica",
             "sporting": false,
             "played": 11,
@@ -2498,16 +2508,6 @@
             "drawn": 0,
             "lost": 1,
             "points": 21.0
-          },
-          {
-            "pos": 3,
-            "team": "Ovarense",
-            "sporting": false,
-            "played": 11,
-            "won": 9,
-            "drawn": 0,
-            "lost": 2,
-            "points": 20.0
           },
           {
             "pos": 4,
@@ -2533,11 +2533,11 @@
             "pos": 6,
             "team": "SC Braga",
             "sporting": false,
-            "played": 11,
+            "played": 12,
             "won": 6,
             "drawn": 0,
-            "lost": 5,
-            "points": 17.0
+            "lost": 6,
+            "points": 18.0
           },
           {
             "pos": 7,
@@ -2553,11 +2553,11 @@
             "pos": 8,
             "team": "CD Povoa",
             "sporting": false,
-            "played": 11,
-            "won": 4,
+            "played": 12,
+            "won": 5,
             "drawn": 0,
             "lost": 7,
-            "points": 15.0
+            "points": 17.0
           },
           {
             "pos": 9,
@@ -2593,11 +2593,11 @@
             "pos": 12,
             "team": "CP Esgueira",
             "sporting": false,
-            "played": 11,
+            "played": 12,
             "won": 0,
             "drawn": 0,
-            "lost": 11,
-            "points": 11.0
+            "lost": 12,
+            "points": 12.0
           }
         ]
       },
@@ -3355,11 +3355,11 @@
             "pos": 1,
             "team": "Sporting CP",
             "sporting": true,
-            "played": 12,
-            "won": 11,
+            "played": 13,
+            "won": 12,
             "drawn": 0,
             "lost": 1,
-            "points": 33.0
+            "points": 36.0
           },
           {
             "pos": 2,
@@ -3465,10 +3465,10 @@
             "pos": 12,
             "team": "CA Madalena",
             "sporting": false,
-            "played": 12,
+            "played": 13,
             "won": 0,
             "drawn": 0,
-            "lost": 12,
+            "lost": 13,
             "points": 1.0
           }
         ]
@@ -3535,7 +3535,7 @@
           "last": "2026-11-11T19:30:00+00:00"
         }
       ],
-      "news_count": 35
+      "news_count": 36
     },
     {
       "key": "voleibol-feminino",
@@ -4107,9 +4107,19 @@
   ],
   "news": [
     {
+      "title": "Sporting regressa às vitórias no campeonato de voleibol",
+      "summary": "Leões dominaram na visita ao CA Madalena",
+      "url": "https://www.record.pt/modalidades/voleibol/detalhe/sporting-regressa-as-vitorias-no-campeonato-de-voleibol?ref=Modalidades_BucketDestaquesPrincipais",
+      "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-29-21-47-14-2484799-im-639341776674226127.jpg",
+      "published": "2026-12-29T22:19:27Z",
+      "sport": "voleibol",
+      "sport_label": "Voleibol",
+      "source": "Record"
+    },
+    {
       "title": "Sporting e Benfica nomeados para melhor clube do Mundo de futsal",
       "summary": "Futsal português com vários indicados na eleição do 'Futsal Planet'",
-      "url": "https://www-record-pt.translate.goog/futebol/futsal/detalhe/sporting-e-benfica-nomeados-para-melhor-clube-do-mundo-de-futsal?ref=Sporting_DestaquesPrincipais&_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
+      "url": "https://www.record.pt/futebol/futsal/detalhe/sporting-e-benfica-nomeados-para-melhor-clube-do-mundo-de-futsal?ref=Sporting_DestaquesPrincipais",
       "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-29-16-03-45-2484637-im-639341570566233283.jpg",
       "published": "2026-12-29T16:05:00Z",
       "sport": "futsal",
@@ -5294,16 +5304,6 @@
       "published": "2026-12-03T12:00:00Z",
       "sport": "hoquei-em-patins",
       "sport_label": "Hóquei em Patins",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Leões ‘caíram de pé’ frente ao Campeão Europeu",
-      "summary": "Equipa de andebol do Sporting CP perdeu frente ao FC Barcelona por 32-33, num jogo em que tudo fez por merecer muito melhor sorte",
-      "url": "https://sporting.pt/noticias/leoes-cairam-de-pe-frente-ao-campeao-europeu",
-      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796337252027-Fg-3SRew.webp",
-      "published": "2026-12-03T12:00:00Z",
-      "sport": "andebol",
-      "sport_label": "Andebol",
       "source": "Sporting.pt"
     }
   ],
