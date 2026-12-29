@@ -35071,7 +35071,7 @@
                 "width": 0.385
               },
               "statistics": {
-                "rating": 7.7
+                "rating": 7.9
               }
             },
             {
@@ -35090,7 +35090,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 6.4
+                "rating": 6.5
               }
             },
             {
@@ -35109,7 +35109,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 6.1
+                "rating": 6.5
               }
             },
             {
@@ -35128,26 +35128,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 5.8
-              }
-            },
-            {
-              "player": {
-                "name": "João Palhinha",
-                "shortName": "João Palhinha",
-                "id": 524434
-              },
-              "shirtNumber": "36",
-              "position": "",
-              "substitute": false,
-              "horizontalLayout": {
-                "x": 0.485,
-                "y": 0.7,
-                "height": 0.25,
-                "width": 0.192
-              },
-              "statistics": {
-                "rating": 6.6
+                "rating": 6.1
               }
             },
             {
@@ -35161,12 +35142,31 @@
               "substitute": false,
               "horizontalLayout": {
                 "x": 0.485,
+                "y": 0.7,
+                "height": 0.25,
+                "width": 0.192
+              },
+              "statistics": {
+                "rating": 7
+              }
+            },
+            {
+              "player": {
+                "name": "João Palhinha",
+                "shortName": "João Palhinha",
+                "id": 524434
+              },
+              "shirtNumber": "36",
+              "position": "",
+              "substitute": false,
+              "horizontalLayout": {
+                "x": 0.485,
                 "y": 0.3,
                 "height": 0.25,
                 "width": 0.192
               },
               "statistics": {
-                "rating": 6.7
+                "rating": 6.6
               }
             },
             {
@@ -35223,7 +35223,7 @@
                 "width": 0.193
               },
               "statistics": {
-                "rating": 7.4
+                "rating": 7.6
               }
             },
             {
@@ -35437,7 +35437,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 6.2
+                "rating": 7
               }
             },
             {
@@ -35475,7 +35475,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 5.8
+                "rating": 5.7
               }
             },
             {
@@ -35513,26 +35513,7 @@
                 "width": 0.385
               },
               "statistics": {
-                "rating": 6
-              }
-            },
-            {
-              "player": {
-                "name": "Silas Andersen",
-                "shortName": "Silas Andersen",
-                "id": 1425101
-              },
-              "shirtNumber": "4",
-              "position": "",
-              "substitute": false,
-              "horizontalLayout": {
-                "x": 0.485,
-                "y": 0.7,
-                "height": 0.25,
-                "width": 0.192
-              },
-              "statistics": {
-                "rating": 5.7
+                "rating": 6.1
               }
             },
             {
@@ -35546,12 +35527,31 @@
               "substitute": false,
               "horizontalLayout": {
                 "x": 0.485,
-                "y": 0.3,
+                "y": 0.7,
                 "height": 0.25,
                 "width": 0.192
               },
               "statistics": {
                 "rating": 6.4
+              }
+            },
+            {
+              "player": {
+                "name": "Silas Andersen",
+                "shortName": "Silas Andersen",
+                "id": 1425101
+              },
+              "shirtNumber": "4",
+              "position": "",
+              "substitute": false,
+              "horizontalLayout": {
+                "x": 0.485,
+                "y": 0.3,
+                "height": 0.25,
+                "width": 0.192
+              },
+              "statistics": {
+                "rating": 5.7
               }
             },
             {
@@ -35575,25 +35575,6 @@
             },
             {
               "player": {
-                "name": "Issa Doumbia",
-                "shortName": "Issa Doumbia",
-                "id": 1339345
-              },
-              "shirtNumber": "77",
-              "position": "",
-              "substitute": false,
-              "horizontalLayout": {
-                "x": 0.678,
-                "y": 0.5,
-                "height": 0.25,
-                "width": 0.192
-              },
-              "statistics": {
-                "rating": 6.2
-              }
-            },
-            {
-              "player": {
                 "name": "Rodrigo Zalazar",
                 "shortName": "Rodrigo Zalazar",
                 "id": 1070776
@@ -35603,12 +35584,31 @@
               "substitute": false,
               "horizontalLayout": {
                 "x": 0.678,
+                "y": 0.5,
+                "height": 0.25,
+                "width": 0.192
+              },
+              "statistics": {
+                "rating": 6.9
+              }
+            },
+            {
+              "player": {
+                "name": "Issa Doumbia",
+                "shortName": "Issa Doumbia",
+                "id": 1339345
+              },
+              "shirtNumber": "77",
+              "position": "",
+              "substitute": false,
+              "horizontalLayout": {
+                "x": 0.678,
                 "y": 0.163,
                 "height": 0.25,
                 "width": 0.385
               },
               "statistics": {
-                "rating": 6.9
+                "rating": 6.2
               }
             },
             {
@@ -35804,6 +35804,21 @@
       "incidents": {
         "incidents": [
           {
+            "incidentType": "card",
+            "time": 45,
+            "player": {
+              "id": 1363660,
+              "name": "Gianluca Prestianni",
+              "profileUrl": "/players/1363660/gianluca-prestianni"
+            },
+            "isHome": true,
+            "description": "Gianluca Prestianni",
+            "swap": [],
+            "cardType": "yellow",
+            "ownGoal": false,
+            "penalty": false
+          },
+          {
             "incidentType": "goal",
             "time": 34,
             "player": {
@@ -35820,7 +35835,7 @@
           },
           {
             "incidentType": "card",
-            "time": 28,
+            "time": 27,
             "player": {
               "id": 1352923,
               "name": "Enzo Barrenechea",
@@ -35905,52 +35920,52 @@
                 "statisticsItems": [
                   {
                     "name": "Ball possession",
-                    "home": 48,
-                    "away": 52
+                    "home": 52,
+                    "away": 48
                   },
                   {
                     "name": "Expected goals (xG)",
-                    "home": "1.14",
+                    "home": "1.74",
                     "away": "0.32"
                   },
                   {
                     "name": "Total shots",
-                    "home": 10,
+                    "home": 13,
                     "away": 6
                   },
                   {
                     "name": "Shots on target",
-                    "home": 5,
+                    "home": 6,
                     "away": 2
                   },
                   {
                     "name": "Touches in opposition box",
-                    "home": 16,
+                    "home": 20,
                     "away": 3
                   },
                   {
                     "name": "Big chances",
-                    "home": 2,
+                    "home": 5,
                     "away": 1
                   },
                   {
                     "name": "Big chances missed",
-                    "home": 0,
+                    "home": 3,
                     "away": 0
                   },
                   {
                     "name": "Accurate passes",
-                    "home": "146 (81%)",
-                    "away": "165 (84%)"
+                    "home": "179 (81%)",
+                    "away": "177 (83%)"
                   },
                   {
                     "name": "Yellow cards",
-                    "home": 1,
+                    "home": 2,
                     "away": 2
                   },
                   {
                     "name": "Corners",
-                    "home": 3,
+                    "home": 4,
                     "away": 0
                   },
                   {
@@ -35960,17 +35975,17 @@
                   },
                   {
                     "name": "Total shots",
-                    "home": 10,
+                    "home": 13,
                     "away": 6
                   },
                   {
                     "name": "Shots off target",
-                    "home": 3,
+                    "home": 5,
                     "away": 2
                   },
                   {
                     "name": "Shots on target",
-                    "home": 5,
+                    "home": 6,
                     "away": 2
                   },
                   {
@@ -35985,12 +36000,12 @@
                   },
                   {
                     "name": "Shots inside box",
-                    "home": 6,
+                    "home": 8,
                     "away": 2
                   },
                   {
                     "name": "Shots outside box",
-                    "home": 4,
+                    "home": 5,
                     "away": 4
                   },
                   {
@@ -36000,27 +36015,27 @@
                   },
                   {
                     "name": "Expected goals (xG)",
-                    "home": "1.14",
+                    "home": "1.74",
                     "away": "0.32"
                   },
                   {
                     "name": "xG open play",
-                    "home": "0.44",
+                    "home": "0.48",
                     "away": "0.32"
                   },
                   {
                     "name": "xG set play",
-                    "home": "0.70",
+                    "home": "1.26",
                     "away": "0.00"
                   },
                   {
                     "name": "xG non-penalty",
-                    "home": "1.14",
+                    "home": "1.74",
                     "away": "0.32"
                   },
                   {
                     "name": "xG on target (xGOT)",
-                    "home": "2.28",
+                    "home": "2.98",
                     "away": "0.30"
                   },
                   {
@@ -36030,47 +36045,47 @@
                   },
                   {
                     "name": "Passes",
-                    "home": 181,
-                    "away": 196
+                    "home": 222,
+                    "away": 214
                   },
                   {
                     "name": "Accurate passes",
-                    "home": "146 (81%)",
-                    "away": "165 (84%)"
+                    "home": "179 (81%)",
+                    "away": "177 (83%)"
                   },
                   {
                     "name": "Own half",
-                    "home": 98,
-                    "away": 122
+                    "home": 116,
+                    "away": 133
                   },
                   {
                     "name": "Opposition half",
-                    "home": 48,
-                    "away": 43
+                    "home": 63,
+                    "away": 44
                   },
                   {
                     "name": "Accurate long balls",
-                    "home": "9 (41%)",
-                    "away": "16 (53%)"
+                    "home": "10 (40%)",
+                    "away": "16 (50%)"
                   },
                   {
                     "name": "Accurate crosses",
-                    "home": "1 (33%)",
+                    "home": "2 (29%)",
                     "away": "0 (0%)"
                   },
                   {
                     "name": "Throws",
-                    "home": 10,
-                    "away": 6
+                    "home": 11,
+                    "away": 8
                   },
                   {
                     "name": "Touches in opposition box",
-                    "home": 16,
+                    "home": 20,
                     "away": 3
                   },
                   {
                     "name": "Offsides",
-                    "home": 0,
+                    "home": 1,
                     "away": 0
                   },
                   {
@@ -36085,7 +36100,7 @@
                   },
                   {
                     "name": "Interceptions",
-                    "home": 4,
+                    "home": 6,
                     "away": 4
                   },
                   {
@@ -36096,12 +36111,12 @@
                   {
                     "name": "Clearances",
                     "home": 1,
-                    "away": 8
+                    "away": 16
                   },
                   {
                     "name": "Keeper saves",
                     "home": 1,
-                    "away": 2
+                    "away": 4
                   },
                   {
                     "name": "Duels",
@@ -36110,18 +36125,18 @@
                   },
                   {
                     "name": "Duels won",
-                    "home": 23,
+                    "home": 26,
                     "away": 28
                   },
                   {
                     "name": "Ground duels won",
-                    "home": 0,
-                    "away": 0
+                    "home": "25 (50%)",
+                    "away": "24 (49%)"
                   },
                   {
                     "name": "Aerial duels won",
-                    "home": "0 (0%)",
-                    "away": "4 (100%)"
+                    "home": "1 (20%)",
+                    "away": "4 (80%)"
                   },
                   {
                     "name": "Successful dribbles",
@@ -36135,7 +36150,7 @@
                   },
                   {
                     "name": "Yellow cards",
-                    "home": 1,
+                    "home": 2,
                     "away": 2
                   },
                   {
@@ -36146,7 +36161,7 @@
                   {
                     "name": "Fouls committed",
                     "home": 9,
-                    "away": 9
+                    "away": 11
                   }
                 ]
               }

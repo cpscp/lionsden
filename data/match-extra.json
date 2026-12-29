@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-29T21:43:09.549720+00:00",
+  "_updated_at": "2026-12-29T21:44:03.665878+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -18592,6 +18592,26 @@
         {
           "m": 41,
           "v": 8
+        },
+        {
+          "m": 42,
+          "v": 14
+        },
+        {
+          "m": 43,
+          "v": 5
+        },
+        {
+          "m": 44,
+          "v": 16
+        },
+        {
+          "m": 45,
+          "v": 22
+        },
+        {
+          "m": 45.5,
+          "v": 10
         }
       ],
       "shots": [
@@ -18749,6 +18769,23 @@
           "period": "FirstHalf"
         },
         {
+          "eventType": "AttemptSaved",
+          "teamId": 9772,
+          "playerId": 734287,
+          "playerName": "Alexander Bah",
+          "x": 103.2931034484,
+          "y": 32.39875,
+          "min": 25,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.5444855093955994,
+          "shotType": "LeftFoot",
+          "situation": "FromCorner",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
           "eventType": "Miss",
           "teamId": 9772,
           "playerId": 637749,
@@ -18866,6 +18903,40 @@
           "situation": "SetPiece",
           "isOwnGoal": false,
           "period": "FirstHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 9772,
+          "playerId": 1363660,
+          "playerName": "Gianluca Prestianni",
+          "x": 86.13823529359999,
+          "y": 43.5803821607,
+          "min": 43,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.04405719414353371,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 9772,
+          "playerId": 310768,
+          "playerName": "Fredrik Aursnes",
+          "x": 103.577586207,
+          "y": 21.3368152901,
+          "min": 45,
+          "minAdded": 0,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.0153745636343956,
+          "shotType": "RightFoot",
+          "situation": "FromCorner",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
         }
       ],
       "homeTeamId": 9772,
@@ -18873,8 +18944,8 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "43‎’‎",
-        "liveLong": "42:12",
+        "liveTime": "HT",
+        "liveLong": "Half-Time",
         "halfs": {
           "s1": 1798581005
         },
@@ -18891,7 +18962,7 @@
         ]
       },
       "final": false,
-      "updated": 1798580589
+      "updated": 1798580643
     }
   }
 }
