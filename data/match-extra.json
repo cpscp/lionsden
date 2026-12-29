@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-29T21:10:33.699729+00:00",
+  "_updated_at": "2026-12-29T21:11:28.092642+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -18460,6 +18460,58 @@
         {
           "m": 8,
           "v": 27
+        },
+        {
+          "m": 9,
+          "v": 22
+        },
+        {
+          "m": 10,
+          "v": 16
+        },
+        {
+          "m": 11,
+          "v": 0
+        },
+        {
+          "m": 12,
+          "v": -22
+        },
+        {
+          "m": 13,
+          "v": -11
+        },
+        {
+          "m": 14,
+          "v": -43
+        },
+        {
+          "m": 15,
+          "v": -65
+        },
+        {
+          "m": 16,
+          "v": -71
+        },
+        {
+          "m": 17,
+          "v": -33
+        },
+        {
+          "m": 18,
+          "v": 11
+        },
+        {
+          "m": 19,
+          "v": 5
+        },
+        {
+          "m": 20,
+          "v": 0
+        },
+        {
+          "m": 21,
+          "v": 0
         }
       ],
       "shots": [
@@ -18502,15 +18554,66 @@
           "teamId": 9772,
           "playerId": 1363660,
           "playerName": "Gianluca Prestianni",
-          "x": 78.655825244,
-          "y": 44.35108279800001,
+          "x": 79.66941747679999,
+          "y": 47.854267513,
           "min": 9,
           "minAdded": null,
           "isOnTarget": false,
           "isBlocked": false,
-          "expectedGoals": 0.0209,
+          "expectedGoals": 0.006556548643857241,
           "shotType": "RightFoot",
           "situation": "FromCorner",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9772,
+          "playerId": 1228558,
+          "playerName": "Andreas Schjelderup",
+          "x": 87.21176470559999,
+          "y": 26.942142857,
+          "min": 11,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.03410562500357628,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "Post",
+          "teamId": 9768,
+          "playerId": 1458757,
+          "playerName": "Luís Guilherme",
+          "x": 100.732758621,
+          "y": 21.4769426787,
+          "min": 14,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.06272247433662415,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1070776,
+          "playerName": "Rodrigo Zalazar",
+          "x": 87.53382352919999,
+          "y": 36.8975,
+          "min": 15,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.0723721906542778,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
           "isOwnGoal": false,
           "period": "FirstHalf"
         }
@@ -18520,8 +18623,8 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "10‎’‎",
-        "liveLong": "9:34",
+        "liveTime": "21‎’‎",
+        "liveLong": "20:28",
         "halfs": {
           "s1": 1798581005
         },
@@ -18538,7 +18641,7 @@
         ]
       },
       "final": false,
-      "updated": 1798578633
+      "updated": 1798578687
     }
   }
 }
