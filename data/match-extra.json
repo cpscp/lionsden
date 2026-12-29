@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-29T20:59:39.882165+00:00",
+  "_updated_at": "2026-12-29T21:00:33.967935+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -18428,17 +18428,104 @@
       "updated": 1797981957
     },
     "5887724": {
-      "momentum": [],
-      "shots": [],
+      "momentum": [
+        {
+          "m": 1,
+          "v": 3
+        },
+        {
+          "m": 2,
+          "v": -8
+        },
+        {
+          "m": 3,
+          "v": -3
+        },
+        {
+          "m": 4,
+          "v": -27
+        },
+        {
+          "m": 5,
+          "v": -27
+        },
+        {
+          "m": 6,
+          "v": -27
+        },
+        {
+          "m": 7,
+          "v": -5
+        },
+        {
+          "m": 8,
+          "v": 27
+        }
+      ],
+      "shots": [
+        {
+          "eventType": "Miss",
+          "teamId": 9768,
+          "playerId": 1339345,
+          "playerName": "Issa Doumbia",
+          "x": 85.6014705876,
+          "y": 46.5230573213,
+          "min": 2,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.027532288804650307,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "Goal",
+          "teamId": 9768,
+          "playerId": 1070776,
+          "playerName": "Rodrigo Zalazar",
+          "x": 95.9298245603,
+          "y": 20.2157961813,
+          "min": 5,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.09272465854883194,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 9772,
+          "playerId": 1363660,
+          "playerName": "Gianluca Prestianni",
+          "x": 78.655825244,
+          "y": 44.35108279800001,
+          "min": 9,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.0209,
+          "shotType": "RightFoot",
+          "situation": "FromCorner",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        }
+      ],
       "homeTeamId": 9772,
       "awayTeamId": 9768,
       "live": {
-        "started": false,
+        "started": true,
         "finished": false,
-        "liveTime": null,
-        "liveLong": null,
-        "halfs": {},
-        "score": null,
+        "liveTime": "10‎’‎",
+        "liveLong": "9:34",
+        "halfs": {
+          "s1": 1798581005
+        },
+        "score": "0 - 1",
         "teams": [
           {
             "id": 9772,
@@ -18446,12 +18533,12 @@
           },
           {
             "id": 9768,
-            "score": 0
+            "score": 1
           }
         ]
       },
       "final": false,
-      "updated": 1798577979
+      "updated": 1798578033
     }
   }
 }
