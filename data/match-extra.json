@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-29T21:21:25.816731+00:00",
+  "_updated_at": "2026-12-29T21:22:20.043418+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -18511,7 +18511,47 @@
         },
         {
           "m": 21,
+          "v": 100
+        },
+        {
+          "m": 22,
+          "v": 95
+        },
+        {
+          "m": 23,
+          "v": 95
+        },
+        {
+          "m": 24,
+          "v": -14
+        },
+        {
+          "m": 25,
+          "v": 68
+        },
+        {
+          "m": 26,
+          "v": 62
+        },
+        {
+          "m": 27,
+          "v": 60
+        },
+        {
+          "m": 28,
+          "v": -5
+        },
+        {
+          "m": 29,
           "v": 0
+        },
+        {
+          "m": 30,
+          "v": -11
+        },
+        {
+          "m": 31,
+          "v": -5
         }
       ],
       "shots": [
@@ -18616,6 +18656,74 @@
           "situation": "RegularPlay",
           "isOwnGoal": false,
           "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9772,
+          "playerId": 637749,
+          "playerName": "Vangelis Pavlidis",
+          "x": 100.3534482762,
+          "y": 37.94809524,
+          "min": 21,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.16318248212337494,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9772,
+          "playerId": 637749,
+          "playerName": "Vangelis Pavlidis",
+          "x": 100.732758621,
+          "y": 31.331249999999997,
+          "min": 25,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.2289009988307953,
+          "shotType": "Header",
+          "situation": "FromCorner",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "Goal",
+          "teamId": 9772,
+          "playerId": 637749,
+          "playerName": "Vangelis Pavlidis",
+          "x": 102.629310345,
+          "y": 31.7125,
+          "min": 25,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.3194790184497833,
+          "shotType": "RightFoot",
+          "situation": "FromCorner",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 9772,
+          "playerId": 637749,
+          "playerName": "Vangelis Pavlidis",
+          "x": 85.6014705876,
+          "y": 46.452993627000005,
+          "min": 29,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.026449058204889297,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
         }
       ],
       "homeTeamId": 9772,
@@ -18623,16 +18731,16 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "21‎’‎",
-        "liveLong": "20:28",
+        "liveTime": "32‎’‎",
+        "liveLong": "31:20",
         "halfs": {
           "s1": 1798581005
         },
-        "score": "0 - 1",
+        "score": "1 - 1",
         "teams": [
           {
             "id": 9772,
-            "score": 0
+            "score": 1
           },
           {
             "id": 9768,
@@ -18641,7 +18749,7 @@
         ]
       },
       "final": false,
-      "updated": 1798579285
+      "updated": 1798579339
     }
   }
 }
