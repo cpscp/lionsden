@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-29T21:54:02.635242+00:00",
+  "_updated_at": "2026-12-29T21:54:56.691193+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -18487,15 +18487,15 @@
         },
         {
           "m": 15,
-          "v": -65
+          "v": -27
         },
         {
           "m": 16,
-          "v": -71
+          "v": -33
         },
         {
           "m": 17,
-          "v": -33
+          "v": 5
         },
         {
           "m": 18,
@@ -18559,19 +18559,19 @@
         },
         {
           "m": 33,
-          "v": 60
-        },
-        {
-          "m": 34,
-          "v": 60
-        },
-        {
-          "m": 35,
           "v": 43
         },
         {
+          "m": 34,
+          "v": 49
+        },
+        {
+          "m": 35,
+          "v": 33
+        },
+        {
           "m": 36,
-          "v": 5
+          "v": 11
         },
         {
           "m": 37,
@@ -18920,23 +18920,6 @@
           "situation": "RegularPlay",
           "isOwnGoal": false,
           "period": "FirstHalf"
-        },
-        {
-          "eventType": "Miss",
-          "teamId": 9772,
-          "playerId": 310768,
-          "playerName": "Fredrik Aursnes",
-          "x": 103.577586207,
-          "y": 21.3368152901,
-          "min": 45,
-          "minAdded": 0,
-          "isOnTarget": false,
-          "isBlocked": false,
-          "expectedGoals": 0.0153745636343956,
-          "shotType": "RightFoot",
-          "situation": "FromCorner",
-          "isOwnGoal": false,
-          "period": "FirstHalf"
         }
       ],
       "homeTeamId": 9772,
@@ -18962,7 +18945,7 @@
         ]
       },
       "final": false,
-      "updated": 1798581242
+      "updated": 1798581296
     }
   }
 }
