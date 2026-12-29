@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-29T23:04:39.536657+00:00",
+  "_updated_at": "2026-12-29T23:20:31.647674+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -18735,15 +18735,15 @@
         },
         {
           "m": 76,
-          "v": -46
+          "v": -62
         },
         {
           "m": 77,
-          "v": -57
+          "v": -73
         },
         {
           "m": 78,
-          "v": -73
+          "v": -90
         },
         {
           "m": 79,
@@ -18795,7 +18795,7 @@
         },
         {
           "m": 90.5,
-          "v": -46
+          "v": -23
         }
       ],
       "shots": [
@@ -19294,33 +19294,16 @@
         },
         {
           "eventType": "Goal",
-          "teamId": 9768,
-          "playerId": 1165710,
-          "playerName": "Gonçalo Inácio",
-          "x": 12,
-          "y": 39.376904763,
+          "teamId": 9772,
+          "playerId": 688876,
+          "playerName": "Dodi Lukébakio",
+          "x": 91.6,
+          "y": 27.278333333000003,
           "min": 90,
           "minAdded": 1,
           "isOnTarget": true,
           "isBlocked": false,
-          "expectedGoals": null,
-          "shotType": "RightFoot",
-          "situation": "FastBreak",
-          "isOwnGoal": true,
-          "period": "SecondHalf"
-        },
-        {
-          "eventType": "Miss",
-          "teamId": 9772,
-          "playerId": 688876,
-          "playerName": "Dodi Lukébakio",
-          "x": 91.1,
-          "y": 24.8978125,
-          "min": 90,
-          "minAdded": 1,
-          "isOnTarget": false,
-          "isBlocked": false,
-          "expectedGoals": 0.0969562903046608,
+          "expectedGoals": 0.1733802855014801,
           "shotType": "RightFoot",
           "situation": "FastBreak",
           "isOwnGoal": false,
@@ -19368,7 +19351,7 @@
         ]
       },
       "final": true,
-      "updated": 1798585479
+      "updated": 1798586431
     }
   }
 }

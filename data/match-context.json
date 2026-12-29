@@ -1,19 +1,11 @@
 {
-  "_updated_at": "2026-12-29T23:03:42.687809+00:00",
+  "_updated_at": "2026-12-29T23:19:08.769904+00:00",
   "fixtures": {
     "5887734": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "3 - 2",
-            "date": "2026-12-04T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Marítimo",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "0 - 0",
@@ -44,6 +36,14 @@
             "date": "2026-12-22T20:45:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Estoril",
+            "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "3 - 1",
+            "date": "2026-12-29T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Benfica",
             "match_id": null
           }
         ],
@@ -150,21 +150,13 @@
         "away_wins": 2,
         "total": 17
       },
-      "updated_at": "2026-12-29T23:03:41.980873+00:00"
+      "updated_at": "2026-12-29T23:19:02.904504+00:00"
     },
     "5985969": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "3 - 2",
-            "date": "2026-12-04T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Marítimo",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "0 - 0",
@@ -195,6 +187,14 @@
             "date": "2026-12-22T20:45:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Estoril",
+            "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "3 - 1",
+            "date": "2026-12-29T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Benfica",
             "match_id": null
           }
         ],
@@ -301,21 +301,13 @@
         "away_wins": 2,
         "total": 18
       },
-      "updated_at": "2026-12-29T23:03:41.986918+00:00"
+      "updated_at": "2026-12-29T23:19:02.920328+00:00"
     },
     "5887735": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "3 - 2",
-            "date": "2026-12-04T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Marítimo",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "0 - 0",
@@ -346,6 +338,14 @@
             "date": "2026-12-22T20:45:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Estoril",
+            "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "3 - 1",
+            "date": "2026-12-29T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Benfica",
             "match_id": null
           }
         ],
@@ -452,21 +452,13 @@
         "away_wins": 0,
         "total": 7
       },
-      "updated_at": "2026-12-29T23:03:41.992122+00:00"
+      "updated_at": "2026-12-29T23:19:02.935053+00:00"
     },
     "6106278": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "3 - 2",
-            "date": "2026-12-04T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Marítimo",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "0 - 0",
@@ -497,6 +489,14 @@
             "date": "2026-12-22T20:45:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Estoril",
+            "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "3 - 1",
+            "date": "2026-12-29T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Benfica",
             "match_id": null
           }
         ],
@@ -585,7 +585,7 @@
         "away_wins": 2,
         "total": 2
       },
-      "updated_at": "2026-12-29T23:03:41.997104+00:00"
+      "updated_at": "2026-12-29T23:19:02.949637+00:00"
     },
     "5887752": {
       "home": {
@@ -645,14 +645,6 @@
         "name": "Sporting CP",
         "form": [
           {
-            "result": "W",
-            "score": "3 - 2",
-            "date": "2026-12-04T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Marítimo",
-            "match_id": null
-          },
-          {
             "result": "D",
             "score": "0 - 0",
             "date": "2026-12-08T20:00:00.000Z",
@@ -682,6 +674,14 @@
             "date": "2026-12-22T20:45:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Estoril",
+            "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "3 - 1",
+            "date": "2026-12-29T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Benfica",
             "match_id": null
           }
         ],
@@ -736,7 +736,7 @@
         "away_wins": 22,
         "total": 36
       },
-      "updated_at": "2026-12-29T23:03:42.003854+00:00"
+      "updated_at": "2026-12-29T23:19:02.965501+00:00"
     },
     "6106255": {
       "home": {
@@ -796,14 +796,6 @@
         "name": "Sporting CP",
         "form": [
           {
-            "result": "W",
-            "score": "3 - 2",
-            "date": "2026-12-04T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Marítimo",
-            "match_id": null
-          },
-          {
             "result": "D",
             "score": "0 - 0",
             "date": "2026-12-08T20:00:00.000Z",
@@ -833,6 +825,14 @@
             "date": "2026-12-22T20:45:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Estoril",
+            "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "3 - 1",
+            "date": "2026-12-29T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Benfica",
             "match_id": null
           }
         ],
@@ -887,7 +887,7 @@
         "away_wins": 3,
         "total": 6
       },
-      "updated_at": "2026-12-29T23:03:42.009065+00:00"
+      "updated_at": "2026-12-29T23:19:02.980405+00:00"
     },
     "5887760": {
       "home": {
@@ -947,14 +947,6 @@
         "name": "Sporting CP",
         "form": [
           {
-            "result": "W",
-            "score": "3 - 2",
-            "date": "2026-12-04T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Marítimo",
-            "match_id": null
-          },
-          {
             "result": "D",
             "score": "0 - 0",
             "date": "2026-12-08T20:00:00.000Z",
@@ -984,6 +976,14 @@
             "date": "2026-12-22T20:45:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Estoril",
+            "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "3 - 1",
+            "date": "2026-12-29T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Benfica",
             "match_id": null
           }
         ],
@@ -1038,21 +1038,13 @@
         "away_wins": 4,
         "total": 5
       },
-      "updated_at": "2026-12-29T23:03:42.014425+00:00"
+      "updated_at": "2026-12-29T23:19:02.995256+00:00"
     },
     "6922003": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "3 - 2",
-            "date": "2026-12-04T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Marítimo",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "0 - 0",
@@ -1083,6 +1075,14 @@
             "date": "2026-12-22T20:45:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Estoril",
+            "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "3 - 1",
+            "date": "2026-12-29T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Benfica",
             "match_id": null
           }
         ],
@@ -1106,21 +1106,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-29T23:03:42.019410+00:00"
+      "updated_at": "2026-12-29T23:19:03.009749+00:00"
     },
     "5887769": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "3 - 2",
-            "date": "2026-12-04T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Marítimo",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "0 - 0",
@@ -1151,6 +1143,14 @@
             "date": "2026-12-22T20:45:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Estoril",
+            "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "3 - 1",
+            "date": "2026-12-29T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Benfica",
             "match_id": null
           }
         ],
@@ -1257,7 +1257,7 @@
         "away_wins": 6,
         "total": 38
       },
-      "updated_at": "2026-12-29T23:03:42.119693+00:00"
+      "updated_at": "2026-12-29T23:19:03.435262+00:00"
     },
     "5887778": {
       "home": {
@@ -1317,14 +1317,6 @@
         "name": "Sporting CP",
         "form": [
           {
-            "result": "W",
-            "score": "3 - 2",
-            "date": "2026-12-04T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Marítimo",
-            "match_id": null
-          },
-          {
             "result": "D",
             "score": "0 - 0",
             "date": "2026-12-08T20:00:00.000Z",
@@ -1354,6 +1346,14 @@
             "date": "2026-12-22T20:45:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Estoril",
+            "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "3 - 1",
+            "date": "2026-12-29T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Benfica",
             "match_id": null
           }
         ],
@@ -1408,21 +1408,13 @@
         "away_wins": 20,
         "total": 28
       },
-      "updated_at": "2026-12-29T23:03:42.219115+00:00"
+      "updated_at": "2026-12-29T23:19:04.221867+00:00"
     },
     "5887784": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "3 - 2",
-            "date": "2026-12-04T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Marítimo",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "0 - 0",
@@ -1453,6 +1445,14 @@
             "date": "2026-12-22T20:45:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Estoril",
+            "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "3 - 1",
+            "date": "2026-12-29T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Benfica",
             "match_id": null
           }
         ],
@@ -1559,7 +1559,7 @@
         "away_wins": 2,
         "total": 18
       },
-      "updated_at": "2026-12-29T23:03:42.264705+00:00"
+      "updated_at": "2026-12-29T23:19:05.084986+00:00"
     },
     "5887796": {
       "home": {
@@ -1619,14 +1619,6 @@
         "name": "Sporting CP",
         "form": [
           {
-            "result": "W",
-            "score": "3 - 2",
-            "date": "2026-12-04T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Marítimo",
-            "match_id": null
-          },
-          {
             "result": "D",
             "score": "0 - 0",
             "date": "2026-12-08T20:00:00.000Z",
@@ -1656,6 +1648,14 @@
             "date": "2026-12-22T20:45:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Estoril",
+            "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "3 - 1",
+            "date": "2026-12-29T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Benfica",
             "match_id": null
           }
         ],
@@ -1673,21 +1673,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-29T23:03:42.307012+00:00"
+      "updated_at": "2026-12-29T23:19:05.446100+00:00"
     },
     "5887800": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "3 - 2",
-            "date": "2026-12-04T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Marítimo",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "0 - 0",
@@ -1718,6 +1710,14 @@
             "date": "2026-12-22T20:45:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Estoril",
+            "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "3 - 1",
+            "date": "2026-12-29T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Benfica",
             "match_id": null
           }
         ],
@@ -1787,7 +1787,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-29T23:03:42.344863+00:00"
+      "updated_at": "2026-12-29T23:19:05.927165+00:00"
     },
     "5887814": {
       "home": {
@@ -1847,14 +1847,6 @@
         "name": "Sporting CP",
         "form": [
           {
-            "result": "W",
-            "score": "3 - 2",
-            "date": "2026-12-04T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Marítimo",
-            "match_id": null
-          },
-          {
             "result": "D",
             "score": "0 - 0",
             "date": "2026-12-08T20:00:00.000Z",
@@ -1884,6 +1876,14 @@
             "date": "2026-12-22T20:45:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Estoril",
+            "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "3 - 1",
+            "date": "2026-12-29T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Benfica",
             "match_id": null
           }
         ],
@@ -1901,21 +1901,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-29T23:03:42.440206+00:00"
+      "updated_at": "2026-12-29T23:19:06.292217+00:00"
     },
     "5887819": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "3 - 2",
-            "date": "2026-12-04T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Marítimo",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "0 - 0",
@@ -1946,6 +1938,14 @@
             "date": "2026-12-22T20:45:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Estoril",
+            "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "3 - 1",
+            "date": "2026-12-29T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Benfica",
             "match_id": null
           }
         ],
@@ -2015,7 +2015,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-29T23:03:42.483206+00:00"
+      "updated_at": "2026-12-29T23:19:06.899916+00:00"
     },
     "5887832": {
       "home": {
@@ -2075,14 +2075,6 @@
         "name": "Sporting CP",
         "form": [
           {
-            "result": "W",
-            "score": "3 - 2",
-            "date": "2026-12-04T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Marítimo",
-            "match_id": null
-          },
-          {
             "result": "D",
             "score": "0 - 0",
             "date": "2026-12-08T20:00:00.000Z",
@@ -2112,6 +2104,14 @@
             "date": "2026-12-22T20:45:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Estoril",
+            "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "3 - 1",
+            "date": "2026-12-29T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Benfica",
             "match_id": null
           }
         ],
@@ -2129,21 +2129,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-29T23:03:42.537406+00:00"
+      "updated_at": "2026-12-29T23:19:07.657718+00:00"
     },
     "5887840": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "3 - 2",
-            "date": "2026-12-04T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Marítimo",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "0 - 0",
@@ -2174,6 +2166,14 @@
             "date": "2026-12-22T20:45:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Estoril",
+            "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "3 - 1",
+            "date": "2026-12-29T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Benfica",
             "match_id": null
           }
         ],
@@ -2243,7 +2243,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-29T23:03:42.575248+00:00"
+      "updated_at": "2026-12-29T23:19:08.049619+00:00"
     },
     "5887851": {
       "home": {
@@ -2303,14 +2303,6 @@
         "name": "Sporting CP",
         "form": [
           {
-            "result": "W",
-            "score": "3 - 2",
-            "date": "2026-12-04T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Marítimo",
-            "match_id": null
-          },
-          {
             "result": "D",
             "score": "0 - 0",
             "date": "2026-12-08T20:00:00.000Z",
@@ -2340,6 +2332,14 @@
             "date": "2026-12-22T20:45:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Estoril",
+            "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "3 - 1",
+            "date": "2026-12-29T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Benfica",
             "match_id": null
           }
         ],
@@ -2357,21 +2357,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-29T23:03:42.667800+00:00"
+      "updated_at": "2026-12-29T23:19:08.710178+00:00"
     },
     "5887855": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "3 - 2",
-            "date": "2026-12-04T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Marítimo",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "0 - 0",
@@ -2402,6 +2394,14 @@
             "date": "2026-12-22T20:45:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Estoril",
+            "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "3 - 1",
+            "date": "2026-12-29T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Benfica",
             "match_id": null
           }
         ],
@@ -2471,7 +2471,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-29T23:03:42.673227+00:00"
+      "updated_at": "2026-12-29T23:19:08.725754+00:00"
     },
     "5887869": {
       "home": {
@@ -2531,14 +2531,6 @@
         "name": "Sporting CP",
         "form": [
           {
-            "result": "W",
-            "score": "3 - 2",
-            "date": "2026-12-04T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Marítimo",
-            "match_id": null
-          },
-          {
             "result": "D",
             "score": "0 - 0",
             "date": "2026-12-08T20:00:00.000Z",
@@ -2568,6 +2560,14 @@
             "date": "2026-12-22T20:45:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Estoril",
+            "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "3 - 1",
+            "date": "2026-12-29T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Benfica",
             "match_id": null
           }
         ],
@@ -2585,21 +2585,13 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-29T23:03:42.677908+00:00"
+      "updated_at": "2026-12-29T23:19:08.740799+00:00"
     },
     "5887877": {
       "home": {
         "id": 9768,
         "name": "Sporting CP",
         "form": [
-          {
-            "result": "W",
-            "score": "3 - 2",
-            "date": "2026-12-04T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Marítimo",
-            "match_id": null
-          },
           {
             "result": "D",
             "score": "0 - 0",
@@ -2631,6 +2623,14 @@
             "competition": "Liga Portugal",
             "opponent": "Estoril",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "3 - 1",
+            "date": "2026-12-29T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Benfica",
+            "match_id": null
           }
         ],
         "table": {
@@ -2644,14 +2644,6 @@
         "id": 9772,
         "name": "Benfica",
         "form": [
-          {
-            "result": "W",
-            "score": "0 - 4",
-            "date": "2026-12-05T15:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Nacional",
-            "match_id": null
-          },
           {
             "result": "W",
             "score": "6 - 1",
@@ -2683,6 +2675,14 @@
             "competition": "Liga Portugal",
             "opponent": "Rio Ave",
             "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "3 - 1",
+            "date": "2026-12-29T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Sporting CP",
+            "match_id": null
           }
         ],
         "table": {
@@ -2699,7 +2699,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-29T23:03:42.682843+00:00"
+      "updated_at": "2026-12-29T23:19:08.755329+00:00"
     },
     "5887887": {
       "home": {
@@ -2759,14 +2759,6 @@
         "name": "Sporting CP",
         "form": [
           {
-            "result": "W",
-            "score": "3 - 2",
-            "date": "2026-12-04T20:15:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Marítimo",
-            "match_id": null
-          },
-          {
             "result": "D",
             "score": "0 - 0",
             "date": "2026-12-08T20:00:00.000Z",
@@ -2797,6 +2789,14 @@
             "competition": "Liga Portugal",
             "opponent": "Estoril",
             "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "3 - 1",
+            "date": "2026-12-29T20:45:00.000Z",
+            "competition": "Liga Portugal",
+            "opponent": "Benfica",
+            "match_id": null
           }
         ],
         "table": {
@@ -2813,7 +2813,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-29T23:03:42.687798+00:00"
+      "updated_at": "2026-12-29T23:19:08.769896+00:00"
     }
   },
   "source": "FotMob · current standings · team form · match H2H",
