@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-29T20:23:01.741656+00:00",
+  "_updated_at": "2026-12-29T20:35:01.249695+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -18426,6 +18426,32 @@
       },
       "final": true,
       "updated": 1797981957
+    },
+    "5887724": {
+      "momentum": [],
+      "shots": [],
+      "homeTeamId": 9772,
+      "awayTeamId": 9768,
+      "live": {
+        "started": false,
+        "finished": false,
+        "liveTime": null,
+        "liveLong": null,
+        "halfs": {},
+        "score": null,
+        "teams": [
+          {
+            "id": 9772,
+            "score": 0
+          },
+          {
+            "id": 9768,
+            "score": 0
+          }
+        ]
+      },
+      "final": false,
+      "updated": 1798576501
     }
   }
 }
