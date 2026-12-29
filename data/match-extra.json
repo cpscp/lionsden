@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-29T22:35:28.199790+00:00",
+  "_updated_at": "2026-12-29T22:35:42.488862+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -18735,23 +18735,7 @@
         },
         {
           "m": 76,
-          "v": -62
-        },
-        {
-          "m": 77,
-          "v": -73
-        },
-        {
-          "m": 78,
-          "v": -90
-        },
-        {
-          "m": 79,
-          "v": -49
-        },
-        {
-          "m": 80,
-          "v": -38
+          "v": -30
         }
       ],
       "shots": [
@@ -19138,26 +19122,9 @@
           "y": 28.202857142,
           "min": 76,
           "minAdded": null,
-          "isOnTarget": true,
-          "isBlocked": false,
-          "expectedGoals": 0.08645173162221909,
-          "shotType": "Header",
-          "situation": "RegularPlay",
-          "isOwnGoal": false,
-          "period": "SecondHalf"
-        },
-        {
-          "eventType": "Miss",
-          "teamId": 9768,
-          "playerId": 792303,
-          "playerName": "Luis Suárez",
-          "x": 97.8596491223,
-          "y": 31.48375,
-          "min": 76,
-          "minAdded": null,
           "isOnTarget": false,
           "isBlocked": false,
-          "expectedGoals": 0.2539059817790985,
+          "expectedGoals": 0.0582,
           "shotType": "Header",
           "situation": "RegularPlay",
           "isOwnGoal": false,
@@ -19169,8 +19136,8 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "80‎’‎",
-        "liveLong": "79:50",
+        "liveTime": "76‎’‎",
+        "liveLong": "75:37",
         "halfs": {
           "s1": 1798581005,
           "s2": 1798584961
@@ -19188,7 +19155,7 @@
         ]
       },
       "final": false,
-      "updated": 1798583728
+      "updated": 1798583742
     }
   }
 }
