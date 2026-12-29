@@ -1139,9 +1139,8 @@
       "kickoff_date": "2026-12-29",
       "kickoff_local_time": "20:45",
       "status": {
-        "short": "live",
-        "long": "Em direto",
-        "elapsed": "87‎’‎"
+        "short": "finished",
+        "long": "Terminado"
       },
       "referee": null,
       "venue": {
@@ -1165,7 +1164,7 @@
         "name": "Sporting CP"
       },
       "goals": {
-        "home": 2,
+        "home": 3,
         "away": 1
       },
       "half_time": {
