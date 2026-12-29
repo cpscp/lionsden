@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-29T08:54:02.966331+00:00",
+  "_updated_at": "2026-12-29T16:51:02.877975+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -45,7 +45,7 @@
         {
           "sport": "futsal",
           "sport_label": "Futsal",
-          "date": "2027-01-16T12:00:00.000Z",
+          "date": "2027-01-17T20:00:00.000Z",
           "competition": "Taça de Portugal · Dezasseis-avos-de-final",
           "opponent": "ACR Lordelo",
           "home_away": "fora",
@@ -523,7 +523,7 @@
           "last": "2027-02-19T12:00:00.000Z"
         }
       ],
-      "news_count": 36
+      "news_count": 38
     },
     {
       "key": "andebol",
@@ -580,7 +580,7 @@
         {
           "sport": "andebol",
           "sport_label": "Andebol",
-          "date": "2027-02-20T18:00:00.000Z",
+          "date": "2027-02-21T19:00:00.000Z",
           "competition": "Campeonato Nacional - 1.ª Fase · Jornada 20",
           "opponent": "AA Águas Santas",
           "home_away": "casa",
@@ -1409,6 +1409,18 @@
         {
           "sport": "hoquei-em-patins",
           "sport_label": "Hóquei em Patins",
+          "date": "2027-01-16T18:00:00.000Z",
+          "competition": "Taça de Portugal · Dezasseis-avos-de-final",
+          "opponent": "A. Alcobacense CD",
+          "home_away": "fora",
+          "venue": "Pavilhão Municipal de Alcobaça",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "hoquei-em-patins",
+          "sport_label": "Hóquei em Patins",
           "date": "2027-01-21T20:00:00.000Z",
           "competition": "Liga dos Campeões · Jornada 4",
           "opponent": "Igualada HC",
@@ -2005,6 +2017,18 @@
           "opponent": "CP Esgueira",
           "home_away": "fora",
           "venue": "Pavilhão OLI",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "basquetebol",
+          "sport_label": "Basquetebol",
+          "date": "2027-01-16T15:00:00.000Z",
+          "competition": "Taça Hugo dos Santos · Play-In",
+          "opponent": "UD Oliveirense",
+          "home_away": "fora",
+          "venue": "Simoldes Arena",
           "labels": [],
           "tickets": null,
           "source": "Sporting.pt"
@@ -2762,7 +2786,7 @@
           "last": "2026-12-23T19:30:00+00:00"
         }
       ],
-      "news_count": 42
+      "news_count": 43
     },
     {
       "key": "basquetebol-feminino",
@@ -2788,6 +2812,18 @@
           "opponent": "SC Coimbrões",
           "home_away": "fora",
           "venue": "Pavilhão Municipal de Coimbrões",
+          "labels": [],
+          "tickets": null,
+          "source": "Sporting.pt"
+        },
+        {
+          "sport": "basquetebol-feminino",
+          "sport_label": "Basquetebol Feminino",
+          "date": "2027-01-09T17:30:00.000Z",
+          "competition": "Taça Federação · Meias-finais",
+          "opponent": "SL Benfica",
+          "home_away": "fora",
+          "venue": "Pavilhão Municipal n.º 1 do Montijo",
           "labels": [],
           "tickets": null,
           "source": "Sporting.pt"
@@ -2903,7 +2939,7 @@
       ],
       "results": [],
       "standings": null,
-      "news_count": 22
+      "news_count": 23
     },
     {
       "key": "voleibol",
@@ -2920,18 +2956,6 @@
           "labels": [],
           "tickets": null,
           "source": "Sporting.pt"
-        },
-        {
-          "sport": "voleibol",
-          "sport_label": "Voleibol",
-          "date": "2027-01-02T17:00:00+00:00",
-          "competition": "Liga Una Seguros",
-          "opponent": "CA Madalena",
-          "home_away": "casa",
-          "venue": "",
-          "labels": [],
-          "tickets": null,
-          "source": "365scores"
         },
         {
           "sport": "voleibol",
@@ -4082,6 +4106,46 @@
     }
   ],
   "news": [
+    {
+      "title": "Sporting e Benfica nomeados para melhor clube do Mundo de futsal",
+      "summary": "Futsal português com vários indicados na eleição do 'Futsal Planet'",
+      "url": "https://www.record.pt/futebol/futsal/detalhe/sporting-e-benfica-nomeados-para-melhor-clube-do-mundo-de-futsal?ref=HP_Ultimas",
+      "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-29-16-03-45-2484637-im-639341570566233283.jpg",
+      "published": "2026-12-29T16:05:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "Record"
+    },
+    {
+      "title": "Liam O'Reilly: \"Começar a segunda volta da melhor maneira\"",
+      "summary": "Base fez a antevisão ao dérbi desta quarta-feira",
+      "url": "https://sporting.pt/noticias/liam-o-reilly-comecar-a-segunda-volta-da-melhor-maneira",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1798545728754-JL1_0817_1_.webp",
+      "published": "2026-12-29T12:00:00Z",
+      "sport": "basquetebol",
+      "sport_label": "Basquetebol",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Simone Costa: \"Há que entrar com foco e garra\"",
+      "summary": "Leoas recebem GDR André de Resende esta quarta-feira",
+      "url": "https://sporting.pt/noticias/simone-costa-ha-que-entrar-com-foco-e-garra",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1798545737494-IISA8663.webp",
+      "published": "2026-12-29T12:00:00Z",
+      "sport": "basquetebol-feminino",
+      "sport_label": "Basquetebol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Sporting CP recebe prémios conquistados na Gala Mundo do Futsal 2026",
+      "summary": "Clube foi distinguido em cinco categorias, entre elas a de Melhor Clube do Mundo",
+      "url": "https://sporting.pt/noticias/sporting-cp-recebe-premios-conquistados-na-gala-mundo-do-futsal-2026",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1798559789543-20261228_JPM-44.webp",
+      "published": "2026-12-29T12:00:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "Sporting.pt"
+    },
     {
       "title": "Jorge Alayo: \"Estamos prontos para o regresso\"",
       "summary": "Leões do voleibol visitam CA Madalena esta terça-feira (21h00)",
@@ -5240,46 +5304,6 @@
       "published": "2026-12-03T12:00:00Z",
       "sport": "andebol",
       "sport_label": "Andebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Ricardo Candeias: \"Fizemos um excelente jogo\"",
-      "summary": "Técnico adjunto do Sporting CP na reacção ao encontro dos Leões frente ao FC Barcelona [32-33]",
-      "url": "https://sporting.pt/noticias/ricardo-candeias-fizemos-um-excelente-jogo",
-      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796344334911-Vz193kWQ.webp",
-      "published": "2026-12-03T12:00:00Z",
-      "sport": "andebol",
-      "sport_label": "Andebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "José Carlos Pinto renova o contrato e a ambição de Leão ao peito",
-      "summary": "Fundista feliz por continuar no \"clube com mais História no atletismo em Portugal\"",
-      "url": "https://sporting.pt/noticias/jose-carlos-pinto-renova-o-contrato-e-a-ambicao-de-leao-ao-peito",
-      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796213543845-20261130_jpm-306.webp",
-      "published": "2026-12-02T12:00:00Z",
-      "sport": "atletismo",
-      "sport_label": "Atletismo",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Salvador Salvador: \"Estamos muito motivados para fazer um bom jogo\"",
-      "summary": "Andebol recebe o FC Barcelona esta quinta-feira (19h45)",
-      "url": "https://sporting.pt/noticias/salvador-salvador-estamos-muito-motivados-para-fazer-um-bom-jogo",
-      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796212743363-20261119_SPORTINGCP_Dinamo_Bucuresti_JPM-45.webp",
-      "published": "2026-12-02T12:00:00Z",
-      "sport": "andebol",
-      "sport_label": "Andebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Sporting CP renova com Liv Dinis",
-      "summary": "Atleta de meio-fundo quer continuar a evoluir a proporcionar sucessos de Leão ao peito",
-      "url": "https://sporting.pt/noticias/sporting-cp-renova-com-liv-dinis",
-      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796212461453-wtkT2nNg.webp",
-      "published": "2026-12-02T12:00:00Z",
-      "sport": "atletismo",
-      "sport_label": "Atletismo",
       "source": "Sporting.pt"
     }
   ],
