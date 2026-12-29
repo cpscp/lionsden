@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-29T21:32:17.488950+00:00",
+  "_updated_at": "2026-12-29T21:33:12.194282+00:00",
   "source": "FotMob",
   "matches": {
     "5789079": {
@@ -18552,6 +18552,46 @@
         {
           "m": 31,
           "v": -5
+        },
+        {
+          "m": 32,
+          "v": 5
+        },
+        {
+          "m": 33,
+          "v": 60
+        },
+        {
+          "m": 34,
+          "v": 60
+        },
+        {
+          "m": 35,
+          "v": 43
+        },
+        {
+          "m": 36,
+          "v": 5
+        },
+        {
+          "m": 37,
+          "v": 5
+        },
+        {
+          "m": 38,
+          "v": 11
+        },
+        {
+          "m": 39,
+          "v": 0
+        },
+        {
+          "m": 40,
+          "v": 14
+        },
+        {
+          "m": 41,
+          "v": 8
         }
       ],
       "shots": [
@@ -18719,9 +18759,111 @@
           "minAdded": null,
           "isOnTarget": false,
           "isBlocked": false,
-          "expectedGoals": 0.026449058204889297,
+          "expectedGoals": 0.026878908276557922,
           "shotType": "RightFoot",
           "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9772,
+          "playerId": 1228558,
+          "playerName": "Andreas Schjelderup",
+          "x": 95.640350876,
+          "y": 32.474999999999994,
+          "min": 33,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.10927877575159073,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "Goal",
+          "teamId": 9772,
+          "playerId": 1363660,
+          "playerName": "Gianluca Prestianni",
+          "x": 97.1842105256,
+          "y": 44.841528658099996,
+          "min": 34,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.04694456234574318,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "Miss",
+          "teamId": 9772,
+          "playerId": 1486264,
+          "playerName": "Claudio Echeverri",
+          "x": 84.286893204,
+          "y": 35.220000000000006,
+          "min": 38,
+          "minAdded": null,
+          "isOnTarget": false,
+          "isBlocked": false,
+          "expectedGoals": 0.05792661011219025,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1325998,
+          "playerName": "Iván Fresneda",
+          "x": 86.6749999996,
+          "y": 24.4896815336,
+          "min": 39,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.04343969374895096,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9768,
+          "playerId": 1425101,
+          "playerName": "Silas Andersen",
+          "x": 79.55679611760002,
+          "y": 30.304,
+          "min": 39,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": true,
+          "expectedGoals": 0.01843143440783024,
+          "shotType": "RightFoot",
+          "situation": "RegularPlay",
+          "isOwnGoal": false,
+          "period": "FirstHalf"
+        },
+        {
+          "eventType": "AttemptSaved",
+          "teamId": 9772,
+          "playerId": 1363660,
+          "playerName": "Gianluca Prestianni",
+          "x": 92.3,
+          "y": 40.133333334,
+          "min": 41,
+          "minAdded": null,
+          "isOnTarget": true,
+          "isBlocked": false,
+          "expectedGoals": 0.14564454555511475,
+          "shotType": "RightFoot",
+          "situation": "SetPiece",
           "isOwnGoal": false,
           "period": "FirstHalf"
         }
@@ -18731,16 +18873,16 @@
       "live": {
         "started": true,
         "finished": false,
-        "liveTime": "32‎’‎",
-        "liveLong": "31:20",
+        "liveTime": "43‎’‎",
+        "liveLong": "42:12",
         "halfs": {
           "s1": 1798581005
         },
-        "score": "1 - 1",
+        "score": "2 - 1",
         "teams": [
           {
             "id": 9772,
-            "score": 1
+            "score": 2
           },
           {
             "id": 9768,
@@ -18749,7 +18891,7 @@
         ]
       },
       "final": false,
-      "updated": 1798579937
+      "updated": 1798579992
     }
   }
 }
