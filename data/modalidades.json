@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-30T10:30:55.224844+00:00",
+  "_updated_at": "2026-12-30T17:56:47.863144+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -523,7 +523,7 @@
           "last": "2027-02-19T12:00:00.000Z"
         }
       ],
-      "news_count": 38
+      "news_count": 39
     },
     {
       "key": "andebol",
@@ -1991,7 +1991,7 @@
           "last": "2027-02-25T12:00:00.000Z"
         }
       ],
-      "news_count": 35
+      "news_count": 36
     },
     {
       "key": "basquetebol",
@@ -2939,7 +2939,7 @@
       ],
       "results": [],
       "standings": null,
-      "news_count": 23
+      "news_count": 25
     },
     {
       "key": "voleibol",
@@ -4111,11 +4111,51 @@
   ],
   "news": [
     {
+      "title": "Santiago Honório de regresso",
+      "summary": "Jovem hoquista estava cedido ao HC Braga",
+      "url": "https://sporting.pt/noticias/santiago-honorio-de-regresso",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1798634486203-IISA0422.webp",
+      "published": "2026-12-30T12:00:00Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Futsal Leonino juntou várias gerações no Torneio de Natal",
+      "summary": "Jogadores das equipas principais e atletas da formação partilharam um momento de convívio e diversão",
+      "url": "https://sporting.pt/noticias/futsal-leonino-juntou-varias-geracoes-no-torneio-de-natal",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1798635055646-20261229_JPM-33.webp",
+      "published": "2026-12-30T12:00:00Z",
+      "sport": "futsal",
+      "sport_label": "Futsal",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Desaire a fechar 2026",
+      "summary": "Leoas perdem na recepção ao GDR André Resende",
+      "url": "https://sporting.pt/noticias/desaire-a-fechar-2026",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1798651429719-IISA9959.webp",
+      "published": "2026-12-30T12:00:00Z",
+      "sport": "basquetebol-feminino",
+      "sport_label": "Basquetebol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Gilda Correia: \"Nunca estivemos dentro do jogo\"",
+      "summary": "Treinadora lamentou exibição menos conseguida",
+      "url": "https://sporting.pt/noticias/gilda-correia-nunca-estivemos-dentro-do-jogo",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1798652745366-IISA2889.webp",
+      "published": "2026-12-30T12:00:00Z",
+      "sport": "basquetebol-feminino",
+      "sport_label": "Basquetebol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
       "title": "Sporting regressa às vitórias no campeonato de voleibol",
       "summary": "Leões dominaram na visita ao CA Madalena",
-      "url": "https://www.record.pt/modalidades/voleibol/detalhe/sporting-regressa-as-vitorias-no-campeonato-de-voleibol?ref=Modalidades_DestaquesPrincipais",
+      "url": "https://www-record-pt.translate.goog/modalidades/voleibol/detalhe/sporting-regressa-as-vitorias-no-campeonato-de-voleibol?ref=Modalidades_DestaquesPrincipais&_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
       "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-29-21-47-14-2484799-im-639341776674226127.jpg",
-      "published": "2026-12-29T22:17:00Z",
+      "published": "2026-12-29T22:17:59Z",
       "sport": "voleibol",
       "sport_label": "Voleibol",
       "source": "Record"
@@ -5268,46 +5308,6 @@
       "published": "2026-12-05T12:00:00Z",
       "sport": "futsal",
       "sport_label": "Futsal",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Nuno Dias: \"Goleada com lances bonitos\"",
-      "summary": "Técnico satisfeito com a atitude séria da equipa verde e branca",
-      "url": "https://sporting.pt/noticias/nuno-dias-goleada-com-lances-bonitos",
-      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796512492355-JL1_4191_1_.webp",
-      "published": "2026-12-05T12:00:00Z",
-      "sport": "futsal",
-      "sport_label": "Futsal",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Tiago Rodrigues: \"Temos de respeitar o adversário\"",
-      "summary": "Sporting CP recebe TFK Beitar Riga, sábado, às 20h00, na 2.ª mão dos oitavos-de-final da UEFA Futsal Champions League",
-      "url": "https://sporting.pt/noticias/tiago-rodrigues-temos-de-respeitar-o-adversario-e-respeitarmo-nos-a-nos",
-      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796376346198-TFK_Beitar_x_Sporting_CP-290.webp",
-      "published": "2026-12-04T12:00:00Z",
-      "sport": "futsal",
-      "sport_label": "Futsal",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Yoisbel Galeno: \"Jogar a 100 por cento, com a confiança que trazemos da prova\"",
-      "summary": "VC Viana é o adversário do Sporting CP, sábado, às 17h00, para a Liga, em Viana do Castelo",
-      "url": "https://sporting.pt/noticias/yoisbel-galeno-jogar-a-100-com-a-confianca-que-trazemos-da-prova",
-      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796377920477-9Mwd4WAw.webp",
-      "published": "2026-12-04T12:00:00Z",
-      "sport": "voleibol",
-      "sport_label": "Voleibol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Diogo Ventura: \"Toda a vontade de vencer\"",
-      "summary": "Clássico de basquetebol este sábado, às 15h00, no João Rocha",
-      "url": "https://sporting.pt/noticias/diogo-ventura-toda-a-vontade-de-vencer",
-      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796384418511--Hv4Yxhw.webp",
-      "published": "2026-12-04T12:00:00Z",
-      "sport": "basquetebol",
-      "sport_label": "Basquetebol",
       "source": "Sporting.pt"
     }
   ],
