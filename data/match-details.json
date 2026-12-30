@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-29T23:19:47.499633+00:00",
+  "_updated_at": "2026-12-30T07:03:24.728613+00:00",
   "fixtures": [
     {
       "match_id": 5789079,
@@ -35223,7 +35223,7 @@
                 "width": 0.193
               },
               "statistics": {
-                "rating": 8.7
+                "rating": 8.3
               }
             },
             {
@@ -35284,21 +35284,7 @@
               "substitute": true,
               "horizontalLayout": null,
               "statistics": {
-                "rating": 7.3
-              }
-            },
-            {
-              "player": {
-                "name": "Georgiy Sudakov",
-                "shortName": "Georgiy Sudakov",
-                "id": 1192398
-              },
-              "shirtNumber": "10",
-              "position": "",
-              "substitute": true,
-              "horizontalLayout": null,
-              "statistics": {
-                "rating": 6.1
+                "rating": 6.2
               }
             },
             {
@@ -35313,6 +35299,20 @@
               "horizontalLayout": null,
               "statistics": {
                 "rating": 5.9
+              }
+            },
+            {
+              "player": {
+                "name": "Georgiy Sudakov",
+                "shortName": "Georgiy Sudakov",
+                "id": 1192398
+              },
+              "shirtNumber": "10",
+              "position": "",
+              "substitute": true,
+              "horizontalLayout": null,
+              "statistics": {
+                "rating": 6.1
               }
             },
             {
@@ -35437,7 +35437,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 7.3
+                "rating": 7.7
               }
             },
             {
@@ -35494,7 +35494,7 @@
                 "width": 0.192
               },
               "statistics": {
-                "rating": 6.3
+                "rating": 5.4
               }
             },
             {
@@ -35641,7 +35641,7 @@
               "substitute": true,
               "horizontalLayout": null,
               "statistics": {
-                "rating": 6
+                "rating": 6.2
               }
             },
             {
@@ -35669,7 +35669,7 @@
               "substitute": true,
               "horizontalLayout": null,
               "statistics": {
-                "rating": 6.5
+                "rating": 6.3
               }
             },
             {
@@ -35999,23 +35999,8 @@
             "penalty": false
           },
           {
-            "incidentType": "card",
-            "time": 72,
-            "player": {
-              "id": 1459257,
-              "name": "Pedro Lima",
-              "profileUrl": "/players/1459257/pedro-lima"
-            },
-            "isHome": false,
-            "description": "Pedro Lima",
-            "swap": [],
-            "cardType": "yellow",
-            "ownGoal": false,
-            "penalty": false
-          },
-          {
             "incidentType": "substitution",
-            "time": 73,
+            "time": 72,
             "player": {
               "id": null,
               "profileUrl": ""
@@ -36040,7 +36025,7 @@
           },
           {
             "incidentType": "substitution",
-            "time": 73,
+            "time": 72,
             "player": {
               "id": null,
               "profileUrl": ""
@@ -36064,33 +36049,23 @@
             "penalty": false
           },
           {
-            "incidentType": "substitution",
-            "time": 80,
+            "incidentType": "card",
+            "time": 72,
             "player": {
-              "id": null,
-              "profileUrl": ""
+              "id": 1459257,
+              "name": "Pedro Lima",
+              "profileUrl": "/players/1459257/pedro-lima"
             },
-            "isHome": true,
-            "description": "Substitution",
-            "swap": [
-              {
-                "name": "Georgiy Sudakov",
-                "id": "1192398",
-                "profileUrl": "/players/1192398/georgiy-sudakov"
-              },
-              {
-                "name": "Fredrik Aursnes",
-                "id": "310768",
-                "profileUrl": "/players/310768/fredrik-aursnes"
-              }
-            ],
-            "cardType": "",
+            "isHome": false,
+            "description": "Pedro Lima",
+            "swap": [],
+            "cardType": "yellow",
             "ownGoal": false,
             "penalty": false
           },
           {
             "incidentType": "substitution",
-            "time": 80,
+            "time": 79,
             "player": {
               "id": null,
               "profileUrl": ""
@@ -36132,6 +36107,31 @@
                 "name": "Luís Guilherme",
                 "id": "1458757",
                 "profileUrl": "/players/1458757/luis-guilherme"
+              }
+            ],
+            "cardType": "",
+            "ownGoal": false,
+            "penalty": false
+          },
+          {
+            "incidentType": "substitution",
+            "time": 80,
+            "player": {
+              "id": null,
+              "profileUrl": ""
+            },
+            "isHome": true,
+            "description": "Substitution",
+            "swap": [
+              {
+                "name": "Georgiy Sudakov",
+                "id": "1192398",
+                "profileUrl": "/players/1192398/georgiy-sudakov"
+              },
+              {
+                "name": "Fredrik Aursnes",
+                "id": "310768",
+                "profileUrl": "/players/310768/fredrik-aursnes"
               }
             ],
             "cardType": "",
@@ -36220,12 +36220,12 @@
                 "statisticsItems": [
                   {
                     "name": "Ball possession",
-                    "home": 40,
-                    "away": 60
+                    "home": 39,
+                    "away": 61
                   },
                   {
                     "name": "Expected goals (xG)",
-                    "home": "2.85",
+                    "home": "2.77",
                     "away": "1.37"
                   },
                   {
@@ -36235,7 +36235,7 @@
                   },
                   {
                     "name": "Shots on target",
-                    "home": 8,
+                    "home": 7,
                     "away": 4
                   },
                   {
@@ -36256,7 +36256,7 @@
                   {
                     "name": "Accurate passes",
                     "home": "257 (78%)",
-                    "away": "436 (85%)"
+                    "away": "442 (85%)"
                   },
                   {
                     "name": "Yellow cards",
@@ -36280,12 +36280,12 @@
                   },
                   {
                     "name": "Shots off target",
-                    "home": 8,
+                    "home": 9,
                     "away": 5
                   },
                   {
                     "name": "Shots on target",
-                    "home": 8,
+                    "home": 7,
                     "away": 4
                   },
                   {
@@ -36315,12 +36315,12 @@
                   },
                   {
                     "name": "Expected goals (xG)",
-                    "home": "2.85",
+                    "home": "2.77",
                     "away": "1.37"
                   },
                   {
                     "name": "xG open play",
-                    "home": "1.33",
+                    "home": "1.26",
                     "away": "0.69"
                   },
                   {
@@ -36330,12 +36330,12 @@
                   },
                   {
                     "name": "xG non-penalty",
-                    "home": "2.85",
+                    "home": "2.77",
                     "away": "1.37"
                   },
                   {
                     "name": "xG on target (xGOT)",
-                    "home": "3.80",
+                    "home": "3.14",
                     "away": "0.43"
                   },
                   {
@@ -36346,22 +36346,22 @@
                   {
                     "name": "Passes",
                     "home": 330,
-                    "away": 514
+                    "away": 520
                   },
                   {
                     "name": "Accurate passes",
                     "home": "257 (78%)",
-                    "away": "436 (85%)"
+                    "away": "442 (85%)"
                   },
                   {
                     "name": "Own half",
                     "home": 162,
-                    "away": 259
+                    "away": 263
                   },
                   {
                     "name": "Opposition half",
                     "home": 95,
-                    "away": 177
+                    "away": 179
                   },
                   {
                     "name": "Accurate long balls",
@@ -36396,7 +36396,7 @@
                   {
                     "name": "Tackles",
                     "home": 24,
-                    "away": 16
+                    "away": 17
                   },
                   {
                     "name": "Interceptions",
@@ -36426,12 +36426,12 @@
                   {
                     "name": "Duels won",
                     "home": 59,
-                    "away": 54
+                    "away": 55
                   },
                   {
                     "name": "Ground duels won",
                     "home": "52 (55%)",
-                    "away": "42 (45%)"
+                    "away": "43 (45%)"
                   },
                   {
                     "name": "Aerial duels won",
@@ -36441,7 +36441,7 @@
                   {
                     "name": "Successful dribbles",
                     "home": "4 (29%)",
-                    "away": "14 (47%)"
+                    "away": "14 (48%)"
                   },
                   {
                     "name": "Discipline",

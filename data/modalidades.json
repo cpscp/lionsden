@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-30T02:58:30.164517+00:00",
+  "_updated_at": "2026-12-30T07:00:53.333592+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -3082,6 +3082,22 @@
         {
           "sport": "voleibol",
           "sport_label": "Voleibol",
+          "date": "2026-12-29T21:00:00+00:00",
+          "competition": "Liga Una Seguros",
+          "home": "CA Madalena",
+          "away": "Sporting CP",
+          "home_score": 0,
+          "away_score": 3,
+          "sporting_home": false,
+          "outcome": "V",
+          "date_iso": "2026-12-29T21:00:00Z",
+          "source": "365scores",
+          "id": 4929813,
+          "competition_id": 5747
+        },
+        {
+          "sport": "voleibol",
+          "sport_label": "Voleibol",
           "date": "2026-12-20T18:00:00+00:00",
           "competition": "Liga Una Seguros",
           "home": "SC Espinho",
@@ -4097,7 +4113,7 @@
     {
       "title": "Sporting regressa às vitórias no campeonato de voleibol",
       "summary": "Leões dominaram na visita ao CA Madalena",
-      "url": "https://www.record.pt/modalidades/voleibol/detalhe/sporting-regressa-as-vitorias-no-campeonato-de-voleibol?ref=Modalidades_DestaquesPrincipais",
+      "url": "https://www-record-pt.translate.goog/modalidades/voleibol/detalhe/sporting-regressa-as-vitorias-no-campeonato-de-voleibol?ref=Modalidades_DestaquesPrincipais&_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
       "image": "https://cdn.record.pt/images/2026-12/img_1200x721uu2026-12-29-21-47-14-2484799-im-639341776674226127.jpg",
       "published": "2026-12-29T22:17:00Z",
       "sport": "voleibol",
