@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-30T19:47:08.712190+00:00",
+  "_updated_at": "2026-12-31T07:01:22.894851+00:00",
   "team": "Sporting Clube de Portugal",
   "crest": "https://images.fotmob.com/image_resources/logo/teamlogo/9768.png",
   "coach": "Paulo Fonseca",
@@ -409,7 +409,7 @@
         {
           "season": "2026/27",
           "club": "Sporting CP",
-          "matches": 10,
+          "matches": 11,
           "goals": 0,
           "assists": 0,
           "competitions": [
@@ -484,6 +484,10 @@
       "shirtNumber": 41,
       "career": [
         {
+          "period": "2026-12-29T00:00:00",
+          "club": "Sporting CP B"
+        },
+        {
           "period": "2024-07-01T00:00:00",
           "club": "Sporting CP"
         },
@@ -501,6 +505,10 @@
         },
         {
           "period": "2021-07-01T00:00:00 → 2024-01-11T00:00:00",
+          "club": "Sporting CP B"
+        },
+        {
+          "period": "2026/2027",
           "club": "Sporting CP B"
         },
         {
@@ -553,6 +561,16 @@
           "assists": 0,
           "competitions": [
             "Taça de Portugal"
+          ]
+        },
+        {
+          "season": "2026/27",
+          "club": "Sporting CP B",
+          "matches": 1,
+          "goals": 0,
+          "assists": 0,
+          "competitions": [
+            "Liga Portugal 2"
           ]
         },
         {
@@ -1220,7 +1238,7 @@
         {
           "season": "2026/27",
           "club": "Sporting CP B",
-          "matches": 3,
+          "matches": 4,
           "goals": 0,
           "assists": 0,
           "competitions": [
@@ -2108,7 +2126,7 @@
         {
           "season": "2026/27",
           "club": "Sporting CP B",
-          "matches": 12,
+          "matches": 13,
           "goals": 0,
           "assists": 0,
           "competitions": [
@@ -4539,8 +4557,8 @@
         {
           "season": "2026/27",
           "club": "Sporting CP B",
-          "matches": 8,
-          "goals": 5,
+          "matches": 9,
+          "goals": 6,
           "assists": 0,
           "competitions": [
             "Liga Portugal 2"
@@ -4817,7 +4835,7 @@
         {
           "season": "2026/27",
           "club": "Sporting CP",
-          "matches": 23,
+          "matches": 24,
           "goals": 4,
           "assists": 4,
           "competitions": [
@@ -6070,7 +6088,7 @@
         {
           "season": "2026/27",
           "club": "Sporting CP B",
-          "matches": 15,
+          "matches": 16,
           "goals": 0,
           "assists": 0,
           "competitions": [
