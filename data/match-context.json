@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-31T07:02:13.372300+00:00",
+  "_updated_at": "2026-12-31T20:04:05.162840+00:00",
   "fixtures": {
     "5887734": {
       "home": {
@@ -150,7 +150,7 @@
         "away_wins": 2,
         "total": 17
       },
-      "updated_at": "2026-12-31T07:02:07.810903+00:00"
+      "updated_at": "2026-12-31T20:03:57.695407+00:00"
     },
     "5985969": {
       "home": {
@@ -301,7 +301,7 @@
         "away_wins": 2,
         "total": 18
       },
-      "updated_at": "2026-12-31T07:02:07.821990+00:00"
+      "updated_at": "2026-12-31T20:03:57.708262+00:00"
     },
     "5887735": {
       "home": {
@@ -361,14 +361,6 @@
         "name": "Estrela da Amadora",
         "form": [
           {
-            "result": "D",
-            "score": "1 - 1",
-            "date": "2026-11-28T20:30:00.000Z",
-            "competition": "Liga Portugal",
-            "opponent": "Vitória de Guimarães",
-            "match_id": null
-          },
-          {
             "result": "W",
             "score": "1 - 0",
             "date": "2026-12-06T15:30:00.000Z",
@@ -398,6 +390,14 @@
             "date": "2026-12-27T15:30:00.000Z",
             "competition": "Liga Portugal",
             "opponent": "Santa Clara",
+            "match_id": null
+          },
+          {
+            "result": "L",
+            "score": "2 - 0",
+            "date": "2026-12-31T11:00:00.000Z",
+            "competition": "Taca de Portugal",
+            "opponent": "Felgueiras 1932",
             "match_id": null
           }
         ],
@@ -452,7 +452,7 @@
         "away_wins": 0,
         "total": 7
       },
-      "updated_at": "2026-12-31T07:02:07.832694+00:00"
+      "updated_at": "2026-12-31T20:03:57.720165+00:00"
     },
     "6106278": {
       "home": {
@@ -585,7 +585,7 @@
         "away_wins": 2,
         "total": 2
       },
-      "updated_at": "2026-12-31T07:02:07.843456+00:00"
+      "updated_at": "2026-12-31T20:03:57.732160+00:00"
     },
     "5887752": {
       "home": {
@@ -736,7 +736,7 @@
         "away_wins": 22,
         "total": 36
       },
-      "updated_at": "2026-12-31T07:02:07.854788+00:00"
+      "updated_at": "2026-12-31T20:03:57.745339+00:00"
     },
     "6106255": {
       "home": {
@@ -887,7 +887,7 @@
         "away_wins": 3,
         "total": 6
       },
-      "updated_at": "2026-12-31T07:02:07.865405+00:00"
+      "updated_at": "2026-12-31T20:03:57.757872+00:00"
     },
     "5887760": {
       "home": {
@@ -937,8 +937,8 @@
         ],
         "table": {
           "position": 9,
-          "played": 15,
-          "points": 18,
+          "played": 16,
+          "points": 19,
           "name": "Alverca"
         }
       },
@@ -1038,7 +1038,7 @@
         "away_wins": 4,
         "total": 5
       },
-      "updated_at": "2026-12-31T07:02:07.875835+00:00"
+      "updated_at": "2026-12-31T20:03:57.769669+00:00"
     },
     "6922003": {
       "home": {
@@ -1094,9 +1094,50 @@
         }
       },
       "away": {
-        "id": 2521602,
-        "name": "Felgueiras 1932/Estrela da Amadora",
-        "form": [],
+        "id": 474326,
+        "name": "Felgueiras 1932",
+        "form": [
+          {
+            "result": "D",
+            "score": "3 - 3",
+            "date": "2026-11-29T14:00:00.000Z",
+            "competition": "Liga Portugal 2",
+            "opponent": "FC Porto B",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "0 - 0",
+            "date": "2026-12-06T11:00:00.000Z",
+            "competition": "Liga Portugal 2",
+            "opponent": "Portimonense",
+            "match_id": null
+          },
+          {
+            "result": "D",
+            "score": "1 - 1",
+            "date": "2026-12-14T18:45:00.000Z",
+            "competition": "Liga Portugal 2",
+            "opponent": "Torreense",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "2 - 1",
+            "date": "2026-12-27T18:00:00.000Z",
+            "competition": "Liga Portugal 2",
+            "opponent": "Académica",
+            "match_id": null
+          },
+          {
+            "result": "W",
+            "score": "2 - 0",
+            "date": "2026-12-31T11:00:00.000Z",
+            "competition": "Taca de Portugal",
+            "opponent": "Estrela da Amadora",
+            "match_id": null
+          }
+        ],
         "table": null
       },
       "h2h": {
@@ -1106,7 +1147,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-31T07:02:07.895439+00:00"
+      "updated_at": "2026-12-31T20:03:57.790880+00:00"
     },
     "5887769": {
       "home": {
@@ -1257,7 +1298,7 @@
         "away_wins": 6,
         "total": 38
       },
-      "updated_at": "2026-12-31T07:02:08.432243+00:00"
+      "updated_at": "2026-12-31T20:03:58.328356+00:00"
     },
     "5887778": {
       "home": {
@@ -1408,7 +1449,7 @@
         "away_wins": 20,
         "total": 28
       },
-      "updated_at": "2026-12-31T07:02:08.856776+00:00"
+      "updated_at": "2026-12-31T20:03:59.429522+00:00"
     },
     "5887784": {
       "home": {
@@ -1559,7 +1600,7 @@
         "away_wins": 2,
         "total": 18
       },
-      "updated_at": "2026-12-31T07:02:09.347508+00:00"
+      "updated_at": "2026-12-31T20:03:59.934731+00:00"
     },
     "5887796": {
       "home": {
@@ -1710,7 +1751,7 @@
         "away_wins": 18,
         "total": 22
       },
-      "updated_at": "2026-12-31T07:02:10.194651+00:00"
+      "updated_at": "2026-12-31T20:04:00.364258+00:00"
     },
     "5887800": {
       "home": {
@@ -1824,7 +1865,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-31T07:02:11.134191+00:00"
+      "updated_at": "2026-12-31T20:04:01.528266+00:00"
     },
     "5887814": {
       "home": {
@@ -1938,7 +1979,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-31T07:02:11.510699+00:00"
+      "updated_at": "2026-12-31T20:04:02.289834+00:00"
     },
     "5887819": {
       "home": {
@@ -2052,7 +2093,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-31T07:02:12.105834+00:00"
+      "updated_at": "2026-12-31T20:04:02.821939+00:00"
     },
     "5887832": {
       "home": {
@@ -2166,7 +2207,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-31T07:02:12.493146+00:00"
+      "updated_at": "2026-12-31T20:04:03.249638+00:00"
     },
     "5887840": {
       "home": {
@@ -2280,7 +2321,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-31T07:02:12.876787+00:00"
+      "updated_at": "2026-12-31T20:04:04.133980+00:00"
     },
     "5887851": {
       "home": {
@@ -2394,7 +2435,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-31T07:02:13.329740+00:00"
+      "updated_at": "2026-12-31T20:04:05.114691+00:00"
     },
     "5887855": {
       "home": {
@@ -2508,7 +2549,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-31T07:02:13.340542+00:00"
+      "updated_at": "2026-12-31T20:04:05.126762+00:00"
     },
     "5887869": {
       "home": {
@@ -2558,8 +2599,8 @@
         ],
         "table": {
           "position": 18,
-          "played": 14,
-          "points": 6,
+          "played": 15,
+          "points": 7,
           "name": "Estoril"
         }
       },
@@ -2622,7 +2663,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-31T07:02:13.351180+00:00"
+      "updated_at": "2026-12-31T20:04:05.138769+00:00"
     },
     "5887877": {
       "home": {
@@ -2736,7 +2777,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-31T07:02:13.361769+00:00"
+      "updated_at": "2026-12-31T20:04:05.150685+00:00"
     },
     "5887887": {
       "home": {
@@ -2850,7 +2891,7 @@
         "away_wins": 0,
         "total": 0
       },
-      "updated_at": "2026-12-31T07:02:13.372290+00:00"
+      "updated_at": "2026-12-31T20:04:05.162827+00:00"
     }
   },
   "source": "FotMob · current standings · team form · match H2H",

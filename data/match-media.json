@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2026-12-31T07:03:52.315415+00:00",
+  "_updated_at": "2026-12-31T20:05:37.069163+00:00",
   "source": "Imprensa (Record, O Jogo, A Bola, Sporting.pt) e canais oficiais no YouTube (Sporting CP, clubes adversários, Liga Portugal/VSPORTS)",
   "matches": {
     "5887666": {
@@ -21,7 +21,7 @@
           "id": "kLZOcIWn5J4",
           "title": "Pós-jogo | Liga Portugal Betclic: Casa Pia AC 0-2 Sporting CP",
           "url": "https://www.youtube.com/watch?v=kLZOcIWn5J4",
-          "thumbnail": "https://i.ytimg.com/vi/kLZOcIWn5J4/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLB9pQSZtwJFfcNGX6NXJ6YKgfOGpg",
+          "thumbnail": "https://i.ytimg.com/vi/kLZOcIWn5J4/hq720.jpg?sqp=-oaymwEbCNAFEJQDSFryq4qpAw0IARUAAIhCGAG4AvcY&rs=AOn4CLDGv1RocErh9tqBsThdvrnE3MaZVw",
           "kind": "Pós-jogo",
           "published": 1793650046,
           "channel": "Sporting CP",
@@ -1120,7 +1120,7 @@
           "id": "OEwDTha6yew",
           "title": "BACKSTAGE SPORTING | SC Braga x Sporting CP",
           "url": "https://www.youtube.com/watch?v=OEwDTha6yew",
-          "thumbnail": "https://i.ytimg.com/vi/OEwDTha6yew/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCAPwOhLdNWuueF6KakVAZcGUxz1w",
+          "thumbnail": "https://i.ytimg.com/vi/OEwDTha6yew/hq720.jpg?sqp=-oaymwEbCNAFEJQDSFryq4qpAw0IARUAAIhCGAG4AvcY&rs=AOn4CLAO0TaYTpzNDSED1lbpqKMyg2P3Tw",
           "kind": "Bastidores",
           "published": 1791983242,
           "channel": "Sporting CP",
@@ -2252,6 +2252,19 @@
           "context": ""
         },
         {
+          "speaker": "Sergi Altimira",
+          "team": "sporting",
+          "role": "Jogador",
+          "fid": 1310480,
+          "text": "A forma como Suárez coloca o corpo para trás e abre os braços... Tenta vender demasiado a queda",
+          "title": "Paulo Fonseca e o lance entre Lenglet e Suárez: «No momento pareceu penálti, mas aceito a decisão do árbitro»",
+          "url": "https://www.record.pt/multimedia/videos/sporting/detalhe/paulo-fonseca-e-o-lance-entre-lenglet-e-suarez-no-momento-pareceu-penalti-mas-aceito-a-decisao-do-arbitro?ref=Sporting_DestaquesPrincipais",
+          "source": "Record",
+          "published": 1798589515,
+          "phase": "Reação",
+          "context": "Sérgio Krithinas:"
+        },
+        {
           "speaker": "Kaique Pereira",
           "team": "sporting",
           "role": "Jogador",
@@ -2321,6 +2334,16 @@
           "embed": true
         },
         {
+          "id": "pnIijpMbJVw",
+          "title": "SPORTING PERDE NA LUZ! Análise Tática Benfica 3-1 Sporting 🟢 Sporting Entre Linhas Ep.16",
+          "url": "https://www.youtube.com/watch?v=pnIijpMbJVw",
+          "thumbnail": "https://i.ytimg.com/vi/pnIijpMbJVw/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLAuIPey-wLVbnXhXXCsifcHBQdnOA",
+          "kind": "Pós-jogo",
+          "published": 1798671931,
+          "channel": "Sporting CP",
+          "embed": true
+        },
+        {
           "id": "1Wu_7vwBiH4",
           "title": "BACKSTAGE SPORTING | SL Benfica x Sporting CP",
           "url": "https://www.youtube.com/watch?v=1Wu_7vwBiH4",
@@ -2331,7 +2354,7 @@
           "embed": true
         }
       ],
-      "yt_searched": 1798700626
+      "yt_searched": 1798747531
     }
   },
   "yt_seen": {
@@ -2547,6 +2570,8 @@
     "1Wu_7vwBiH4": 1798652964,
     "dYcdn7fby9g": 1798638564,
     "TS6zVgpwyWo": 1798668226,
-    "BiNFIeI6h_Q": 1798614226
+    "BiNFIeI6h_Q": 1798614226,
+    "fkXoJDzFEJM": 1798711531,
+    "pnIijpMbJVw": 1798671931
   }
 }
