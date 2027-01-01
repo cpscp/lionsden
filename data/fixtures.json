@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2027-01-01T07:24:20.200425+00:00",
+  "_updated_at": "2027-01-01T20:12:06.130332+00:00",
   "team_id": 9768,
   "fixtures": [
     {
@@ -1349,12 +1349,12 @@
       },
       "referee": null,
       "venue": {
-        "name": "Estadio D. Afonso Henriques",
-        "city": "",
-        "lat": null,
-        "lon": null,
-        "capacity": null,
-        "country": ""
+        "name": "Estádio Dom Afonso Henriques",
+        "city": "Guimarães",
+        "lat": 41.445903097,
+        "lon": -8.300943375,
+        "capacity": 30165.0,
+        "country": "Portugal"
       },
       "competition": {
         "name": "Liga Portugal",
@@ -1475,9 +1475,10 @@
       "venue": {
         "name": "Estádio José Alvalade",
         "city": "Lisboa",
-        "lat": 38.761207,
-        "lon": -9.160876,
-        "capacity": null
+        "lat": 38.761207228,
+        "lon": -9.160875678,
+        "capacity": 52095.0,
+        "country": "Portugal"
       },
       "competition": {
         "name": "Taca de Portugal",
