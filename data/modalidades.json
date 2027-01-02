@@ -1,5 +1,5 @@
 {
-  "_updated_at": "2027-01-02T09:22:27.539490+00:00",
+  "_updated_at": "2027-01-02T16:29:06.319952+00:00",
   "season": "2026/27",
   "sports": [
     {
@@ -427,6 +427,19 @@
             "gd": -3
           },
           {
+            "team": "Rio Ave",
+            "played": 12,
+            "won": 2,
+            "drawn": 6,
+            "lost": 4,
+            "gf": 39,
+            "ga": 43,
+            "points": 12,
+            "pos": 8,
+            "sporting": false,
+            "gd": -4
+          },
+          {
             "team": "Portimonense",
             "played": 11,
             "won": 2,
@@ -435,35 +448,9 @@
             "gf": 34,
             "ga": 38,
             "points": 10,
-            "pos": 8,
-            "sporting": false,
-            "gd": -4
-          },
-          {
-            "team": "Rio Ave",
-            "played": 11,
-            "won": 1,
-            "drawn": 6,
-            "lost": 4,
-            "gf": 35,
-            "ga": 43,
-            "points": 9,
             "pos": 9,
             "sporting": false,
-            "gd": -8
-          },
-          {
-            "team": "Famalicão",
-            "played": 11,
-            "won": 2,
-            "drawn": 1,
-            "lost": 8,
-            "gf": 18,
-            "ga": 46,
-            "points": 7,
-            "pos": 10,
-            "sporting": false,
-            "gd": -28
+            "gd": -4
           },
           {
             "team": "Venda Nova",
@@ -474,9 +461,22 @@
             "gf": 32,
             "ga": 63,
             "points": 7,
-            "pos": 11,
+            "pos": 10,
             "sporting": false,
             "gd": -31
+          },
+          {
+            "team": "Famalicão",
+            "played": 12,
+            "won": 2,
+            "drawn": 1,
+            "lost": 9,
+            "gf": 18,
+            "ga": 50,
+            "points": 7,
+            "pos": 11,
+            "sporting": false,
+            "gd": -32
           },
           {
             "team": "Torreense",
@@ -1970,7 +1970,7 @@
           "last": "2027-02-25T12:00:00.000Z"
         }
       ],
-      "news_count": 37
+      "news_count": 38
     },
     {
       "key": "basquetebol",
@@ -2883,7 +2883,7 @@
       ],
       "results": [],
       "standings": null,
-      "news_count": 25
+      "news_count": 26
     },
     {
       "key": "voleibol",
@@ -3321,6 +3321,16 @@
           },
           {
             "pos": 3,
+            "team": "Vitoria SC",
+            "sporting": false,
+            "played": 13,
+            "won": 10,
+            "drawn": 0,
+            "lost": 3,
+            "points": 28.0
+          },
+          {
+            "pos": 4,
             "team": "Leixões SC",
             "sporting": false,
             "played": 13,
@@ -3330,7 +3340,7 @@
             "points": 27.0
           },
           {
-            "pos": 4,
+            "pos": 5,
             "team": "SC Espinho",
             "sporting": false,
             "played": 13,
@@ -3338,16 +3348,6 @@
             "drawn": 0,
             "lost": 3,
             "points": 27.0
-          },
-          {
-            "pos": 5,
-            "team": "Vitoria SC",
-            "sporting": false,
-            "played": 12,
-            "won": 9,
-            "drawn": 0,
-            "lost": 3,
-            "points": 25.0
           },
           {
             "pos": 6,
@@ -3361,6 +3361,16 @@
           },
           {
             "pos": 7,
+            "team": "VC Viana/Casa Peixoto",
+            "sporting": false,
+            "played": 13,
+            "won": 5,
+            "drawn": 0,
+            "lost": 8,
+            "points": 18.0
+          },
+          {
+            "pos": 8,
             "team": "AA São Mamede",
             "sporting": false,
             "played": 12,
@@ -3370,33 +3380,23 @@
             "points": 17.0
           },
           {
-            "pos": 8,
-            "team": "VC Viana/Casa Peixoto",
-            "sporting": false,
-            "played": 12,
-            "won": 4,
-            "drawn": 0,
-            "lost": 8,
-            "points": 15.0
-          },
-          {
             "pos": 9,
             "team": "Clube Kairós",
             "sporting": false,
-            "played": 12,
+            "played": 13,
             "won": 4,
             "drawn": 0,
-            "lost": 8,
+            "lost": 9,
             "points": 13.0
           },
           {
             "pos": 10,
             "team": "AA Espinho",
             "sporting": false,
-            "played": 12,
+            "played": 13,
             "won": 3,
             "drawn": 0,
-            "lost": 9,
+            "lost": 10,
             "points": 9.0
           },
           {
@@ -4010,7 +4010,7 @@
           "last": "2026-11-04T19:30:00+00:00"
         }
       ],
-      "news_count": 30
+      "news_count": 31
     },
     {
       "key": "atletismo",
@@ -4018,7 +4018,7 @@
       "fixtures": [],
       "results": [],
       "standings": null,
-      "news_count": 7
+      "news_count": 9
     },
     {
       "key": "natacao",
@@ -4054,6 +4054,56 @@
     }
   ],
   "news": [
+    {
+      "title": "Sporting \"tira\" jovem promessa do atletismo ao Benfica: Pedro Afonso assina por duas épocas",
+      "summary": "O velocista de 19 anos, vice-campeão europeu de sub-20 nos 200 metros em 2025, deixa o Benfica e reforça o atletismo do Sporting. Paulo Reis considera-o um dos atletas portugueses com maior potencial na velocidade",
+      "url": "https://www-ojogo-pt.translate.goog/modalidades/artigo/sporting-tira-jovem-promessa-do-atletismo-ao-benfica-pedro-afonso-assina-por-duas-epocas/18164968?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en",
+      "image": "https://staticx.noticiasilimitadas.pt/oj/e8d98fe2-d043-4592-9b64-a2285b90dcd9_1200x675.jpg",
+      "published": "2027-01-02T15:58:00Z",
+      "sport": "atletismo",
+      "sport_label": "Atletismo",
+      "source": "O Jogo"
+    },
+    {
+      "title": "Gilda Correia: \"Começar o ano com uma vitória\"",
+      "summary": "Leoas do basquetebol fazem o primeiro jogo de 2027 em casa do SC Coimbrões",
+      "url": "https://sporting.pt/noticias/gilda-correia-comecar-o-ano-com-uma-vitoria",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1798880688224-ISAA6591.webp",
+      "published": "2027-01-02T12:00:00Z",
+      "sport": "basquetebol-feminino",
+      "sport_label": "Basquetebol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Liina Raty: \"Espero um jogo muito disputado\"",
+      "summary": "Leoas do voleibol começam o ano em casa do PV Colégio Efanor",
+      "url": "https://sporting.pt/noticias/liina-raty-espero-um-jogo-muito-disputado",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1798882493429-WhatsApp_Image_2027-01-01_at_22.42.06.webp",
+      "published": "2027-01-02T12:00:00Z",
+      "sport": "voleibol-feminino",
+      "sport_label": "Voleibol Feminino",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Facundo Bridge: \"Muito importante começar o ano com os 3 pontos\"",
+      "summary": "Leões do hóquei viajam este sábado até Tomar (18h00)",
+      "url": "https://sporting.pt/noticias/facundo-bridge-muito-importante-comecar-o-ano-com-os-3-pontos",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1798885365887-JL2_2785_1_.webp",
+      "published": "2027-01-02T12:00:00Z",
+      "sport": "hoquei-em-patins",
+      "sport_label": "Hóquei em Patins",
+      "source": "Sporting.pt"
+    },
+    {
+      "title": "Pedro Afonso a correr de Leão ao peito",
+      "summary": "Velocista assinou por duas temporadas",
+      "url": "https://sporting.pt/noticias/pedro-afonso-a-correr-de-leao-ao-peito",
+      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1798894963743-20261229_JPM-111.webp",
+      "published": "2027-01-02T12:00:00Z",
+      "sport": "atletismo",
+      "sport_label": "Atletismo",
+      "source": "Sporting.pt"
+    },
     {
       "title": "Dérbi de basquetebol: Benfica festeja vitória em casa do Sporting",
       "summary": "Benfica triunfou em casa do Sporting (88-92) na jornada 12 da fase regular do campeonato de basquetebol",
@@ -5202,56 +5252,6 @@
       "published": "2026-12-05T12:00:00Z",
       "sport": "hoquei-em-patins",
       "sport_label": "Hóquei em Patins",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Jady Gerotto: \"Temo-nos preparado bem durante a semana\"",
-      "summary": "Clássico de voleibol feminino este domingo, com o Sporting CP a receber o FC Porto, a partir das 15h00",
-      "url": "https://sporting.pt/noticias/jady-gerotto-temo-nos-preparado-bem-durante-a-semana",
-      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796469377728-MHhE4cSA.webp",
-      "published": "2026-12-05T12:00:00Z",
-      "sport": "voleibol-feminino",
-      "sport_label": "Voleibol Feminino",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Dayna Rouse: \"Estamos muito confiantes neste momento\"",
-      "summary": "Leoas voltam a casa com duelo frente ao Clube União Sportiva",
-      "url": "https://sporting.pt/noticias/dayna-rouse-estamos-muito-confiantes-neste-momento",
-      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796480837495-SM1_0017.webp",
-      "published": "2026-12-05T12:00:00Z",
-      "sport": "basquetebol-feminino",
-      "sport_label": "Basquetebol Feminino",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Dores de crescimento",
-      "summary": "Leões do basquetebol não evitam derrota no clássico (83-90)",
-      "url": "https://sporting.pt/noticias/dores-de-crescimento",
-      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796490497801-JL1_2143_1_.webp",
-      "published": "2026-12-05T12:00:00Z",
-      "sport": "basquetebol",
-      "sport_label": "Basquetebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Bernardo Pires: \"É uma derrota que não nos belisca\"",
-      "summary": "Técnico lamentou falta de \"continuidade\" nos momentos positivos",
-      "url": "https://sporting.pt/noticias/bernardo-pires-e-uma-derrota-que-nao-nos-belisca",
-      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796492277842-JL2_0319_1_.webp",
-      "published": "2026-12-05T12:00:00Z",
-      "sport": "basquetebol",
-      "sport_label": "Basquetebol",
-      "source": "Sporting.pt"
-    },
-    {
-      "title": "Mais três pontos para os Bicampeões Nacionais em Viana do Castelo",
-      "summary": "Triunfo da equipa de voleibol do Sporting CP por 1-3 em casa da VC Viana",
-      "url": "https://sporting.pt/noticias/mais-tres-pontos-para-os-bicampeoes-nacionais-em-viana-do-castelo",
-      "image": "https://c--98ecee14-6bb3-4c4b-8503-b341b8b3212d-prod.lovable.cloud/storage/v1/object/public/media/1796499869651-_Qq3AEjA.webp",
-      "published": "2026-12-05T12:00:00Z",
-      "sport": "voleibol",
-      "sport_label": "Voleibol",
       "source": "Sporting.pt"
     }
   ],
